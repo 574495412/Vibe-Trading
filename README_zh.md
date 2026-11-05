@@ -959,6 +959,21 @@ cd frontend && npm run build && cd ..
 vibe-trading serve --port 8899     # FastAPI serves dist/ as static files
 ```
 
+本分支可在 macOS 使用官方 Web 入口安装本地常驻服务：
+
+```bash
+.venv/bin/python scripts/start-local-services.py
+# 已有经过模拟成交验证的长桥配置时，同时启动模拟执行服务：
+.venv/bin/python scripts/start-local-services.py --include-paper
+```
+
+打开 `http://127.0.0.1:8899/alpha-zoo` 查看因子库，或打开 `/paper-trading`
+查看券商模拟服务状态及本地模拟账户。长桥执行是本分支的模拟适配器，使用
+`.[longbridge-paper]` 中固定的 SDK；需要本机已有的私有凭据、执行发布配置和成交验证记录。
+安装脚本不会创建实盘权限，也不会重置券商账户余额。研究源码与冻结协议进入 Git，
+下载数据、运行结果、密钥和券商回执留在本地。官方引擎研究复现入口见
+`research/official_baseline_20261105_v1/README.md`；ETF 模拟成交与该历史基线分别记录。
+
 > [!NOTE]
 > `vibe-trading serve` 绑定 `0.0.0.0`，但默认只信任 loopback：在**同一台机器**上打开 UI（`http://localhost:8899`）零配置即可用。若你从**另一台机器、虚拟机宿主机或局域网内的手机**访问，敏感接口会返回 `403`，聊天会提示 “Remote API access requires an API key”——请在 `agent/.env` 里设置一个强 `API_AUTH_KEY`，重启，并在 **Settings** 中输入同一个 key。（Docker Desktop 宿主网关场景：设 `VIBE_TRADING_TRUST_DOCKER_LOOPBACK=1` 并保持默认的 `127.0.0.1` 端口绑定。）
 

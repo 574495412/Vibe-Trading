@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { FlaskConical, Plus, Trash2 } from "lucide-react";
+import { PaperBrokerServices } from "@/components/PaperBrokerServices";
 import {
   paperApi,
   type PaperAccount,
@@ -133,10 +134,12 @@ export function PaperTrading() {
           <FlaskConical className="text-primary" />
           <h1 className="text-2xl font-semibold">{t("paper.title")}</h1>
         </div>
-        <p className="max-w-3xl text-sm text-muted-foreground">
-          {t("paper.description")}
-        </p>
       </header>
+      <PaperBrokerServices />
+      <section className="space-y-2">
+        <h2 className="font-semibold">{t("paper.localAccountsTitle", { defaultValue: "Local simulated accounts" })}</h2>
+        <p className="max-w-3xl text-sm text-muted-foreground">{t("paper.description")}</p>
+      </section>
       {error && (
         <div
           role="alert"

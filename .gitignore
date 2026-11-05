@@ -16,6 +16,7 @@ results/
 
 .env
 agent/.env
+/.env.longbridge-paper
 
 .claude/*
 !.claude/hooks.json

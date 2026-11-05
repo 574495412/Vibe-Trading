@@ -1620,8 +1620,8 @@
   },
   "alphaZoo": {
     "title": "Alpha Zoo",
-    "prebuiltAlpha": "{{count}} alphas cuantitativos preconstruidos en 5 familias",
-    "prebuiltAlphaLoading": "Alphas cuantitativos preconstruidos en 5 familias",
+    "prebuiltAlpha": "{{count}} alphas cuantitativos preconstruidos en {{zooCount}} familias",
+    "prebuiltAlphaLoading": "Alphas cuantitativos preconstruidos en {{zooCount}} familias",
     "browseDesc": "Explora señales transversales basadas en fórmulas de Qlib, el conjunto Kakushadze 101, GTJA 191, la literatura académica de anomalías y fundamentales PIT-safe. Haz clic en cualquier alpha para leer su fórmula y código fuente, o ejecuta un benchmark para puntuar todo el zoo en un universo y período.",
     "search": "Buscar",
     "searchPlaceholder": "Filtrar por ID o apodo…",
@@ -1701,6 +1701,7 @@
     "alphaComparisonRanking": "Clasificación de comparación de alphas",
     "skippedPre": "Omitidos:",
     "zooCardTitle": {
+      "core": "Factores de investigación principales",
       "qlib158": "Qlib 158",
       "alpha101": "Alphas formulaicos Kakushadze 101",
       "gtja191": "GTJA 191",
@@ -1708,6 +1709,7 @@
       "fundamental": "Fundamentales PIT-safe"
     },
     "zooCardDesc": {
+      "core": "24 factores de calidad, momentum y cripto restaurados según las fuentes originales. Las etapas de evidencia no autorizan operaciones.",
       "qlib158": "La biblioteca completa de 158 características de Microsoft Qlib, que cubre señales de momentum, volatilidad, volumen y estadísticas móviles.",
       "alpha101": "Los 101 alphas formulaicos de Kakushadze (2015); señales transversales de corto plazo.",
       "gtja191": "Los 191 alphas de Guotai Junan Securities; señales técnicas y de microestructura ajustadas a los mercados de acciones A de China.",
@@ -2504,6 +2506,7 @@
     "stopToEdit": "Detenga el ejecutor antes de cambiar estos ajustes."
   },
   "paper": {
+    "localAccountsTitle": "Cuentas simuladas locales",
     "title": "Trading simulado",
     "description": "Prueba operaciones diarias con fondos ficticios. No se envían órdenes al bróker. Los resultados excluyen dividendos en efectivo y no representan la rentabilidad total.",
     "accounts": "Cuentas",

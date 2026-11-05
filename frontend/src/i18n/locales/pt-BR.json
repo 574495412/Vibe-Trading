@@ -1620,8 +1620,8 @@
   },
   "alphaZoo": {
     "title": "Alpha Zoo",
-    "prebuiltAlpha": "{{count}} alfas quant pré-construídos em 5 famílias",
-    "prebuiltAlphaLoading": "Alfas quantitativos pré-construídos em 5 famílias",
+    "prebuiltAlpha": "{{count}} alfas quant pré-construídos em {{zooCount}} famílias",
+    "prebuiltAlphaLoading": "Alfas quantitativos pré-construídos em {{zooCount}} famílias",
     "browseDesc": "Procure sinais transversais baseados em fórmulas do Qlib, do conjunto Kakushadze 101, GTJA 191, da literatura acadêmica sobre anomalias e dos fundamentos seguros do PIT. Clique em qualquer alfa para ler sua fórmula e código-fonte ou execute uma bancada para pontuar todo o Alpha Zoo em um universo e período.",
     "search": "Pesquisar",
     "searchPlaceholder": "Filtrar por id ou apelido…",
@@ -1701,6 +1701,7 @@
     "alphaComparisonRanking": "Classificação de comparação alfa",
     "skippedPre": "Ignorado:",
     "zooCardTitle": {
+      "core": "Fatores centrais de pesquisa",
       "qlib158": "Qlib 158",
       "alpha101": "Kakushadze 101 Alfas Fórmulas",
       "gtja191": "GTJA 191",
@@ -1708,6 +1709,7 @@
       "fundamental": "Fundamentos seguros para PIT"
     },
     "zooCardDesc": {
+      "core": "24 fatores de qualidade, momentum e cripto restaurados conforme as fontes originais. As etapas de evidência não autorizam negociações.",
       "qlib158": "Biblioteca completa de 158 recursos do Microsoft Qlib que cobre impulso, volatilidade, volume e sinais estatísticos contínuos.",
       "alpha101": "Os 101 alfas estereotipados de Kakushadze (2015); sinais transversais de horizonte curto.",
       "gtja191": "191 alfas da Guotai Junan Securities; sinais técnicos e de microestrutura sintonizados para os mercados de ações A da China.",
@@ -2504,6 +2506,7 @@
     "stopToEdit": "Pare o executor antes de alterar as configurações."
   },
   "paper": {
+    "localAccountsTitle": "Contas simuladas locais",
     "title": "Negociação simulada",
     "description": "Teste operações diárias com recursos fictícios. Nenhuma ordem é enviada à corretora. Os resultados excluem dividendos em dinheiro e não representam retorno total.",
     "accounts": "Contas",

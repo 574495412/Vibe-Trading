@@ -71,6 +71,10 @@ const ZOO_CARDS: ZooCard[] = [
     id: "fundamental",
     approxCount: 4,
   },
+  {
+    id: "core",
+    approxCount: 24,
+  },
 ];
 
 // Benchmarkable data universes (bench + compare): each one needs a panel loader
@@ -211,8 +215,8 @@ function BrowseView() {
         </div>
         <h1 className="text-2xl font-semibold tracking-tight">
           {loading
-            ? i18n.t("alphaZoo.prebuiltAlphaLoading")
-            : i18n.t("alphaZoo.prebuiltAlpha", { count: total })}
+            ? i18n.t("alphaZoo.prebuiltAlphaLoading", { zooCount: ZOO_CARDS.length })
+            : i18n.t("alphaZoo.prebuiltAlpha", { count: total, zooCount: ZOO_CARDS.length })}
         </h1>
         <p className="text-sm text-muted-foreground max-w-2xl">
           {i18n.t("alphaZoo.browseDesc")}

@@ -1620,8 +1620,8 @@
   },
   "alphaZoo": {
     "title": "Alpha Zoo",
-    "prebuiltAlpha": "{{count}} alpha quant siap pakai dalam 5 keluarga",
-    "prebuiltAlphaLoading": "Alpha quant siap pakai dalam 5 keluarga",
+    "prebuiltAlpha": "{{count}} alpha quant siap pakai dalam {{zooCount}} keluarga",
+    "prebuiltAlphaLoading": "Alpha quant siap pakai dalam {{zooCount}} keluarga",
     "browseDesc": "Jelajahi sinyal cross-sectional berbasis formula dari Qlib, set Kakushadze 101, GTJA 191, literatur anomali akademik, dan fundamental PIT-safe. Klik alpha untuk membaca formula dan kode sumbernya, atau jalankan bench untuk menilai seluruh zoo pada universe dan periode tertentu.",
     "search": "Cari",
     "searchPlaceholder": "Filter berdasarkan ID atau nickname…",
@@ -1701,6 +1701,7 @@
     "alphaComparisonRanking": "Peringkat perbandingan alpha",
     "skippedPre": "Dilewati:",
     "zooCardTitle": {
+      "core": "Faktor riset inti",
       "qlib158": "Qlib 158",
       "alpha101": "Kakushadze 101 Formulaic Alphas",
       "gtja191": "GTJA 191",
@@ -1708,6 +1709,7 @@
       "fundamental": "Fundamental PIT-Safe"
     },
     "zooCardDesc": {
+      "core": "24 faktor kualitas, momentum, dan kripto yang dipulihkan sesuai sumber asli. Tahap bukti riset bukan persetujuan perdagangan.",
       "qlib158": "Library lengkap Microsoft Qlib dengan 158 fitur yang mencakup momentum, volatilitas, volume, dan sinyal statistik rolling.",
       "alpha101": "101 alpha formulaik dari Kakushadze (2015); sinyal cross-sectional horizon pendek.",
       "gtja191": "191 alpha dari Guotai Junan Securities; sinyal teknikal dan mikrostruktur yang disesuaikan untuk market A-share China.",
@@ -2504,6 +2506,7 @@
     "stopToEdit": "Hentikan runner sebelum mengubah pengaturan."
   },
   "paper": {
+    "localAccountsTitle": "Akun simulasi lokal",
     "title": "Trading simulasi",
     "description": "Uji transaksi harian dengan dana virtual. Tidak ada pesanan yang dikirim ke broker. Hasil tidak mencakup dividen tunai dan bukan imbal hasil total.",
     "accounts": "Akun",

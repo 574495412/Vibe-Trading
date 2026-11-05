@@ -1620,8 +1620,8 @@
   },
   "alphaZoo": {
     "title": "Alpha-Zoo",
-    "prebuiltAlpha": "{{count}} vorgefertigte Quant-Alphas aus 5 Familien",
-    "prebuiltAlphaLoading": "Vorgefertigte Quant-Alphas aus 5 Familien",
+    "prebuiltAlpha": "{{count}} vorgefertigte Quant-Alphas aus {{zooCount}} Familien",
+    "prebuiltAlphaLoading": "Vorgefertigte Quant-Alphas aus {{zooCount}} Familien",
     "browseDesc": "Durchsuchen Sie formelgesteuerte Querschnittssignale von Qlib, dem Kakushadze-101-Set, GTJA 191, der akademischen Anomalie-Literatur und PIT-sicheren Fundamentaldaten. Klicken Sie auf einen Alpha, um seine Formel und seinen Quellcode zu lesen, oder führen Sie einen Benchmark aus, um den gesamten Zoo auf einem Universum und Zeitraum zu bewerten.",
     "search": "Suche",
     "searchPlaceholder": "Nach ID oder Spitzname filtern…",
@@ -1701,6 +1701,7 @@
     "alphaComparisonRanking": "Alpha-Vergleichsrangliste",
     "skippedPre": "Übersprungen:",
     "zooCardTitle": {
+      "core": "Zentrale Forschungsfaktoren",
       "qlib158": "Qlib 158",
       "alpha101": "Kakushadze 101 Formel-Alphas",
       "gtja191": "GTJA 191",
@@ -1708,6 +1709,7 @@
       "fundamental": "PIT-sichere Fundamentaldaten"
     },
     "zooCardDesc": {
+      "core": "24 originalgetreu wiederhergestellte Qualitäts-, Momentum- und Kryptofaktoren. Forschungsnachweise sind keine Handelsfreigabe.",
       "qlib158": "Microsoft Qlibs vollständige 158-Merkmals-Bibliothek mit Momentum-, Volatilitäts-, Volumen- und rollenden statistischen Signalen.",
       "alpha101": "Die 101 formelbasierten Alphas von Kakushadze (2015); Kurzfrist-Querschnittssignale.",
       "gtja191": "191 Alphas von Guotai Junan Securities; technische und Mikrostruktur-Signale abgestimmt auf China-A-Aktien-Märkte.",
@@ -2504,6 +2506,7 @@
     "stopToEdit": "Vor Änderungen den Runner stoppen."
   },
   "paper": {
+    "localAccountsTitle": "Lokale simulierte Konten",
     "title": "Simulierter Handel",
     "description": "Tägliche Trades mit virtuellem Kapital testen. Es werden keine Brokeraufträge gesendet. Bardividenden sind nicht enthalten; die Ergebnisse zeigen keine Gesamtrendite.",
     "accounts": "Konten",

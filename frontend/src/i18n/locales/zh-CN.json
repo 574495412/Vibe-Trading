@@ -1614,8 +1614,8 @@
   },
   "alphaZoo": {
     "title": "Alpha 因子库",
-    "prebuiltAlpha": "{{count}} 个预构建量化 Alpha，覆盖 5 个因子库",
-    "prebuiltAlphaLoading": "预构建量化 Alpha，覆盖 5 个因子库",
+    "prebuiltAlpha": "{{count}} 个预构建量化 Alpha，覆盖 {{zooCount}} 个因子库",
+    "prebuiltAlphaLoading": "预构建量化 Alpha，覆盖 {{zooCount}} 个因子库",
     "browseDesc": "浏览来自 Qlib、Kakushadze 101 公式集、GTJA 191、学术异象文献以及 PIT 安全基本面因子的公式驱动截面信号。点击任意 Alpha 查看公式和源码，或运行基准测试在特定市场和时间段上评分整个因子库。",
     "search": "搜索",
     "searchPlaceholder": "按 ID 或昵称筛选…",
@@ -1695,6 +1695,7 @@
     "alphaComparisonRanking": "Alpha 对比排名",
     "skippedPre": "跳过:",
     "zooCardTitle": {
+      "core": "核心研究因子",
       "qlib158": "Qlib 158",
       "alpha101": "Kakushadze 101 公式化 Alpha",
       "gtja191": "国泰君安 191",
@@ -1702,6 +1703,7 @@
       "fundamental": "基本面因子（PIT 安全）"
     },
     "zooCardDesc": {
+      "core": "24个按原文恢复的质量、动量与加密因子。研究证据分级不代表交易批准。",
       "qlib158": "微软 Qlib 完整的 158 特征库，涵盖动量、波动率、成交量及滚动统计信号。",
       "alpha101": "来自 Kakushadze（2015）的 101 个公式化 Alpha 信号；短周期截面信号。",
       "gtja191": "国泰君安证券的 191 个 Alpha；专门针对中国 A 股市场优化的技术面与微观结构信号。",
@@ -2504,6 +2506,7 @@
     "stopToEdit": "请先停止 runner，再修改设置。"
   },
   "paper": {
+    "localAccountsTitle": "本地模拟账户",
     "title": "模拟交易",
     "description": "使用模拟资金测试每日交易，不向券商发送订单。结果不含现金分红，不代表总回报。",
     "accounts": "账户",

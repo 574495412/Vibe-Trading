@@ -2184,7 +2184,24 @@ export interface PaperAccount {
   account_state: { cash: number; positions: PaperPosition[] };
   last_result: PaperResult | null;
 }
+export interface PaperBrokerService {
+  id: string;
+  label: string;
+  alive: boolean;
+  execution_enabled: boolean;
+  broker_verified: boolean;
+  phase: string;
+  capital_usd: string | null;
+  checked_at_utc: string | null;
+  strategy_orders: number;
+  strategy_fill_quantity: string | null;
+  first_execution_session: string | null;
+  positions: Record<string, string | null>;
+  notification_accepted: boolean;
+}
+
 export const paperApi = {
+  brokerServices: () => request<PaperBrokerService[]>("/api/paper-broker-services"),
   list: () => request<PaperAccount[]>("/api/paper-accounts"),
   create: (body: { label: string; market: string; start: string; account_state: { cash: number; positions: PaperPosition[] } }) =>
     request<PaperAccount>("/api/paper-accounts", { method: "POST", body: JSON.stringify(body) }),

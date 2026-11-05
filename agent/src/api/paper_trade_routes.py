@@ -36,6 +36,12 @@ def _call(fn, *args, **kwargs):
 
 
 def register_paper_trade_routes(app: FastAPI):
+    @app.get("/api/paper-broker-services", dependencies=[Depends(require_auth)])
+    def broker_paper_services():
+        from src.trading.paper_service_status import list_paper_services
+
+        return list_paper_services()
+
     @app.get("/api/paper-accounts", dependencies=[Depends(require_auth)])
     def list_accounts():
         return PaperAccounts().list()

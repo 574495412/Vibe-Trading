@@ -1584,8 +1584,8 @@
   },
   "alphaZoo": {
     "title": "Alpha Zoo",
-    "prebuiltAlpha": "Beş ailede {{count}} hazır nicel alfa",
-    "prebuiltAlphaLoading": "Beş ailede hazır nicel alfalar",
+    "prebuiltAlpha": "{{zooCount}} ailede {{count}} hazır nicel alfa",
+    "prebuiltAlphaLoading": "{{zooCount}} ailede hazır nicel alfalar",
     "browseDesc": "Qlib, Kakushadze 101, GTJA 191, akademik anomali literatürü ve tarihsel bilgi sınırını koruyan temel verilerden kesitsel sinyalleri inceleyin. Formül ve kod için alfaya tıklayın veya bir evren ve dönem üzerinde tüm kütüphaneyi değerlendirin.",
     "search": "Ara",
     "searchPlaceholder": "Kimliğe veya kısa ada göre filtrele…",
@@ -1665,6 +1665,7 @@
     "alphaComparisonRanking": "Alfa karşılaştırma sıralaması",
     "skippedPre": "Atlanan:",
     "zooCardTitle": {
+      "core": "Temel araştırma faktörleri",
       "qlib158": "Qlib 158",
       "alpha101": "Kakushadze 101 formül tabanlı alfa",
       "gtja191": "GTJA 191",
@@ -1672,6 +1673,7 @@
       "fundamental": "Tarihsel bilgiye uygun temel veriler"
     },
     "zooCardDesc": {
+      "core": "Özgün kaynaklara uygun biçimde yeniden oluşturulmuş 24 kalite, momentum ve kripto faktörü. Araştırma kanıtı aşamaları işlem onayı değildir.",
       "qlib158": "Microsoft Qlib’in momentum, oynaklık, hacim ve hareketli istatistik sinyallerini kapsayan 158 özellikli tam kütüphanesi.",
       "alpha101": "Kakushadze’nin (2015) 101 formül tabanlı alfası; kısa vadeli kesitsel sinyaller.",
       "gtja191": "Guotai Junan Securities’in Çin A hisseleri piyasalarına uyarlanmış 191 teknik ve mikro yapı alfası.",
@@ -2504,6 +2506,7 @@
     "stopToEdit": "Ayarları değiştirmeden önce çalıştırıcıyı durdurun."
   },
   "paper": {
+    "localAccountsTitle": "Yerel simülasyon hesapları",
     "title": "Sanal işlem",
     "description": "Günlük işlemleri sanal fonlarla deneyin. Aracı kuruma emir gönderilmez. Sonuçlar nakit temettüleri içermez ve toplam getiriyi göstermez.",
     "accounts": "Hesaplar",

@@ -1620,8 +1620,8 @@
   },
   "alphaZoo": {
     "title": "Alpha Zoo",
-    "prebuiltAlpha": "{{count}} pre-built quant alphas across 5 families",
-    "prebuiltAlphaLoading": "Pre-built quant alphas across 5 families",
+    "prebuiltAlpha": "{{count}} pre-built quant alphas across {{zooCount}} families",
+    "prebuiltAlphaLoading": "Pre-built quant alphas across {{zooCount}} families",
     "browseDesc": "Browse formula-driven cross-sectional signals from Qlib, the Kakushadze 101 set, GTJA 191, the academic anomaly literature, and PIT-safe fundamentals. Click any alpha to read its formula and source code, or run a bench to score the whole zoo on a universe and period.",
     "search": "Search",
     "searchPlaceholder": "Filter by id or nickname…",
@@ -1701,6 +1701,7 @@
     "alphaComparisonRanking": "Alpha comparison ranking",
     "skippedPre": "Skipped:",
     "zooCardTitle": {
+      "core": "Core research factors",
       "qlib158": "Qlib 158",
       "alpha101": "Kakushadze 101 Formulaic Alphas",
       "gtja191": "GTJA 191",
@@ -1708,6 +1709,7 @@
       "fundamental": "PIT-Safe Fundamentals"
     },
     "zooCardDesc": {
+      "core": "24 source-faithful quality, momentum and crypto factors. Research evidence stages are not trading approval.",
       "qlib158": "Microsoft Qlib's full 158-feature library covering momentum, volatility, volume and rolling statistical signals.",
       "alpha101": "The 101 formulaic alphas from Kakushadze (2015); short-horizon cross-sectional signals.",
       "gtja191": "Guotai Junan Securities' 191 alphas; technical and microstructure signals tuned to China A-share markets.",
@@ -2504,6 +2506,7 @@
     "stopToEdit": "Stop the runner before editing these settings."
   },
   "paper": {
+    "localAccountsTitle": "Local simulated accounts",
     "title": "Paper trading",
     "description": "Test daily trades with simulated funds. No broker orders are sent. Results exclude cash dividends and are not a total-return record.",
     "accounts": "Accounts",

@@ -1205,6 +1205,22 @@ cd frontend && npm run build && cd ..
 vibe-trading serve --port 8899     # FastAPI serves dist/ as static files
 ```
 
+This branch also provides a macOS local-service installer using the same Web entry:
+
+```bash
+.venv/bin/python scripts/start-local-services.py
+# Include an already configured and execution-validated broker-paper service:
+.venv/bin/python scripts/start-local-services.py --include-paper
+```
+
+Visit `/alpha-zoo` for factors and `/paper-trading` for broker-paper status and local
+model accounts. The Longbridge paper adapter is a branch extension requiring the
+pinned `.[longbridge-paper]` SDK, private credentials, an execution release and a
+verified paper diagnostic. The installer creates no live-trading authorization.
+Research source and frozen contracts are versioned; market downloads, generated
+runs, credentials and broker receipts remain local. See
+`research/official_baseline_20261105_v1/README.md` for the official-engine baseline.
+
 > [!NOTE]
 > `vibe-trading serve` binds `0.0.0.0` and is loopback-only by default: opening the UI on the **same machine** (`http://localhost:8899`) works with zero config. If you browse from **another machine, a VM host, or a phone on your LAN**, sensitive endpoints return `403` and the chat shows "Remote API access requires an API key" — set a strong `API_AUTH_KEY` in `agent/.env`, restart, and enter the same key once in **Settings**. (Docker Desktop's host gateway: set `VIBE_TRADING_TRUST_DOCKER_LOOPBACK=1` with the default `127.0.0.1` port bind.)
 
