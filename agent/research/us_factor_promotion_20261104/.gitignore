@@ -1,0 +1,12 @@
+/raw/
+/snapshots/*/raw/
+/snapshots/*/reviewed_inputs/*.htm
+/__pycache__/
+/.pytest_cache/
+/original_audit_*/raw/
+/original_audit_*/issuer_supplement/
+/historical_gap_*/raw/
+/historical_gap_*/derived/
+/historical_execution_*/sources/
+/historical_original_completion_*/**/raw/
+/historical_original_completion_*/source_layout_fix/capture_binding_probe/reviewed_inputs/*.htm

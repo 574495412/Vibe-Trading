@@ -1,0 +1,1232 @@
+{
+  "adjusted_close_not_used": true,
+  "adjustment_histories_as_published": {
+    "A": [],
+    "AAL": [],
+    "AAP": [],
+    "AAPL": [
+      {
+        "date": "2020-08-31",
+        "denominator": 1,
+        "numerator": 4,
+        "observed_field": "4.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:AAPL:2020-08-31"
+      }
+    ],
+    "ABBV": [],
+    "ABC": [],
+    "ABT": [],
+    "ACGL": [],
+    "ACN": [],
+    "ADBE": [],
+    "ADI": [],
+    "ADM": [],
+    "ADP": [],
+    "ADSK": [],
+    "AEE": [],
+    "AEP": [],
+    "AES": [],
+    "AFL": [],
+    "AIG": [],
+    "AIZ": [],
+    "AJG": [],
+    "AKAM": [],
+    "ALB": [],
+    "ALGN": [],
+    "ALK": [],
+    "ALL": [],
+    "ALLE": [],
+    "AMAT": [],
+    "AMCR": [
+      {
+        "date": "2026-01-15",
+        "denominator": 5,
+        "numerator": 1,
+        "observed_field": "0.2",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:AMCR:2026-01-15"
+      }
+    ],
+    "AMD": [],
+    "AME": [],
+    "AMGN": [],
+    "AMP": [],
+    "AMT": [],
+    "AMZN": [
+      {
+        "date": "2022-06-06",
+        "denominator": 1,
+        "numerator": 20,
+        "observed_field": "20.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:AMZN:2022-06-06"
+      }
+    ],
+    "ANET": [
+      {
+        "date": "2021-11-18",
+        "denominator": 1,
+        "numerator": 4,
+        "observed_field": "4.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:ANET:2021-11-18"
+      },
+      {
+        "date": "2024-12-04",
+        "denominator": 1,
+        "numerator": 4,
+        "observed_field": "4.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:ANET:2024-12-04"
+      }
+    ],
+    "ANSS": [],
+    "AON": [],
+    "AOS": [],
+    "APA": [],
+    "APD": [],
+    "APH": [
+      {
+        "date": "2021-03-05",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:APH:2021-03-05"
+      },
+      {
+        "date": "2024-06-12",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:APH:2024-06-12"
+      },
+      {
+        "date": "2026-09-03",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:APH:2026-09-03"
+      }
+    ],
+    "APTV": [],
+    "ARE": [],
+    "ATO": [],
+    "ATVI": [],
+    "AVB": [],
+    "AVGO": [
+      {
+        "date": "2024-07-15",
+        "denominator": 1,
+        "numerator": 10,
+        "observed_field": "10.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:AVGO:2024-07-15"
+      }
+    ],
+    "AVY": [],
+    "AWK": [],
+    "AXP": [],
+    "AZO": [],
+    "BA": [],
+    "BAC": [],
+    "BALL": [],
+    "BAX": [],
+    "BBWI": [
+      {
+        "date": "2021-08-03",
+        "denominator": 1000,
+        "numerator": 1237,
+        "observed_field": "1.237",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:BBWI:2021-08-03"
+      }
+    ],
+    "BBY": [],
+    "BDX": [
+      {
+        "date": "2022-04-01",
+        "denominator": 40,
+        "numerator": 41,
+        "observed_field": "1.025",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:BDX:2022-04-01"
+      },
+      {
+        "date": "2026-02-10",
+        "denominator": 125,
+        "numerator": 159,
+        "observed_field": "1.272",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:BDX:2026-02-10"
+      }
+    ],
+    "BEN": [],
+    "BF.B": [],
+    "BIIB": [],
+    "BIO": [],
+    "BK": [],
+    "BKNG": [
+      {
+        "date": "2026-04-06",
+        "denominator": 1,
+        "numerator": 25,
+        "observed_field": "25.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:BKNG:2026-04-06"
+      }
+    ],
+    "BKR": [],
+    "BLK": [],
+    "BMY": [],
+    "BR": [],
+    "BRK.B": [],
+    "BRO": [],
+    "BSX": [],
+    "BWA": [
+      {
+        "date": "2023-07-05",
+        "denominator": 125,
+        "numerator": 142,
+        "observed_field": "1.136",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:BWA:2023-07-05"
+      }
+    ],
+    "BXP": [],
+    "C": [],
+    "CAG": [],
+    "CAH": [],
+    "CARR": [],
+    "CAT": [],
+    "CB": [],
+    "CBOE": [],
+    "CBRE": [],
+    "CCI": [],
+    "CCL": [],
+    "CDAY": [],
+    "CDNS": [],
+    "CDW": [],
+    "CE": [],
+    "CEG": [],
+    "CF": [],
+    "CFG": [],
+    "CHD": [],
+    "CHRW": [],
+    "CHTR": [],
+    "CI": [],
+    "CINF": [],
+    "CL": [],
+    "CLX": [],
+    "CMA": [],
+    "CMCSA": [
+      {
+        "date": "2026-01-05",
+        "denominator": 1000,
+        "numerator": 1067,
+        "observed_field": "1.067",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:CMCSA:2026-01-05"
+      }
+    ],
+    "CME": [],
+    "CMG": [
+      {
+        "date": "2024-06-26",
+        "denominator": 1,
+        "numerator": 50,
+        "observed_field": "50.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:CMG:2024-06-26"
+      }
+    ],
+    "CMI": [],
+    "CMS": [],
+    "CNC": [],
+    "CNP": [],
+    "COF": [],
+    "COO": [
+      {
+        "date": "2024-02-20",
+        "denominator": 1,
+        "numerator": 4,
+        "observed_field": "4.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:COO:2024-02-20"
+      }
+    ],
+    "COP": [],
+    "COST": [],
+    "CPB": [],
+    "CPRT": [
+      {
+        "date": "2022-11-04",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:CPRT:2022-11-04"
+      },
+      {
+        "date": "2023-08-22",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:CPRT:2023-08-22"
+      }
+    ],
+    "CPT": [],
+    "CRL": [],
+    "CRM": [],
+    "CSCO": [],
+    "CSGP": [
+      {
+        "date": "2021-06-28",
+        "denominator": 1,
+        "numerator": 10,
+        "observed_field": "10.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:CSGP:2021-06-28"
+      }
+    ],
+    "CSX": [
+      {
+        "date": "2021-06-29",
+        "denominator": 1,
+        "numerator": 3,
+        "observed_field": "3.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:CSX:2021-06-29"
+      }
+    ],
+    "CTAS": [
+      {
+        "date": "2024-09-12",
+        "denominator": 1,
+        "numerator": 4,
+        "observed_field": "4.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:CTAS:2024-09-12"
+      }
+    ],
+    "CTLT": [],
+    "CTRA": [],
+    "CTSH": [],
+    "CTVA": [
+      {
+        "date": "2026-10-01",
+        "denominator": 200,
+        "numerator": 1333,
+        "observed_field": "6.665",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:CTVA:2026-10-01"
+      }
+    ],
+    "CVS": [],
+    "CVX": [],
+    "CZR": [],
+    "D": [],
+    "DAL": [],
+    "DD": [
+      {
+        "date": "2025-11-03",
+        "denominator": 100,
+        "numerator": 239,
+        "observed_field": "2.39",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:DD:2025-11-03"
+      },
+      {
+        "date": "2026-06-24",
+        "denominator": 10000000000000000,
+        "numerator": 3333333333333333,
+        "observed_field": "0.3333333333333333",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:DD:2026-06-24"
+      }
+    ],
+    "DE": [],
+    "DFS": [],
+    "DG": [],
+    "DGX": [],
+    "DHI": [],
+    "DHR": [
+      {
+        "date": "2023-10-02",
+        "denominator": 125,
+        "numerator": 141,
+        "observed_field": "1.128",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:DHR:2023-10-02"
+      }
+    ],
+    "DIS": [],
+    "DISH": [],
+    "DLR": [],
+    "DLTR": [],
+    "DOV": [],
+    "DOW": [],
+    "DPZ": [],
+    "DRI": [],
+    "DTE": [
+      {
+        "date": "2021-07-01",
+        "denominator": 40,
+        "numerator": 47,
+        "observed_field": "1.175",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:DTE:2021-07-01"
+      }
+    ],
+    "DUK": [],
+    "DVA": [],
+    "DVN": [],
+    "DXC": [],
+    "DXCM": [
+      {
+        "date": "2022-06-13",
+        "denominator": 1,
+        "numerator": 4,
+        "observed_field": "4.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:DXCM:2022-06-13"
+      }
+    ],
+    "EA": [],
+    "EBAY": [],
+    "ECL": [],
+    "ED": [],
+    "EFX": [],
+    "EIX": [],
+    "EL": [],
+    "ELV": [],
+    "EMN": [],
+    "EMR": [],
+    "ENPH": [],
+    "EOG": [],
+    "EPAM": [],
+    "EQIX": [],
+    "EQR": [],
+    "EQT": [],
+    "ES": [],
+    "ESS": [],
+    "ETN": [],
+    "ETR": [
+      {
+        "date": "2024-12-13",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:ETR:2024-12-13"
+      }
+    ],
+    "ETSY": [],
+    "EVRG": [],
+    "EW": [
+      {
+        "date": "2020-06-01",
+        "denominator": 1,
+        "numerator": 3,
+        "observed_field": "3.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:EW:2020-06-01"
+      }
+    ],
+    "EXC": [
+      {
+        "date": "2022-02-02",
+        "denominator": 500,
+        "numerator": 701,
+        "observed_field": "1.402",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:EXC:2022-02-02"
+      }
+    ],
+    "EXPD": [],
+    "EXPE": [],
+    "EXR": [],
+    "F": [],
+    "FANG": [],
+    "FAST": [
+      {
+        "date": "2025-05-22",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:FAST:2025-05-22"
+      }
+    ],
+    "FCX": [],
+    "FDS": [],
+    "FDX": [
+      {
+        "date": "2026-06-01",
+        "denominator": 1000,
+        "numerator": 1241,
+        "observed_field": "1.241",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:FDX:2026-06-01"
+      }
+    ],
+    "FE": [],
+    "FFIV": [],
+    "FIS": [],
+    "FISV": [],
+    "FITB": [],
+    "FLT": [],
+    "FMC": [],
+    "FOX": [],
+    "FOXA": [],
+    "FRC": [],
+    "FRT": [],
+    "FSLR": [],
+    "FTNT": [
+      {
+        "date": "2022-06-23",
+        "denominator": 1,
+        "numerator": 5,
+        "observed_field": "5.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:FTNT:2022-06-23"
+      }
+    ],
+    "FTV": [
+      {
+        "date": "2020-10-09",
+        "denominator": 200,
+        "numerator": 239,
+        "observed_field": "1.195",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:FTV:2020-10-09"
+      },
+      {
+        "date": "2025-06-30",
+        "denominator": 1000,
+        "numerator": 1327,
+        "observed_field": "1.327",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:FTV:2025-06-30"
+      }
+    ],
+    "GD": [],
+    "GE": [
+      {
+        "date": "2021-08-02",
+        "denominator": 8,
+        "numerator": 1,
+        "observed_field": "0.125",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:GE:2021-08-02"
+      },
+      {
+        "date": "2023-01-04",
+        "denominator": 1000,
+        "numerator": 1281,
+        "observed_field": "1.281",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:GE:2023-01-04"
+      },
+      {
+        "date": "2024-04-02",
+        "denominator": 1000,
+        "numerator": 1253,
+        "observed_field": "1.253",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:GE:2024-04-02"
+      }
+    ],
+    "GEN": [],
+    "GILD": [],
+    "GIS": [],
+    "GL": [],
+    "GLW": [],
+    "GM": [],
+    "GNRC": [],
+    "GOOG": [
+      {
+        "date": "2022-07-18",
+        "denominator": 1,
+        "numerator": 20,
+        "observed_field": "20.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:GOOG:2022-07-18"
+      }
+    ],
+    "GOOGL": [
+      {
+        "date": "2022-07-18",
+        "denominator": 1,
+        "numerator": 20,
+        "observed_field": "20.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:GOOGL:2022-07-18"
+      }
+    ],
+    "GPC": [],
+    "GPN": [],
+    "GRMN": [],
+    "GS": [],
+    "GWW": [],
+    "HAL": [],
+    "HAS": [],
+    "HBAN": [],
+    "HCA": [],
+    "HD": [],
+    "HES": [],
+    "HIG": [],
+    "HII": [],
+    "HLT": [],
+    "HOLX": [],
+    "HON": [
+      {
+        "date": "2025-10-30",
+        "denominator": 1000,
+        "numerator": 1061,
+        "observed_field": "1.061",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:HON:2025-10-30"
+      },
+      {
+        "date": "2026-06-29",
+        "denominator": 2000,
+        "numerator": 1907,
+        "observed_field": "0.9535",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:HON:2026-06-29"
+      }
+    ],
+    "HPE": [],
+    "HPQ": [],
+    "HRL": [],
+    "HSIC": [],
+    "HST": [],
+    "HSY": [],
+    "HUM": [],
+    "HWM": [],
+    "IBM": [
+      {
+        "date": "2021-11-04",
+        "denominator": 500,
+        "numerator": 523,
+        "observed_field": "1.046",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:IBM:2021-11-04"
+      }
+    ],
+    "ICE": [],
+    "IDXX": [],
+    "IEX": [],
+    "IFF": [],
+    "ILMN": [
+      {
+        "date": "2024-06-25",
+        "denominator": 250,
+        "numerator": 257,
+        "observed_field": "1.028",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:ILMN:2024-06-25"
+      }
+    ],
+    "INCY": [],
+    "INTC": [],
+    "INTU": [],
+    "INVH": [],
+    "IP": [
+      {
+        "date": "2021-10-01",
+        "denominator": 125,
+        "numerator": 132,
+        "observed_field": "1.056",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:IP:2021-10-01"
+      }
+    ],
+    "IPG": [],
+    "IQV": [],
+    "IR": [],
+    "IRM": [],
+    "ISRG": [
+      {
+        "date": "2021-10-05",
+        "denominator": 1,
+        "numerator": 3,
+        "observed_field": "3.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:ISRG:2021-10-05"
+      }
+    ],
+    "IT": [],
+    "ITW": [],
+    "IVZ": [],
+    "J": [
+      {
+        "date": "2024-09-30",
+        "denominator": 1000,
+        "numerator": 1197,
+        "observed_field": "1.197",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:J:2024-09-30"
+      },
+      {
+        "date": "2025-05-16",
+        "denominator": 100,
+        "numerator": 101,
+        "observed_field": "1.01",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:J:2025-05-16"
+      }
+    ],
+    "JBHT": [],
+    "JCI": [],
+    "JKHY": [],
+    "JNJ": [],
+    "JNPR": [],
+    "JPM": [],
+    "K": [
+      {
+        "date": "2023-10-02",
+        "denominator": 200,
+        "numerator": 213,
+        "observed_field": "1.065",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:K:2023-10-02"
+      }
+    ],
+    "KDP": [],
+    "KEY": [],
+    "KEYS": [],
+    "KHC": [],
+    "KIM": [],
+    "KLAC": [
+      {
+        "date": "2026-06-12",
+        "denominator": 1,
+        "numerator": 10,
+        "observed_field": "10.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:KLAC:2026-06-12"
+      }
+    ],
+    "KMB": [],
+    "KMI": [],
+    "KMX": [],
+    "KO": [],
+    "KR": [],
+    "L": [],
+    "LDOS": [],
+    "LEN": [
+      {
+        "date": "2025-01-21",
+        "denominator": 1000,
+        "numerator": 1033,
+        "observed_field": "1.033",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:LEN:2025-01-21"
+      }
+    ],
+    "LH": [
+      {
+        "date": "2023-07-03",
+        "denominator": 250,
+        "numerator": 291,
+        "observed_field": "1.164",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:LH:2023-07-03"
+      }
+    ],
+    "LHX": [],
+    "LIN": [],
+    "LKQ": [],
+    "LLY": [],
+    "LMT": [],
+    "LNC": [],
+    "LNT": [],
+    "LOW": [],
+    "LRCX": [
+      {
+        "date": "2024-10-03",
+        "denominator": 1,
+        "numerator": 10,
+        "observed_field": "10.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:LRCX:2024-10-03"
+      }
+    ],
+    "LUMN": [],
+    "LUV": [],
+    "LVS": [],
+    "LW": [],
+    "LYB": [],
+    "LYV": [],
+    "MA": [],
+    "MAA": [],
+    "MAR": [],
+    "MAS": [],
+    "MCD": [],
+    "MCHP": [
+      {
+        "date": "2021-10-13",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:MCHP:2021-10-13"
+      }
+    ],
+    "MCK": [],
+    "MCO": [],
+    "MDLZ": [],
+    "MDT": [],
+    "MET": [],
+    "META": [],
+    "MGM": [],
+    "MHK": [],
+    "MKC": [
+      {
+        "date": "2020-12-01",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:MKC:2020-12-01"
+      }
+    ],
+    "MKTX": [],
+    "MLM": [],
+    "MMC": [],
+    "MMM": [
+      {
+        "date": "2024-04-01",
+        "denominator": 250,
+        "numerator": 299,
+        "observed_field": "1.196",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:MMM:2024-04-01"
+      }
+    ],
+    "MNST": [
+      {
+        "date": "2023-03-28",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:MNST:2023-03-28"
+      },
+      {
+        "date": "2026-08-11",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:MNST:2026-08-11"
+      }
+    ],
+    "MO": [],
+    "MOH": [],
+    "MOS": [],
+    "MPC": [],
+    "MPWR": [],
+    "MRK": [
+      {
+        "date": "2021-06-03",
+        "denominator": 125,
+        "numerator": 131,
+        "observed_field": "1.048",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:MRK:2021-06-03"
+      }
+    ],
+    "MRNA": [],
+    "MRO": [],
+    "MS": [],
+    "MSCI": [],
+    "MSFT": [],
+    "MSI": [],
+    "MTB": [],
+    "MTCH": [
+      {
+        "date": "2020-07-01",
+        "denominator": 500,
+        "numerator": 1751,
+        "observed_field": "3.502",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:MTCH:2020-07-01"
+      }
+    ],
+    "MTD": [],
+    "MU": [],
+    "NCLH": [],
+    "NDAQ": [
+      {
+        "date": "2022-08-29",
+        "denominator": 1,
+        "numerator": 3,
+        "observed_field": "3.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:NDAQ:2022-08-29"
+      }
+    ],
+    "NDSN": [],
+    "NEE": [
+      {
+        "date": "2020-10-27",
+        "denominator": 1,
+        "numerator": 4,
+        "observed_field": "4.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:NEE:2020-10-27"
+      }
+    ],
+    "NEM": [],
+    "NFLX": [
+      {
+        "date": "2025-11-17",
+        "denominator": 1,
+        "numerator": 10,
+        "observed_field": "10.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:NFLX:2025-11-17"
+      }
+    ],
+    "NI": [],
+    "NKE": [],
+    "NOC": [],
+    "NOW": [
+      {
+        "date": "2025-12-18",
+        "denominator": 1,
+        "numerator": 5,
+        "observed_field": "5.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:NOW:2025-12-18"
+      }
+    ],
+    "NRG": [],
+    "NSC": [],
+    "NTAP": [],
+    "NTRS": [],
+    "NUE": [],
+    "NVDA": [
+      {
+        "date": "2021-07-20",
+        "denominator": 1,
+        "numerator": 4,
+        "observed_field": "4.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:NVDA:2021-07-20"
+      },
+      {
+        "date": "2024-06-10",
+        "denominator": 1,
+        "numerator": 10,
+        "observed_field": "10.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:NVDA:2024-06-10"
+      }
+    ],
+    "NVR": [],
+    "NWL": [],
+    "NWS": [],
+    "NWSA": [],
+    "NXPI": [],
+    "O": [
+      {
+        "date": "2021-11-15",
+        "denominator": 125,
+        "numerator": 129,
+        "observed_field": "1.032",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:O:2021-11-15"
+      }
+    ],
+    "ODFL": [
+      {
+        "date": "2020-03-25",
+        "denominator": 2,
+        "numerator": 3,
+        "observed_field": "1.5",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:ODFL:2020-03-25"
+      },
+      {
+        "date": "2024-03-28",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:ODFL:2024-03-28"
+      }
+    ],
+    "OGN": [],
+    "OKE": [],
+    "OMC": [],
+    "ON": [],
+    "ORCL": [],
+    "ORLY": [
+      {
+        "date": "2025-06-10",
+        "denominator": 1,
+        "numerator": 15,
+        "observed_field": "15.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:ORLY:2025-06-10"
+      }
+    ],
+    "OTIS": [],
+    "OXY": [],
+    "PARA": [],
+    "PAYC": [],
+    "PAYX": [],
+    "PCAR": [
+      {
+        "date": "2023-02-08",
+        "denominator": 2,
+        "numerator": 3,
+        "observed_field": "1.5",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:PCAR:2023-02-08"
+      }
+    ],
+    "PCG": [],
+    "PEAK": [],
+    "PEG": [],
+    "PEP": [],
+    "PFE": [
+      {
+        "date": "2020-11-17",
+        "denominator": 500,
+        "numerator": 527,
+        "observed_field": "1.054",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:PFE:2020-11-17"
+      }
+    ],
+    "PFG": [],
+    "PG": [],
+    "PGR": [],
+    "PH": [],
+    "PHM": [],
+    "PKG": [],
+    "PKI": [],
+    "PLD": [],
+    "PM": [],
+    "PNC": [],
+    "PNR": [],
+    "PNW": [],
+    "POOL": [],
+    "PPG": [],
+    "PPL": [],
+    "PRU": [],
+    "PSA": [],
+    "PSX": [],
+    "PTC": [],
+    "PWR": [],
+    "PXD": [],
+    "PYPL": [],
+    "QCOM": [],
+    "QRVO": [],
+    "RCL": [],
+    "RE": [],
+    "REG": [],
+    "REGN": [],
+    "RF": [],
+    "RHI": [],
+    "RJF": [
+      {
+        "date": "2021-09-22",
+        "denominator": 2,
+        "numerator": 3,
+        "observed_field": "1.5",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:RJF:2021-09-22"
+      }
+    ],
+    "RL": [],
+    "RMD": [],
+    "ROK": [],
+    "ROL": [
+      {
+        "date": "2020-12-11",
+        "denominator": 2,
+        "numerator": 3,
+        "observed_field": "1.5",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:ROL:2020-12-11"
+      }
+    ],
+    "ROP": [],
+    "ROST": [],
+    "RSG": [],
+    "RTX": [
+      {
+        "date": "2020-04-03",
+        "denominator": 1000,
+        "numerator": 1589,
+        "observed_field": "1.589",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:RTX:2020-04-03"
+      }
+    ],
+    "SBAC": [],
+    "SBNY": [],
+    "SBUX": [],
+    "SCHW": [],
+    "SEDG": [],
+    "SEE": [],
+    "SHW": [
+      {
+        "date": "2021-04-01",
+        "denominator": 1,
+        "numerator": 3,
+        "observed_field": "3.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:SHW:2021-04-01"
+      }
+    ],
+    "SIVB": [],
+    "SJM": [],
+    "SLB": [],
+    "SNA": [],
+    "SNPS": [],
+    "SO": [],
+    "SPG": [],
+    "SPGI": [
+      {
+        "date": "2026-07-01",
+        "denominator": 1000,
+        "numerator": 1057,
+        "observed_field": "1.057",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:SPGI:2026-07-01"
+      }
+    ],
+    "SRE": [
+      {
+        "date": "2023-08-22",
+        "denominator": 1,
+        "numerator": 2,
+        "observed_field": "2.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:SRE:2023-08-22"
+      }
+    ],
+    "STE": [],
+    "STLD": [],
+    "STT": [],
+    "STX": [],
+    "STZ": [],
+    "SWK": [],
+    "SWKS": [],
+    "SYF": [],
+    "SYK": [],
+    "SYY": [],
+    "T": [
+      {
+        "date": "2022-04-11",
+        "denominator": 250,
+        "numerator": 331,
+        "observed_field": "1.324",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:T:2022-04-11"
+      }
+    ],
+    "TAP": [],
+    "TDG": [],
+    "TDY": [],
+    "TECH": [
+      {
+        "date": "2022-11-30",
+        "denominator": 1,
+        "numerator": 4,
+        "observed_field": "4.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:TECH:2022-11-30"
+      }
+    ],
+    "TEL": [],
+    "TER": [],
+    "TFC": [],
+    "TFX": [],
+    "TGT": [],
+    "TJX": [],
+    "TMO": [],
+    "TMUS": [],
+    "TPR": [],
+    "TRGP": [],
+    "TRMB": [],
+    "TROW": [],
+    "TRV": [],
+    "TSCO": [
+      {
+        "date": "2024-12-20",
+        "denominator": 1,
+        "numerator": 5,
+        "observed_field": "5.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:TSCO:2024-12-20"
+      }
+    ],
+    "TSLA": [
+      {
+        "date": "2020-08-31",
+        "denominator": 1,
+        "numerator": 5,
+        "observed_field": "5.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:TSLA:2020-08-31"
+      },
+      {
+        "date": "2022-08-25",
+        "denominator": 1,
+        "numerator": 3,
+        "observed_field": "3.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:TSLA:2022-08-25"
+      }
+    ],
+    "TSN": [],
+    "TT": [
+      {
+        "date": "2020-03-02",
+        "denominator": 1000,
+        "numerator": 1289,
+        "observed_field": "1.289",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:TT:2020-03-02"
+      }
+    ],
+    "TTWO": [],
+    "TXN": [],
+    "TXT": [],
+    "TYL": [],
+    "UAL": [],
+    "UDR": [],
+    "UHS": [],
+    "ULTA": [],
+    "UNH": [],
+    "UNP": [],
+    "UPS": [],
+    "URI": [],
+    "USB": [],
+    "V": [],
+    "VFC": [],
+    "VICI": [],
+    "VLO": [],
+    "VMC": [],
+    "VNO": [],
+    "VRSK": [],
+    "VRSN": [],
+    "VRTX": [],
+    "VTR": [],
+    "VTRS": [],
+    "VZ": [],
+    "WAB": [],
+    "WAT": [],
+    "WBA": [],
+    "WBD": [],
+    "WDC": [
+      {
+        "date": "2025-02-24",
+        "denominator": 1000,
+        "numerator": 1323,
+        "observed_field": "1.323",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:WDC:2025-02-24"
+      }
+    ],
+    "WEC": [],
+    "WELL": [],
+    "WFC": [],
+    "WHR": [],
+    "WM": [],
+    "WMB": [],
+    "WMT": [
+      {
+        "date": "2024-02-26",
+        "denominator": 1,
+        "numerator": 3,
+        "observed_field": "3.0",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:WMT:2024-02-26"
+      }
+    ],
+    "WRB": [
+      {
+        "date": "2022-03-24",
+        "denominator": 2,
+        "numerator": 3,
+        "observed_field": "1.5",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:WRB:2022-03-24"
+      },
+      {
+        "date": "2024-07-11",
+        "denominator": 2,
+        "numerator": 3,
+        "observed_field": "1.5",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:WRB:2024-07-11"
+      }
+    ],
+    "WRK": [],
+    "WST": [],
+    "WTW": [],
+    "WY": [],
+    "WYNN": [],
+    "XEL": [],
+    "XOM": [],
+    "XRAY": [],
+    "XYL": [],
+    "YUM": [],
+    "ZBH": [
+      {
+        "date": "2022-03-01",
+        "denominator": 100,
+        "numerator": 103,
+        "observed_field": "1.03",
+        "source": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1:ZBH:2022-03-01"
+      }
+    ],
+    "ZBRA": [],
+    "ZION": [],
+    "ZTS": []
+  },
+  "basis_date_source": "Pinned release asset upstream_updated_at; a research assumption, not verified vendor rebuild provenance.",
+  "code_sha256": "c90cc7af920a7929fa6dce0211f02c543a6956d8cb9f77d7599952eadbae2153",
+  "created_at_utc": "2026-11-05T08:34:10.544078+00:00",
+  "execution_admitted": false,
+  "inputs": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/release_subset.parquet": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/unit_inventory.json": "48496c8c83e053db57879e4953aeaed6c1db8c0fc7864fbeba92683456940a35",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/high_quality_factors/public_backfill_20261104/JOHNBRICK_DOWNLOAD_RECEIPT.json": "0fe7c7af4c398732a78c84bedbe1c4d84a8de09211f19547e6d06d7a17eed6df"
+  },
+  "normalizer_sha256": "e43f9ef6880f4b2c840e4f59ab70af605e242c24abd1400f501307c995229807",
+  "orders_enabled": false,
+  "provider_split_field_is_not_a_legal_share_ratio": true,
+  "quote_basis_date": "2026-11-04",
+  "source_kind_assumptions": {
+    "tiingo": "PROVIDER_DECLARED_NOMINAL",
+    "tiingo-patch": "PROVIDER_DECLARED_NOMINAL",
+    "yahoo": "PROVIDER_EVENT_NORMALIZED_OHLC"
+  },
+  "strategy_returns_computed": false,
+  "volume_and_dividend_units_not_converted": true
+}

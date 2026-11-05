@@ -1,0 +1,4587 @@
+{
+  "admitted_securities": 0,
+  "code_sha256": "71004bc53f7cd82240528b6010f25ebe10d1e528019c1a5e6e40b1e69f4c0b2f",
+  "complete_sequences_after_known_wrong_issuer_quarantine": 469,
+  "complete_vendor_price_sequences": 470,
+  "confirmed_exception": {
+    "current_issuer": "Parabolic Technologies, Inc.",
+    "current_issuer_cik": "0001826011",
+    "historical_issuer": "Paramount Global",
+    "historical_issuer_cik": "0000813828",
+    "meaning": "Ticker reuse, not a documented succession of the historical issuer.",
+    "symbol": "PARA"
+  },
+  "counts": {
+    "ANCHOR_SECURITY_IDENTITY_UNKNOWN": 2,
+    "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN": 404,
+    "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN": 503,
+    "ISSUER_CIK_CHANGE_REQUIRES_SUCCESSION_EVIDENCE": 2,
+    "MISSING_OR_INVALID_PRICE_SESSIONS": 12,
+    "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN": 503,
+    "PRICE_SOURCE_UNAVAILABLE": 21,
+    "PROVEN_DIFFERENT_ISSUER_FOR_REUSED_TICKER": 1,
+    "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION": 75
+  },
+  "created_at_utc": "2026-11-05T07:07:30.456371+00:00",
+  "factor_returns_calculated": false,
+  "known_vendor_action_counterexample": {
+    "evidence": "GE_GEHC_spin_announcement and GEHC_spin_information",
+    "legal_action": "Distribution of GEHC shares, not a 1.281-for-1 GE share split",
+    "no_holdings_conversion_inferred": true,
+    "symbol": "GE",
+    "vendor_date": "2023-01-04",
+    "vendor_split_ratio": "1281:1000"
+  },
+  "members": {
+    "A": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AAL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AAP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AAPL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ABBV": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ABC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "ABT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ACGL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ACN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ADBE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "ADI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ADM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ADP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ADSK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "AEE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AEP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AES": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AFL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AIG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AIZ": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AJG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AKAM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "ALB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ALGN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "ALK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ALL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ALLE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AMAT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AMCR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AMD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "AME": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AMGN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AMP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AMT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AMZN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "ANET": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "ANSS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "AON": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AOS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "APA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "APD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "APH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "APTV": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ARE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ATO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ATVI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "AVB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AVGO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AVY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AWK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AXP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "AZO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "BA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BAC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BALL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BAX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BBWI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BBY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BDX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BEN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BF.B": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BIIB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "BIO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "BK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "BKNG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BKR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BLK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "ISSUER_CIK_CHANGE_REQUIRES_SUCCESSION_EVIDENCE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BMY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BRK.B": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "BRO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BSX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "BWA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "BXP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "C": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CAG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CAH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CARR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CAT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CBOE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CBRE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "CCI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CCL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CDAY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "CDNS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "CDW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CEG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CF": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CFG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CHD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CHRW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CHTR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "CI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CINF": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CLX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CMA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "CMCSA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CME": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CMG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "CMI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CMS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CNC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "CNP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "COF": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "COO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "COP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "COST": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CPB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CPRT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "CPT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CRL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "CRM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CSCO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CSGP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "CSX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CTAS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CTLT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "CTRA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "CTSH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CTVA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CVS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CVX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "CZR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "D": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DAL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DFS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "DG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DGX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DHI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DHR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DIS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DISH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "DLR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DLTR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "DOV": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DOW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DPZ": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DRI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DTE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DUK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DVA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "DVN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DXC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "DXCM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "EA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "EBAY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ECL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ED": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "EFX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "EIX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "EL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ELV": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "EMN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "EMR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ENPH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "EOG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "EPAM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "EQIX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "EQR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "EQT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ES": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ESS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ETN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ETR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ETSY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "EVRG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "EW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "EXC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "EXPD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "EXPE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "EXR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "F": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FANG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FAST": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FCX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FDS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FDX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FFIV": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "FIS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FISV": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "FITB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FLT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "FMC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FOX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FOXA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FRC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "ANCHOR_SECURITY_IDENTITY_UNKNOWN",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "FRT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "FSLR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "FTNT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "FTV": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GEN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GILD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GIS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GLW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GNRC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "GOOG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GOOGL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GPC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GPN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GRMN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "GWW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HAL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HAS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HBAN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HCA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HES": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "HIG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HII": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HLT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HOLX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "HON": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HPE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HPQ": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HRL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HSIC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "HST": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HSY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HUM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "HWM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "IBM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ICE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "IDXX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "IEX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "IFF": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ILMN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "INCY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "INTC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "INTU": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "INVH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "IP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "IPG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "IQV": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "IR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "IRM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ISRG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "IT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "ITW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "IVZ": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "J": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "JBHT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "JCI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "JKHY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "JNJ": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "JNPR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "JPM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "K": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "KDP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "KEY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "KEYS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "KHC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "KIM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "KLAC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "KMB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "KMI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "KMX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "KO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "KR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "L": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LDOS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LEN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LHX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LIN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LKQ": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LLY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LMT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LNC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LNT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LOW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LRCX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LUMN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LUV": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LVS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LYB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "LYV": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "MA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MAA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MAR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MAS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MCD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MCHP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MCK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MCO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MDLZ": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MDT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MET": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "META": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MGM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MHK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "MKC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MKTX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MLM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MMC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "MMM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MNST": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "MO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MOH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "MOS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MPC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MPWR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MRK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MRNA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "MRO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "MS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MSCI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MSFT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MSI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MTB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MTCH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "MTD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "MU": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NCLH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "NDAQ": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NDSN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NEE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NEM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NFLX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "NI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NKE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NOC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NOW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "NRG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NSC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NTAP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NTRS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NUE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NVDA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NVR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "NWL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NWS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NWSA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "NXPI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "O": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ODFL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "OGN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "OKE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "OMC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ON": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "ORCL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ORLY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "OTIS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "OXY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PARA": {
+      "admitted": false,
+      "identity_class": "PROVEN_DIFFERENT_ISSUER",
+      "reasons": [
+        "PROVEN_DIFFERENT_ISSUER_FOR_REUSED_TICKER",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PAYC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PAYX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PCAR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PCG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PEAK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "PEG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PEP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PFE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PFG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PGR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PHM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PKG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PKI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "PLD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PNC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PNR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PNW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "POOL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PPG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PPL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PRU": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PSA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PSX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PTC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "PWR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "PXD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "PYPL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "QCOM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "QRVO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "RCL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "RE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "REG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "REGN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "RF": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "RHI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "RJF": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "RL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "RMD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ROK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ROL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ROP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ROST": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "RSG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "RTX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SBAC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SBNY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "ANCHOR_SECURITY_IDENTITY_UNKNOWN",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "SBUX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SCHW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SEDG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "SEE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "SHW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SIVB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "SJM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SLB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SNA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SNPS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "SO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SPG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SPGI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SRE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "STE": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "STLD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "STT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "STX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "STZ": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SWK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SWKS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SYF": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SYK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "SYY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "T": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TAP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TDG": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TDY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "TECH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TEL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TER": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TFC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TFX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TGT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TJX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TMO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TMUS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TPR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TRGP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TRMB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "TROW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TRV": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TSCO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TSLA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION"
+      ]
+    },
+    "TSN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TTWO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "TXN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TXT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "TYL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "UAL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "UDR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "UHS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ULTA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "UNH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "UNP": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "UPS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "URI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "USB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "V": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "VFC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "VICI": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "VLO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "VMC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "VNO": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "VRSK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "VRSN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "VRTX": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "VTR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "VTRS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "VZ": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WAB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WAT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "WBA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "WBD": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "MISSING_OR_INVALID_PRICE_SESSIONS",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "WDC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WEC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WELL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WFC": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WHR": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WMB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WMT": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WRB": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WRK": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "PRICE_SOURCE_UNAVAILABLE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "WST": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WTW": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "WYNN": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "XEL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "XOM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "ISSUER_CIK_CHANGE_REQUIRES_SUCCESSION_EVIDENCE",
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "XRAY": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "XYL": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "YUM": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ZBH": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "VENDOR_SPLIT_EVENTS_REQUIRE_LEGAL_ACTION_CLASSIFICATION",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ZBRA": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN"
+      ]
+    },
+    "ZION": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    },
+    "ZTS": {
+      "admitted": false,
+      "identity_class": "NOT_FULLY_VERIFIED",
+      "reasons": [
+        "FULL_PERIOD_SECURITY_LIFECYCLE_UNKNOWN",
+        "NOMINAL_PRICE_AND_SHARE_UNITS_UNKNOWN",
+        "DIVIDEND_PAYMENT_AVAILABILITY_UNKNOWN"
+      ]
+    }
+  },
+  "missing_members_dropped": false,
+  "orders_enabled": false,
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/anchor_security_links_v2.json": "e05097245e1d0ea221c066018fd47c56f7b910a2cb377acc28dc7a31efc93e8f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/identity_exception_capture.json": "399c9ffa51cda239d64a560e2976b9fa6d0e494b03480ec4cdeed5a53345f03a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/official_capture/company_tickers.json": "76b4b2abb9f7dd0e9cff38e2f20336952bb41806057b2dd1033e244f3e1faec2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/price_coverage.json": "12736ae462494935f16cfa08c3850598629e36d16c816aacf5adaf19abff8f52"
+  },
+  "status": "NOT_ADMITTED_FOR_BROAD_UNIVERSE_ACCOUNT_REPLAY"
+}

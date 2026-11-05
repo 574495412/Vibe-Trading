@@ -1,0 +1,8 @@
+{
+  "code_sha256": "74ee483fb9a8c47379ea2ca4abf236b603f2f9ec77123b903869dbb6d175292c",
+  "created_at_utc": "2026-11-05T06:39:29.858405+00:00",
+  "leads_sha256": "f64169d8de83301add78bea83276747f1066518aa114bbe38d80eaeafc21d576",
+  "orders_enabled": false,
+  "rules": "Exact filed symbol; same XBRL context or same nearest security table row for title; exactly one numeric SEC entity CIK in symbol context. No fuzzy symbols, shared-issuer class substitution, or future-price checks.",
+  "summary_sha256": "68f73e07a5dc0a5da018e60c1a929fd45d836f6ac545f117d6384dabc59cc44f"
+}

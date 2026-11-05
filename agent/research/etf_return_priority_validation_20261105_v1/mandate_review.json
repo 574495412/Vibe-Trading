@@ -1,0 +1,903 @@
+{
+  "candidate_is_best_or_alpha_proven": false,
+  "candidates_passing_historical_mandate": [
+    "quality_momentum"
+  ],
+  "comparisons": [
+    {
+      "SPY_summary": {
+        "annual_returns": {
+          "2015": -0.002122186518381919,
+          "2016": 0.11277142266096507,
+          "2017": 0.20934887518038225,
+          "2018": -0.051022473076234864,
+          "2019": 0.3036308051224166,
+          "2020": 0.1752775036679073,
+          "2021": 0.28147037455537327,
+          "2022": -0.18552337841084376,
+          "2023": 0.25545080112685636,
+          "2024": 0.24376988441221026,
+          "2025": 0.17282929085167753,
+          "2026": 0.12414293428541434
+        },
+        "average_gross": 0.9977668898570066,
+        "block_returns": {
+          "2015_2018": 0.274356280165307,
+          "2019_2022": 0.5991243308325807,
+          "2023_2026Sep": 1.058714265755761
+        },
+        "cagr": 0.12985156410612553,
+        "capacity_binding_orders": 0,
+        "cash_limited_orders": 47,
+        "cost": "base",
+        "end_nav": 419535.93767044443,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "725.8789062",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 72,
+        "fees": 373.09153396658314,
+        "fills": 47,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.3380548755933289,
+        "name": "SPY_monthly",
+        "orders_enabled": false,
+        "return": 3.1953593767044444,
+        "sessions": 2953,
+        "slippage": 123.69929241943362,
+        "turnover_initial_capital": 1.23822991711853
+      },
+      "candidate": "absolute_relative_momentum_two",
+      "candidate_summary": {
+        "annual_returns": {
+          "2015": -0.028848295137216096,
+          "2016": 0.022447601769799208,
+          "2017": 0.19299126393952926,
+          "2018": -0.034141778536041945,
+          "2019": 0.13120640200884748,
+          "2020": 0.1490744196915086,
+          "2021": 0.07070951657013724,
+          "2022": -0.14429095888615806,
+          "2023": 0.0255751758922671,
+          "2024": 0.2016349119182057,
+          "2025": 0.08222639695655465,
+          "2026": 0.25769214839639587
+        },
+        "average_gross": 0.7425787631606995,
+        "block_returns": {
+          "2015_2018": 0.1441389796912489,
+          "2019_2022": 0.19093427478427905,
+          "2023_2026Sep": 0.6773840548355115
+        },
+        "cagr": 0.0729129923904861,
+        "capacity_binding_orders": 72,
+        "cash_limited_orders": 108,
+        "cost": "base",
+        "end_nav": 228559.39956937777,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "0E-7",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 44325,
+        "fees": 15511.376886254724,
+        "fills": 279,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.20476587006973068,
+        "name": "absolute_relative_momentum_two",
+        "orders_enabled": false,
+        "return": 1.2855939956937776,
+        "sessions": 2953,
+        "slippage": 5164.644885837557,
+        "turnover_initial_capital": 51.64732800788547
+      },
+      "checks": {
+        "full_return_beats_same_cost_SPY": false,
+        "maximum_drawdown_within35percent": true,
+        "original_historical_holdout_excess_positive": false
+      },
+      "cost": "base",
+      "pass": false,
+      "source_sha256": "ecfc442e7c8456ea80a2d2847afa2f005aa7332b7869b3c1bcc3043f5d47cbf0"
+    },
+    {
+      "SPY_summary": {
+        "annual_returns": {
+          "2015": -0.006131354679604573,
+          "2016": 0.11270511649473591,
+          "2017": 0.2092976826155517,
+          "2018": -0.051017663186603945,
+          "2019": 0.30362429025600424,
+          "2020": 0.17527808100105968,
+          "2021": 0.28151096044043555,
+          "2022": -0.18543952972943556,
+          "2023": 0.25523707507440996,
+          "2024": 0.24376692624835905,
+          "2025": 0.17249358065797238,
+          "2026": 0.12399020087879409
+        },
+        "average_gross": 0.9976421666382522,
+        "block_returns": {
+          "2015_2018": 0.26911338466333845,
+          "2019_2022": 0.5993324019735231,
+          "2023_2026Sep": 1.0574901318772683
+        },
+        "cagr": 0.12941038032430963,
+        "capacity_binding_orders": 0,
+        "cash_limited_orders": 49,
+        "cost": "double",
+        "end_nav": 417615.8000152493,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "721.9123548",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 76,
+        "fees": 741.0401200113525,
+        "fills": 49,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.3381384821303055,
+        "name": "SPY_monthly",
+        "orders_enabled": false,
+        "return": 3.176158000152493,
+        "sessions": 2953,
+        "slippage": 245.46494476318358,
+        "turnover_initial_capital": 1.2297793732635498
+      },
+      "candidate": "absolute_relative_momentum_two",
+      "candidate_summary": {
+        "annual_returns": {
+          "2015": -0.042154876752734216,
+          "2016": 0.010391614244292136,
+          "2017": 0.1697534312572384,
+          "2018": -0.048500989908457304,
+          "2019": 0.12223614597253007,
+          "2020": 0.04038054229385257,
+          "2021": 0.0537553477591548,
+          "2022": -0.1575956578130555,
+          "2023": 0.006459047846895105,
+          "2024": 0.1991162769384509,
+          "2025": 0.06668186945176857,
+          "2026": 0.25160477569144457
+        },
+        "average_gross": 0.741177643144655,
+        "block_returns": {
+          "2015_2018": 0.07717854374490063,
+          "2019_2022": 0.03642257093964729,
+          "2023_2026Sep": 0.6112373904780306
+        },
+        "cagr": 0.051256910854214244,
+        "capacity_binding_orders": 74,
+        "cash_limited_orders": 106,
+        "cost": "double",
+        "end_nav": 179880.50083982578,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "0E-7",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 43629,
+        "fees": 27425.823286537172,
+        "fills": 281,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.23973657018503136,
+        "name": "absolute_relative_momentum_two",
+        "orders_enabled": false,
+        "return": 0.7988050083982579,
+        "sessions": 2953,
+        "slippage": 9130.32265945435,
+        "turnover_initial_capital": 45.653040954310164
+      },
+      "checks": {
+        "full_return_beats_same_cost_SPY": false,
+        "maximum_drawdown_within35percent": true,
+        "original_historical_holdout_excess_positive": false
+      },
+      "cost": "double",
+      "pass": false,
+      "source_sha256": "e5dc8ca97eed6b851c37d000c8d2c73c68bdad34bcb779bd007191395296a78e"
+    },
+    {
+      "SPY_summary": {
+        "annual_returns": {
+          "2015": -0.002122186518381919,
+          "2016": 0.11277142266096507,
+          "2017": 0.20934887518038225,
+          "2018": -0.051022473076234864,
+          "2019": 0.3036308051224166,
+          "2020": 0.1752775036679073,
+          "2021": 0.28147037455537327,
+          "2022": -0.18552337841084376,
+          "2023": 0.25545080112685636,
+          "2024": 0.24376988441221026,
+          "2025": 0.17282929085167753,
+          "2026": 0.12414293428541434
+        },
+        "average_gross": 0.9977668898570066,
+        "block_returns": {
+          "2015_2018": 0.274356280165307,
+          "2019_2022": 0.5991243308325807,
+          "2023_2026Sep": 1.058714265755761
+        },
+        "cagr": 0.12985156410612553,
+        "capacity_binding_orders": 0,
+        "cash_limited_orders": 47,
+        "cost": "base",
+        "end_nav": 419535.93767044443,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "725.8789062",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 72,
+        "fees": 373.09153396658314,
+        "fills": 47,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.3380548755933289,
+        "name": "SPY_monthly",
+        "orders_enabled": false,
+        "return": 3.1953593767044444,
+        "sessions": 2953,
+        "slippage": 123.69929241943362,
+        "turnover_initial_capital": 1.23822991711853
+      },
+      "candidate": "inverse_vol_four",
+      "candidate_summary": {
+        "annual_returns": {
+          "2015": 0.031096013820309798,
+          "2016": 0.09467925718148296,
+          "2017": 0.2306911280526378,
+          "2018": -0.045820034756843486,
+          "2019": 0.2779145863140704,
+          "2020": 0.13286245868575586,
+          "2021": 0.21892146737702523,
+          "2022": -0.14890016358814884,
+          "2023": 0.1417220415642293,
+          "2024": 0.17477041875153354,
+          "2025": 0.15557664812708905,
+          "2026": 0.16856638064029306
+        },
+        "average_gross": 0.9549009044935975,
+        "block_returns": {
+          "2015_2018": 0.3254561361905137,
+          "2019_2022": 0.501880039159682,
+          "2023_2026Sep": 0.8111963418284054
+        },
+        "cagr": 0.11537022141520659,
+        "capacity_binding_orders": 30,
+        "cash_limited_orders": 189,
+        "cost": "base",
+        "end_nav": 360550.529494617,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "0E-7",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 11392,
+        "fees": 3375.330204306747,
+        "fills": 489,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.33472204383206017,
+        "name": "inverse_vol_four",
+        "orders_enabled": false,
+        "return": 2.60550529494617,
+        "sessions": 2953,
+        "slippage": 1113.023908470154,
+        "turnover_initial_capital": 11.131427859406891
+      },
+      "checks": {
+        "full_return_beats_same_cost_SPY": false,
+        "maximum_drawdown_within35percent": true,
+        "original_historical_holdout_excess_positive": false
+      },
+      "cost": "base",
+      "pass": false,
+      "source_sha256": "0dfe7412211bfa8b59821714d505f90974c191402b98dc9a6f1d88c2935d0f32"
+    },
+    {
+      "SPY_summary": {
+        "annual_returns": {
+          "2015": -0.006131354679604573,
+          "2016": 0.11270511649473591,
+          "2017": 0.2092976826155517,
+          "2018": -0.051017663186603945,
+          "2019": 0.30362429025600424,
+          "2020": 0.17527808100105968,
+          "2021": 0.28151096044043555,
+          "2022": -0.18543952972943556,
+          "2023": 0.25523707507440996,
+          "2024": 0.24376692624835905,
+          "2025": 0.17249358065797238,
+          "2026": 0.12399020087879409
+        },
+        "average_gross": 0.9976421666382522,
+        "block_returns": {
+          "2015_2018": 0.26911338466333845,
+          "2019_2022": 0.5993324019735231,
+          "2023_2026Sep": 1.0574901318772683
+        },
+        "cagr": 0.12941038032430963,
+        "capacity_binding_orders": 0,
+        "cash_limited_orders": 49,
+        "cost": "double",
+        "end_nav": 417615.8000152493,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "721.9123548",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 76,
+        "fees": 741.0401200113525,
+        "fills": 49,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.3381384821303055,
+        "name": "SPY_monthly",
+        "orders_enabled": false,
+        "return": 3.176158000152493,
+        "sessions": 2953,
+        "slippage": 245.46494476318358,
+        "turnover_initial_capital": 1.2297793732635498
+      },
+      "candidate": "inverse_vol_four",
+      "candidate_summary": {
+        "annual_returns": {
+          "2015": 0.026638834272609824,
+          "2016": 0.09248853337180218,
+          "2017": 0.22815967873664866,
+          "2018": -0.04717056465266922,
+          "2019": 0.276015271675615,
+          "2020": 0.1296890456869828,
+          "2021": 0.2168569440340935,
+          "2022": -0.15031077115483504,
+          "2023": 0.14026881695221127,
+          "2024": 0.1716808101881082,
+          "2025": 0.15341531855077473,
+          "2026": 0.16621296062227198
+        },
+        "average_gross": 0.9549390587760761,
+        "block_returns": {
+          "2015_2018": 0.31251590769343784,
+          "2019_2022": 0.49043975929296324,
+          "2023_2026Sep": 0.7971326874278659
+        },
+        "cagr": 0.11297481357112638,
+        "capacity_binding_orders": 30,
+        "cash_limited_orders": 189,
+        "cost": "double",
+        "end_nav": 351559.74972569715,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "0E-7",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 11317,
+        "fees": 6630.392541955151,
+        "fills": 483,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.33509416899279176,
+        "name": "inverse_vol_four",
+        "orders_enabled": false,
+        "return": 2.5155974972569717,
+        "sessions": 2953,
+        "slippage": 2187.9122369537367,
+        "turnover_initial_capital": 10.941841137179255
+      },
+      "checks": {
+        "full_return_beats_same_cost_SPY": false,
+        "maximum_drawdown_within35percent": true,
+        "original_historical_holdout_excess_positive": false
+      },
+      "cost": "double",
+      "pass": false,
+      "source_sha256": "6ef2cc85615c1dc92cf25da1aeaee3fd25589ee8af3cb38b6cd5b0a82da25b22"
+    },
+    {
+      "SPY_summary": {
+        "annual_returns": {
+          "2015": -0.002122186518381919,
+          "2016": 0.11277142266096507,
+          "2017": 0.20934887518038225,
+          "2018": -0.051022473076234864,
+          "2019": 0.3036308051224166,
+          "2020": 0.1752775036679073,
+          "2021": 0.28147037455537327,
+          "2022": -0.18552337841084376,
+          "2023": 0.25545080112685636,
+          "2024": 0.24376988441221026,
+          "2025": 0.17282929085167753,
+          "2026": 0.12414293428541434
+        },
+        "average_gross": 0.9977668898570066,
+        "block_returns": {
+          "2015_2018": 0.274356280165307,
+          "2019_2022": 0.5991243308325807,
+          "2023_2026Sep": 1.058714265755761
+        },
+        "cagr": 0.12985156410612553,
+        "capacity_binding_orders": 0,
+        "cash_limited_orders": 47,
+        "cost": "base",
+        "end_nav": 419535.93767044443,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "725.8789062",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 72,
+        "fees": 373.09153396658314,
+        "fills": 47,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.3380548755933289,
+        "name": "SPY_monthly",
+        "orders_enabled": false,
+        "return": 3.1953593767044444,
+        "sessions": 2953,
+        "slippage": 123.69929241943362,
+        "turnover_initial_capital": 1.23822991711853
+      },
+      "candidate": "quality_momentum",
+      "candidate_summary": {
+        "annual_returns": {
+          "2015": 0.036931988874580934,
+          "2016": 0.06501153581497676,
+          "2017": 0.28971913317823406,
+          "2018": -0.041169162639874024,
+          "2019": 0.29770855036301236,
+          "2020": 0.22778455085541705,
+          "2021": 0.1949687760513299,
+          "2022": -0.19701180790227135,
+          "2023": 0.19004015720639789,
+          "2024": 0.27040376848063996,
+          "2025": 0.16898769392080282,
+          "2026": 0.19837315283747148
+        },
+        "average_gross": 0.9643864571302594,
+        "block_returns": {
+          "2015_2018": 0.36565726752328054,
+          "2019_2022": 0.5288505966831414,
+          "2023_2026Sep": 1.1178997558463353
+        },
+        "cagr": 0.13492248670419316,
+        "capacity_binding_orders": 12,
+        "cash_limited_orders": 101,
+        "cost": "base",
+        "end_nav": 442193.309781892,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "0E-7",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 7484,
+        "fees": 1133.9246356971285,
+        "fills": 259,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.3391487601964992,
+        "name": "quality_momentum",
+        "orders_enabled": false,
+        "return": 3.42193309781892,
+        "sessions": 2953,
+        "slippage": 368.7244400367736,
+        "turnover_initial_capital": 3.688413040979805
+      },
+      "checks": {
+        "full_return_beats_same_cost_SPY": true,
+        "maximum_drawdown_within35percent": true,
+        "original_historical_holdout_excess_positive": true
+      },
+      "cost": "base",
+      "pass": true,
+      "source_sha256": "9722455de5a528af815b53de8853787509e89181b85bea5eece7a474aa8a0f3b"
+    },
+    {
+      "SPY_summary": {
+        "annual_returns": {
+          "2015": -0.006131354679604573,
+          "2016": 0.11270511649473591,
+          "2017": 0.2092976826155517,
+          "2018": -0.051017663186603945,
+          "2019": 0.30362429025600424,
+          "2020": 0.17527808100105968,
+          "2021": 0.28151096044043555,
+          "2022": -0.18543952972943556,
+          "2023": 0.25523707507440996,
+          "2024": 0.24376692624835905,
+          "2025": 0.17249358065797238,
+          "2026": 0.12399020087879409
+        },
+        "average_gross": 0.9976421666382522,
+        "block_returns": {
+          "2015_2018": 0.26911338466333845,
+          "2019_2022": 0.5993324019735231,
+          "2023_2026Sep": 1.0574901318772683
+        },
+        "cagr": 0.12941038032430963,
+        "capacity_binding_orders": 0,
+        "cash_limited_orders": 49,
+        "cost": "double",
+        "end_nav": 417615.8000152493,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "721.9123548",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 76,
+        "fees": 741.0401200113525,
+        "fills": 49,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.3381384821303055,
+        "name": "SPY_monthly",
+        "orders_enabled": false,
+        "return": 3.176158000152493,
+        "sessions": 2953,
+        "slippage": 245.46494476318358,
+        "turnover_initial_capital": 1.2297793732635498
+      },
+      "candidate": "quality_momentum",
+      "candidate_summary": {
+        "annual_returns": {
+          "2015": 0.032686004345427344,
+          "2016": 0.06474648795798577,
+          "2017": 0.2892432322309684,
+          "2018": -0.04145866498571937,
+          "2019": 0.2971964484478735,
+          "2020": 0.22698129259672917,
+          "2021": 0.19442759612598803,
+          "2022": -0.19748329648028107,
+          "2023": 0.18962186290416239,
+          "2024": 0.2702069133292233,
+          "2025": 0.16838522951636015,
+          "2026": 0.19749824096716506
+        },
+        "average_gross": 0.9644121187340695,
+        "block_returns": {
+          "2015_2018": 0.35881462752472704,
+          "2019_2022": 0.5256594433663055,
+          "2023_2026Sep": 1.1141916410814794
+        },
+        "cagr": 0.1340662321457644,
+        "capacity_binding_orders": 12,
+        "cash_limited_orders": 99,
+        "cost": "double",
+        "end_nav": 438290.6099414115,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "0E-7",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 7459,
+        "fees": 2257.7140508948683,
+        "fills": 257,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.3394130602555063,
+        "name": "quality_momentum",
+        "orders_enabled": false,
+        "return": 3.3829060994141145,
+        "sessions": 2953,
+        "slippage": 731.7608601684569,
+        "turnover_initial_capital": 3.661109187066346
+      },
+      "checks": {
+        "full_return_beats_same_cost_SPY": true,
+        "maximum_drawdown_within35percent": true,
+        "original_historical_holdout_excess_positive": true
+      },
+      "cost": "double",
+      "pass": true,
+      "source_sha256": "e5c464e27a786d74395908e2c9fea084b8e4077bb4a7145cc6ebeaa0db25d3b9"
+    },
+    {
+      "SPY_summary": {
+        "annual_returns": {
+          "2015": -0.002122186518381919,
+          "2016": 0.11277142266096507,
+          "2017": 0.20934887518038225,
+          "2018": -0.051022473076234864,
+          "2019": 0.3036308051224166,
+          "2020": 0.1752775036679073,
+          "2021": 0.28147037455537327,
+          "2022": -0.18552337841084376,
+          "2023": 0.25545080112685636,
+          "2024": 0.24376988441221026,
+          "2025": 0.17282929085167753,
+          "2026": 0.12414293428541434
+        },
+        "average_gross": 0.9977668898570066,
+        "block_returns": {
+          "2015_2018": 0.274356280165307,
+          "2019_2022": 0.5991243308325807,
+          "2023_2026Sep": 1.058714265755761
+        },
+        "cagr": 0.12985156410612553,
+        "capacity_binding_orders": 0,
+        "cash_limited_orders": 47,
+        "cost": "base",
+        "end_nav": 419535.93767044443,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "725.8789062",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 72,
+        "fees": 373.09153396658314,
+        "fills": 47,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.3380548755933289,
+        "name": "SPY_monthly",
+        "orders_enabled": false,
+        "return": 3.1953593767044444,
+        "sessions": 2953,
+        "slippage": 123.69929241943362,
+        "turnover_initial_capital": 1.23822991711853
+      },
+      "candidate": "relative_momentum_two",
+      "candidate_summary": {
+        "annual_returns": {
+          "2015": 0.01952295018777339,
+          "2016": 0.04075946780769635,
+          "2017": 0.18710825881185822,
+          "2018": -0.022968117789484155,
+          "2019": 0.22399396579448982,
+          "2020": 0.30802023335750794,
+          "2021": 0.06867914787599338,
+          "2022": -0.11991614966862563,
+          "2023": 0.06094668747741827,
+          "2024": 0.2271846151149095,
+          "2025": 0.11175359323681389,
+          "2026": 0.25738384028641925
+        },
+        "average_gross": 0.8358631157386819,
+        "block_returns": {
+          "2015_2018": 0.23068367294317804,
+          "2019_2022": 0.505792487108659,
+          "2023_2026Sep": 0.8200355858649453
+        },
+        "cagr": 0.10905272865059268,
+        "capacity_binding_orders": 88,
+        "cash_limited_orders": 124,
+        "cost": "base",
+        "end_nav": 337280.6642375838,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "0E-7",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 62998,
+        "fees": 17401.18836830316,
+        "fills": 320,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.23096987548668457,
+        "name": "relative_momentum_two",
+        "orders_enabled": false,
+        "return": 2.372806642375838,
+        "sessions": 2953,
+        "slippage": 5792.9078625450165,
+        "turnover_initial_capital": 57.92996338282886
+      },
+      "checks": {
+        "full_return_beats_same_cost_SPY": false,
+        "maximum_drawdown_within35percent": true,
+        "original_historical_holdout_excess_positive": false
+      },
+      "cost": "base",
+      "pass": false,
+      "source_sha256": "5ea06d52353ee116726836025182150675b88a32708f1b80bcb2498593bc6f1c"
+    },
+    {
+      "SPY_summary": {
+        "annual_returns": {
+          "2015": -0.006131354679604573,
+          "2016": 0.11270511649473591,
+          "2017": 0.2092976826155517,
+          "2018": -0.051017663186603945,
+          "2019": 0.30362429025600424,
+          "2020": 0.17527808100105968,
+          "2021": 0.28151096044043555,
+          "2022": -0.18543952972943556,
+          "2023": 0.25523707507440996,
+          "2024": 0.24376692624835905,
+          "2025": 0.17249358065797238,
+          "2026": 0.12399020087879409
+        },
+        "average_gross": 0.9976421666382522,
+        "block_returns": {
+          "2015_2018": 0.26911338466333845,
+          "2019_2022": 0.5993324019735231,
+          "2023_2026Sep": 1.0574901318772683
+        },
+        "cagr": 0.12941038032430963,
+        "capacity_binding_orders": 0,
+        "cash_limited_orders": 49,
+        "cost": "double",
+        "end_nav": 417615.8000152493,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "721.9123548",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 76,
+        "fees": 741.0401200113525,
+        "fills": 49,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.3381384821303055,
+        "name": "SPY_monthly",
+        "orders_enabled": false,
+        "return": 3.176158000152493,
+        "sessions": 2953,
+        "slippage": 245.46494476318358,
+        "turnover_initial_capital": 1.2297793732635498
+      },
+      "candidate": "relative_momentum_two",
+      "candidate_summary": {
+        "annual_returns": {
+          "2015": 0.006453628738076755,
+          "2016": 0.024385478410006378,
+          "2017": 0.1783988767275544,
+          "2018": -0.028750978911043057,
+          "2019": 0.2299312529529447,
+          "2020": 0.29941127702155823,
+          "2021": 0.05218630999872076,
+          "2022": -0.15919944873710834,
+          "2023": 0.044858158747072885,
+          "2024": 0.2122173783100465,
+          "2025": 0.09784137279091998,
+          "2026": 0.2515045322607101
+        },
+        "average_gross": 0.8419292836253426,
+        "block_returns": {
+          "2015_2018": 0.17999481044501953,
+          "2019_2022": 0.4138817975377418,
+          "2023_2026Sep": 0.7402428741414797
+        },
+        "cagr": 0.09499136131550046,
+        "capacity_binding_orders": 85,
+        "cash_limited_orders": 143,
+        "cost": "double",
+        "end_nav": 290337.45443030004,
+        "end_receivables": {
+          "QQQ:div:2026-09-21": {
+            "amount": "0.000000",
+            "due": "2026-10-08",
+            "kind": "dividend"
+          },
+          "SPY:div:2026-09-18": {
+            "amount": "0E-7",
+            "due": "2026-10-30",
+            "kind": "dividend"
+          }
+        },
+        "expired_order_quantity": 59169,
+        "fees": 31401.407988396368,
+        "fills": 312,
+        "independent_oos_verified": false,
+        "max_close_drawdown": 0.25552869510163656,
+        "name": "relative_momentum_two",
+        "orders_enabled": false,
+        "return": 1.9033745443030003,
+        "sessions": 2953,
+        "slippage": 10453.501555282593,
+        "turnover_initial_capital": 52.268895181670366
+      },
+      "checks": {
+        "full_return_beats_same_cost_SPY": false,
+        "maximum_drawdown_within35percent": true,
+        "original_historical_holdout_excess_positive": false
+      },
+      "cost": "double",
+      "pass": false,
+      "source_sha256": "01c8de43b67d27c59b8592afe278fbdc4d17403c81ff858b691f7693d8f5b203"
+    }
+  ],
+  "new_strategy_count": 0,
+  "old_balanced_and_statistical_results_preserved": true,
+  "orders_enabled": false,
+  "protocol_sha256": "c15a893fcb8fa3bbe4dbe6dda0b25685cd9e25aa692083f103bac5913c9c7bab",
+  "reviewed_at_utc": "2026-11-05T13:43:44.944712+00:00",
+  "status": "HISTORICAL_USER_MANDATE_REVIEW_NOT_PAPER_ADMISSION",
+  "user_mandate_confirmed": true
+}

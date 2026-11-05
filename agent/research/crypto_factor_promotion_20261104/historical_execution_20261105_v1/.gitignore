@@ -1,0 +1,5 @@
+# Downloaded archive originals and their derived market-price tables stay local.
+raw/
+derived/
+upstream_README.md
+execution/sources/

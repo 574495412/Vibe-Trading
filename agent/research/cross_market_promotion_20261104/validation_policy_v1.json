@@ -1,0 +1,87 @@
+{
+  "schema": "cross-market-validation-paper.v1",
+  "registered_at": "2026-11-04T15:32:43.842092+00:00",
+  "purpose": "Forward research validation accounts; formal economic promotion is not granted by creation or fills.",
+  "orders_enabled": false,
+  "formal_paper_admission": false,
+  "historical_returns_inherited": false,
+  "max_target_gross": "0.8",
+  "stock_sale_settlement": "US next combined exchange/federal-business session close; HK second subsequent exchange session close. Model, not broker confirmation.",
+  "fill_model": "Only orders sealed before execution may use later-captured completed-session OPEN with adverse slippage. Not an actual fill. Missing bars or unsupported actions block and remain unknown.",
+  "capacity_model": "Maximum 0.1% of prior completed session volume, rounded down to units. A model, not orderbook proof.",
+  "cash_model": "No borrowing or shorts; proportional buy scaling after sell bookkeeping; unsettled sales and unpaid distributions cannot fund buys.",
+  "mark_model": "Completed-session close; dividend receivables in equity but not cash; no fabrication of missing marks.",
+  "corporate_action_policy": "Cash distributions accrue net tax 30% US, 0% HK assumption; payment unavailable means nonspendable. Splits or identified noncash distributions stop new processing pending reconstruction. Public action completeness is not certified.",
+  "accounts": [
+    {
+      "id": "crypto_btceth28_validation_v1",
+      "market": "CRYPTO",
+      "candidate": "core_spot_trend_28d",
+      "currency": "USDT",
+      "initial_cash": "1000",
+      "fee_bps": "20",
+      "minimum_fee": "0",
+      "slippage_bps": "6",
+      "initial_decision": "first truly sealed Monday after registration",
+      "schedule": "Monday00:05 UTC, 60 second capture/generation deadline",
+      "execution_delay_days": 2,
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ]
+    },
+    {
+      "id": "us_ark10_quality_validation_v1",
+      "market": "US",
+      "candidate": "US-NEGACCR-EW-ARK10-FWD-v1",
+      "currency": "USD",
+      "initial_cash": "100000",
+      "fee_bps": "30",
+      "minimum_fee": "1",
+      "slippage_bps": "10",
+      "initial_decision": "first eligible real capture after registration, before next-session open",
+      "schedule": "initial and exchange-month-end",
+      "symbols": [
+        "TSLA",
+        "ZM",
+        "ROKU",
+        "PATH",
+        "EXAS",
+        "NTLA",
+        "CRSP",
+        "TDOC",
+        "XYZ",
+        "COIN"
+      ]
+    },
+    {
+      "id": "hk_risk_momentum_validation_v1",
+      "market": "HK",
+      "candidate": "core_risk_adjusted_momentum_252_21",
+      "currency": "HKD",
+      "initial_cash": "100000",
+      "fee_bps": "50",
+      "minimum_fee": "15",
+      "slippage_bps": "10",
+      "initial_decision": "first actual month-end capture after registration",
+      "schedule": "exchange-month-end",
+      "symbols": [
+        "0700.HK",
+        "0005.HK",
+        "0939.HK",
+        "1299.HK",
+        "0941.HK",
+        "1398.HK",
+        "3988.HK",
+        "0001.HK",
+        "0388.HK",
+        "2318.HK"
+      ]
+    }
+  ],
+  "settlement_sources": [
+    "https://www.sec.gov/compliance/risk-alerts/shortening-securities-transaction-settlement-cycle",
+    "https://www.hkex.com.hk/services/settlement-and-depository/settlement?sc_lang=en"
+  ],
+  "review": "Report net returns, costs, drawdown, data and execution failures. Short losses or benchmark underperformance alone do not veto admission. No formal PASS without a completed costed OOS evaluation and review of its limitations."
+}

@@ -1,0 +1,25 @@
+{
+  "registered_at_utc": "2026-11-05T05:43:37.961815+00:00",
+  "status": "BENCHMARK_COMPLETENESS_SUPPLEMENT",
+  "reason": "Original one-time buyhold orders for thin factor ETFs leave most initial capital idle permanently under volume cap. Retain these results but do not use them to claim factor-combination advantage. Add equally scheduled single-factor targets with the same account constraints.",
+  "prior_results_seen": true,
+  "candidate_changes": false,
+  "new_candidates": 0,
+  "controls": {
+    "QUAL_monthly": {
+      "QUAL": 1
+    },
+    "MTUM_monthly": {
+      "MTUM": 1
+    },
+    "USMV_monthly": {
+      "USMV": 1
+    },
+    "VLUE_monthly": {
+      "VLUE": 1
+    }
+  },
+  "rules": "Monthly target1.0 each ETF, same whole shares, next-open, prior-volume, costs, taxes, payouts and settlement. Same 2015-2026 window. No new performance selection rule.",
+  "existing_summary_sha256": "86a17f512ad97ac8778b1f1b245f8f427ed1a7a74673d0c6f46495a8ceaa982b",
+  "orders_enabled": false
+}

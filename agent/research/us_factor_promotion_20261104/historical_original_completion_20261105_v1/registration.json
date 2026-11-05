@@ -1,0 +1,22 @@
+{
+  "actual_registered_at": "2026-11-04T18:47:37.016908+00:00",
+  "source_audit_sha256": "51854dd03832c60a0f974a3c4d3f646da3a69364abfc18ba324860ad649b3e4f",
+  "script_sha256": "70da8f88d4f596c3591718d2b252a81a2290de319450f1e223c5786c9afc39f8",
+  "extractor_sha256": "be64341c4fc5ba0a425d75c7979923a9fe185046645028bd126e264b312bdb27",
+  "scope": "18 missing exact-accession original annual filings; no changes to scenario inputs or returns",
+  "github_discovery": {
+    "queries": [
+      "\"coin-20211231\" site:github.com",
+      "\"crsp-20221231\" site:github.com"
+    ],
+    "result": "Focused searches yielded no relevant downloadable original filing; unrelated returned repositories were not downloaded or executed."
+  },
+  "prioritized_sources": [
+    "saved originals",
+    "GitHub exact-document discovery",
+    "public SEC complete-submission archive",
+    "issuer annual-report archive"
+  ],
+  "promotion": "NOT_PROMOTED",
+  "orders_enabled": false
+}

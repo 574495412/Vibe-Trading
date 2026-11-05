@@ -1,0 +1,1999 @@
+{
+  "code_sha256": "cd395e0d3c7ad1086c043cf2a3a9e8ae47f912b37d0edc1c0b8552145e77b978",
+  "created_at_utc": "2026-11-05T07:27:40.241686+00:00",
+  "jobs": {
+    "0000004447__0000950142-25-001950": {
+      "cik": "0000004447",
+      "filing": {
+        "acceptanceDateTime": "2025-07-18T12:45:11.000Z",
+        "accessionNumber": "0000950142-25-001950",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-01204",
+        "filingDate": "2025-07-18",
+        "filmNumber": "251132679",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.02,2.01,3.01,3.03,5.01,5.02,5.03,9.01",
+        "primaryDocDescription": "15-12G",
+        "primaryDocument": "eh250651090_8k.htm",
+        "reportDate": "2025-07-18",
+        "size": 271566
+      },
+      "labels": [
+        "HES"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/4447/000095014225001950/eh250651090_8k.htm"
+    },
+    "0000004447__0001193125-23-260801": {
+      "cik": "0000004447",
+      "filing": {
+        "acceptanceDateTime": "2023-10-23T20:11:02.000Z",
+        "accessionNumber": "0001193125-23-260801",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-01204",
+        "filingDate": "2023-10-23",
+        "filmNumber": "231340104",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d571070d8k.htm",
+        "reportDate": "2023-10-22",
+        "size": 947863
+      },
+      "labels": [
+        "HES"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/4447/000119312523260801/d571070d8k.htm"
+    },
+    "0000028412__0001193125-25-178963": {
+      "cik": "0000028412",
+      "filing": {
+        "acceptanceDateTime": "2025-08-12T20:16:15.000Z",
+        "accessionNumber": "0001193125-25-178963",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-10706",
+        "filingDate": "2025-08-12",
+        "filmNumber": "251206929",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "3.03,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d10770d8k.htm",
+        "reportDate": "2025-08-07",
+        "size": 664879
+      },
+      "labels": [
+        "CMA"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/28412/000119312525178963/d10770d8k.htm"
+    },
+    "0000028412__0001193125-26-032627": {
+      "cik": "0000028412",
+      "filing": {
+        "acceptanceDateTime": "2026-02-02T11:57:46.000Z",
+        "accessionNumber": "0001193125-26-032627",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-10706",
+        "filingDate": "2026-02-02",
+        "filmNumber": "26585645",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "2.01,3.01,3.03,5.01,5.02,5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d91282d8k.htm",
+        "reportDate": "2026-02-01",
+        "size": 287404
+      },
+      "labels": [
+        "CMA"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/28412/000119312526032627/d91282d8k.htm"
+    },
+    "0000034088__0000950103-24-006322": {
+      "cik": "0000034088",
+      "filing": {
+        "acceptanceDateTime": "2024-05-03T13:04:23.000Z",
+        "accessionNumber": "0000950103-24-006322",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-02256",
+        "filingDate": "2024-05-03",
+        "filmNumber": "24910978",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "2.01,5.02,7.01,8.01,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "dp210867_8k.htm",
+        "reportDate": "2024-05-03",
+        "size": 444520
+      },
+      "labels": [
+        "XOM"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/34088/000095010324006322/dp210867_8k.htm"
+    },
+    "0000034088__0001193125-26-291986": {
+      "cik": "0000034088",
+      "filing": {
+        "acceptanceDateTime": "2026-07-01T16:34:56.000Z",
+        "accessionNumber": "0001193125-26-291986",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-02256",
+        "filingDate": "2026-07-01",
+        "filmNumber": "261143831",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "1.01,2.01,3.01,3.03,5.02,5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d70995d8k.htm",
+        "reportDate": "2026-07-01",
+        "size": 316427
+      },
+      "labels": [
+        "XOM"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312526291986/d70995d8k.htm"
+    },
+    "0000051644__0001193125-24-273521": {
+      "cik": "0000051644",
+      "filing": {
+        "acceptanceDateTime": "2024-12-09T22:13:32.000Z",
+        "accessionNumber": "0001193125-24-273521",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-06686",
+        "filingDate": "2024-12-09",
+        "filmNumber": "241535981",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,5.02,5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d899924d8k.htm",
+        "reportDate": "2024-12-08",
+        "size": 994644
+      },
+      "labels": [
+        "IPG"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/51644/000119312524273521/d899924d8k.htm"
+    },
+    "0000051644__0001193125-25-300704": {
+      "cik": "0000051644",
+      "filing": {
+        "acceptanceDateTime": "2025-11-26T21:51:50.000Z",
+        "accessionNumber": "0001193125-25-300704",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-06686",
+        "filingDate": "2025-11-26",
+        "filmNumber": "251531070",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.02,2.01,3.01,3.03,5.01,5.02,5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d89931d8k.htm",
+        "reportDate": "2025-11-26",
+        "size": 246577
+      },
+      "labels": [
+        "IPG"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/51644/000119312525300704/d89931d8k.htm"
+    },
+    "0000055067__0000055067-24-000025": {
+      "cik": "0000055067",
+      "filing": {
+        "acceptanceDateTime": "2024-05-01T20:15:49.000Z",
+        "accessionNumber": "0000055067-24-000025",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-04171",
+        "filingDate": "2024-05-01",
+        "filmNumber": "24903226",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,5.07,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "k-20240426.htm",
+        "reportDate": "2024-04-26",
+        "size": 263402
+      },
+      "labels": [
+        "K"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/55067/000005506724000025/k-20240426.htm"
+    },
+    "0000055067__0001193125-23-249062": {
+      "cik": "0000055067",
+      "filing": {
+        "acceptanceDateTime": "2023-10-02T20:15:41.000Z",
+        "accessionNumber": "0001193125-23-249062",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-04171",
+        "filingDate": "2023-10-02",
+        "filmNumber": "231299839",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,2.01,5.02,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d517693d8k.htm",
+        "reportDate": "2023-09-29",
+        "size": 1929199
+      },
+      "labels": [
+        "K"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/55067/000119312523249062/d517693d8k.htm"
+    },
+    "0000055067__0001193125-25-315130": {
+      "cik": "0000055067",
+      "filing": {
+        "acceptanceDateTime": "2025-12-11T13:23:30.000Z",
+        "accessionNumber": "0001193125-25-315130",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-04171",
+        "filingDate": "2025-12-11",
+        "filmNumber": "251563582",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,1.02,2.01,2.03,3.01,3.03,5.01,5.02,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d90636d8k.htm",
+        "reportDate": "2025-12-11",
+        "size": 482367
+      },
+      "labels": [
+        "K"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/55067/000119312525315130/d90636d8k.htm"
+    },
+    "0000062709__0000062709-24-000098": {
+      "cik": "0000062709",
+      "filing": {
+        "acceptanceDateTime": "2024-11-15T21:02:38.000Z",
+        "accessionNumber": "0000062709-24-000098",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-05998",
+        "filingDate": "2024-11-15",
+        "filmNumber": "241467730",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.02,2.01,8.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "mmc-20241115.htm",
+        "reportDate": "2024-11-15",
+        "size": 439220
+      },
+      "labels": [
+        "MMC"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/62709/000006270924000098/mmc-20241115.htm"
+    },
+    "0000062709__0000062709-26-000008": {
+      "cik": "0000062709",
+      "filing": {
+        "acceptanceDateTime": "2026-01-14T21:04:35.000Z",
+        "accessionNumber": "0000062709-26-000008",
+        "act": "34",
+        "core_type": "8-K",
+        "fileNumber": "001-05998",
+        "filingDate": "2026-01-14",
+        "filmNumber": "26533326",
+        "form": "8-K",
+        "isInlineXBRL": 0,
+        "isXBRL": 0,
+        "isXBRLNumeric": null,
+        "items": "5.03",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "a8-kamendedbylaws11426.htm",
+        "reportDate": "2026-01-14",
+        "size": 12299805
+      },
+      "labels": [
+        "MMC"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/62709/000006270926000008/a8-kamendedbylaws11426.htm"
+    },
+    "0000101778__0000101778-23-000003": {
+      "cik": "0000101778",
+      "filing": {
+        "acceptanceDateTime": "2023-01-03T21:04:15.000Z",
+        "accessionNumber": "0000101778-23-000003",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-05153",
+        "filingDate": "2023-01-03",
+        "filmNumber": "23502065",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "2.01,7.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "mro-20221227.htm",
+        "reportDate": "2022-12-27",
+        "size": 207146
+      },
+      "labels": [
+        "MRO"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/101778/000010177823000003/mro-20221227.htm"
+    },
+    "0000101778__0000101778-23-000129": {
+      "cik": "0000101778",
+      "filing": {
+        "acceptanceDateTime": "2023-10-27T20:56:14.000Z",
+        "accessionNumber": "0000101778-23-000129",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-05153",
+        "filingDate": "2023-10-27",
+        "filmNumber": "231356173",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "2.01,7.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "mro-20231025.htm",
+        "reportDate": "2023-10-25",
+        "size": 454979
+      },
+      "labels": [
+        "MRO"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/101778/000010177823000129/mro-20231025.htm"
+    },
+    "0000101778__0001104659-24-122113": {
+      "cik": "0000101778",
+      "filing": {
+        "acceptanceDateTime": "2024-11-22T21:23:38.000Z",
+        "accessionNumber": "0001104659-24-122113",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-05153",
+        "filingDate": "2024-11-22",
+        "filmNumber": "241490089",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.02,2.01,3.01,3.03,5.01,5.02,5.03,8.01,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "tm2428994d1_8k.htm",
+        "reportDate": "2024-11-20",
+        "size": 351631
+      },
+      "labels": [
+        "MRO"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/101778/000110465924122113/tm2428994d1_8k.htm"
+    },
+    "0000712515__0001140361-26-031157": {
+      "cik": "0000712515",
+      "filing": {
+        "acceptanceDateTime": "2026-08-04T20:21:36.000Z",
+        "accessionNumber": "0001140361-26-031157",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "000-17948",
+        "filingDate": "2026-08-04",
+        "filmNumber": "261239082",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "1.01,1.02,2.01,3.01,3.03,5.01,5.02,5.03,7.01,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "ef20079099_8k.htm",
+        "reportDate": "2026-08-04",
+        "size": 278073
+      },
+      "labels": [
+        "EA"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/712515/000114036126031157/ef20079099_8k.htm"
+    },
+    "0000718877__0001104659-23-108985": {
+      "cik": "0000718877",
+      "filing": {
+        "acceptanceDateTime": "2023-10-13T12:34:52.000Z",
+        "accessionNumber": "0001104659-23-108985",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-15839",
+        "filingDate": "2023-10-13",
+        "filmNumber": "231323974",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "2.01,3.01,3.03,5.01,5.02,5.03,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "tm2328253d1_8k.htm",
+        "reportDate": "2023-10-13",
+        "size": 345175
+      },
+      "labels": [
+        "ATVI"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/718877/000110465923108985/tm2328253d1_8k.htm"
+    },
+    "0000719739__0001193125-23-070254": {
+      "cik": "0000719739",
+      "filing": {
+        "acceptanceDateTime": "2023-03-14T21:18:58.000Z",
+        "accessionNumber": "0001193125-23-070254",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-39154",
+        "filingDate": "2023-03-14",
+        "filmNumber": "23732034",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "2.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d487554d8k.htm",
+        "reportDate": "2023-03-08",
+        "size": 177441
+      },
+      "labels": [
+        "SIVB"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/719739/000119312523070254/d487554d8k.htm"
+    },
+    "0000719739__0001193125-23-073665": {
+      "cik": "0000719739",
+      "filing": {
+        "acceptanceDateTime": "2023-03-17T17:46:56.000Z",
+        "accessionNumber": "0001193125-23-073665",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-39154",
+        "filingDate": "2023-03-17",
+        "filmNumber": "23741842",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.03,3.01,5.02,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d485308d8k.htm",
+        "reportDate": "2023-03-16",
+        "size": 206347
+      },
+      "labels": [
+        "SIVB"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/719739/000119312523073665/d485308d8k.htm"
+    },
+    "0000719739__0001193125-24-206174": {
+      "cik": "0000719739",
+      "filing": {
+        "acceptanceDateTime": "2024-08-23T20:08:32.000Z",
+        "accessionNumber": "0001193125-24-206174",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-39154",
+        "filingDate": "2024-08-23",
+        "filmNumber": "241236384",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.03,3.03,7.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d227280d8k.htm",
+        "reportDate": "2024-08-02",
+        "size": 3422665
+      },
+      "labels": [
+        "SIVB"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/719739/000119312524206174/d227280d8k.htm"
+    },
+    "0000719739__0001193125-24-254186": {
+      "cik": "0000719739",
+      "filing": {
+        "acceptanceDateTime": "2024-11-08T21:31:02.000Z",
+        "accessionNumber": "0001193125-24-254186",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-39154",
+        "filingDate": "2024-11-08",
+        "filmNumber": "241441129",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.02,1.03,3.03,5.01,5.02,5.03,7.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d904756d8k.htm",
+        "reportDate": "2024-11-07",
+        "size": 290808
+      },
+      "labels": [
+        "SIVB"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/719739/000119312524254186/d904756d8k.htm"
+    },
+    "0000765880__0001104659-24-029661": {
+      "cik": "0000765880",
+      "filing": {
+        "acceptanceDateTime": "2024-03-01T13:39:30.000Z",
+        "accessionNumber": "0001104659-24-029661",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-08895",
+        "filingDate": "2024-03-01",
+        "filmNumber": "24707095",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,2.01,2.03,5.02,5.03,7.01,8.01,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "tm247564d1_8k.htm",
+        "reportDate": "2024-02-28",
+        "size": 54918492
+      },
+      "labels": [
+        "PEAK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/765880/000110465924029661/tm247564d1_8k.htm"
+    },
+    "0000813828__0000813828-24-000028": {
+      "cik": "0000813828",
+      "filing": {
+        "acceptanceDateTime": "2024-06-07T20:15:33.000Z",
+        "accessionNumber": "0000813828-24-000028",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-09553",
+        "filingDate": "2024-06-07",
+        "filmNumber": "241029622",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,5.07,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "para-20240604.htm",
+        "reportDate": "2024-06-04",
+        "size": 535898
+      },
+      "labels": [
+        "PARA"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/813828/000081382824000028/para-20240604.htm"
+    },
+    "0000813828__0001193125-25-175027": {
+      "cik": "0000813828",
+      "filing": {
+        "acceptanceDateTime": "2025-08-07T12:56:55.000Z",
+        "accessionNumber": "0001193125-25-175027",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-09553",
+        "filingDate": "2025-08-07",
+        "filmNumber": "251191901",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,1.02,2.01,3.01,3.03,5.01,5.02,5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d52142d8k.htm",
+        "reportDate": "2025-08-07",
+        "size": 680497
+      },
+      "labels": [
+        "PARA"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/813828/000119312525175027/d52142d8k.htm"
+    },
+    "0000858470__0001104659-26-057278": {
+      "cik": "0000858470",
+      "filing": {
+        "acceptanceDateTime": "2026-05-07T21:10:00.000Z",
+        "accessionNumber": "0001104659-26-057278",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-10447",
+        "filingDate": "2026-05-07",
+        "filmNumber": "26954816",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "1.02,2.01,3.01,3.03,5.01,5.02,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "tm2613882d1_8k.htm",
+        "reportDate": "2026-05-07",
+        "size": 208615
+      },
+      "labels": [
+        "CTRA"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/858470/000110465926057278/tm2613882d1_8k.htm"
+    },
+    "0000859737__0001193125-26-144632": {
+      "cik": "0000859737",
+      "filing": {
+        "acceptanceDateTime": "2026-04-07T13:17:42.000Z",
+        "accessionNumber": "0001193125-26-144632",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36214",
+        "filingDate": "2026-04-07",
+        "filmNumber": "26843152",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "1.01,1.02,2.01,3.01,3.03,5.01,5.02,5.03,7.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d135035d8k.htm",
+        "reportDate": "2026-04-07",
+        "size": 466676
+      },
+      "labels": [
+        "HOLX"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/859737/000119312526144632/d135035d8k.htm"
+    },
+    "0000906107__0000950170-24-109113": {
+      "cik": "0000906107",
+      "filing": {
+        "acceptanceDateTime": "2024-09-24T20:48:39.000Z",
+        "accessionNumber": "0000950170-24-109113",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-12252",
+        "filingDate": "2024-09-24",
+        "filmNumber": "241320657",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "eqr-20240919.htm",
+        "reportDate": "2024-09-19",
+        "size": 445310
+      },
+      "labels": [
+        "EQR"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/906107/000095017024109113/eqr-20240919.htm"
+    },
+    "0000906107__0001140361-26-033377": {
+      "cik": "0000906107",
+      "filing": {
+        "acceptanceDateTime": "2026-08-17T20:01:49.000Z",
+        "accessionNumber": "0001140361-26-033377",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-12252",
+        "filingDate": "2026-08-17",
+        "filmNumber": "261286616",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "2.01,3.03,5.02,5.03,7.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "ef20080318_8k.htm",
+        "reportDate": "2026-08-17",
+        "size": 604527
+      },
+      "labels": [
+        "EQR"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/906107/000114036126033377/ef20080318_8k.htm"
+    },
+    "0000906107__0001193125-26-233381": {
+      "cik": "0000906107",
+      "filing": {
+        "acceptanceDateTime": "2026-05-21T11:11:00.000Z",
+        "accessionNumber": "0001193125-26-233381",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-12252",
+        "filingDate": "2026-05-21",
+        "filmNumber": "261005872",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "1.01,5.02,5.03,7.01,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d228019d8k.htm",
+        "reportDate": "2026-05-20",
+        "size": 8356970
+      },
+      "labels": [
+        "EQR"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/906107/000119312526233381/d228019d8k.htm"
+    },
+    "0000915912__0001104659-23-112594": {
+      "cik": "0000915912",
+      "filing": {
+        "acceptanceDateTime": "2023-10-30T20:30:37.000Z",
+        "accessionNumber": "0001104659-23-112594",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-12672",
+        "filingDate": "2023-10-30",
+        "filmNumber": "231360730",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "tm2329082d1_8k.htm",
+        "reportDate": "2023-10-30",
+        "size": 556067
+      },
+      "labels": [
+        "AVB"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/915912/000110465923112594/tm2329082d1_8k.htm"
+    },
+    "0000915912__0001104659-26-097833": {
+      "cik": "0000915912",
+      "filing": {
+        "acceptanceDateTime": "2026-08-17T20:01:44.000Z",
+        "accessionNumber": "0001104659-26-097833",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-12672",
+        "filingDate": "2026-08-17",
+        "filmNumber": "261286615",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "2.01,3.01,3.03,5.01,5.02,5.03,7.01,8.01,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "tm2623381d1_8k.htm",
+        "reportDate": "2026-08-17",
+        "size": 275041
+      },
+      "labels": [
+        "AVB"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/915912/000110465926097833/tm2623381d1_8k.htm"
+    },
+    "0001001082__0001104659-24-000088": {
+      "cik": "0001001082",
+      "filing": {
+        "acceptanceDateTime": "2024-01-02T12:14:20.000Z",
+        "accessionNumber": "0001104659-24-000088",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-39144",
+        "filingDate": "2024-01-02",
+        "filmNumber": "24500209",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,2.01,3.01,3.03,5.02,5.03,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "tm2333859d17_8k.htm",
+        "reportDate": "2023-12-29",
+        "size": 693986
+      },
+      "labels": [
+        "DISH"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1001082/000110465924000088/tm2333859d17_8k.htm"
+    },
+    "0001012100__0001193125-26-148959": {
+      "cik": "0001012100",
+      "filing": {
+        "acceptanceDateTime": "2026-04-09T12:45:29.000Z",
+        "accessionNumber": "0001193125-26-148959",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-12139",
+        "filingDate": "2026-04-09",
+        "filmNumber": "26849938",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "1.02,2.01,3.01,3.03,5.01,5.02,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d86788d8k.htm",
+        "reportDate": "2026-04-09",
+        "size": 293737
+      },
+      "labels": [
+        "SEE"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1012100/000119312526148959/d86788d8k.htm"
+    },
+    "0001012100__0001628280-23-001900": {
+      "cik": "0001012100",
+      "filing": {
+        "acceptanceDateTime": "2023-02-01T19:00:52.000Z",
+        "accessionNumber": "0001628280-23-001900",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-12139",
+        "filingDate": "2023-02-01",
+        "filmNumber": "23576041",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "2.01,7.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "see-20230201.htm",
+        "reportDate": "2023-02-01",
+        "size": 218026
+      },
+      "labels": [
+        "SEE"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1012100/000162828023001900/see-20230201.htm"
+    },
+    "0001012100__0001628280-23-035003": {
+      "cik": "0001012100",
+      "filing": {
+        "acceptanceDateTime": "2023-10-24T21:15:50.000Z",
+        "accessionNumber": "0001628280-23-035003",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-12139",
+        "filingDate": "2023-10-24",
+        "filmNumber": "231343423",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "see-20231019.htm",
+        "reportDate": "2023-10-19",
+        "size": 364089
+      },
+      "labels": [
+        "SEE"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1012100/000162828023035003/see-20231019.htm"
+    },
+    "0001013462__0001013462-23-000034": {
+      "cik": "0001013462",
+      "filing": {
+        "acceptanceDateTime": "2023-05-16T20:35:25.000Z",
+        "accessionNumber": "0001013462-23-000034",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "000-20853",
+        "filingDate": "2023-05-16",
+        "filmNumber": "23928142",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,5.07,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "anss-20230512.htm",
+        "reportDate": "2023-05-12",
+        "size": 486404
+      },
+      "labels": [
+        "ANSS"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1013462/000101346223000034/anss-20230512.htm"
+    },
+    "0001013462__0001140361-25-026141": {
+      "cik": "0001013462",
+      "filing": {
+        "acceptanceDateTime": "2025-07-17T13:09:11.000Z",
+        "accessionNumber": "0001140361-25-026141",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "000-20853",
+        "filingDate": "2025-07-17",
+        "filmNumber": "251129032",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.02,2.01,3.01,3.03,5.01,5.02,5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "ef20052066_8k.htm",
+        "reportDate": "2025-07-17",
+        "size": 285509
+      },
+      "labels": [
+        "ANSS"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1013462/000114036125026141/ef20052066_8k.htm"
+    },
+    "0001038357__0001193125-23-035969": {
+      "cik": "0001038357",
+      "filing": {
+        "acceptanceDateTime": "2023-02-13T21:46:06.000Z",
+        "accessionNumber": "0001193125-23-035969",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-13245",
+        "filingDate": "2023-02-13",
+        "filmNumber": "23619310",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.02,5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d447467d8k.htm",
+        "reportDate": "2023-02-08",
+        "size": 362739
+      },
+      "labels": [
+        "PXD"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1038357/000119312523035969/d447467d8k.htm"
+    },
+    "0001038357__0001193125-24-130052": {
+      "cik": "0001038357",
+      "filing": {
+        "acceptanceDateTime": "2024-05-03T12:56:04.000Z",
+        "accessionNumber": "0001193125-24-130052",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-13245",
+        "filingDate": "2024-05-03",
+        "filmNumber": "24910963",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,1.02,2.01,3.01,3.03,5.01,5.02,5.03,5.04,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d803313d8k.htm",
+        "reportDate": "2024-05-01",
+        "size": 361477
+      },
+      "labels": [
+        "PXD"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1038357/000119312524130052/d803313d8k.htm"
+    },
+    "0001043604__0001043604-23-000072": {
+      "cik": "0001043604",
+      "filing": {
+        "acceptanceDateTime": "2023-05-11T20:09:06.000Z",
+        "accessionNumber": "0001043604-23-000072",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-34501",
+        "filingDate": "2023-05-11",
+        "filmNumber": "23911038",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.02,5.03,5.07,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "jnpr-20230510.htm",
+        "reportDate": "2023-05-10",
+        "size": 722630
+      },
+      "labels": [
+        "JNPR"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1043604/000104360423000072/jnpr-20230510.htm"
+    },
+    "0001043604__0001193125-24-084899": {
+      "cik": "0001043604",
+      "filing": {
+        "acceptanceDateTime": "2024-04-02T21:11:04.000Z",
+        "accessionNumber": "0001193125-24-084899",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-34501",
+        "filingDate": "2024-04-02",
+        "filmNumber": "24815482",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,5.07,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d798695d8k.htm",
+        "reportDate": "2024-04-02",
+        "size": 214911
+      },
+      "labels": [
+        "JNPR"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1043604/000119312524084899/d798695d8k.htm"
+    },
+    "0001043604__0001193125-25-154400": {
+      "cik": "0001043604",
+      "filing": {
+        "acceptanceDateTime": "2025-07-02T12:40:45.000Z",
+        "accessionNumber": "0001193125-25-154400",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-34501",
+        "filingDate": "2025-07-02",
+        "filmNumber": "251098426",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.02,2.01,3.01,3.03,5.01,5.02,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d912160d8k.htm",
+        "reportDate": "2025-06-28",
+        "size": 320616
+      },
+      "labels": [
+        "JNPR"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1043604/000119312525154400/d912160d8k.htm"
+    },
+    "0001364742__0001193125-23-236276": {
+      "cik": "0001364742",
+      "filing": {
+        "acceptanceDateTime": "2023-09-15T21:21:04.000Z",
+        "accessionNumber": "0001193125-23-236276",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-33099",
+        "filingDate": "2023-09-15",
+        "filmNumber": "231259518",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d537724d8k.htm",
+        "reportDate": "2023-09-13",
+        "size": 365383
+      },
+      "labels": [
+        "BLK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1364742/000119312523236276/d537724d8k.htm"
+    },
+    "0001364742__0001193125-24-229654": {
+      "cik": "0001364742",
+      "filing": {
+        "acceptanceDateTime": "2024-10-01T14:12:02.000Z",
+        "accessionNumber": "0001193125-24-229654",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-33099",
+        "filingDate": "2024-10-01",
+        "filmNumber": "241341692",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "3.01,3.03,5.01,5.02,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d856279d8k.htm",
+        "reportDate": "2024-10-01",
+        "size": 388192
+      },
+      "labels": [
+        "BLK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1364742/000119312524229654/d856279d8k.htm"
+    },
+    "0001390777__0001193125-25-200101": {
+      "cik": "0001390777",
+      "filing": {
+        "acceptanceDateTime": "2025-09-10T20:13:12.000Z",
+        "accessionNumber": "0001193125-25-200101",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-35651",
+        "filingDate": "2025-09-10",
+        "filmNumber": "251306017",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "3.03,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d932260d8k.htm",
+        "reportDate": "2025-09-09",
+        "size": 744584
+      },
+      "labels": [
+        "BK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1390777/000119312525200101/d932260d8k.htm"
+    },
+    "0001390777__0001193125-25-213396": {
+      "cik": "0001390777",
+      "filing": {
+        "acceptanceDateTime": "2025-09-23T20:19:51.000Z",
+        "accessionNumber": "0001193125-25-213396",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-35651",
+        "filingDate": "2025-09-23",
+        "filmNumber": "251333850",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d57212d8k.htm",
+        "reportDate": "2025-09-23",
+        "size": 205043
+      },
+      "labels": [
+        "BK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1390777/000119312525213396/d57212d8k.htm"
+    },
+    "0001390777__0001193125-26-094111": {
+      "cik": "0001390777",
+      "filing": {
+        "acceptanceDateTime": "2026-03-05T21:39:31.000Z",
+        "accessionNumber": "0001193125-26-094111",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-35651",
+        "filingDate": "2026-03-05",
+        "filmNumber": "26726850",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "3.03,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d83983d8k.htm",
+        "reportDate": "2026-03-04",
+        "size": 742530
+      },
+      "labels": [
+        "BK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1390777/000119312526094111/d83983d8k.htm"
+    },
+    "0001390777__0001193125-26-279476": {
+      "cik": "0001390777",
+      "filing": {
+        "acceptanceDateTime": "2026-06-23T20:19:20.000Z",
+        "accessionNumber": "0001193125-26-279476",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-35651",
+        "filingDate": "2026-06-23",
+        "filmNumber": "261111268",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d227844d8k.htm",
+        "reportDate": "2026-06-23",
+        "size": 207066
+      },
+      "labels": [
+        "BK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1390777/000119312526279476/d227844d8k.htm"
+    },
+    "0001390777__0001193125-26-314242": {
+      "cik": "0001390777",
+      "filing": {
+        "acceptanceDateTime": "2026-07-23T20:42:16.000Z",
+        "accessionNumber": "0001193125-26-314242",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-35651",
+        "filingDate": "2026-07-23",
+        "filmNumber": "261197555",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "3.03,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d126055d8k.htm",
+        "reportDate": "2026-07-22",
+        "size": 740258
+      },
+      "labels": [
+        "BK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1390777/000119312526314242/d126055d8k.htm"
+    },
+    "0001390777__0001193125-26-436302": {
+      "cik": "0001390777",
+      "filing": {
+        "acceptanceDateTime": "2026-10-28T21:00:33.000Z",
+        "accessionNumber": "0001193125-26-436302",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-35651",
+        "filingDate": "2026-10-28",
+        "filmNumber": "261496506",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "3.03,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d17537d8k.htm",
+        "reportDate": "2026-10-27",
+        "size": 735439
+      },
+      "labels": [
+        "BK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1390777/000119312526436302/d17537d8k.htm"
+    },
+    "0001390777__0001390777-26-000097": {
+      "cik": "0001390777",
+      "filing": {
+        "acceptanceDateTime": "2026-09-22T20:21:30.000Z",
+        "accessionNumber": "0001390777-26-000097",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-35651",
+        "filingDate": "2026-09-22",
+        "filmNumber": "261397096",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "5.03,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "bk-20260922.htm",
+        "reportDate": "2026-09-22",
+        "size": 220034
+      },
+      "labels": [
+        "BK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1390777/000139077726000097/bk-20260922.htm"
+    },
+    "0001393612__0001193125-24-265265": {
+      "cik": "0001393612",
+      "filing": {
+        "acceptanceDateTime": "2024-11-25T22:23:03.000Z",
+        "accessionNumber": "0001193125-24-265265",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-33378",
+        "filingDate": "2024-11-25",
+        "filmNumber": "241497173",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "3.01,4.02,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d875437d8k.htm",
+        "reportDate": "2024-11-19",
+        "size": 208223
+      },
+      "labels": [
+        "DFS"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1393612/000119312524265265/d875437d8k.htm"
+    },
+    "0001393612__0001193125-25-122107": {
+      "cik": "0001393612",
+      "filing": {
+        "acceptanceDateTime": "2025-05-19T11:29:22.000Z",
+        "accessionNumber": "0001193125-25-122107",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-33378",
+        "filingDate": "2025-05-19",
+        "filmNumber": "25961493",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "2.01,3.01,3.03,5.01,5.02,5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d928199d8k.htm",
+        "reportDate": "2025-05-18",
+        "size": 198920
+      },
+      "labels": [
+        "DFS"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1393612/000119312525122107/d928199d8k.htm"
+    },
+    "0001437107__0001193125-26-240646": {
+      "cik": "0001437107",
+      "filing": {
+        "acceptanceDateTime": "2026-05-27T13:10:22.000Z",
+        "accessionNumber": "0001193125-26-240646",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-34177",
+        "filingDate": "2026-05-27",
+        "filmNumber": "261022411",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "1.01,3.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d98713d8k.htm",
+        "reportDate": "2026-05-26",
+        "size": 525724
+      },
+      "labels": [
+        "WBD"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1437107/000119312526240646/d98713d8k.htm"
+    },
+    "0001437107__0001193125-26-415055": {
+      "cik": "0001437107",
+      "filing": {
+        "acceptanceDateTime": "2026-10-06T14:03:07.000Z",
+        "accessionNumber": "0001193125-26-415055",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-34177",
+        "filingDate": "2026-10-06",
+        "filmNumber": "261442517",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "1.01,1.02,2.01,2.03,3.01,3.03,5.01,5.02,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d200872d8k.htm",
+        "reportDate": "2026-09-30",
+        "size": 390775
+      },
+      "labels": [
+        "WBD"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1437107/000119312526415055/d200872d8k.htm"
+    },
+    "0001437107__0001437107-23-000082": {
+      "cik": "0001437107",
+      "filing": {
+        "acceptanceDateTime": "2023-05-10T20:11:45.000Z",
+        "accessionNumber": "0001437107-23-000082",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-34177",
+        "filingDate": "2023-05-10",
+        "filmNumber": "23906484",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,5.07,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "disca-20230508.htm",
+        "reportDate": "2023-05-08",
+        "size": 664242
+      },
+      "labels": [
+        "WBD"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1437107/000143710723000082/disca-20230508.htm"
+    },
+    "0001437107__0001437107-25-000102": {
+      "cik": "0001437107",
+      "filing": {
+        "acceptanceDateTime": "2025-06-03T20:29:12.000Z",
+        "accessionNumber": "0001437107-25-000102",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-34177",
+        "filingDate": "2025-06-03",
+        "filmNumber": "251020033",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.02,5.03,5.07,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "disca-20250602.htm",
+        "reportDate": "2025-06-02",
+        "size": 8073042
+      },
+      "labels": [
+        "WBD"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1437107/000143710725000102/disca-20250602.htm"
+    },
+    "0001437107__0001437107-25-000151": {
+      "cik": "0001437107",
+      "filing": {
+        "acceptanceDateTime": "2025-06-16T20:55:59.000Z",
+        "accessionNumber": "0001437107-25-000151",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-34177",
+        "filingDate": "2025-06-16",
+        "filmNumber": "251050873",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,3.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "disca-20250613.htm",
+        "reportDate": "2025-06-13",
+        "size": 3265617
+      },
+      "labels": [
+        "WBD"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1437107/000143710725000151/disca-20250613.htm"
+    },
+    "0001596783__0001193125-23-148808": {
+      "cik": "0001596783",
+      "filing": {
+        "acceptanceDateTime": "2023-05-19T12:00:34.000Z",
+        "accessionNumber": "0001193125-23-148808",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36587",
+        "filingDate": "2023-05-19",
+        "filmNumber": "23937933",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "2.02,3.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d465469d8k.htm",
+        "reportDate": "2023-05-16",
+        "size": 3811790
+      },
+      "labels": [
+        "CTLT"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1596783/000119312523148808/d465469d8k.htm"
+    },
+    "0001596783__0001193125-23-235690": {
+      "cik": "0001596783",
+      "filing": {
+        "acceptanceDateTime": "2023-09-15T11:05:59.000Z",
+        "accessionNumber": "0001193125-23-235690",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36587",
+        "filingDate": "2023-09-15",
+        "filmNumber": "231256671",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "3.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d491626d8k.htm",
+        "reportDate": "2023-09-14",
+        "size": 166414
+      },
+      "labels": [
+        "CTLT"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1596783/000119312523235690/d491626d8k.htm"
+    },
+    "0001596783__0001193125-24-280922": {
+      "cik": "0001596783",
+      "filing": {
+        "acceptanceDateTime": "2024-12-18T14:49:29.000Z",
+        "accessionNumber": "0001193125-24-280922",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36587",
+        "filingDate": "2024-12-18",
+        "filmNumber": "241557889",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.02,2.01,3.01,3.03,5.01,5.02,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d902883d8k.htm",
+        "reportDate": "2024-12-18",
+        "size": 375962
+      },
+      "labels": [
+        "CTLT"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1596783/000119312524280922/d902883d8k.htm"
+    },
+    "0001596783__0001596783-23-000015": {
+      "cik": "0001596783",
+      "filing": {
+        "acceptanceDateTime": "2023-02-07T12:05:02.000Z",
+        "accessionNumber": "0001596783-23-000015",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36587",
+        "filingDate": "2023-02-07",
+        "filmNumber": "23592753",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "2.02,5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "ctlt-20230201.htm",
+        "reportDate": "2023-02-01",
+        "size": 1131264
+      },
+      "labels": [
+        "CTLT"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1596783/000159678323000015/ctlt-20230201.htm"
+    },
+    "0001604778__0000950103-25-006215": {
+      "cik": "0001604778",
+      "filing": {
+        "acceptanceDateTime": "2025-05-20T10:07:06.000Z",
+        "accessionNumber": "0000950103-25-006215",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36801",
+        "filingDate": "2025-05-20",
+        "filmNumber": "25966082",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "dp228831_8k.htm",
+        "reportDate": "2025-05-16",
+        "size": 524403
+      },
+      "labels": [
+        "QRVO"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1604778/000095010325006215/dp228831_8k.htm"
+    },
+    "0001604778__0000950103-26-015180": {
+      "cik": "0001604778",
+      "filing": {
+        "acceptanceDateTime": "2026-10-05T12:43:41.000Z",
+        "accessionNumber": "0000950103-26-015180",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36801",
+        "filingDate": "2026-10-05",
+        "filmNumber": "261438892",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": 0,
+        "items": "1.02,2.01,3.01,3.03,5.01,5.02,5.03,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "dp254466_8k.htm",
+        "reportDate": "2026-10-05",
+        "size": 311181
+      },
+      "labels": [
+        "QRVO"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1604778/000095010326015180/dp254466_8k.htm"
+    },
+    "0001618921__0001193125-23-001940": {
+      "cik": "0001618921",
+      "filing": {
+        "acceptanceDateTime": "2023-01-05T12:00:40.000Z",
+        "accessionNumber": "0001193125-23-001940",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36759",
+        "filingDate": "2023-01-05",
+        "filmNumber": "23509699",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,2.01,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d391469d8k.htm",
+        "reportDate": "2023-01-03",
+        "size": 1818206
+      },
+      "labels": [
+        "WBA"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1618921/000119312523001940/d391469d8k.htm"
+    },
+    "0001618921__0001193125-23-020487": {
+      "cik": "0001618921",
+      "filing": {
+        "acceptanceDateTime": "2023-01-31T22:23:09.000Z",
+        "accessionNumber": "0001193125-23-020487",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36759",
+        "filingDate": "2023-01-31",
+        "filmNumber": "23573507",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,5.07,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d103023d8k.htm",
+        "reportDate": "2023-01-26",
+        "size": 436547
+      },
+      "labels": [
+        "WBA"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1618921/000119312523020487/d103023d8k.htm"
+    },
+    "0001618921__0001193125-24-178614": {
+      "cik": "0001618921",
+      "filing": {
+        "acceptanceDateTime": "2024-07-12T20:42:05.000Z",
+        "accessionNumber": "0001193125-24-178614",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36759",
+        "filingDate": "2024-07-12",
+        "filmNumber": "241114979",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d634703d8k.htm",
+        "reportDate": "2024-07-10",
+        "size": 412417
+      },
+      "labels": [
+        "WBA"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1618921/000119312524178614/d634703d8k.htm"
+    },
+    "0001618921__0001193125-25-020848": {
+      "cik": "0001618921",
+      "filing": {
+        "acceptanceDateTime": "2025-02-05T21:32:50.000Z",
+        "accessionNumber": "0001193125-25-020848",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36759",
+        "filingDate": "2025-02-05",
+        "filmNumber": "25593818",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.02,5.03,5.07,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d896789d8k.htm",
+        "reportDate": "2025-01-30",
+        "size": 570050
+      },
+      "labels": [
+        "WBA"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1618921/000119312525020848/d896789d8k.htm"
+    },
+    "0001618921__0001193125-25-190603": {
+      "cik": "0001618921",
+      "filing": {
+        "acceptanceDateTime": "2025-08-28T13:14:30.000Z",
+        "accessionNumber": "0001193125-25-190603",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-36759",
+        "filingDate": "2025-08-28",
+        "filmNumber": "251267991",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,1.02,2.01,3.01,3.03,5.01,5.02,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "d87240d8k.htm",
+        "reportDate": "2025-08-28",
+        "size": 431278
+      },
+      "labels": [
+        "WBA"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1618921/000119312525190603/d87240d8k.htm"
+    },
+    "0001725057__0000950170-23-005596": {
+      "cik": "0001725057",
+      "filing": {
+        "acceptanceDateTime": "2023-03-01T21:58:08.000Z",
+        "accessionNumber": "0000950170-23-005596",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-38467",
+        "filingDate": "2023-03-01",
+        "filmNumber": "23694608",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.02,5.03,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "cday-20230227.htm",
+        "reportDate": "2023-02-27",
+        "size": 2074896
+      },
+      "labels": [
+        "CDAY"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1725057/000095017023005596/cday-20230227.htm"
+    },
+    "0001725057__0000950170-24-009619": {
+      "cik": "0001725057",
+      "filing": {
+        "acceptanceDateTime": "2024-02-01T12:48:19.000Z",
+        "accessionNumber": "0000950170-24-009619",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-38467",
+        "filingDate": "2024-02-01",
+        "filmNumber": "24585069",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03,7.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "day-20240131.htm",
+        "reportDate": "2024-01-31",
+        "size": 523496
+      },
+      "labels": [
+        "CDAY"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1725057/000095017024009619/day-20240131.htm"
+    },
+    "0001725057__0000950170-24-118588": {
+      "cik": "0001725057",
+      "filing": {
+        "acceptanceDateTime": "2024-10-30T11:06:06.000Z",
+        "accessionNumber": "0000950170-24-118588",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-38467",
+        "filingDate": "2024-10-30",
+        "filmNumber": "241407423",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "5.03",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "day-20241029.htm",
+        "reportDate": "2024-10-29",
+        "size": 438544
+      },
+      "labels": [
+        "CDAY"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1725057/000095017024118588/day-20241029.htm"
+    },
+    "0001725057__0001140361-26-003628": {
+      "cik": "0001725057",
+      "filing": {
+        "acceptanceDateTime": "2026-02-04T14:23:34.000Z",
+        "accessionNumber": "0001140361-26-003628",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-38467",
+        "filingDate": "2026-02-04",
+        "filmNumber": "26596263",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,1.02,2.01,3.01,3.02,3.03,5.01,5.02,5.03,7.01,8.01,9.01",
+        "primaryDocDescription": "8-K",
+        "primaryDocument": "ef20064744_8k.htm",
+        "reportDate": "2026-02-03",
+        "size": 1053357
+      },
+      "labels": [
+        "CDAY"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1725057/000114036126003628/ef20064744_8k.htm"
+    },
+    "0001732845__0000950142-23-002474": {
+      "cik": "0001732845",
+      "filing": {
+        "acceptanceDateTime": "2023-09-27T10:13:25.000Z",
+        "accessionNumber": "0000950142-23-002474",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-38736",
+        "filingDate": "2023-09-27",
+        "filmNumber": "231281764",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,3.03,8.01,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "eh230404675_8k.htm",
+        "reportDate": "2023-09-26",
+        "size": 218092
+      },
+      "labels": [
+        "WRK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1732845/000095014223002474/eh230404675_8k.htm"
+    },
+    "0001732845__0000950142-24-001867": {
+      "cik": "0001732845",
+      "filing": {
+        "acceptanceDateTime": "2024-07-08T22:18:21.000Z",
+        "accessionNumber": "0000950142-24-001867",
+        "act": "34",
+        "core_type": "XBRL",
+        "fileNumber": "001-38736",
+        "filingDate": "2024-07-09",
+        "filmNumber": "241106002",
+        "form": "8-K",
+        "isInlineXBRL": 1,
+        "isXBRL": 1,
+        "isXBRLNumeric": null,
+        "items": "1.01,1.02,2.01,2.03,3.01,3.03,5.01,5.02,5.03,9.01",
+        "primaryDocDescription": "FORM 8-K",
+        "primaryDocument": "eh240504483_8k.htm",
+        "reportDate": "2024-07-01",
+        "size": 1484990
+      },
+      "labels": [
+        "WRK"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1732845/000095014224001867/eh240504483_8k.htm"
+    }
+  },
+  "minimum_start_interval_seconds": 0.4,
+  "no_matching_8k": [
+    "FRC",
+    "RE",
+    "SBNY"
+  ],
+  "orders_enabled": false,
+  "returns_loaded": false,
+  "selection": "Latest seven 8-K filings per target, items 2.01/3.01/3.03/5.01/5.03, filed2023-01-01..capture; candidates only",
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000004447/submissions.json": "72f39b46238a82b4e952ad31d839684652d938f3f2c6594326ade2ad6eea93fd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000028412/submissions.json": "50b5a90c119acf92bb68de6b3f0d07246f08e998fc0459bc5727ed5cbcbc9bb1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000034088/CIK0000034088-submissions-001.json": "e806a24ea2b1133597e14964f139cc353df5a669f1db8e2ee7d327173474bb89",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000034088/submissions.json": "79aacad669ef044bf654934b659b9fda89514e0ba5514838dbfb787d53e48773",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000051644/submissions.json": "048f2c133ff26cef8560ab9c805d6f24bfcf3e9bff673aaf660fb56ca84e980a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000055067/submissions.json": "a6cd8bdd8c04284040cef3d6aca8dc6309f9cbca7a6df1c0134e5ccedfcb851a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000062709/submissions.json": "2490922f206f6b779e9cb98bbcb08a477e114ff69e9e9bd311cbe7f8ca77547a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000101778/submissions.json": "027e12c5b9a633a29cde538b969fd3220e58a6b188b66725c918614f66166e5e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000712515/CIK0000712515-submissions-001.json": "73aa8acf4e4972596262f356d2bc8e090cabb15af49f1b418d6d9166da6fe5e7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000712515/submissions.json": "9b64ef60544fe477fb09d1d90d03ff66829b14460fb40bac58095d1c8693d567",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000718877/submissions.json": "ce48301246f4aef184d2f52f3239a60ffed550beabe286334ed9ef1d8161d93b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000719739/submissions.json": "62d0ac49636f4f618d5479f3aeb5560aa4311abff4e096c1cb9092851a565ad0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000765880/submissions.json": "9e7c42792ea189c91a42c1c28a5496483327d7a519d47fd71da0e27b135217ac",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000813828/submissions.json": "ebd364381540c65a2cf7d63b4b6a7898e499bae40d3f14fc0d279326539e1ea0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000858470/submissions.json": "3e8fdb7744ef41cd12cf7d58d23c3073367bf66e0d02f862ba88d9735ef1596e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000859737/submissions.json": "b01e559a19097b917dc9acead1f387345a31a95c347640b3c164eb1438f38b77",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000906107/submissions.json": "93ee8f5ba8a3f8b403daa45f19c0f462bb3b697848884bdfd7707a7f0c07572d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0000915912/submissions.json": "17c717de1d8fbd7296bb681d437b8fcea589053acf35e68477bbc3d4f095e240",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001001082/submissions.json": "998c502810d6fcfee63d693c3c6a6bfbf0ceca0a05dacd7a6539e2e0b4720e12",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001012100/submissions.json": "8d4e1972e5fd239238c6b30a34e2c9751c07e291733e91d456b26b6b25b40ca2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001013462/submissions.json": "0484dd22c7fab013cde26e7bd12678a6c8a80c283d14fcdac281854c07e0202f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001038357/submissions.json": "b9d7291b6f84f5ed58831c09f071175ab65b2f11732aed3b4a6e3f674fe065b0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001043604/submissions.json": "37d572b10b5fa660b2d81cddd088beb4c9f70c6b6697d3516ee5b92f031e162a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001095073/submissions.json": "3e8bf6c6167cd545d92eafd43995813fd640dab575a4ae89567d147da83482ee",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001132979/submissions.json": "87fac9c12d03fe901a7f7455038462ac87daffcb194acde47c5e5de666d02aa7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001288784/submissions.json": "5b74931f4649011fad5f6b3f541532b13f79f8bfbd4424b4c88f839228cf5759",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001364742/CIK0001364742-submissions-001.json": "3ec46f1660b9c2bae1750bad2ca35bc2e359fb9931893195d9f6f6b95ae7ac0b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001364742/CIK0001364742-submissions-002.json": "03378d3c1dd42ea99ae5b1290dde1e861975f20b10adac5229483378b8f7f180",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001364742/CIK0001364742-submissions-003.json": "f1e66896f008997adcb954e5950ecd5a0c2cc4b5d92d297541c76c8d30d28b7b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001364742/CIK0001364742-submissions-004.json": "ea7a27b25726c17e91438b820b419f19b9e93d2ce61399eb75eabfe4f7a60787",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001364742/CIK0001364742-submissions-005.json": "f5259ba6c3cfd131839e988022e376000d21d933fcde343336da50579b41bcf7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001364742/CIK0001364742-submissions-006.json": "ef099825e58c064a02f2fe47813626b702d65a93a0e363de885d7282c8d7254c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001364742/CIK0001364742-submissions-007.json": "4e4ca50d359c6efb3cc578e48ca6e3b6522d3aa407a08adc696de28c97ac87ce",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001364742/CIK0001364742-submissions-008.json": "c535ec5cbfe074a66dd810b910e7d4dfbe187905790392f55e32d1a9a21860de",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001364742/CIK0001364742-submissions-009.json": "74cb90237bd7c563a00c78690aa24396e7c4e718e904a9d3330325ef5a27879e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001364742/submissions.json": "86e7a9cef80695045c996c3df157bb31acface084c307d338538f2ad1d7ae68c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001390777/CIK0001390777-submissions-001.json": "03d4ff22c121e84b9e9e708179ef8b96e0c61e6193dabd4263d1845293889685",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001390777/submissions.json": "f9fac7ac41efbffc7a9a1afaad078261cb9bddd36012d3f63b84fdeb2504c600",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001393612/submissions.json": "be2a3f530ef4bce4ad91bf3b1060cde63039757818a58b8e22f75aab94c8c972",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001437107/CIK0001437107-submissions-001.json": "0a97a9684e246fa08cab19d819f12cf2b553713a3929cc2f0c5968a669d9b771",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001437107/submissions.json": "f53359563ad7583d7e255a9c6fbc30e19592c87ab90967c7897b64f7620ea8db",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001596783/submissions.json": "06078af6e1e2ef4005a7222a41c9c557a22d736d55bdf8d7b49acefc84b1cda0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001604778/submissions.json": "b6ee6693e701ae661b77f6757e3da734e9d95d135a0efda2a86c6ba4fae3131e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001618921/submissions.json": "6c8d6ee0a1c37dc7e7a94b4c6b3540c0d2a80cbe3bd37f36588142bf6a5fd54b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001725057/submissions.json": "a779b64d19581f705d499c4259e3e060f0cf8bbc9401cdb9ec9aff64fc660777",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/sec_raw/0001732845/submissions.json": "8b8e8fbffa6d9e19d4016bd1d4e972fa072151bff97bb37ce82368bf1f63b9e9"
+  },
+  "target_labels": [
+    "ANSS",
+    "ATVI",
+    "AVB",
+    "BK",
+    "BLK",
+    "CDAY",
+    "CMA",
+    "CTLT",
+    "CTRA",
+    "DFS",
+    "DISH",
+    "EA",
+    "EQR",
+    "FRC",
+    "HES",
+    "HOLX",
+    "IPG",
+    "JNPR",
+    "K",
+    "MMC",
+    "MRO",
+    "PARA",
+    "PEAK",
+    "PXD",
+    "QRVO",
+    "RE",
+    "SBNY",
+    "SEE",
+    "SIVB",
+    "WBA",
+    "WBD",
+    "WRK",
+    "XOM"
+  ],
+  "workers": 3
+}

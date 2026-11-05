@@ -1,0 +1,32 @@
+# Supplemental research/dev packages observed in the repository .venv on
+# 2026-11-05 (Python 3.11.14). Install after the official requirements-lock.txt.
+# These are exact version pins, not a hash-verified replacement for that lock.
+# Runtime dependencies already in requirements-lock.txt are intentionally
+# omitted here; setup-research-env.sh installs both files with --no-deps so
+# supplemental packages cannot silently upgrade the official runtime.
+
+# Project [dev] tools.
+black==26.10.1
+pytest==9.2.0
+pytest-cov==7.1.0
+pytest-socket==0.8.1
+ruff==0.17.3
+
+# Transitive dev dependencies absent from the official runtime lock.
+coverage==7.17.2
+iniconfig==2.3.1
+mypy-extensions==1.2.0
+pathspec==1.1.1
+pluggy==1.7.0
+pytokens==0.4.1
+
+# Local research data formats and the pinned exchange calendar.
+pyarrow==26.0.0
+exchange-calendars==4.13.2
+korean-lunar-calendar==0.4.0
+pyluach==2.3.0
+toolz==1.2.0
+
+# Editable build backend. This installed setuptools version includes its
+# vendored wheel 0.45.1; a separate, unpinned wheel download is unnecessary.
+setuptools==80.9.0

@@ -1,0 +1,6 @@
+# Locally retained vendor originals and derived price tables, not redistribution.
+raw/
+derived/
+*.pages.json
+*.pdf.txt
+*_page*.png

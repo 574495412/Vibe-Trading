@@ -1,0 +1,121 @@
+{
+  "account_window": [
+    "2023-01-03",
+    "2026-09-30"
+  ],
+  "candidate_id": "research_conservative_profitability_v1",
+  "controls": [
+    "original_negaccr",
+    "matched_gross_equal_weight"
+  ],
+  "cost_scenarios": {
+    "base": {
+      "fee_bps": "30",
+      "minimum_fee": "1",
+      "slippage_bps": "10"
+    },
+    "double": {
+      "fee_bps": "60",
+      "minimum_fee": "2",
+      "slippage_bps": "20"
+    }
+  },
+  "data_window": [
+    "2022-12-30",
+    "2026-09-30"
+  ],
+  "diagnostics": [
+    "all four calendar blocks, latest 2026 ends September30",
+    "per-stock net contribution",
+    "selected negative earnings exposure",
+    "100% haircut of EXAS claim valuation with unchanged trades",
+    "average and peak actual gross"
+  ],
+  "direction": "descending",
+  "economic_classification": {
+    "improved_over_equal_weight": "Both costs: greater full-period net return and no greater max daily drawdown than matched-gross EW.",
+    "improved_over_original": "Both base and double costs: greater full-period net return and no greater max daily drawdown than original NEGACCR.",
+    "otherwise": "Retain partial improvement or reject, report every comparison; no new thresholds, stock exclusions, sign flips or retuning.",
+    "research_next_stage": "Both comparisons pass, audit passes, and candidate return exceeds both controls in at least 3 of 4 calendar blocks in each cost scenario. Only a research recommendation, never automatic admission."
+  },
+  "execution": "Unchanged native MergerLedger, 100000 USD, next session open, integer shares, 0.1% prior volume, T+2/T+1 settled cash, cash yield zero",
+  "formula": "min(CFO, NetIncomeLoss_attributable_to_parent) / Assets",
+  "historical_exposure": "All this history was previously inspected. No train/test independence and no parameter fit; years are diagnostics only.",
+  "hypothesis": "A low-accrual score can reward losses. Ranking the lower of cash flow and earnings scaled by assets should reduce that exposure and improve complete-account return and drawdown. This is a new, unproven hypothesis, not a restoration of a published factor.",
+  "independent_oos_verified": false,
+  "input_contract": "Existing verified 49 filings, same-accession same annual period USD, availability acceptance+1h, freshness550d, no manual Nov2026 TSLA resolution backdating, unknowns retained",
+  "orders_enabled": false,
+  "paper_accounts_changed": false,
+  "parameters_fitted": 0,
+  "primary_score_diagnostic": {
+    "old_negative_earnings_slots": 177,
+    "old_top5_slots": 225
+  },
+  "production_eligible": false,
+  "registered_at_utc": "2026-11-05T04:17:21.533069+00:00",
+  "schema": "factor-quality-hypothesis.v1",
+  "sources": {
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_exas_lifecycle_20261026_v001/raw/completed_8k.txt": "64b25a336d3faca5eb946c320507126141cb971595f345af2310a0d4bd834240",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_exas_lifecycle_20261026_v001/raw/initial_8k.txt": "1d1c5de2d8825bd522686b70cc99910ef0b2ead8703a5a1a1788eaf75ec0cc5d",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_exas_lifecycle_20261026_v001/raw/preclose_8k.txt": "7c2fc139e2557afea0d16153e2cc88318de20724631d11470406484fda989efd",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/filings.json": "fc18ff7d37dbf46561efda683bbe546946a93455151965c524689010f614bdf3",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/identities.json": "55e49ffb1757148a16ab5948a40e30cb89314fd0f26c5b174eda7aaefed041f3",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/prices/COIN.US.csv": "9c87fb1ea88a44ee8239c46baceb2739da1d451d3111a2ead4a5f5664e89db40",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/prices/CRSP.US.csv": "ecb42dcbffe080490a9ec39e405cd40dbec58a304e4569c1832461c7119d58bf",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/prices/NTLA.US.csv": "27fae48427ce0b5169f65c7049a64da6462d5aa0edb896b714cd8d844375f2f5",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/prices/PATH.US.csv": "d06ec969915488436d424a49439f85800ac77c16d06d14e8ee7f64a5074add54",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/prices/ROKU.US.csv": "b65d2288d740d3020ba230108edd4a38a5a1377367cf02d84a0344ae5c309b31",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/prices/TDOC.US.csv": "91a027eb3e5d98db33294ad92b6528c07c35d0f93f66306989d29e36a1e923f6",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/prices/TSLA.US.csv": "8802a226a5def3b7544ca41e59b3d2915a9340f98e8d5fa2e8ba456559f79cb3",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/prices/US_sessions.csv": "289d589dddd39c1eeb04c0fdf827c9b9c7e0af7c4aaf8c4b2fb153e6627ba867",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/prices/XYZ.US.csv": "c4da31efa7083f077f3345e614f84d589c73f735fb3feac7f287988cb29f7a14",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/prices/ZM.US.csv": "97973beb23e0b1aff662f35978f034ce8565c13e8ca2be2b0c18cdcab5ed6045",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001124140-facts.json": "427d37573e56fe16b1fe8938f72a2bf604a44830ba1903afa76059c492ce29ac",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001124140-facts.json.receipt.json": "c85b5ddc7ecfcadf7c8335417a004e5b8a2faad1ad73768a282c53004c2785a5",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001318605-facts.json": "c951e0ae2402dd8cf8f39319928adccc4196b997941fe40b0d4d6b8060802db1",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001318605-facts.json.receipt.json": "5d70f28cfbbaa31c9fbff9026c1634cf16270c56e17c8d65556becd0af75974a",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001428439-facts.json": "b8d33821bbdc5ec0cd48368869e6419bb019a3223785c8a1999194687ea443ca",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001428439-facts.json.receipt.json": "e4ac8267c16982fa402cdce6ac8ac2edef9cf424cc86bad7d2b767e37af550ed",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001477449-facts.json": "998019a803d0d7d50679f859e4228a55ab3953cba8d7d0d38070f01b56613faf",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001477449-facts.json.receipt.json": "65e09fa3e178c6dbb22041b1dfc41f3a70de6b50539498963ce3de2b5f5fa382",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001512673-facts.json": "3f7fc57b09ca4de7d85161afc54a58352968e1f998d5c8facce2547ab8b65d0e",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001512673-facts.json.receipt.json": "a00607a6c6215c3800211b1cb79edd600e053411472ceb474ec6d512a58efc1d",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001585521-facts.json": "ad2eab8404fea67663702347fccfe5b5fc1e16d37aa8150c8807465e7e92c42d",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001585521-facts.json.receipt.json": "f86fea7ceb31ae89008be1fd63c9ae3c0aa6ff817d1c799d0ae592024950cfdc",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001652130-facts.json": "554ffcb9aec19f194819e1de5938020c2541fd6cb0f18fc951c7fec552d678be",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001652130-facts.json.receipt.json": "584a3dd56f7f6f9e25c0239e64ae8ec95df00c936bd686cd2313cf952fdbe8fd",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001674416-facts.json": "bb57dd5f2b124e21e027bdcf9d925a06e9aa25cb8b2e84515ef679c3b5c3c413",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001674416-facts.json.receipt.json": "0dd1b6d8c9aac445c12e72eefdbc8c72d6e44968ab50b155157f8a807b6ee7a2",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001679788-facts.json": "300d4810b90cc9eee95bde4ca98095d9412a5b89612c97473eb40c4dafa4e44a",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001679788-facts.json.receipt.json": "71ab2aba13aa452738378c34d741397288006acd1c05856a8666bbcb9aec82da",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001734722-facts.json": "46643c85f69e600a7fc474b819669859d04515314a69915eeda8f73ec465c0cb",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/raw/CIK0001734722-facts.json.receipt.json": "04d04fef63b81686d1126147e0240217451e83c60327de7febcba9f9b569943e",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/source-receipts.json": "7d464baeca7f5f4399030c15160dc036e0c4a144b8fafc17e8f75a702dc13f30",
+    "/Users/chrise/GitHub/TradingAgents/docs/research/equities_exas_lifecycle_20261027/lifecycle-evidence.json": "9713bc55160d1af1d0cc5641dacf411a1ff8586cdd708d09a94a3722b86fecc6",
+    "/Users/chrise/GitHub/TradingAgents/docs/research/equities_exas_lifecycle_20261027/registration.json": "611283985384c9aaa4515537607703c92858f22a66119d7c27fc3c43a22d7bdf",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/independent_audit.py": "1d78473948385c5ee39bc15a6f51271c783234fd32e954e0c0bb34e9f3113084",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/market_inputs.py": "6751dea5ce9dd517387e148bf81e86c11d5bbbc9db783e5ff4e4b3a969d8bfdb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/paper_ledger.py": "bf8a4f6f27463f7a2396c5498aef6336f5039675df882741c91e88f743ce64c7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/paper_store.py": "bedae8b3a7942850963b770c30ec0381cea8b50a1ef63a404d195b07eea5e7bd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/validation_accounts.py": "a3a43dfa5f52737ed322c2a0b2e23fc0f166c74001e679f218d17f1939de6b50",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/validation_policy_v1.json": "33f57e4eccea93c3d44ec56972fa57965ccad94bddc4da3cde503ca92a17114d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_execution.py": "7283fc64ac4ebabf81d4fe791fd93259fa293508624f2cade60cd743369239ef",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_execution_20261105_v1/decisions.json": "764cecd4a07c523fb599eaad3a18a9a4263712690ff11d09fef957ea975b4712",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_execution_20261105_v1/persisted_verification_v2.json": "59ca784f431f64afb87288471bf5880e487a7277f526668b7f75e470292ae0ab",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_execution_20261105_v1/summary.json": "f101a0200a42433b1fdfca137a8dab42beb0cc43bd5b54da8947261a2bf6f556",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_execution_audit.py": "5f126d384e701989ff1307b563c8b0e67f7a0f2e00a15c43b58c02da9a7d7563",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_gap_20261105_v1/derived/EXAS_candidate_joined.csv": "a8e7dd71e87641482b8946d4554d0ede5634fd0b40cf0abd5e93f57d3eb1a6e6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_gap_20261105_v1/reconciliation.json": "aad9eb7066a6073f09d38b3e6475ab25e2494dbd4a0366ad7514f92cb981c783",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_gap_20261105_v1/verification.json": "a6b1ff27aed5c7de301d0abde33f3fd60adfffa7e8ed1e5118e085d72e4cc166",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_merger_ledger.py": "ab421e7dac198bbecba1263f021155de8919bccb5cd512a750a39fb01fbcd702",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_original_completion_20261105_v1/verification_v2.json": "34b72383c149939624624b11f9d4832be8686a69e764adf0c85b162f98b1aa40",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/policy.json": "30ad44b55d417e3bff1823d73383d72cd3015acd019293fea0a93af032e10505",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/signal.py": "d96a5cca7610bc0ea4f9de4762f87ff9efcb8a8a69a53bc4556b0fd3967f7899",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/research_portfolio_weights.py": "5ee4bf89e6a232434f2c39ca663cb898e596c467e05ecdfb1d49919b550b9f89",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/zoo/core/negaccr.py": "7e74267e7ccfd27195aa7b9b07f44900f577080afc636601c3e6a37a862f36f4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/paper_trade/order_lifecycle.py": "9063d73713420b8e07f3223be645d80fd2f183bb3f99ff19a425089fce162fad"
+  },
+  "universe": "Same fixed ARK10; EXAS nonspendable 105 gross claim, never reinvested",
+  "weights": "Unchanged 32% equal universe plus 48% * known/10 to top five; negative known scores remain eligible; no positivity filter",
+  "workspace_head": "bff6e7625fd479d78db81aa5fbf4f317f6bef416"
+}

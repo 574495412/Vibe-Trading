@@ -103,6 +103,9 @@ class AlphaMeta(BaseModel):
     frequency: list[str]
     decay_horizon: int = Field(ge=0, le=512)
     min_warmup_bars: int = Field(ge=0)
+    # This records research evidence only; it is not a production or trading
+    # approval. Existing zoo modules without an explicit stage stay upstream.
+    stage: Literal["upstream", "research", "validated"] = "upstream"
     notes: str = ""
 
     @field_validator("columns_required")
@@ -342,6 +345,25 @@ class Registry:
         if meta.get("requires_sector") and "sector" not in panel:
             raise SkipAlpha(f"{alpha_id}: panel missing sector tag")
 
+        # Core factors consume aligned wide panels, including timestamp and
+        # boolean extras. Reject misaligned labels before pandas can silently
+        # union them or attach observations to the wrong instrument.
+        deps = list(meta.get("columns_required", [])) + list(meta.get("extras_required", []))
+        if meta.get("requires_sector"):
+            deps.append("sector")
+        if alpha.zoo == "core" and deps:
+            ref = panel[deps[0]]
+            if not isinstance(ref, pd.DataFrame):
+                raise RegistryError(f"{alpha_id}: {deps[0]} must be a DataFrame")
+            if not ref.index.is_unique or not ref.columns.is_unique:
+                raise RegistryError(f"{alpha_id}: input index and columns must be unique")
+            for col in deps[1:]:
+                frame = panel[col]
+                if not isinstance(frame, pd.DataFrame):
+                    raise RegistryError(f"{alpha_id}: {col} must be a DataFrame")
+                if not frame.index.equals(ref.index) or not frame.columns.equals(ref.columns):
+                    raise RegistryError(f"{alpha_id}: {col} must have identical index and columns")
+
         try:
             module = self._load_module(alpha)
         except Exception as exc:  # noqa: BLE001 — isolate import failure
@@ -356,15 +378,16 @@ class Registry:
         except Exception as exc:  # noqa: BLE001 — isolate compute failure
             raise RegistryError(f"{alpha_id}: compute() raised: {exc}") from exc
 
+        if alpha.zoo == "core" and deps and isinstance(result, pd.DataFrame):
+            if not result.index.equals(ref.index) or not result.columns.equals(ref.columns):
+                raise RegistryError(f"{alpha_id}: output must have identical index and columns")
+
         # Enforce NaN contract: any bar where a declared dependency is missing
         # must produce NaN in the output, regardless of the alpha's internal logic.
         # The mask's shape reference is the first declared dependency, not a
         # hardcoded "close": 78 alphas declare columns_required without close,
         # and the mask must still run for them. Pre-checks above guarantee every
         # declared dependency is present in the panel.
-        deps = list(meta.get("columns_required", [])) + list(meta.get("extras_required", []))
-        if meta.get("requires_sector"):
-            deps.append("sector")
         ref = next((panel[c] for c in deps if c in panel), None)
         if ref is not None:
             mask = pd.DataFrame(True, index=ref.index, columns=ref.columns)

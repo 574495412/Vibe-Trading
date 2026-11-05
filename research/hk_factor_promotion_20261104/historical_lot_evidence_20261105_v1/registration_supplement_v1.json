@@ -1,0 +1,10 @@
+{
+  "registered_at_utc": "2026-11-04T20:14:45.088088+00:00",
+  "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2023/EQD_12_23_e.pdf",
+  "reason": "Add official list effective before the 2025 execution window; snapshots still do not prove no intermediate changes.",
+  "additional_github_search": {
+    "query": "site:github.com HKEX historical board lot",
+    "candidate_url": "https://github.com/chengzuopeng/stock-sdk/wiki/API-%E5%85%A8%E6%99%AF",
+    "observed_limit": "History-kline lotSize documented as null; current quote lotSize is not a historical master."
+  }
+}

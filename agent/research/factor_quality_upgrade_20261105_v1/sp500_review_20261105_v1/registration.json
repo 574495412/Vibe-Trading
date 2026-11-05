@@ -1,0 +1,32 @@
+{
+  "actual_trading": false,
+  "capital": "100000",
+  "difference": "Full-equity benchmark vs candidate average actual gross near77.4%; not matched risk.",
+  "dividend_cash_payment": "Not imputed; net claims included in NAV but never reinvested.",
+  "fee_bps": "30",
+  "minimum_fee": "1",
+  "new_candidate_parameters": 0,
+  "previous_close": "2022-12-30",
+  "purpose": "Add the omitted broad-market hurdle at the user request; not a new factor search.",
+  "references": [
+    "SPY gross dividend-reinvested close-to-close reference",
+    "SPY gross dividend-reinvested first-open reference",
+    "SPY full-budget buy-and-hold with the original cost scenario, 30% dividend haircut, no reinvestment"
+  ],
+  "registered_at_utc": "2026-11-05T04:54:09.352511+00:00",
+  "slippage_bps": "10",
+  "sources": {
+    "/Users/chrise/GitHub/TradingAgents/data/research/equities_hkus_20261024_v006/SPY.US.csv": "cc8dafd8394e4616ddbe17d60ca19d417b812fee9df35bf6d2782d1882affda1",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equities_hkus_20261024_v006/SPY.US_vendor.csv": "e2ae40a9578b7499f19afade10570d3e345512a3811a895db75928df3549d454",
+    "/Users/chrise/GitHub/TradingAgents/data/research/equities_hkus_20261024_v006/manifest.json": "53694c071c2318fad8d05c599e5ccc713d7be21004a96a9528290ecc086c55e9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_quality_upgrade_20261105_v1/completion.json": "9aa2cb1fca4b040b7485a73757e6722be236f08940d2342489d337260b658bfe",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_quality_upgrade_20261105_v1/protocol.json": "9dbb6e3275508a5ac89c79cd396ed59aa1e6f97079e22f6a1368734d99b38ed8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_quality_upgrade_20261105_v1/results/base__conservative_profitability/daily_curve.json": "94791c31ed5da062c2f48bd329cc9a3c54438a62736e01973b8ef8a2f0ac1639",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_quality_upgrade_20261105_v1/results/summary.json": "6459763ea18199cb8fbf2783ea6f2ae93bfdbfec3d4c50f8a633a9fb84a8583d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_quality_upgrade_20261105_v1/sp500_review_20261105_v1/compare.py": "119e817768a1167c238cc83932db8b78b71defa3763609f04c2e85e6f0e7a131"
+  },
+  "window": [
+    "2023-01-03",
+    "2026-09-30"
+  ]
+}

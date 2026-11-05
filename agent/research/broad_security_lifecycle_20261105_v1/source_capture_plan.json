@@ -1,0 +1,28 @@
+{
+  "code_sha256": "81232f33f6cb69607602b54b6ba118a38f7a9350a1abde6ae6288c82848e9e12",
+  "commit": "ff536718ed12efa736b751e66cc8067d4a0d6de8",
+  "created_at_utc": "2026-11-05T07:23:29.706057+00:00",
+  "external_code_execution": false,
+  "maximum_download_bytes": 100000000,
+  "url": "https://codeload.github.com/Johnbrick123/sp500-data/zip/ff536718ed12efa736b751e66cc8067d4a0d6de8",
+  "whitelist": [
+    "README.md",
+    "bridge_membership.py",
+    "build_universe.py",
+    "compute_adjusted.py",
+    "corporate_action_overrides.csv",
+    "dividend_rescale.csv",
+    "fetch_delisted_tiingo.py",
+    "fetch_prices.py",
+    "perma_ids.csv",
+    "price_patches.csv",
+    "quarantine_tickers.txt",
+    "series_carves.csv",
+    "series_end.csv",
+    "series_splices.csv",
+    "series_start.csv",
+    "spinoffs.csv",
+    "tiingo_aliases.csv",
+    "verified_recoveries.txt"
+  ]
+}

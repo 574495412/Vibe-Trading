@@ -1,0 +1,22 @@
+{
+  "candidate_reoptimization": false,
+  "controls": [
+    "SPY_monthly",
+    "QQQ_monthly"
+  ],
+  "orders_enabled": false,
+  "reason": "Complete SPY/QQQ reinvestment opportunity-cost references after original results. No candidate changes.",
+  "reference_definitions": [
+    "SPY/QQQ gross ex-date fractional reinvestment",
+    "SPY/QQQ30pct-haircut ex-date fractional reinvestment"
+  ],
+  "reference_numbers_preliminarily_inspected": true,
+  "registered_at_utc": "2026-11-05T05:48:50.673585+00:00",
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/account.py": "8f17c6e65ff5a073ba520615a750ed7333c061edcccdde97df6becec2a4a3a9d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/benchmark_review.py": "66c0ef8cddd474d041d7735966d284cf426dbb9a0b6f57436e159f352ad9a686",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/data.json": "f23e08b78dd0c8ed5937f5a7f78fda39d5f7984f29c7600eb0672e7909423b8c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/formation.json": "aeb654e40f7692322629bc218702df0184030a6d3d89e5c6b052b3c26d8b9373",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/verify.py": "cac6c4ec5fe0ede37c26e9862b3f45bff9ac84858a67bc0a5408fbefe6727afa"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "aliases": {
+    "ABC": {
+      "cik": "0001140859",
+      "effective_open_ny": "2023-08-30T09:30:00-04:00",
+      "source": "ABC_COR_rename",
+      "symbol": "COR"
+    },
+    "FLT": {
+      "cik": "0001175454",
+      "effective_open_ny": "2024-03-25T09:30:00-04:00",
+      "source": "FLT_CPAY_rename",
+      "symbol": "CPAY"
+    },
+    "PKI": {
+      "cik": "0000031791",
+      "effective_open_ny": "2023-05-16T09:30:00-04:00",
+      "source": "PKI_RVTY_rename",
+      "symbol": "RVTY"
+    }
+  },
+  "automatic_current_ticker_fallback": false,
+  "code_sha256": "6ecc3762a2af001861d704b71b48fd450dc48dea1d680828fda2b75c91bc00fb",
+  "created_at_utc": "2026-11-05T07:09:57.164741+00:00",
+  "original_capture_plan_sha256": "e0ffb33745a63d87490dd7093d54cb6a02482ae48c1f0bc51fa768f6d58d8f41",
+  "original_failed_captures_preserved": true,
+  "returns_loaded": false,
+  "source_evidence_sha256": "399c9ffa51cda239d64a560e2976b9fa6d0e494b03480ec4cdeed5a53345f03a"
+}

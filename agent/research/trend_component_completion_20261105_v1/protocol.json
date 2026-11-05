@@ -1,0 +1,125 @@
+{
+  "WRK": {
+    "cash": "Fixed5 gross remains nonspendable because actual cash-availability evidence is absent.",
+    "clock": "Issuer precompletion timetable and July5 announcement place scheme effectiveness at17:00NewYork July5, after ordinary market close. Retain last WRK closing quote July5; convert before first post-completion session July8. No use of unrelated pre-merger SW price series.",
+    "liquidation": "Mark SW July8 close, modeled liquidation July9 opening with original costs and T+1 sale settlement. Actual broker delivery unknown; first-screen approximation, not native execution.",
+    "stress": "Existing zero-unresolved-assets stress also values WRK cash and SW consideration atzero.",
+    "terms": "$5 gross nonspendable cash receivable plus1SW per oldWRK"
+  },
+  "candidate_discovery_count_increment": 0,
+  "cases": [
+    "standard",
+    "unresolved_cash_zero"
+  ],
+  "comparison": "Compare completed M/R controls with frozen composites and same-cost SPY/QQQ. Rejection of original composites remains fixed. No new combination can be selected using these returns and then described as unseen validation.",
+  "costs": {
+    "double": {
+      "fee_bps": "60",
+      "slippage_bps": "20"
+    },
+    "normal": {
+      "fee_bps": "30",
+      "slippage_bps": "10"
+    }
+  },
+  "history_seen": "Original composites failed; execution diagnostic did not close gap. M/R controls previously stopped at WRK2024-07-05; complete control returns have not been viewed.",
+  "names": [
+    "M_only_common",
+    "M_all_known",
+    "R_only_common"
+  ],
+  "orders_enabled": false,
+  "registered_at_utc": "2026-11-05T11:05:00.649800+00:00",
+  "role": "COMPLETE_ORIGINAL_FROZEN_SINGLE_FACTOR_CONTROLS_NOT_NEW_CANDIDATES",
+  "source_bound_lifecycle": {
+    "accounting_values_are_gross_before_withholding": true,
+    "after_research_cutoff": false,
+    "cash_available_at": null,
+    "consideration": {
+      "contingent_rights": [],
+      "fixed_cash_usd_per_share": "5.00",
+      "stock": {
+        "fractional_entitlement": "CASH_IN_LIEU_AMOUNT_AND_DELIVERY_UNRESOLVED",
+        "share_class": "COMMON",
+        "shares_per_old_share": "1",
+        "symbol_at_event": "SW"
+      }
+    },
+    "effective_at": null,
+    "effective_date": "2024-07-05",
+    "effective_precision": "DATE_ONLY",
+    "evidence": [
+      {
+        "end": 26186,
+        "needle": "$5.00",
+        "start": 26181,
+        "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0001732845__0000950142-24-001867.txt",
+        "text_sha256": "22b10446cdb963ef0152b3c00523d99a6408c960e2fb856e28ffdba05f288602"
+      },
+      {
+        "end": 2766,
+        "needle": "one ordinary share",
+        "start": 2748,
+        "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0001732845__0000950142-24-001867.txt",
+        "text_sha256": "22b10446cdb963ef0152b3c00523d99a6408c960e2fb856e28ffdba05f288602"
+      },
+      {
+        "end": 32016,
+        "needle": "prior to the opening of trading on July 8, 2024",
+        "start": 31969,
+        "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0001732845__0000950142-24-001867.txt",
+        "text_sha256": "22b10446cdb963ef0152b3c00523d99a6408c960e2fb856e28ffdba05f288602"
+      }
+    ],
+    "execution_admitted": false,
+    "full_lifecycle_verified": false,
+    "halt": {
+      "actual_exchange_timestamp_verified": false,
+      "basis": "REQUESTED",
+      "date": "2024-07-08",
+      "session_phase": "BEFORE_OPEN"
+    },
+    "historical_issuer_cik": "0001732845",
+    "kind": "MIXED_MERGER",
+    "note": "Pre-merger SW history is Smurfit Kappa, not historical WestRock.",
+    "old_common_terminates": true,
+    "old_share_class": "COMMON",
+    "precise_effective_timestamp_verified": false,
+    "review_method": "HUMAN_PRIMARY_TEXT_REVIEW_WITH_MACHINE_PASSAGE_BINDING",
+    "scope": "SELECTED_MATERIAL_EVENT_NOT_COMPLETE_SECURITY_TIMELINE",
+    "source": {
+      "accepted_at": "2024-07-08T22:18:21.000Z",
+      "accession": "0000950142-24-001867",
+      "available_at_is_not_effective_at_or_delivery_at": true,
+      "file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_filings/0001732845__0000950142-24-001867.html",
+      "research_available_at_with_one_hour_lag": "2024-07-08T23:18:21+00:00",
+      "sha256": "b46852f78075670d8cdafe68240afd95f05b5ca7edf41c43d13d3f592bbe82dc",
+      "url": "https://www.sec.gov/Archives/edgar/data/1732845/000095014224001867/eh240504483_8k.htm"
+    },
+    "source_issuer_cik": "0001732845",
+    "stock_available_at": null,
+    "symbol": "WRK"
+  },
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/lifecycle_events.json": "b2ef8c67a3030c4ea626b602fe74241969b9a4b54cf0c82808997a39c0058f79",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/distribution_screen_amendment.json": "8e1a768fa84a2ce8b80c4d3637d33c2dd0991aa79131c01554532bfa1664041f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/formation/decisions.json": "76533692cfb7a93948744ab3176438ebe1813b3b8c63b02cb5b0e753fde6ca8f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/protocol.json": "8f9d587f625b745e15c3e554011b57e24a660d15b23ec2a12cfac4bcd066463b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/screen_completion.json": "0b25345fbd7dc5be2124655b8c3d62012e4fd3a0d5b5efa5d5adb27c684fa848",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/screen_policy.json": "815e104332d6ebae76a714029de891a8018c9e0c420e74ad34df9177d13b9e20",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/screen_spinoff_v2.py": "10c86b94397edcdea089dfeb84d3c7f7ae8d94e5508d5fbfcad66b78cd053a00",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/screen_spinoff_v2/summary.json": "22bb44b666b3bea95a2eb40ee2c54e23e40323c43a921beee1f2bf94a3d2a2bc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/execution_diagnostics_20261105_v1/evaluation.json": "d0ab9921a19203cae4166443f24e594b7f374a225d9b5c7001674b0e51500026",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_component_completion_20261105_v1/SW_quotes.json": "f4df93a6ad4dc88d49202b252243f8d88e0fccfab2c172cbc4a0be4944ec9f77",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_component_completion_20261105_v1/WRK_clock_source.json": "a01ae3a72cbd73b0fd44d6c6308436d018add9793052761d5493b2c5b1b5b475"
+  },
+  "unchanged": [
+    "signals",
+    "universe",
+    "target_weights",
+    "topK",
+    "decision_dates",
+    "normal_and_double_costs",
+    "original_DAY_execution"
+  ]
+}

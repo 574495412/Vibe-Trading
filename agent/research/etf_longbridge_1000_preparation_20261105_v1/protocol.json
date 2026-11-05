@@ -1,0 +1,27 @@
+{
+  "registered_at_utc": "2026-11-05T14:41:46.564178+00:00",
+  "broker": "longbridge",
+  "capital_limit_USD": 1000,
+  "weights": {
+    "QUAL.US": 0.5,
+    "MTUM.US": 0.5
+  },
+  "schedule": "original_month_end_close_to_next_session_open",
+  "initial_capital_sensitivity_only": true,
+  "capital_transformation_occurrences": 2,
+  "source_sha256": "8f17c6e65ff5a073ba520615a750ed7333c061edcccdde97df6becec2a4a3a9d",
+  "adapted_sha256": "60e32cf815f1465f2d114019d58a4df7208091273c930769237d7b41c6cd45fe",
+  "cost_cases": [
+    "base",
+    "double"
+  ],
+  "accounts": [
+    "quality_momentum",
+    "SPY_monthly",
+    "MTUM_monthly"
+  ],
+  "orders_enabled": false,
+  "broker_fees_verified": false,
+  "model_fees_not_broker_quote": true,
+  "no_new_parameter_search": true
+}

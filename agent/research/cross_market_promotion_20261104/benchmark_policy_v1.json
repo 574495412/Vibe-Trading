@@ -1,0 +1,48 @@
+{
+  "controls": [
+    {
+      "comparison": "matched_target_gross_equal_weight",
+      "id": "us_equal_gross_control_v1",
+      "parent_account": "us_ark10_quality_validation_v1"
+    },
+    {
+      "comparison": "matched_target_gross_equal_weight",
+      "id": "hk_equal_gross_control_v1",
+      "parent_account": "hk_risk_momentum_validation_v1"
+    },
+    {
+      "comparison": "matched_target_gross_equal_weight",
+      "id": "crypto_equal_gross_control_v1",
+      "parent_account": "crypto_btceth28_validation_v1"
+    },
+    {
+      "comparison": "fixed_80_equal_weight",
+      "id": "crypto_fixed80_control_v1",
+      "parent_account": "crypto_btceth28_validation_v1"
+    }
+  ],
+  "crypto": "Both controls decide only when the parent sealed a Monday target and quantities must be sealed by the same 60-second deadline. Fixed80 is weekly rebalanced 40% BTC/40% ETH, not buy-and-hold.",
+  "execution": "Same candidate future execute/expiry times, marks, source, lot rules, own account NAV; identical fees, slippage, volume cap, cash, tax, and settlement model.",
+  "formal_paper_admission": false,
+  "gross": "Match the candidate sum of target weights, except crypto_fixed80 always targets 0.8. Gross matching is not equal realized gross, beta or volatility.",
+  "historical_returns_inherited": false,
+  "implementation_sha256": {
+    "benchmark_accounts.py": "89095cfe6986a936015a527a48f0988187cd0a42df8ea01fa638a9d42557ba64",
+    "market_inputs.py": "0ed620fdc8b6b7fa6f8d68d7b6231777652a7f38b7e06273c289c70f24782a40",
+    "paper_ledger.py": "bf8a4f6f27463f7a2396c5498aef6336f5039675df882741c91e88f743ce64c7",
+    "paper_store.py": "bedae8b3a7942850963b770c30ec0381cea8b50a1ef63a404d195b07eea5e7bd",
+    "validation_accounts.py": "6ff1913750fbfe393056052ddbb2c8f1bebcd00070fb57a9af4f3290090cae9b"
+  },
+  "initial_bootstrap": "Initial US candidate signal was already sealed; controls are registered after that signal but before any candidate modeled fill. Reuse original sealed source/marks, not later prices. No past entry may be reconstructed.",
+  "orders_enabled": false,
+  "parent_policy_sha256": {
+    "crypto_btceth28_validation_v1": "5b024d6b6e4e6ef38f30bf29c50f3d55fb5a055733462486c4493a3a2fb2544f",
+    "hk_risk_momentum_validation_v1": "0493cf854f385841bc46e058241f0311a1ccfbde0493e9c8056fb2c9bb3338bd",
+    "us_ark10_quality_validation_v1": "b45cb4e71aab081b9832ff948828a12d7612b7f72ccd3d56864fe0cbc40ec06d"
+  },
+  "parent_registration_file_sha256": "33f57e4eccea93c3d44ec56972fa57965ccad94bddc4da3cde503ca92a17114d",
+  "registered_at": "2026-11-04T16:15:44.587891+00:00",
+  "review": "No automatic admission from a positive difference; report absolute net return, gross exposure, costs, drawdown and paired sample availability. Short losses or temporary benchmark underperformance alone do not veto admission.",
+  "schema": "prospective-matched-controls.v1",
+  "weights": "Equal among all currently eligible fixed-universe members, rounded down to 1e-18; unmatched residue remains cash. US uses source issuer/quote eligibility, never factor rank. HK/crypto require every fixed member reference mark."
+}

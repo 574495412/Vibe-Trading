@@ -1,0 +1,111 @@
+{
+  "mode": "research_validation_only",
+  "orders_enabled": false,
+  "promotion": "NOT_PROMOTED",
+  "jobs": [
+    {
+      "id": "crypto",
+      "market": "crypto_spot",
+      "promotion": "NOT_PROMOTED",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_factor_promotion_20261104/capture.py",
+        "--observe"
+      ],
+      "cwd": "/Users/chrise/GitHub/Vibe-Trading",
+      "interval_seconds": 86400,
+      "utc_times": [
+        "00:05:00"
+      ],
+      "start_grace_seconds": 45,
+      "timeout_seconds": 50,
+      "meaning": "Daily public capture; only the separately registered Monday window can seal a forecast. No paper orders."
+    },
+    {
+      "id": "us",
+      "market": "us_equity",
+      "promotion": "NOT_PROMOTED",
+      "argv": [
+        "/usr/bin/env",
+        "PYTHONPATH=/Users/chrise/GitHub/Vibe-Trading/agent",
+        "/tmp/vibe-factor-repro-20261103/bin/python",
+        "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/signal.py",
+        "--capture",
+        "--reviewed-amendments",
+        "--output",
+        "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/snapshots/{utc_stamp}"
+      ],
+      "cwd": "/Users/chrise/GitHub/Vibe-Trading",
+      "interval_seconds": 86400,
+      "utc_times": [
+        "21:05:15"
+      ],
+      "start_grace_seconds": 45,
+      "timeout_seconds": 240,
+      "meaning": "Fixed UTC research observation with explicit US-ARK10-INPUT-FILING-RESOLUTION-v1; preserves existing targets. Daylight saving and holidays are not execution authority."
+    },
+    {
+      "id": "hk",
+      "market": "hk_equity",
+      "promotion": "NOT_PROMOTED",
+      "argv": [
+        "/Users/chrise/GitHub/CZ-Agent/.venv-tradingagents-lab/bin/python",
+        "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/observe.py",
+        "--output-root",
+        "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/observations_live",
+        "--allow-verified-yahoo-failover"
+      ],
+      "cwd": "/Users/chrise/GitHub/Vibe-Trading",
+      "interval_seconds": 86400,
+      "utc_times": [
+        "09:00:00"
+      ],
+      "start_grace_seconds": 45,
+      "timeout_seconds": 240,
+      "meaning": "Forward-only verified nominal-source failover; original Tencent errors remain preserved. No admission or orders."
+    },
+    {
+      "id": "paper_accounts",
+      "kind": "local_paper",
+      "argv": [
+        "/tmp/vibe-factor-repro-20261103/bin/python",
+        "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/validation_accounts.py"
+      ],
+      "cwd": "/Users/chrise/GitHub/Vibe-Trading",
+      "interval_seconds": 300,
+      "timeout_seconds": 90,
+      "after_jobs": [
+        "crypto",
+        "us",
+        "hk"
+      ],
+      "meaning": "Local forward research model accounts. No real orders and no formal admission."
+    },
+    {
+      "id": "benchmarks",
+      "kind": "local_paper",
+      "argv": [
+        "/tmp/vibe-factor-repro-20261103/bin/python",
+        "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/benchmark_accounts.py"
+      ],
+      "cwd": "/Users/chrise/GitHub/Vibe-Trading",
+      "interval_seconds": 300,
+      "timeout_seconds": 90,
+      "after_jobs": ["paper_accounts"],
+      "meaning": "Prospective equal-weight controls paired to frozen candidate targets; no retrospective entry or real orders."
+    },
+    {
+      "id": "independent_audit",
+      "kind": "local_paper",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/independent_audit.py"
+      ],
+      "cwd": "/Users/chrise/GitHub/Vibe-Trading",
+      "interval_seconds": 300,
+      "timeout_seconds": 90,
+      "after_jobs": ["paper_accounts", "benchmarks"],
+      "meaning": "Independent arithmetic and paired model comparison on the same input sources; not economic admission."
+    }
+  ]
+}

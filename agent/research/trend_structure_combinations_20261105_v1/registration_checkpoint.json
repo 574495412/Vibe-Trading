@@ -1,0 +1,32 @@
+{
+  "behavior_tests_passed": 5,
+  "economic_goal_achieved": false,
+  "file_count": 13,
+  "files": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/README.md": "24f5492def12cac0780ae1e80691a869a1a56aeead780de5abc509b1dbafc17a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/features.py": "127d140b09557c5d36cb183fc72693fa0506270ba499e43d8cded63bb8149f06",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/paper_state_check.json": "1cad512343445c72641d4c3fff4b3e7e1efb2640fffacd3068d7cc2f39c3455a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/protected_before.json": "18115ff7aa401378a5906354cf2aa801e60d580e008c26ea53f5cf6785bbce4e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/protocol.json": "1899a8c77ddb8ab7132bc82244a8bf58372d9bd371273e27d720bc52b0ab01f2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/references/High52.py.txt": "11ca6cace8ffc0cb7416a5d51b2d3a54ab4e4fa6efc737df83dfdafa76f13223",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/references/Mom6m.py.txt": "7e086a7a3d959d968809953ede21b0d5be8fdf6f2791888b9194af67573633f0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/references/MomRev.py.txt": "d0f493d7bc2ceb74f7ec457f7936a281f04aac4d912ed3647daed934d07786b1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/references/receipts.json": "af76264129d77f833a43d8947fd61b152829b690d208eba6f83afb654db7c6b7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/register.py": "1966e12bd5f2fe36ccb9b86c8a9ead703bf429aee9d7598cdbf8d41904b5879f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/source_study.md": "eb1446e70e900cf5935b051a3795fe1f99925489b564fc33283a90276e09e978",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/test_features.py": "4ee620ced9ed86aceac5b7569fd6f488c5f791cab64d5a4fb6b7add7cc65ebbc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/test_receipt.json": "73bcc7a6a331dbd9ade2780f809bdd071df671ac10e730259e4bb8f0ee787c2c"
+  },
+  "new_candidate_returns_computed": false,
+  "new_paper_accounts": 0,
+  "new_price_characteristics": 2,
+  "new_target_vectors_generated": 0,
+  "old_trend_files_verified": 2245,
+  "orders_enabled": false,
+  "pending_candidates": 3,
+  "protected_prior_files_verified": 18,
+  "sealed_at_utc": "2026-11-05T11:15:42.663953+00:00",
+  "sealing_code": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_research_campaign_20261105/record_execution_and_components.py",
+  "sealing_code_sha256": "3582daefa10228f30e4ddee78717ebffcf4e92fb4b59681d89f2177555679005",
+  "status": "REGISTERED_FEATURES_TESTED_NO_NEW_ECONOMIC_RESULTS"
+}

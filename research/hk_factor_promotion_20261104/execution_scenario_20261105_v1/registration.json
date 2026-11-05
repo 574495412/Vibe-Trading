@@ -1,0 +1,67 @@
+{
+  "account_model": {
+    "candidate": "core_risk_adjusted_momentum_252_21",
+    "currency": "HKD",
+    "fee_bps": "50",
+    "id": "hk_risk_momentum_validation_v1",
+    "initial_cash": "100000",
+    "initial_decision": "first actual month-end capture after registration",
+    "market": "HK",
+    "minimum_fee": "15",
+    "schedule": "exchange-month-end",
+    "slippage_bps": "10",
+    "symbols": [
+      "0700.HK",
+      "0005.HK",
+      "0939.HK",
+      "1299.HK",
+      "0941.HK",
+      "1398.HK",
+      "3988.HK",
+      "0001.HK",
+      "0388.HK",
+      "2318.HK"
+    ]
+  },
+  "actual_registered_at": "2026-11-04T17:12:16.873395+00:00",
+  "calendar_adapter": "Same exchange_calendars4.13.2 XHKG; extend start to2024 to include Dec31 signal and previous volume. Verify identical2026 sessions; no live code changes.",
+  "evidence_type": "RETROSPECTIVE_EXECUTION_SCENARIO_NOT_FORWARD_RECORD",
+  "exit_reserve_comparison": "NAV less hypothetical close-price exit fees, matching old fractional measure. Neither measure implies actual liquidation; new entry/rebalance fills additionally include10bps adverse slippage.",
+  "historical_lots_verified": false,
+  "historical_recording_clock_not_actual": true,
+  "lot_assumption": "Apply the Nov5 current board lots to the whole past window as an explicit counterfactual scenario only.",
+  "max_target_gross": "0.8",
+  "orders_enabled": false,
+  "promotion": "NOT_PROMOTED",
+  "rules_effective_date": "2026-11-05",
+  "rules_observed_at": "2026-11-04T15:12:25.229867+00:00",
+  "schema": "hk-execution-scenario-2026.v1",
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/cash_allocator_amendment_v1.json": "67bf00cdc728f6e46a767a2781d6cb1dca663e88eb7bc493e98573428778f838",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/independent_audit.py": "1d78473948385c5ee39bc15a6f51271c783234fd32e954e0c0bb34e9f3113084",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/market_inputs.py": "0ed620fdc8b6b7fa6f8d68d7b6231777652a7f38b7e06273c289c70f24782a40",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/paper_ledger.py": "bf8a4f6f27463f7a2396c5498aef6336f5039675df882741c91e88f743ce64c7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/validation_accounts.py": "a3a43dfa5f52737ed322c2a0b2e23fc0f166c74001e679f218d17f1939de6b50",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/validation_policy_v1.json": "33f57e4eccea93c3d44ec56972fa57965ccad94bddc4da3cde503ca92a17114d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/paper_trade/order_lifecycle.py": "9063d73713420b8e07f3223be645d80fd2f183bb3f99ff19a425089fce162fad",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/data/capture_20261104_v2/manifest.json": "7ac30163f29cd6bd8ecddfc6d939e27711736f4ff4ad3d679e9df24936584976",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/data/tencent_20261104/manifest.json": "b560655c8ee74720be890dd195ef13a899ad48efc86141de991089933bf2847a",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/data/venue_rules_20261104/ListOfSecurities.xlsx": "ad633ceaa91b160984234ded1797f4f48119c51ee5a27bbe5a714412d8a1d55f",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/data/venue_rules_20261104/rules.json": "29850e6055c9be38a27eb71a63ff3b3a104845e98c799b7d73d5adb8ecf1727a",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/execution_scenario_2026.py": "d6b97a9d4d577877403ab73bf8aeb6c333eaf773f873ce2f46a49a1f0801abb2",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/protocol.json": "006e79252ec60473f3f87fa5bdfd84af7cfcc1c9f92a893dfdbb32d0bda5f2ff",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/run.py": "cae1f5536be6c531d9fcb38981da0353bda4462954c4996b6e9e30462a57024a",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/supplement_2026.py": "d2be43bc37737af96ca3f6228b4dc8f230f124c2f5ff2326b69ab3d757fe0d04",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/supplement_2026_20261105_v1/core_risk_adjusted_momentum_252_21_50bps.json": "3dd109e6be49bd2ad379958412569f1c8896cb3526f98535f3ccb70f4c39e352",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/supplement_2026_20261105_v1/same_cohort_equal_weight_80pct_50bps.json": "c41c08690b68c4881cb849ffeed8eefb69384dde0d36d285b3af74fe6a52048b"
+  },
+  "strategies": [
+    "core_risk_adjusted_momentum_252_21",
+    "same_cohort_equal_weight_80pct"
+  ],
+  "unseen_out_of_sample": false,
+  "window": [
+    "2026-01-02",
+    "2026-11-04"
+  ]
+}

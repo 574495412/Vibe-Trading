@@ -156,6 +156,102 @@
    "en": "Industry neutralization implemented via per-row sector group demean (panel['sector'] required). When sector tag is absent the registry rejects via SkipAlpha; the compute() also has a degraded global demean fallback. This is a partial approximation of the paper's IndClass.industry/subindustry/sector neutralization.",
    "zh": "行业中性化通过逐行按 sector 分组去均值实现（需要 panel['sector']）。缺少 sector 标签时，注册表通过 SkipAlpha 予以拒绝；compute() 中也带有降级的全局去均值回退。这是对论文 IndClass.industry/subindustry/sector 中性化的部分近似。"
   },
+  "core_cashflow_quality": {
+   "en": "Fixed equal-weight blend of operating cash flow and cash reserves, each scaled by total assets and cross-sectionally standardized. The hypothesis is that cash generation and balance-sheet liquidity provide complementary quality information. Weights and fields are fixed before this candidate's evaluation; missing inputs remain missing and no production approval is implied.",
+   "zh": "经营现金流和现金储备各除以总资产并作截面标准化，再按固定等权合成。假设现金创造能力和资产负债表流动性提供互补的质量信息。权重与字段在候选因子评估前固定；输入缺失时仍为缺失，不意味着获得生产准入。"
+  },
+  "core_cfo_improvement_assets": {
+   "en": "Annual current and preceding CFO and current assets must be supplied by a same-filing, same-currency as-of adapter; this function cannot verify the filing provenance. available_at must be timezone-aware and no later than the decision timestamp. Missing, conflicting or unavailable inputs remain NaN. A previously viewed 100-stock historical sample had train-only random-control evidence; a post-hoc SCCO cash sensitivity account is not the original strategy or prospective proof. This is a research factor, not production approval.",
+   "zh": "本期及前期年度经营现金流和本期总资产须由同一申报文件、同一币种的时点适配器提供；本函数无法核验申报来源。available_at 必须带时区且不晚于决策时刻。缺失、冲突或不可用输入保持 NaN。先前查看过的 100 股历史样本只有训练期随机对照证据；事后 SCCO 现金敏感性账户并非原策略或前瞻证明。仅供研究，不构成生产准入。"
+  },
+  "core_crypto_breakout_recency_20": {
+   "en": "Robot Wealth 20-day breakout recency: 9.5 minus days since the highest close in the latest 20 completed UTC daily candles. Tied highs select the earliest occurrence, matching the source's R which.max. The score is a time-series feature, not proof of trading profits. The UTC daily grid must be complete; any missing, nonfinite or nonpositive close makes the 20-day window unknown. Source: https://robotwealth.com/quantifying-and-combining-crypto-alphas/",
+   "zh": "Robot Wealth 的 20 日突破时距：9.5 减去最近 20 根已完成 UTC 日线中最高收盘价距今天数。最高价并列时取最早出现的一次，与原始 R 的 which.max 一致。得分是时间序列特征，并非交易盈利证明。UTC 日历网格必须完整；窗口内任何缺失、非有限或非正收盘价均使窗口未知。来源：https://robotwealth.com/quantifying-and-combining-crypto-alphas/"
+  },
+  "core_crypto_neg_abnormal_volume_30": {
+   "en": "Negative standardized abnormal base-asset volume using today's completed UTC daily volume and the preceding 30 daily observations. Base-volume units must remain consistent within each asset and be available at candle close. This is a raw-volume proxy inspired by Garfinkel et al. (2025), not their primary supply-scaled turnover disagreement measure or proof of a perpetual-futures effect. The daily grid must be complete and all 31 values finite and nonnegative; zero is a valid observed volume, but zero prior standard deviation stays unknown. Missing or invalid data are never forward-filled.",
+   "zh": "用当日已完成 UTC 日线的基础资产成交量及之前 30 日日成交量，计算标准化异常成交量并取负值。各资产的基础成交量单位须保持一致，且在日线收盘时可用。该原始成交量代理受 Garfinkel 等（2025）启发，并非其主要的按供给量缩放换手率分歧指标，也不能证明永续合约效应。日历网格须完整，31 个值均须有限且非负；零成交量是有效观测，但先前标准差为零时结果仍未知。缺失或无效数据不向前填充。"
+  },
+  "core_crypto_neg_idio_vol_30": {
+   "en": "The close panel must contain BTCUSDT as the explicitly chosen BTC benchmark; the benchmark uses the same price source and completed UTC daily candle clock as the assets. BTCUSDT itself is excluded, not scored. Thirty daily log returns from 31 consecutive finite positive closes are regressed on an intercept and 30 paired BTC daily log returns; the negative sample standard deviation of residuals ranks lower residual volatility higher. A complete UTC-midnight calendar is required, BTC return variance must be positive, and missing data remain unknown. This low-volatility direction was chosen after observing the opposite sign in historical tests and is not independent prospective validation. It is strongly correlated with total volatility; an OKX 2025-2026 historical costed strategy proxy lost money. Historical selection, venue, identity, fills, costs and lifecycle remain uncertain. Research only; no production or trading eligibility is established.",
+   "zh": "收盘价面板必须包含明确选定的 BTCUSDT 基准，基准与资产使用相同价格来源及已完成 UTC 日线时钟；BTCUSDT 本身排除、不评分。由连续 31 个有限正收盘价计算 30 个日对数收益率，以截距及配对的 30 个 BTC 日对数收益率回归；残差样本标准差取负，使残差波动较低者排名更高。须有完整 UTC 零点日历及正的 BTC 收益方差，缺失数据保持未知。此低波方向是在历史测试观察到相反符号后选定，并非独立前瞻验证。它与总波动高度相关；OKX 2025–2026 扣费历史策略代理亏损。历史选择、场所、身份、成交、费用和生命周期仍有不确定性。仅供研究，未确立生产或交易资格。"
+  },
+  "core_crypto_neg_max_return_7": {
+   "en": "Negative maximum of the seven completed UTC daily log returns, so lower maximum returns rank higher. Each score requires eight consecutive finite, positive closes on a complete UTC-midnight daily grid; missing values stay unknown and are never filled. The candle labelled t must be complete before the score is used. Inspired by Grobys and Junttila's speculation and lottery-like demand study (https://doi.org/10.1016/j.intfin.2021.101289), which used a different cryptocurrency universe and spot data. Historical perpetual-contract factor research passed fixed-split and random-control statistical tests on previously viewed history with conditional missing-data handling. The validated stage is factor-level only: the recent long-only portfolio underperformed the same-universe equal-weight price proxy and does not establish positive strategy returns, funding, trading costs, achievable execution, or production approval.",
+   "zh": "取七个已完成 UTC 日对数收益率最大值的负数，最大收益较低者排名更高。每个得分须在完整 UTC 零点日历上有连续八个有限正收盘价；缺失值保持未知且不填充。标记为 t 的日线完成后才能使用得分。受 Grobys 和 Junttila 关于投机及类彩票需求的研究启发（https://doi.org/10.1016/j.intfin.2021.101289），但原研究使用不同的加密资产池和现货数据。永续合约历史因子研究在已查看过的历史上、按条件缺失处理，通过固定切分及随机对照统计测试。validated 仅为因子级状态：近期多头组合跑输同池等权价格代理，未证明策略正收益、资金费、交易成本、可实现成交或生产准入。"
+  },
+  "core_crypto_neg_salience_30": {
+   "en": "BTCUSDT must be present as the same-source completed UTC benchmark and is not scored. Thirty daily log returns require 31 consecutive finite positive closes for each asset and BTC. Rank salience within the 30 dates descending, using average ties, and weight by 0.7 raised to the one-based rank. The prior history and assets have been studied; missing bars stay unknown. Inspired by cryptocurrency salience research (https://livrepository.liverpool.ac.uk/3182764/1/Salience_Theory_on_Cryptocurrency_Market%20%282%29.pdf); a BTC proxy, daily horizon and perpetual market differ from the original. The pre-registered 7-day Binance Monday historical test passed the default statistical screen, but not the optional 3.5 random-control threshold; the 1-day Strict screen did not pass. Results on OKX were mixed and recent costed returns were negative. In later overlapping weekday sensitivity checks, three of seven weekday series exceeded a paired random-control t of 2 in 2025-2026 with five shuffles; four did so with 1,000 shuffles on the matched set. Near-threshold results are sensitive to the null setup and are not independent evidence. This statistical stage does not establish independent alpha, profitable execution, production eligibility or future performance.",
+   "zh": "必须包含同源、已完成 UTC 日线的 BTCUSDT 作为基准，且不对其评分。资产与 BTC 各需连续 31 个有限正收盘价以计算 30 个日对数收益率。将 30 个日期的显著性降序排名，并列取平均名次，再按 0.7 的一基名次次方加权。历史和资产已被研究过；缺失日线保持未知。受加密货币显著性研究启发（https://livrepository.liverpool.ac.uk/3182764/1/Salience_Theory_on_Cryptocurrency_Market%20%282%29.pdf）；BTC 代理、日频及永续市场不同于原文。预注册的 Binance 周一七日历史测试通过默认统计筛选，但未达到可选 3.5 随机对照门槛；一日 Strict 筛选未通过。OKX 结果不一致，近期扣费收益为负。后续相互重叠的星期敏感性检查中，2025–2026 年七条星期序列有三条在五次洗牌下配对随机对照 t 值超过 2；匹配集合用 1,000 次洗牌时有四条超过。近门槛结果对零假设设置敏感，不能作为独立证据。该统计状态未确立独立 alpha、盈利执行、生产资格或未来表现。"
+  },
+  "core_crypto_neg_second_moment_30": {
+   "en": "Negative mean squared daily log return, with no demeaning. This is a realized second moment, not centered sample variance. Requires 31 consecutive finite positive closes on a complete UTC-midnight daily grid. Missing windows remain unknown; the labelled UTC candle must have completed before use. Selected for formal study after repeated historical inspection of the frozen low-second-moment comparator in the positive-semivariance research; this is an established low-risk proxy, not a new independent hypothesis. Seven-day primary and one-day secondary horizons passed historical Strict random controls at the default and optional 3.5 thresholds and FactorLibrary train/test evaluation. A later 1,000-shuffle sensitivity also passed on the same previously observed history. This validated stage describes historical cross-sectional ranking only and does not correct research selection. Low positive semivariance is highly related. Prior spot costed accounts and recent perpetual conditional events lost money; independent incremental alpha, executable fills, margin, production eligibility and future returns are not established.",
+   "zh": "取日对数收益平方均值的负数，不去均值。这是已实现二阶矩，并非中心化样本方差。须在完整 UTC 零点日历上有连续 31 个有限正收盘价；缺失窗口保持未知，标记的 UTC 日线完成后才能使用。在正收益半方差研究中反复查看冻结低二阶矩对照的历史结果后选入正式研究；它是已有的低风险代理，并非新的独立假设。七日主期限和一日次期限通过历史 Strict 随机对照的默认及可选 3.5 门槛，以及 FactorLibrary 训练／测试评估。后续 1,000 次洗牌敏感性测试也在同一已观察历史上通过。validated 仅描述历史截面排序，不修正研究选择偏差。低正收益半方差与之高度相关；先前现货扣费账户及近期永续条件事件亏损，独立增量 alpha、可执行成交、保证金、生产资格及未来收益均未确立。"
+  },
+  "core_crypto_neg_skew_30": {
+   "en": "Negative unbiased sample skewness of the previous 30 completed daily simple returns. Requires 31 consecutive finite positive closes and nonzero return variance. UTC-midnight labels must form a complete daily grid; gaps and undefined windows remain unknown. Motivated by a negative skewness association in cryptocurrency returns (https://www.sciencedirect.com/science/article/pii/S1544612320303135), but the 30-day window and perpetual universe are an adaptation. Seven-day horizon is a pre-registered secondary analysis; primary one-day random-control test did not pass the fixed test split. Historical prices and asset selection were previously examined. Factor ranking evidence does not establish positive strategy returns or production approval. The seven-day pre-registered secondary horizon passed historical random-control and Vibe factor evaluation on conditional observable labels; the factor stage describes that historical ranking result, not live execution. A later spot migration check on a small hindsight-selected 2019-2020 universe did not reproduce the association; that check is not an independent prospective test.",
+   "zh": "取此前 30 个已完成日简单收益率的无偏样本偏度的负数。须有连续 31 个有限正收盘价且收益方差非零。UTC 零点标签须构成完整日历；缺口和未定义窗口保持未知。受加密收益负偏度关联研究启发（https://www.sciencedirect.com/science/article/pii/S1544612320303135），但 30 日窗口和永续资产池是改编。七日为预注册次要分析期限；一日主期限随机对照未通过固定测试切分。历史价格和资产选择此前已被查看。因子排序证据不能证明策略正收益或生产准入。预注册七日次期限在条件可观察标签上通过历史随机对照和 Vibe 因子评估；因子状态描述的是该历史排序结果，并非实时执行。之后在事后选择的 2019–2020 年小型现货池上迁移检查未复现该关联；该检查也不是独立前瞻测试。"
+  },
+  "core_crypto_neg_upsemivar_30": {
+   "en": "Negative mean of 30 squared positive daily log returns, counting zero for nonpositive daily returns; not a mean conditional on positive returns. Requires 31 consecutive finite positive closes on a complete UTC-midnight daily grid. Missing windows remain unknown. The UTC candle must have closed before its signal is used. Inspired by crypto jump-variance research (https://www.scheller.gatech.edu/directory/research/finance/lee/pdf/crypto_variance_leewang_5feb2024.pdf); daily semi-variance includes continuous returns and is not the paper's high-frequency jump measure. Seven-day primary and one-day secondary horizons passed historical Strict random controls and FactorLibrary train/test evaluation on previously examined assets and conditionally observed labels. The validated stage describes historical cross-sectional ranking only. It is highly correlated with low total variance; recent costed spot accounts lost money and independent incremental value is not established. This is not a profitable strategy, execution or production approval; funding, identity, fills and future returns remain uncertain.",
+   "zh": "取 30 个日对数收益中正收益平方的均值之负；非正收益计零，并非仅以正收益为条件取均值。须在完整 UTC 零点日历上有连续 31 个有限正收盘价；缺失窗口保持未知，UTC 日线收盘后才能使用信号。受加密跳跃方差研究启发（https://www.scheller.gatech.edu/directory/research/finance/lee/pdf/crypto_variance_leewang_5feb2024.pdf）；日半方差包含连续收益，并非论文的高频跳跃度量。七日主期限和一日次期限在此前研究过的资产及条件可观察标签上，通过历史 Strict 随机对照及 FactorLibrary 训练／测试评估。validated 仅描述历史截面排序。它与低总方差高度相关；近期扣费现货账户亏损，独立增量价值未确立。这不是盈利策略、执行或生产准入；资金费、身份、成交及未来收益仍不确定。"
+  },
+  "core_crypto_residual_momentum_30_14": {
+   "en": "Daily-bar approximation inspired by https://github.com/FionaNi-DS/crypto-residual-momentum; not a replication of its hourly 720h beta and 336h formation windows or its long-short portfolio. Caller supplies market_return as a daily equal-weight market return DataFrame with the same index and columns as close, using a complete UTC-midnight daily grid, point-in-time constituents and returns available at the same completed candle as the asset. The market return is not a price. Beta uses 30 complete paired observations ending before the residual date; e = asset return - beta * market return does not subtract an intercept. Score sums 14 complete daily residuals without volatility scaling. Missing observations and zero market variance remain unknown; no forward filling.",
+   "zh": "受 https://github.com/FionaNi-DS/crypto-residual-momentum 启发的日线近似，并非复现原文的 720 小时 beta、336 小时形成窗口或多空组合。调用方须提供与 close 索引和资产列相同的日等权市场收益率 DataFrame market_return；采用完整 UTC 零点日历、时点成员，并确保市场收益与资产在同一已完成日线时可用。市场收益不是价格。beta 使用残差日之前结束的 30 个完整配对观测；e = 资产收益 − beta × 市场收益，不减截距。得分为 14 个完整日残差之和，不按波动率缩放。缺失观测和零市场方差保持未知，不向前填充。"
+  },
+  "core_crypto_residual_taker_flow_7": {
+   "en": "Rows are the actual weekly Monday 00:05 UTC decision timestamps, not Sunday candle labels. Inputs flow_7 and return_7 must be derived from the seven completed UTC candles and eight consecutive closes ending at window_end_at Monday 00:00. The explicit feature and universe availability timestamps must be no later than the decision. The supplied universe mask controls OLS estimation itself, not merely its output. At least ten valid selected assets and nondegenerate return variance are required; missing and outside-pool scores stay unknown. prepare_weekly_panel is a causal adapter for daily data, but its availability timestamps are inputs and are not independently certified. Exchange-specific taker flow and the universe are proxies; historical data were repeatedly viewed. The pre-registered seven-day test passed Vibe's historical five-random strict classification and FactorLibrary evaluation. In a post-hoc 1000-random sensitivity the test alpha t was 1.98; rank correlation to the original flow was 0.84-0.90 and recent residual association after controls was near zero. The one-day secondary horizon did not pass, and costed long-only returns were negative in the latest period. The validated stage covers the specified historical factor statistic only; it does not establish independent alpha, live tradability, or production approval.",
+   "zh": "各行是真实的每周一 UTC 00:05 决策时间，而非周日日线标签。flow_7 和 return_7 须由截至周一 UTC 00:00 的 window_end_at 的七根已完成日线和连续八个收盘价推导。显式特征和资产池可用时间不得晚于决策时刻。提供的资产池掩码控制 OLS 估计本身，而非仅控制输出。至少需要十个有效入选资产和非退化收益方差；缺失及池外得分保持未知。prepare_weekly_panel 是日频数据的因果适配器，但其可用时间是外部输入，未独立认证。交易所主动流和资产池均为代理，历史数据已反复查看。预注册七日测试通过 Vibe 五随机对照历史严格分类和 FactorLibrary 评估。事后 1,000 随机对照敏感性测试中测试 alpha 的 t 值为 1.98；与原主动流的秩相关为 0.84–0.90，控制后近期残差关联接近零。一日次期限未通过，最近阶段扣费多头收益为负。validated 仅覆盖指定历史因子统计，不确立独立 alpha、实时可交易性或生产准入。"
+  },
+  "core_crypto_taker_imbalance_7": {
+   "en": "Seven completed UTC daily candles: twice the sum of taker-buy quote volume divided by the sum of total quote volume, minus one. Both inputs must use the same quote currency and be available at the candle close. This measures aggressive executions only, not full order-book flow or passive orders. All seven candles must have finite positive total quote volume and taker-buy quote volume between zero and total inclusive. The UTC daily grid must be complete; invalid or missing data remain unknown. This is a research hypothesis, not evidence of trading profits.",
+   "zh": "使用七根已完成 UTC 日线：主动买入计价成交额之和的两倍除以总计价成交额之和，再减一。两项输入须使用相同计价货币，并在日线收盘时可用。这只衡量主动成交，并非完整订单簿流或被动订单。七根日线的总计价成交额均须有限且为正，主动买入计价成交额须在零与总额之间（含端点）。UTC 日历网格须完整；无效或缺失数据保持未知。这是研究假设，不是交易盈利证据。"
+  },
+  "core_low_volatility_63": {
+   "en": "Negative 63-observation standard deviation of close-to-close returns. The long leg is lower realized volatility, a risk-adjusted return hypothesis. No volatility targeting or leverage is embedded in the factor; missing bars remain missing and the next portfolio layer must handle turnover and costs.",
+   "zh": "取收盘到收盘收益率 63 个观测值的标准差的负数。多头腿选择已实现波动较低者，是风险调整收益假设。因子不包含波动率目标或杠杆；缺失日线保持缺失，下一组合层需处理换手和成本。"
+  },
+  "core_market_residual_momentum_126_63": {
+   "en": "Single-market-beta adjusted momentum proxy, not the Fama-French three-factor residual momentum model. close and benchmark_close must have exactly matching daily timestamps and asset columns; each benchmark_close column identifies the benchmark for that asset. Values must be complete total-return-compatible closes, available by the signal time; callers must align same-session closes or lag later-closing benchmarks. Beta uses 126 paired daily returns ending before the residual date. Score is the 63-day sum of market-adjusted returns divided by their sample standard deviation. Missing values, incomplete windows, and zero variance remain unknown; no forward filling or zero substitution.",
+   "zh": "单一市场 beta 调整的动量代理，并非 Fama-French 三因子残差动量模型。close 与 benchmark_close 的日时间戳和资产列须完全匹配；benchmark_close 每列标识对应资产的基准。数值须为与总回报兼容的完整收盘价，并在信号时可用；调用方须对齐同一交易日收盘，或对较晚收盘的基准滞后处理。beta 使用残差日前结束的 126 个配对日收益。得分为 63 日市场调整收益之和除以其样本标准差。缺失值、不完整窗口及零方差保持未知，不向前填充或以零替代。"
+  },
+  "core_momentum_252_21": {
+   "en": "Nominal close; dividend in current-share units and split ratio effective that session. Use actual sessions; explicit 0 dividend/1 split only when known. At row t use endpoints t-252 to t-21, matching frozen US momentum. Raw score only; ranking, top quintile and portfolio budgets are strategy policy. Conditional candidate; cohort and historical data vintage limits remain.",
+   "zh": "使用名义收盘价；股息按当前股数单位计，拆股比例在该交易日生效。使用实际交易日；只有已知时才显式填入零股息／1 拆股比例。在 t 行使用 t−252 至 t−21 的端点，匹配冻结的美股动量。这里只输出原始得分；排名、最高五分位和组合预算属于策略政策。此为条件候选，股票组和历史数据版本限制仍然存在。"
+  },
+  "core_momentum_reversal_252_21": {
+   "en": "Equal-weight cross-sectional standardized 12–1 momentum and negative latest 21-session return. Input close must be a causally constructed total-return index with dividends and splits, not an unadjusted nominal price. Both components must be defined. Fixed formula for research; no claim of profitability or production readiness.",
+   "zh": "将截面标准化的 12–1 动量与最近 21 个交易日收益的负值等权合成。输入 close 必须是因果构造、包含股息与拆股的总回报指数，不能使用未经调整的名义价格。两个分量都必须有定义。固定公式仅供研究，不声称盈利或具备生产条件。"
+  },
+  "core_negaccr": {
+   "en": "Annual CFO and net income must share period, filing and currency; total assets from the same filing. Upstream as-of adapter selects known filings/amendments; timestamps must be timezone-aware. Late/unknown data stays NaN. Not consolidated accruals or industry-neutral quality. Costed account results are conditional, not proven alpha.",
+   "zh": "年度经营现金流和净利润须来自同一期间、同一申报文件及同一币种；总资产来自同一申报文件。上游时点适配器选取已知申报及修订，时间戳须带时区。延迟或未知数据保持 NaN。它并非合并应计项目或行业中性质量指标。扣费账户结果有条件，不能证明 alpha。"
+  },
+  "core_path_efficiency_63": {
+   "en": "Signed displacement divided by absolute return path over 63 bars. High values identify directional movement achieved with less churning, separating smooth trend from equally large but noisy movement. Fixed window, no tuning and no future data. It is complementary to raw momentum but may still share price trend exposure; correlation and incremental-cost tests are required.",
+   "zh": "以 63 根 bar 的有符号位移除以绝对收益路径之和。较高值表示以较少来回波动实现方向性移动，可区分平滑趋势与幅度相同但噪声较大的走势。固定窗口，无调参和未来数据。它与原始动量互补，但仍可能共享价格趋势暴露；需做相关性及增量成本测试。"
+  },
+  "core_quality_compound": {
+   "en": "Pre-registered composite of independent quality channels: accounting profitability, gross profitability, cash return on assets, inverse accruals and inverse leverage. Every component must be present from the same PIT-safe fundamental snapshot; no missing component is filled or reweighted. Equal weights are fixed before evaluation. This is a research candidate, not a claim that the five legs are independent or profitable.",
+   "zh": "预注册的质量复合指标，由会计盈利能力、毛利盈利能力、资产现金回报、应计项负值和杠杆负值五个渠道组成。各分量须来自同一时点安全的基本面快照；缺失分量不填充、不重新分配权重。等权在评估前固定。这是研究候选，并不声称五个分量相互独立或具有盈利能力。"
+  },
+  "core_quality_profitability": {
+   "en": "Fixed equal-weight blend of asset profitability, gross profitability and operating margin. The three measures use different denominators or profit levels, reducing dependence on one accounting ratio while retaining a clear profitability hypothesis. Same-date PIT inputs are required; no parameter search or future filing substitution.",
+   "zh": "固定等权合成资产盈利能力、毛利盈利能力和营业利润率。三项指标使用不同分母或利润层级，降低对单一会计比率的依赖，同时保留清晰的盈利能力假设。需要同日时点安全输入；不搜索参数，也不使用未来申报替代。"
+  },
+  "core_risk_adjusted_momentum_252_21": {
+   "en": "Intermediate 12–1 price momentum divided by trailing 63-observation realized volatility. The 21-bar skip avoids the most recent reversal window; fixed risk scaling tests whether momentum survives after penalizing unstable names. No optimized lookback, winsorization or portfolio leverage is included. The score is a candidate characteristic, not a complete strategy.",
+   "zh": "中期 12–1 价格动量除以最近 63 个观测的已实现波动率。跳过 21 根 bar 以避开最近的反转窗口；固定风险缩放用于检验惩罚不稳定标的后动量是否仍存在。不包含优化回看期、缩尾或组合杠杆。得分是候选特征，并非完整策略。"
+  },
+  "core_spot_dual_trend_28_84": {
+   "en": "Minimum of 28-day and 84-day close returns; positive only when both trends are positive. Input must be completed UTC daily candles on a complete daily grid; any missing close in the 85-day window makes the score unknown. Fixed research hypothesis, not a trading approval.",
+   "zh": "取 28 日及 84 日收盘收益率的较小值；仅当两条趋势均为正时得分为正。输入须为完整日历网格上的已完成 UTC 日线；85 日窗口内任何收盘价缺失均使得分未知。固定研究假设，不构成交易批准。"
+  },
+  "core_spot_trend_28d": {
+   "en": "Complete UTC daily grid; missing days must remain NaN rows. Score at completed candle t, available after its close. Strategy selects Monday 00:05 UTC using the prior day's score; strictly positive gives 40% per BTC/ETH, otherwise cash. Not the hourly replay variant. Weekday sensitivity and drawdowns remain; Binance/OKX replication is not independent-asset evidence.",
+   "zh": "使用完整 UTC 日历网格；缺失日期须保留为 NaN 行。在已完成日线 t 上计算得分，收盘后可用。策略在周一 UTC 00:05 使用前一日得分；严格大于零时 BTC／ETH 各配置 40%，否则持现金。这不是小时回放版本。星期敏感性和回撤仍存在；Binance／OKX 复现不是独立资产证据。"
+  },
   "fund_accruals": {
    "en": "Balance-sheet accrual proxy: high accruals indicate low earnings quality; sign inverted so high score = low accruals. PIT-safe from the fundamental panel; missing statements remain NaN and are excluded from that date's cross-section.",
    "zh": "资产负债表应计代理指标：高应计表明盈利质量低；符号取反，因此高得分 = 低应计。基于基本面面板的时点正确（PIT）数据；缺失的财务报表保持 NaN，并被排除在当日截面之外。"
@@ -1281,6 +1377,102 @@
   "alpha101_101": {
    "en": "Kakushadze Alpha #101",
    "zh": "Kakushadze 因子 Alpha #101"
+  },
+  "core_cashflow_quality": {
+   "en": "现金流质量：经营现金流与现金储备",
+   "zh": "现金流质量：经营现金流与现金储备（因子）"
+  },
+  "core_cfo_improvement_assets": {
+   "en": "经营现金流改善／总资产",
+   "zh": "经营现金流改善／总资产（因子）"
+  },
+  "core_crypto_breakout_recency_20": {
+   "en": "加密资产 20 日收盘新高时距",
+   "zh": "加密资产 20 日收盘新高时距（因子）"
+  },
+  "core_crypto_neg_abnormal_volume_30": {
+   "en": "加密负异常成交量 30 日",
+   "zh": "加密负异常成交量 30 日（因子）"
+  },
+  "core_crypto_neg_idio_vol_30": {
+   "en": "加密资产 30 日负 BTC 残差波动",
+   "zh": "加密资产 30 日负 BTC 残差波动（因子）"
+  },
+  "core_crypto_neg_max_return_7": {
+   "en": "加密七日负最大日收益",
+   "zh": "加密七日负最大日收益（因子）"
+  },
+  "core_crypto_neg_salience_30": {
+   "en": "加密三十日负显著性溢价（BTC 基准）",
+   "zh": "加密三十日负显著性溢价（BTC 基准）（因子）"
+  },
+  "core_crypto_neg_second_moment_30": {
+   "en": "加密三十日低收益二阶矩",
+   "zh": "加密三十日低收益二阶矩（因子）"
+  },
+  "core_crypto_neg_skew_30": {
+   "en": "加密三十日负偏度",
+   "zh": "加密三十日负偏度（因子）"
+  },
+  "core_crypto_neg_upsemivar_30": {
+   "en": "加密三十日负正收益半方差",
+   "zh": "加密三十日负正收益半方差（因子）"
+  },
+  "core_crypto_residual_momentum_30_14": {
+   "en": "加密日频残差动量 30／14",
+   "zh": "加密日频残差动量 30／14（因子）"
+  },
+  "core_crypto_residual_taker_flow_7": {
+   "en": "加密七日主动流残差",
+   "zh": "加密七日主动流残差（因子）"
+  },
+  "core_crypto_taker_imbalance_7": {
+   "en": "加密七日主动成交不平衡",
+   "zh": "加密七日主动成交不平衡（因子）"
+  },
+  "core_low_volatility_63": {
+   "en": "63 日低波动",
+   "zh": "63 日低波动（因子）"
+  },
+  "core_market_residual_momentum_126_63": {
+   "en": "市场残差动量 126／63",
+   "zh": "市场残差动量 126／63（因子）"
+  },
+  "core_momentum_252_21": {
+   "en": "美股 12–1 总回报动量",
+   "zh": "美股 12–1 总回报动量（因子）"
+  },
+  "core_momentum_reversal_252_21": {
+   "en": "12–1 动量与 1 月反转",
+   "zh": "12–1 动量与 1 月反转（因子）"
+  },
+  "core_negaccr": {
+   "en": "NEGACCR 现金流质量",
+   "zh": "NEGACCR 现金流质量（因子）"
+  },
+  "core_path_efficiency_63": {
+   "en": "63 日趋势路径效率",
+   "zh": "63 日趋势路径效率（因子）"
+  },
+  "core_quality_compound": {
+   "en": "综合质量：盈利、现金流、低应计和低杠杆",
+   "zh": "综合质量：盈利、现金流、低应计和低杠杆（因子）"
+  },
+  "core_quality_profitability": {
+   "en": "盈利质量：ROA、毛利率和经营利润率",
+   "zh": "盈利质量：ROA、毛利率和经营利润率（因子）"
+  },
+  "core_risk_adjusted_momentum_252_21": {
+   "en": "风险调整 12–1 动量",
+   "zh": "风险调整 12–1 动量（因子）"
+  },
+  "core_spot_dual_trend_28_84": {
+   "en": "28／84 日现货双趋势",
+   "zh": "28／84 日现货双趋势（因子）"
+  },
+  "core_spot_trend_28d": {
+   "en": "BTC/ETH 28 日现货趋势",
+   "zh": "BTC/ETH 28 日现货趋势（因子）"
   },
   "fund_accruals": {
    "en": "Accruals - inverse (NI-CFO)/TA, Sloan 1996",

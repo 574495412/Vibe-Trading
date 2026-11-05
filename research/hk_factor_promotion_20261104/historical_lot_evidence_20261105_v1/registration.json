@@ -1,0 +1,31 @@
+{
+  "registered_at_utc": "2026-11-04T20:09:52.361197+00:00",
+  "sources": [
+    {
+      "id": "EQD_02_25",
+      "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2025/EQD_02_25_e.pdf"
+    },
+    {
+      "id": "EQD_14_25",
+      "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2025/EQD_14_25_e.pdf"
+    },
+    {
+      "id": "EQD_20_25",
+      "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2025/EQD_20_25_e.pdf"
+    },
+    {
+      "id": "EQD_01_26",
+      "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/EQD_01_26_e.pdf"
+    }
+  ],
+  "purpose": "Dated HKEX underlying board-lot snapshots; not an exhaustive corporate-action or day-by-day rule history. No trading-policy mutation.",
+  "github_priority_search": {
+    "queries": [
+      "github Hong Kong historical board lot sizes 2025 HKEX",
+      "site.github.com HKEX board lot historical"
+    ],
+    "result": "No qualifying historical lot package identified in these search results; using official exchange circulars directly."
+  },
+  "orders_enabled": false,
+  "promotion": "NOT_PROMOTED"
+}

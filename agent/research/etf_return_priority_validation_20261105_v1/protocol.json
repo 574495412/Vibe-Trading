@@ -1,0 +1,82 @@
+{
+  "candidate_rules_unchanged": {
+    "absolute_relative_momentum_two": "Same top2 as relative_momentum_two; each selected .5 sleeve invested only if its total-return index at t exceeds its trailing200-session mean; failing sleeve cash, no replacement",
+    "inverse_vol_four": "Monthly each of four weighted inversely to trailing63 daily total-return sample standard deviation, normalize to1",
+    "quality_momentum": "Monthly QUAL .5 MTUM .5",
+    "relative_momentum_two": "Monthly top2 equal weight by average cross-sectional percentile ranks of total-return252-21 and126-21; symbol ascending ties"
+  },
+  "capital": 100000,
+  "costs": {
+    "base": {
+      "fee_bps": 30,
+      "minimum_fee": 1,
+      "slippage_bps": 10
+    },
+    "double": {
+      "fee_bps": 60,
+      "minimum_fee": 2,
+      "slippage_bps": 20
+    }
+  },
+  "fill_allocation": "Preserve the original ETF account: sells then buys, each symbol alphabetical; whole shares; prior-session0.1percent volume cap; zero current volume prevents fills; max feasible quantity from settled cash; DAYexpiry. This dedicated cohort is not the older proportional allocator account.",
+  "history_seen": "All23combination results already seen. Reassessment is explicitly retrospective under newly confirmed user preferences; no new OOS claim.",
+  "native_validation": "Independently regenerate prior-close targets and next-open cash/volume-constrained fills through unchanged native Ledger/OrderBook; compare all daily cash, positions, receivables, NAV, order requests and fills with frozen isolated accounts in both costs. Test transaction rollback, duplicate-event idempotence, historical settlement clocks and disk restart.",
+  "native_validation_accounts": [
+    "quality_momentum",
+    "SPY_monthly",
+    "QQQ_monthly",
+    "QUAL_monthly",
+    "MTUM_monthly"
+  ],
+  "new_strategy_hypotheses": 0,
+  "orders_enabled": false,
+  "paper_accounts_created": false,
+  "prior_authorization": "Historical costed holdout plus execution validation before independent model-paper observation; future profit not prerequisite to start observation. No real trading authorization.",
+  "production_eligible": false,
+  "quarterly_inputs_retained_for_later_research": true,
+  "registered_at_utc": "2026-11-05T13:43:44.937277+00:00",
+  "registration_code_sha256": "d115b3089ce1e9c0f5630f8eb28b6c6375ef73712cd8a6cdacbcecb5e9bd5d67",
+  "research_mandate": {
+    "paper_interpretation": "A model-paper candidate may pass this economic mandate without proven statistical alpha or beating every component. Disclose weaker alternatives/tradeoffs. Historical35percent does not guarantee future loss bound.",
+    "primary": [
+      "same-cost full-window return>SPY_monthly",
+      "historical maximum daily close drawdown<=0.35"
+    ],
+    "report_not_additional_veto": [
+      "all calendar years and3originalblocks",
+      "QQQ and single-factor opportunity costs",
+      "paired-bootstrap uncertainty",
+      "idealized gross benchmark reference",
+      "combination contribution and actual gross"
+    ],
+    "validation": [
+      "both original cost cases",
+      "original2023-2026Sep historical holdout return>same-costSPY_monthly"
+    ]
+  },
+  "role": "EXPLICIT_USER_MANDATE_REASSESSMENT_AND_NATIVE_VALIDATION_NOT_NEW_HYPOTHESIS",
+  "separation": "Existing seven paper accounts, their engine sources and real-order switches remain unchanged. New cohort only after validation; same native core loaded without editing.",
+  "settlement_and_dividend_timing": "Prior-close target, next-open whole shares; sell before buys, historical T+2/T+1 US cash settlement, no borrowing, volume cap prior-day0.1%, unfilled quantities expire; next-month target recomputed. No intraday execution claims. Payment-date close cash remains a declared issuer-date model; no broker receipt claim.",
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/paper_ledger.py": "bf8a4f6f27463f7a2396c5498aef6336f5039675df882741c91e88f743ce64c7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/paper_store.py": "bedae8b3a7942850963b770c30ec0381cea8b50a1ef63a404d195b07eea5e7bd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/assessment.json": "888c54593fb9842e9f62f013d10a1848ef0ccb0375ae38de45186c2e90b5642e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/benchmark_review.json": "097050a4f01d51d260aa4470c19d8abfb7fd3f3dfdac0ca70bf0d5f8acbc2829",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/completion.json": "bf8cb7af51e25f58a3b180227111bc6bc50c3c2e2338109623c6121747d749a1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/data.json": "f23e08b78dd0c8ed5937f5a7f78fda39d5f7984f29c7600eb0672e7909423b8c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/data_admission_v2.json": "3c0edaabd9a6de954420f6eb4e4bef4b9588781112fdeb490966ef7e63c79c5d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/benchmark_formation.json": "ad5efb206e8a9dcc0036cf4da7fef1f6147c4acae6e54c042e8228161872933e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/clocks.json": "0851327b48c07475f8aa4a6477149b844bdb74c6b706f9705975aa2adac6dd6c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/control_formation.json": "7e9b48e9320355e57a9ce5ebcb56449e10141c38c2c7a3f03f67163faa3be52a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/formation.json": "aeb654e40f7692322629bc218702df0184030a6d3d89e5c6b052b3c26d8b9373",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/prospective_observation_design.json": "5f8b977b187a9b87b99bb6a478fe2b5d0e79d206d23df497829646eb520f67f4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/protocol.json": "365507c82287eaaf1f24ef46a68c07604df934d527736e3795108d7226c16ef5",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/paper_trade/order_lifecycle.py": "9063d73713420b8e07f3223be645d80fd2f183bb3f99ff19a425089fce162fad"
+  },
+  "user_choice": "\u6536\u76ca\u4f18\u5148\uff1a\u4e89\u53d6\u8dd1\u8d62\u6807\u666e\uff0c\u5386\u53f2\u6700\u5927\u56de\u64a4\u63a7\u5236\u572835%\u4ee5\u5185\uff08\u5efa\u8bae\uff09",
+  "user_reply_question_id": "call_1edc766044b14e5d9dda9dbb9e941acd:0",
+  "window": [
+    "2015-01-02",
+    "2026-09-30"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "registered_utc": "2026-11-04T14:46:56.843850+00:00",
+  "stage": "PROSPECTIVE_OBSERVATION_ONLY",
+  "promotion": "NOT_PROMOTED",
+  "real_orders_enabled": false,
+  "paper_orders_enabled": false,
+  "protocol_sha256": "7656160ba9342f53fa9ce8de01a6f348bc807d9fc9126d33df7a91e8a7cbe345",
+  "factor_path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/zoo/core/spot_trend_28d.py",
+  "factor_sha256": "39333f04c44db3eef179bd6a70564fbf4eafe1bc00c399491a5b15c01b392b0d",
+  "existing_rule": "core_spot_trend_28d",
+  "first_scheduled_decision_utc": "2026-11-09T00:05:00+00:00",
+  "source_report": "/Users/chrise/Downloads/\u5df2\u7c98\u8d34\u7684\u6587\u672c.txt",
+  "source_report_sha256": "e110809d645f62e040f0a89fa80046af2403791018ecfa833b7a8b4f0db47a37",
+  "initial_protocol_sha256": "ebf5a90c2967e998a656fa95046f868656b6d7d4c4a4da66d7a2d109da154e08",
+  "transport_amendment_utc": "2026-11-04T14:48:08.728294+00:00",
+  "transport_amendment": "Permit official read-only REST in repeatable CLI; no rule or outcome change; before stored prospective capture."
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "reviewed-financial-amendment-policy.v1",
+  "revision_id": "US-ARK10-INPUT-FILING-RESOLUTION-v1",
+  "registered_at_utc": "2026-11-04T17:51:30.887370+00:00",
+  "base_policy_sha256": "30ad44b55d417e3bff1823d73383d72cd3015acd019293fea0a93af032e10505",
+  "orders_enabled": false,
+  "promotion": "NOT_PROMOTED",
+  "scope": "Future captures only. Exact manually reviewed nonfinancial amendment. No change to formula, weights, universe, fees, calendar or existing targets. No historical backfill.",
+  "amendment_original_bytes_locally_available": false,
+  "artifacts": {
+    "tsla_review": {
+      "source_path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/original_audit_20261105_v1/TSLA_amendment_resolution.json",
+      "sha256": "f89e583ad4d98757d2f1bed1b89d2800efea7c7bc845236e854c03456965fe7f",
+      "snapshot_name": "TSLA_review.json"
+    },
+    "tsla_original": {
+      "source_path": "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/originals/0001628280-26-003952.htm",
+      "sha256": "b52f32a036a906d397617b55991d47134c31ee7d6d365d9e9810f8e9ea4ad88d",
+      "snapshot_name": "TSLA_original_2025.htm"
+    },
+    "tsla_receipt": {
+      "source_path": "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/originals/0001628280-26-003952.htm.receipt.json",
+      "sha256": "07bbd6869ec7d3ad0409ed4f33e4d42f9e1de5f1797f0a116852eff637a25b24",
+      "snapshot_name": "TSLA_original_receipt.json"
+    },
+    "parser_source": {
+      "source_path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/original_filing_audit.py",
+      "sha256": "0112b15dee27d576e6bf7d8e0f087cf274534bf447eabe124c127a6c3a3ef799",
+      "snapshot_name": "original_filing_audit.py"
+    }
+  },
+  "entries": [
+    {
+      "symbol": "TSLA",
+      "cik": "0001318605",
+      "amendment_accession": "0001104659-26-053166",
+      "financial_accession": "0001628280-26-003952",
+      "period_end": "2025-12-31",
+      "annual_start": "2025-01-01",
+      "verified_fields_usd": {
+        "cfo": "14747000000",
+        "income": "3794000000",
+        "assets": "137806000000"
+      },
+      "reviewed_at_utc": "2026-11-04T17:37:16.023654+00:00",
+      "review_artifact": "tsla_review",
+      "financial_document_artifact": "tsla_original",
+      "financial_receipt_artifact": "tsla_receipt",
+      "amendment_source": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926053166/tm2611837d1_10ka.htm"
+    }
+  ]
+}

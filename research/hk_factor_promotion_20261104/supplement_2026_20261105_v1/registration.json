@@ -1,0 +1,41 @@
+{
+  "registered_at": "2026-11-04T16:31:32.065223+00:00",
+  "schema": "hk-retrospective-followup-2026.v1",
+  "window": [
+    "2026-01-01",
+    "2026-11-05"
+  ],
+  "calendar_segments": {
+    "H1": [
+      "2026-01-01",
+      "2026-07-01"
+    ],
+    "Q3": [
+      "2026-07-01",
+      "2026-10-01"
+    ],
+    "October_through_Nov4": [
+      "2026-10-01",
+      "2026-11-05"
+    ]
+  },
+  "strategies": "All original three factors and two comparators, both original 30/50bps cost cases.",
+  "initialization": "New 100000 HKD cash account at 2026 start, prior month-end signal only; does not inherit 2019-2025 NAV.",
+  "independent_unseen_forward_oos": false,
+  "prior_2026_usage": "Prices and latest factor scores already inspected for current observation; other workspace studies may overlap.",
+  "parameter_changes": false,
+  "fractional_shares": true,
+  "historical_lot_capacity_settlement_certified": false,
+  "known_action_check": "Fail if either verified unsupported noncash action falls in any 2026 initial/rebalance lookback; not exhaustive action certification.",
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/data/capture_20261104_v2/manifest.json": "7ac30163f29cd6bd8ecddfc6d939e27711736f4ff4ad3d679e9df24936584976",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/data/tencent_20261104/manifest.json": "b560655c8ee74720be890dd195ef13a899ad48efc86141de991089933bf2847a",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/protocol.json": "006e79252ec60473f3f87fa5bdfd84af7cfcc1c9f92a893dfdbb32d0bda5f2ff",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/source_amendment_v1.json": "5dee1d70aae94465da2af56ad68ad1d22f5fe0f7ce65a35f9e9e42ad288229cc",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/run.py": "cae1f5536be6c531d9fcb38981da0353bda4462954c4996b6e9e30462a57024a",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/audit.py": "01fa7b13546a7231af1cd6f77bd7177bd64ca4970d67c64a8dfebcb08033e09f",
+    "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/supplement_2026.py": "d2be43bc37737af96ca3f6228b4dc8f230f124c2f5ff2326b69ab3d757fe0d04"
+  },
+  "orders_enabled": false,
+  "promotion": "NOT_PROMOTED"
+}

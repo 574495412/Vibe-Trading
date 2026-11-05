@@ -1,0 +1,349 @@
+{
+  "BDX_nominal_cash": "Use captured nominal publisher0.91/0.95/1.04/1.05 amounts. Issuer2023announcement and SEC filings confirm0.91; package earlier amounts are adjusted and not legal cash per old share. No data value was tuned to returns.",
+  "WRK": "Reuse sealed completion:WRK closes July5 before17:00NY effective sequence,convert July8 into1SW plus5 gross nonspendable cash;modeled SW disposal July9. No pre-mergerSW substitution.",
+  "account": "USD100000, whole shares, previous-close target quantities, next-open execution,30/10bp and60/20bp costs,minimum fee1,proportional settled-cash buy allocation,0.1% previous-volume cap,native modeled T+2/T+1 sale settlement.",
+  "candidate_contract": "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/protocol.json",
+  "cash_dividends": "Published nominal amounts; 30% withholding; first session on/after pay date close+5min. JNPR/PEAK missing payment clocks remain nonspendable net receivables, separately zero-valued in a preregistered stress. No zero-filling of unknown source values.",
+  "child_windows": [
+    {
+      "from": "2025-07-18",
+      "package_reports_no_dividend_or_split_in_claim_holding_window": true,
+      "source_rows": 2,
+      "symbol": "CVX",
+      "through": "2025-07-21"
+    },
+    {
+      "from": "2026-02-02",
+      "package_reports_no_dividend_or_split_in_claim_holding_window": true,
+      "source_rows": 2,
+      "symbol": "FITB",
+      "through": "2026-02-03"
+    }
+  ],
+  "fixed_cash_mergers": "Existing SEE42.15/JNPR40 model extended to ATVI95:fixed gross nonspendable receivable from legal/halt session;no invented actual pay date.",
+  "hypotheses_or_targets_changed": false,
+  "inherited_policy": "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/screen_policy.json",
+  "no_new_candidate_returns_viewed": false,
+  "orders_enabled": false,
+  "ordinary_exchange_suspension": {
+    "meaning": "Stop a held position or outstanding order at the actual venue halt rather than using later OTC quotes as ordinary-exchange fills. Target eligibility separately observes the later disclosure clock; no pre-halt exclusion or invented cash recovery.",
+    "screen_kind": "UNSUPPORTED_EXCHANGE_SUSPENSION",
+    "session": "2023-03-10",
+    "source": {
+      "accepted_at": "2023-03-17T17:46:56.000Z",
+      "accession": "0001193125-23-073665",
+      "html_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_filings/0000719739__0001193125-23-073665.html",
+      "html_sha256": "cd15c39b7c466182c46fc596366ac4b1c76d235451c130de72226ffb64d12209",
+      "research_available_at": "2023-03-17T18:46:56+00:00",
+      "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0000719739__0001193125-23-073665.txt",
+      "text_sha256": "f1ec006ed82f8c0aa4440d305888a7589735b96b113ea450f8f8e7dce78268fa",
+      "url": "https://www.sec.gov/Archives/edgar/data/719739/000119312523073665/d485308d8k.htm"
+    },
+    "symbol": "SIVB"
+  },
+  "original_unknown_payment_receivables_preserved": "JNPR/PEAK net ordinary dividends remain nonspendable until known payment. No false zero source values.",
+  "other_material_actions": "Retain incomplete account prefix on unsupported material event. Do not remove that issuer from targets.",
+  "previous_partial_and_quality_results_already_seen": true,
+  "previous_partial_results_already_seen": true,
+  "production_eligible": false,
+  "registered_at_utc": "2026-11-05T13:09:33.402519+00:00",
+  "role": "APTV_MMM_SOURCE_COMPLETION_OF_FROZEN_SCREEN",
+  "sensitivity": "Same whole-account zero-unresolved-assets stress as prior screen, extended to new merger stock/cash claims. Not a mathematical bound on all delivery/tax/reinvestment paths.",
+  "sensitivity_cases": [
+    "standard",
+    "unresolved_cash_zero"
+  ],
+  "small_date_conflicts": "Ignore MKTX2024-08-12 and ETN2025-11-05 package-only events; publisher histories identify Aug21 and Nov6 respectively. Report held direct cash sensitivity; never double pay.",
+  "source_bound_merger_records": {
+    "ATVI": {
+      "accounting_values_are_gross_before_withholding": true,
+      "after_research_cutoff": false,
+      "cash_available_at": null,
+      "consideration": {
+        "contingent_rights": [],
+        "fixed_cash_usd_per_share": "95.00",
+        "stock": null
+      },
+      "effective_at": null,
+      "effective_date": "2023-10-13",
+      "effective_precision": "DATE_ONLY",
+      "evidence": [
+        {
+          "end": 3974,
+          "needle": "$95.00",
+          "start": 3968,
+          "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0000718877__0001104659-23-108985.txt",
+          "text_sha256": "cb562799fb496597ccaeab61238854d55d460bd12a6e76755892feacb6eef257"
+        },
+        {
+          "end": 9872,
+          "needle": "prior to the open of trading on the Closing Date",
+          "start": 9824,
+          "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0000718877__0001104659-23-108985.txt",
+          "text_sha256": "cb562799fb496597ccaeab61238854d55d460bd12a6e76755892feacb6eef257"
+        }
+      ],
+      "execution_admitted": false,
+      "full_lifecycle_verified": false,
+      "halt": {
+        "actual_exchange_timestamp_verified": false,
+        "basis": "REQUESTED",
+        "date": "2023-10-13",
+        "session_phase": "BEFORE_OPEN"
+      },
+      "historical_issuer_cik": "0000718877",
+      "kind": "CASH_MERGER",
+      "note": "Outside common shareholders; dissenting and excluded shares are outside this review.",
+      "old_common_terminates": true,
+      "old_share_class": "COMMON",
+      "precise_effective_timestamp_verified": false,
+      "review_method": "HUMAN_PRIMARY_TEXT_REVIEW_WITH_MACHINE_PASSAGE_BINDING",
+      "scope": "SELECTED_MATERIAL_EVENT_NOT_COMPLETE_SECURITY_TIMELINE",
+      "source": {
+        "accepted_at": "2023-10-13T12:34:52.000Z",
+        "accession": "0001104659-23-108985",
+        "available_at_is_not_effective_at_or_delivery_at": true,
+        "file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_filings/0000718877__0001104659-23-108985.html",
+        "research_available_at_with_one_hour_lag": "2023-10-13T13:34:52+00:00",
+        "sha256": "193630a984a78db987fd3cf98ec6c865425b88402397248dc357e3200c40bd17",
+        "url": "https://www.sec.gov/Archives/edgar/data/718877/000110465923108985/tm2328253d1_8k.htm"
+      },
+      "source_issuer_cik": "0000718877",
+      "stock_available_at": null,
+      "symbol": "ATVI"
+    },
+    "CMA": {
+      "accounting_values_are_gross_before_withholding": true,
+      "after_research_cutoff": false,
+      "cash_available_at": null,
+      "consideration": {
+        "contingent_rights": [],
+        "fixed_cash_usd_per_share": null,
+        "stock": {
+          "fractional_entitlement": "CASH_IN_LIEU_AMOUNT_AND_DELIVERY_UNRESOLVED",
+          "share_class": "COMMON",
+          "shares_per_old_share": "1.8663",
+          "symbol_at_event": "FITB"
+        }
+      },
+      "effective_at": null,
+      "effective_date": "2026-02-01",
+      "effective_precision": "DATE_ONLY",
+      "evidence": [
+        {
+          "end": 5062,
+          "needle": "1.8663",
+          "start": 5056,
+          "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0000028412__0001193125-26-032627.txt",
+          "text_sha256": "341ae45292fcf7945c5138b432515689057c2073e8b19ce592f07eab893bc642"
+        },
+        {
+          "end": 5170,
+          "needle": "Fifth Third Common Stock",
+          "start": 5146,
+          "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0000028412__0001193125-26-032627.txt",
+          "text_sha256": "341ae45292fcf7945c5138b432515689057c2073e8b19ce592f07eab893bc642"
+        }
+      ],
+      "execution_admitted": false,
+      "full_lifecycle_verified": false,
+      "halt": null,
+      "historical_issuer_cik": "0000028412",
+      "kind": "STOCK_MERGER",
+      "note": "Sunday legal completion; do not infer a Sunday trading session.",
+      "old_common_terminates": true,
+      "old_share_class": "COMMON",
+      "precise_effective_timestamp_verified": false,
+      "review_method": "HUMAN_PRIMARY_TEXT_REVIEW_WITH_MACHINE_PASSAGE_BINDING",
+      "scope": "SELECTED_MATERIAL_EVENT_NOT_COMPLETE_SECURITY_TIMELINE",
+      "source": {
+        "accepted_at": "2026-02-02T11:57:46.000Z",
+        "accession": "0001193125-26-032627",
+        "available_at_is_not_effective_at_or_delivery_at": true,
+        "file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_filings/0000028412__0001193125-26-032627.html",
+        "research_available_at_with_one_hour_lag": "2026-02-02T12:57:46+00:00",
+        "sha256": "5a97f5de3f18a690e15deb37b73671a3d9154e3d551ae6572fc6691c1088bf35",
+        "url": "https://www.sec.gov/Archives/edgar/data/28412/000119312526032627/d91282d8k.htm"
+      },
+      "source_issuer_cik": "0000028412",
+      "stock_available_at": null,
+      "symbol": "CMA"
+    },
+    "HES": {
+      "accounting_values_are_gross_before_withholding": true,
+      "after_research_cutoff": false,
+      "cash_available_at": null,
+      "consideration": {
+        "contingent_rights": [],
+        "fixed_cash_usd_per_share": null,
+        "stock": {
+          "fractional_entitlement": "CASH_IN_LIEU_AMOUNT_AND_DELIVERY_UNRESOLVED",
+          "share_class": "COMMON",
+          "shares_per_old_share": "1.025",
+          "symbol_at_event": "CVX"
+        }
+      },
+      "effective_at": null,
+      "effective_date": "2025-07-18",
+      "effective_precision": "DATE_ONLY",
+      "evidence": [
+        {
+          "end": 3230,
+          "needle": "1.025",
+          "start": 3225,
+          "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0000004447__0000950142-25-001950.txt",
+          "text_sha256": "67786f541a388005281f86ca5d0667a07de073c6cb42ea22c129f99a8dad70f7"
+        },
+        {
+          "end": 3291,
+          "needle": "common stock of Chevron",
+          "start": 3268,
+          "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0000004447__0000950142-25-001950.txt",
+          "text_sha256": "67786f541a388005281f86ca5d0667a07de073c6cb42ea22c129f99a8dad70f7"
+        },
+        {
+          "end": 3009,
+          "needle": "prior to the open of trading on July 18",
+          "start": 2970,
+          "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0000004447__0000950142-25-001950.txt",
+          "text_sha256": "67786f541a388005281f86ca5d0667a07de073c6cb42ea22c129f99a8dad70f7"
+        }
+      ],
+      "execution_admitted": false,
+      "full_lifecycle_verified": false,
+      "halt": {
+        "actual_exchange_timestamp_verified": false,
+        "basis": "REPORTED_COMPLETED",
+        "date": "2025-07-18",
+        "session_phase": "BEFORE_OPEN"
+      },
+      "historical_issuer_cik": "0000004447",
+      "kind": "STOCK_MERGER",
+      "note": "",
+      "old_common_terminates": true,
+      "old_share_class": "COMMON",
+      "precise_effective_timestamp_verified": false,
+      "review_method": "HUMAN_PRIMARY_TEXT_REVIEW_WITH_MACHINE_PASSAGE_BINDING",
+      "scope": "SELECTED_MATERIAL_EVENT_NOT_COMPLETE_SECURITY_TIMELINE",
+      "source": {
+        "accepted_at": "2025-07-18T12:45:11.000Z",
+        "accession": "0000950142-25-001950",
+        "available_at_is_not_effective_at_or_delivery_at": true,
+        "file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_filings/0000004447__0000950142-25-001950.html",
+        "research_available_at_with_one_hour_lag": "2025-07-18T13:45:11+00:00",
+        "sha256": "28ab78c3980af42e91a9b3ee5e5fb54ff9a4bd676e8938044b9f1713980d641b",
+        "url": "https://www.sec.gov/Archives/edgar/data/4447/000095014225001950/eh250651090_8k.htm"
+      },
+      "source_issuer_cik": "0000004447",
+      "stock_available_at": null,
+      "symbol": "HES"
+    },
+    "WRK": {
+      "accounting_values_are_gross_before_withholding": true,
+      "after_research_cutoff": false,
+      "cash_available_at": null,
+      "consideration": {
+        "contingent_rights": [],
+        "fixed_cash_usd_per_share": "5.00",
+        "stock": {
+          "fractional_entitlement": "CASH_IN_LIEU_AMOUNT_AND_DELIVERY_UNRESOLVED",
+          "share_class": "COMMON",
+          "shares_per_old_share": "1",
+          "symbol_at_event": "SW"
+        }
+      },
+      "effective_at": null,
+      "effective_date": "2024-07-05",
+      "effective_precision": "DATE_ONLY",
+      "evidence": [
+        {
+          "end": 26186,
+          "needle": "$5.00",
+          "start": 26181,
+          "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0001732845__0000950142-24-001867.txt",
+          "text_sha256": "22b10446cdb963ef0152b3c00523d99a6408c960e2fb856e28ffdba05f288602"
+        },
+        {
+          "end": 2766,
+          "needle": "one ordinary share",
+          "start": 2748,
+          "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0001732845__0000950142-24-001867.txt",
+          "text_sha256": "22b10446cdb963ef0152b3c00523d99a6408c960e2fb856e28ffdba05f288602"
+        },
+        {
+          "end": 32016,
+          "needle": "prior to the opening of trading on July 8, 2024",
+          "start": 31969,
+          "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0001732845__0000950142-24-001867.txt",
+          "text_sha256": "22b10446cdb963ef0152b3c00523d99a6408c960e2fb856e28ffdba05f288602"
+        }
+      ],
+      "execution_admitted": false,
+      "full_lifecycle_verified": false,
+      "halt": {
+        "actual_exchange_timestamp_verified": false,
+        "basis": "REQUESTED",
+        "date": "2024-07-08",
+        "session_phase": "BEFORE_OPEN"
+      },
+      "historical_issuer_cik": "0001732845",
+      "kind": "MIXED_MERGER",
+      "note": "Pre-merger SW history is Smurfit Kappa, not historical WestRock.",
+      "old_common_terminates": true,
+      "old_share_class": "COMMON",
+      "precise_effective_timestamp_verified": false,
+      "review_method": "HUMAN_PRIMARY_TEXT_REVIEW_WITH_MACHINE_PASSAGE_BINDING",
+      "scope": "SELECTED_MATERIAL_EVENT_NOT_COMPLETE_SECURITY_TIMELINE",
+      "source": {
+        "accepted_at": "2024-07-08T22:18:21.000Z",
+        "accession": "0000950142-24-001867",
+        "available_at_is_not_effective_at_or_delivery_at": true,
+        "file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_filings/0001732845__0000950142-24-001867.html",
+        "research_available_at_with_one_hour_lag": "2024-07-08T23:18:21+00:00",
+        "sha256": "b46852f78075670d8cdafe68240afd95f05b5ca7edf41c43d13d3f592bbe82dc",
+        "url": "https://www.sec.gov/Archives/edgar/data/1732845/000095014224001867/eh240504483_8k.htm"
+      },
+      "source_issuer_cik": "0001732845",
+      "stock_available_at": null,
+      "symbol": "WRK"
+    }
+  },
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/action_leads.json": "16d5b46f7f5996b6cfe5b1ce5a4f9b07d301e0edf3e34f428bf4147240868903",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/nominal_price_candidates.parquet": "116cf8b8eddf87e37b3d3d89cd57ff9b24e44c2023711b926bd870f8ea3ec235",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/normalization_plan.json": "17e084b52b6a0981e15703a4bf89fde655c68bc58ba03b6d98e2c77fbacc9c41",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/release_subset.parquet": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/lifecycle_events.json": "b2ef8c67a3030c4ea626b602fe74241969b9a4b54cf0c82808997a39c0058f79",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/screen_policy.json": "815e104332d6ebae76a714029de891a8018c9e0c420e74ad34df9177d13b9e20",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_child_quotes.json": "af18a8665c0cbb43719ed51fd296b40a8d88f6c2b0bd85ccbec8eae51da9174b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_child_quotes_v2.json": "8a42e45f7b07d90da5d8ed5a26baa570025a6d7feedd57c36c7e4c40a5059868",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_child_quotes_v3.json": "97a5ff2f9ac0edd4985f986053807681fe8423799e15cece43b59d8a1a12e76e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_screen_amendment.json": "316d91c23c25077a00587d145fb08c5febcd8d98a1586ccb4e4c0dc79bd9e771",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_screen_amendment_v2.json": "880f99dda5ab639f6276732a3880274b6f2530606e5cf54a788566b21d879a08",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_screen_amendment_v3.json": "997db76b7cc013d5e026c565b09d03bfbe6d7f500bdd5c8585374b215914a0fc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/dividend_inputs.json": "65dd8ac3e9e38a01b50fece93a9beaac05f58394a41c8db350948446abcf19e1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/execution_requirements.json": "482c4300376e78cfe611b6cbdab526fab055d0e31acfe1dac700b266acedb04b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/formation/decisions.json": "9b459f6dd60f125e61ddc1abc94031a895db7702a6dd8c182fd4f61b9d80292c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/formation/verification.json": "de2fcab16e316ed02d12f7070b36122e3b20420eade235f7c2e943fca89f0cbe",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/protocol.json": "bbbacbc779383bdf9ba0d49f09f19f6b306f1c7d588fcbb0989005c80574f9fb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/screen_audit/verification.json": "50a4a41fa987b162e89e754318524c8d841818e359c0f703cb7a9cfb3b1cec1d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/screen_phin_audit/verification.json": "ec3cfdd5715db3d134e5c9a54ec6078bac443e2987eee26f4b9e40dded33fd04",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/screen_phin_v2/summary.json": "a87cf051bb7841dfc35d2436c81b57d0ff780fb2a906c3c7586aa2c937843e44",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/screen_v1/summary.json": "2060a0d052bf4358174e6b1659c883f0c2d76221b0f8b7cd462511ab026a8f06",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/validation_accounts.py": "a3a43dfa5f52737ed322c2a0b2e23fc0f166c74001e679f218d17f1939de6b50",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/data.json": "f23e08b78dd0c8ed5937f5a7f78fda39d5f7984f29c7600eb0672e7909423b8c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_component_completion_20261105_v1/completion.json": "197b8aa93fcd857979ac3880c558a1c674f1ab08c249f9888c33e3e3eb7a4c2c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_component_completion_20261105_v1/protocol.json": "2ae0649be130cf44bb66fe1800d04dd5734845d73c0d5e1c40d80958eae09af4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/BDX_nominal_dividend_source.json": "b87b5c3ca7cd163a4860aea9d46819dc67b6b6f6a2308e361ded73712cbb0333",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/distribution_child_quotes.json": "af18a8665c0cbb43719ed51fd296b40a8d88f6c2b0bd85ccbec8eae51da9174b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/distribution_screen_amendment.json": "316d91c23c25077a00587d145fb08c5febcd8d98a1586ccb4e4c0dc79bd9e771",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/dividend_inputs.json": "65dd8ac3e9e38a01b50fece93a9beaac05f58394a41c8db350948446abcf19e1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/execution_requirements.json": "b3f67a7ae37f526391f1a5276c5cfcf74f18feeebd4fbc29f118779c1ca4aaa5",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/formation/decisions.json": "28656240e894ab03bb9724518d9295992036f80d269c8a7db34da87ff938ce88",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/formation/verification.json": "d0f46595d97e7b804b73decb4b14d6a2cfa0d4ff96fb0f2ff845f91109d5390e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/protocol.json": "1899a8c77ddb8ab7132bc82244a8bf58372d9bd371273e27d720bc52b0ab01f2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/screen_completion.json": "6c80e5ea33584ed05b8ab88cd218d5b01df89b96962a5f0d214ada2d4897d0c4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_execution.py": "7283fc64ac4ebabf81d4fe791fd93259fa293508624f2cade60cd743369239ef"
+  },
+  "stock_mergers": "HES1.025CVX and CMA1.8663FITB replace old common at first effective regular session;mark child shares at close,model disposal following opening with declared costs and native sale settlement. Include fractional share cash-equivalent. Child claims are additional to any directly held child shares. Assumed delivery by that next open is not broker-confirmed."
+}

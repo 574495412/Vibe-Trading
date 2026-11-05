@@ -1,0 +1,38 @@
+{
+  "account": "USD100000, whole shares, previous-close target quantities, next-open execution,30/10bp and60/20bp costs,minimum fee1,proportional settled-cash buy allocation,0.1% previous-volume cap,native modeled T+2/T+1 sale settlement.",
+  "corporate_actions": "Integer forward splits are modeled from publisher leads and bound original announcements where relevant. Noninteger factors are never share ratios. Known holding-company1:1 continuity and ticker changes preserve held shares. Other material actions stop that account with explicit incomplete status until supported; never drop the security.",
+  "decision_rule": "A fully evaluated screen candidate must first meet the unchanged SPY,holdout,drawdown and component conditions before expensive native execution work. Failed and incomplete accounts are retained.",
+  "dividends": "Published ex-date entitlement,30% withholding, publisher pay-date or next session close+5min. Nasdaq published nominal amounts; StockAnalysis split-adjusted amounts restored with disclosed integer forward split leads. Current-vintage source estimates remain labeled.",
+  "hypotheses_targets_or_selection_changed": false,
+  "interpretation": "Do not delay first economic screening for negligible arithmetic, fractional cash or exact broker recording details. Preserve material price units, distributions, chronology and costs.",
+  "no_new_economic_returns_viewed": true,
+  "orders_enabled": false,
+  "production_eligible": false,
+  "registered_at_utc": "2026-11-05T09:52:40.118326+00:00",
+  "role": "FIRST_COSTED_RESEARCH_SCREEN_NOT_NATIVE_EXECUTION_OR_PAPER_ADMISSION",
+  "screen_all_frozen_portfolios_once": true,
+  "screening_approximations": [
+    "Source price units remain the already declared provider-history reconstruction.",
+    "Public dividend histories are retrospective, not authenticated broker receipts.",
+    "No claim of native engine parity until separately checked.",
+    "Minor direct sensitivity is reported in USD and basis points; it cannot establish an overall bound on path-dependent reinvestment."
+  ],
+  "small_conflict": "MKTX2024-08-12 package-only0.74 is not double-counted: both Nasdaq and StockAnalysis identify2024-08-21. Report maximum direct dollar impact under actual holdings as a sensitivity, not a reason to stop.",
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_cash_combinations_20261105_v1/dividend_inputs.json": "5f2e7ec3091bf37d2a339c4b73d9dc42275f864ac8201731a1dd4fbbe5ccd7b1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_cash_combinations_20261105_v1/execution_requirements.json": "3c9cfaa8d3c44ac841e984c82504f869239136df3763a4656ca37059fd85a3f6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_cash_combinations_20261105_v1/formation_v2/decisions.json": "0d0a06329f931a3aad8c3351311432963ea14f58a27bb1033e8e5cef13724151",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_cash_combinations_20261105_v1/formation_v2/independent_verification.json": "3ba779d6724a1bd698f5b3ef41d4cb5051be1ebf3759559bd1a71c59a1bd2cfd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_cash_combinations_20261105_v1/protocol.json": "9bde7f57ef2c863b9daddf53624a1913f27204cefcb9ceec30c12722e827a444",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_cash_combinations_20261105_v1/stockanalysis_web/mktx_supplement.json": "b24b691d26bde85452677b00634c8ab9d6e516ba97686595e3b9b0198bd024b0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/action_leads.json": "16d5b46f7f5996b6cfe5b1ce5a4f9b07d301e0edf3e34f428bf4147240868903",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/nominal_price_candidates.parquet": "116cf8b8eddf87e37b3d3d89cd57ff9b24e44c2023711b926bd870f8ea3ec235",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/normalization_plan.json": "17e084b52b6a0981e15703a4bf89fde655c68bc58ba03b6d98e2c77fbacc9c41",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/release_subset.parquet": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/lifecycle_events.json": "b2ef8c67a3030c4ea626b602fe74241969b9a4b54cf0c82808997a39c0058f79",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/validation_accounts.py": "a3a43dfa5f52737ed322c2a0b2e23fc0f166c74001e679f218d17f1939de6b50",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/data.json": "f23e08b78dd0c8ed5937f5a7f78fda39d5f7984f29c7600eb0672e7909423b8c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_execution.py": "7283fc64ac4ebabf81d4fe791fd93259fa293508624f2cade60cd743369239ef"
+  },
+  "user_instruction": "\u8fd9\u79cd\u5c0f\u70b9\u4e0d\u7528\u8003\u8651\u5427"
+}

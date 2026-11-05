@@ -1,0 +1,11 @@
+{
+  "asof": "2022-12-30T21:05:00+00:00",
+  "availability_delay_hours": 1,
+  "code_sha256": "633e045188deb28290a43308f84175956d1ae930501d1ad56a78a628f3df7565",
+  "created_at_utc": "2026-11-05T06:32:08.113539+00:00",
+  "historical_price_identity_verified": false,
+  "jobs_sha256": "2d5e8f5e49c2ae4c8ca6628cc7c6fde5c8c831d011992a4dd068b0cea9dabe78",
+  "latest_annual_including_amendments": true,
+  "orders_enabled": false,
+  "workers": 3
+}

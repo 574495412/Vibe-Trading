@@ -1,0 +1,10 @@
+{
+  "attempt_limit": 1,
+  "code_sha256": "cf4c33b7435012a4c22fff5f4198de1065dafdab6f8b08706d38894398688441",
+  "created_at_utc": "2026-11-05T08:41:17.237706+00:00",
+  "failed_keys": [
+    "0000936340__0001193125-21-182676__d127981dex993.htm",
+    "0001120193__0001193125-22-200870__d337647dex991.htm"
+  ],
+  "source_summary_sha256": "97cf17e1e14dcd697a4c755f6b1ed7fda62c317949f1bb938baa82cc66e1a78c"
+}

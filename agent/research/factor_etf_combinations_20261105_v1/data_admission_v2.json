@@ -1,0 +1,303 @@
+{
+  "checked_at_utc": "2026-11-05T05:38:14.333739+00:00",
+  "corrections_sha256": "1b7614519d556afc76d7313f35460dbfb89103ac084e02a1746b97e6a867f7f2",
+  "dividend_precision": "Use issuer exact distributions, including vendor omissions; Yahoo adjclose ignored.",
+  "independent_oos_verified": false,
+  "issues": [],
+  "limitations": [
+    "Current source vintage, no historical revisions database",
+    "Market bar execution and volume caps are declared model assumptions",
+    "No full archive of historical ETF index methodology revisions",
+    "Official dates do not prove actual broker receipt times"
+  ],
+  "orders_enabled": false,
+  "payment_clock": "Issuer payable date release at that date close; if not an exchange session, first following close. Modeling assumption, not broker cash evidence.",
+  "quality": {
+    "MTUM": {
+      "amount_conflicts_resolved_to_issuer": {},
+      "first_price": "2013-04-18",
+      "invalid_price_days": [],
+      "issuer_distribution_count": 54,
+      "last_price": "2026-09-30",
+      "missing_account_days": [],
+      "missing_vendor_distributions_restored": {},
+      "price_rows": 3384,
+      "price_to_issuer_nav_unit_check": {
+        "count": 3384,
+        "max": 1.005199193749907,
+        "min": 0.9825357575676156
+      },
+      "source_last_date": "2026-11-04",
+      "splits_reported": {},
+      "vendor_amount_max_rounding_difference": 0.0004990000000000272,
+      "zero_volume_days": [
+        "2013-04-19",
+        "2013-04-22"
+      ]
+    },
+    "QQQ": {
+      "amount_conflicts_resolved_to_issuer": {},
+      "first_price": "2013-01-02",
+      "invalid_price_days": [],
+      "issuer_distribution_count": 57,
+      "last_price": "2026-09-30",
+      "missing_account_days": [],
+      "missing_vendor_distributions_restored": {
+        "2020-09-21": {
+          "amount": "0.38824",
+          "components": {
+            "liquidationDistribution": null,
+            "longTermCapitalGainsDistribution": null,
+            "ordinaryIncomeDistribution": 0.38824,
+            "returnOfCapitalDistribution": null,
+            "shortTermCapitalGainsDistribution": null
+          },
+          "ex_date": "2020-09-21",
+          "pay_date": "2020-10-30",
+          "record_date": "2020-09-22"
+        }
+      },
+      "price_rows": 3457,
+      "price_to_issuer_nav_unit_check": null,
+      "source_last_date": "2026-11-04",
+      "splits_reported": {},
+      "vendor_amount_max_rounding_difference": 0.000500000000000056,
+      "zero_volume_days": []
+    },
+    "QUAL": {
+      "amount_conflicts_resolved_to_issuer": {},
+      "first_price": "2013-07-18",
+      "invalid_price_days": [],
+      "issuer_distribution_count": 54,
+      "last_price": "2026-09-30",
+      "missing_account_days": [],
+      "missing_vendor_distributions_restored": {
+        "2014-12-24": {
+          "amount": "0.230861",
+          "components": [
+            "0.230861",
+            "0",
+            "0",
+            "0"
+          ],
+          "ex_date": "2014-12-24",
+          "pay_date": "2014-12-31",
+          "record_date": "2014-12-29"
+        },
+        "2016-03-23": {
+          "amount": "0.317741",
+          "components": [
+            "0.317741",
+            "0",
+            "0",
+            "0"
+          ],
+          "ex_date": "2016-03-23",
+          "pay_date": "2016-03-30",
+          "record_date": "2016-03-28"
+        }
+      },
+      "price_rows": 3321,
+      "price_to_issuer_nav_unit_check": {
+        "count": 3321,
+        "max": 1.0110501628869588,
+        "min": 0.9893532975545792
+      },
+      "source_last_date": "2026-11-04",
+      "splits_reported": {},
+      "vendor_amount_max_rounding_difference": 0.0004950000000000232,
+      "zero_volume_days": [
+        "2013-08-01"
+      ]
+    },
+    "SPY": {
+      "amount_conflicts_resolved_to_issuer": {
+        "2021-12-17": {
+          "issuer": "1.636431",
+          "vendor": 1.633
+        }
+      },
+      "first_price": "2013-01-02",
+      "invalid_price_days": [],
+      "issuer_distribution_count": 55,
+      "last_price": "2026-09-30",
+      "missing_account_days": [],
+      "missing_vendor_distributions_restored": {},
+      "price_rows": 3457,
+      "price_to_issuer_nav_unit_check": null,
+      "source_last_date": "2026-11-04",
+      "splits_reported": {},
+      "vendor_amount_max_rounding_difference": 0.003430999999999962,
+      "zero_volume_days": []
+    },
+    "USMV": {
+      "amount_conflicts_resolved_to_issuer": {},
+      "first_price": "2013-01-02",
+      "invalid_price_days": [],
+      "issuer_distribution_count": 56,
+      "last_price": "2026-09-30",
+      "missing_account_days": [],
+      "missing_vendor_distributions_restored": {},
+      "price_rows": 3457,
+      "price_to_issuer_nav_unit_check": {
+        "count": 3457,
+        "max": 1.0052357869119373,
+        "min": 0.9890284625777251
+      },
+      "source_last_date": "2026-11-04",
+      "splits_reported": {},
+      "vendor_amount_max_rounding_difference": 0.0004929999999999934,
+      "zero_volume_days": []
+    },
+    "VLUE": {
+      "amount_conflicts_resolved_to_issuer": {},
+      "first_price": "2013-04-18",
+      "invalid_price_days": [],
+      "issuer_distribution_count": 55,
+      "last_price": "2026-09-30",
+      "missing_account_days": [],
+      "missing_vendor_distributions_restored": {
+        "2016-03-23": {
+          "amount": "0.433562",
+          "components": [
+            "0.433562",
+            "0",
+            "0",
+            "0"
+          ],
+          "ex_date": "2016-03-23",
+          "pay_date": "2016-03-30",
+          "record_date": "2016-03-28"
+        }
+      },
+      "price_rows": 3384,
+      "price_to_issuer_nav_unit_check": {
+        "count": 3384,
+        "max": 1.0264365612084567,
+        "min": 0.9764947388626669
+      },
+      "source_last_date": "2026-11-04",
+      "splits_reported": {},
+      "vendor_amount_max_rounding_difference": 0.0004979999999999984,
+      "zero_volume_days": [
+        "2013-04-19",
+        "2013-04-22",
+        "2013-04-23",
+        "2013-04-29",
+        "2013-05-01",
+        "2013-05-03",
+        "2013-05-06",
+        "2013-05-07",
+        "2013-05-20",
+        "2013-06-03",
+        "2013-06-06",
+        "2013-06-07",
+        "2013-06-13",
+        "2013-06-18",
+        "2013-06-26",
+        "2013-06-27",
+        "2013-07-02",
+        "2013-07-03",
+        "2013-07-10",
+        "2013-07-11",
+        "2013-07-17",
+        "2013-07-23",
+        "2013-07-24",
+        "2013-07-30",
+        "2013-07-31",
+        "2013-08-08",
+        "2013-08-13",
+        "2013-08-20",
+        "2013-08-22",
+        "2013-08-23",
+        "2013-08-28",
+        "2013-08-29",
+        "2013-08-30",
+        "2013-09-03",
+        "2013-09-04",
+        "2013-09-05",
+        "2013-09-11",
+        "2013-09-12",
+        "2013-09-13",
+        "2013-09-16",
+        "2013-09-18",
+        "2013-09-20",
+        "2013-09-24",
+        "2013-09-25",
+        "2013-09-26",
+        "2013-10-01",
+        "2013-10-04",
+        "2013-10-17",
+        "2013-10-18",
+        "2013-10-31",
+        "2013-11-05",
+        "2013-11-06",
+        "2013-11-08",
+        "2013-11-12",
+        "2013-11-13",
+        "2013-11-15",
+        "2013-11-20",
+        "2013-12-02",
+        "2013-12-19",
+        "2013-12-24",
+        "2014-01-08",
+        "2014-01-28",
+        "2014-02-24",
+        "2014-02-26",
+        "2014-02-27",
+        "2014-03-12",
+        "2014-03-13",
+        "2014-03-20",
+        "2014-04-02",
+        "2014-04-03",
+        "2014-05-07",
+        "2014-05-16",
+        "2014-05-30",
+        "2014-06-03",
+        "2014-07-14",
+        "2014-08-04",
+        "2014-09-11",
+        "2014-11-13",
+        "2014-11-18",
+        "2014-12-09",
+        "2014-12-17",
+        "2015-01-05",
+        "2015-03-31",
+        "2015-06-17",
+        "2015-06-23",
+        "2015-07-17",
+        "2015-08-07"
+      ]
+    }
+  },
+  "settlement_correction": "Original protocol shorthand T2/T1 expanded before economic execution: T3 before2017-09-05, T2 before2024-05-28, T1 thereafter. Exchange sessions excluding federal bank holidays; proceeds released at settlement close, following open usable.",
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/admit.py": "c0b68eaa6b2cd5531ea9176b36eeed99dc9aafd6efd4c3eadc30fe98aeee22a6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/admit_v2.py": "3e8eda4c06f9b7c81293b6666bd8dede0b8b603d0b284df860b3f12fafaa4d0e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture.py": "2ccbc78d89546a18b98c4a6b33ecc3b5dc15284aa2dec2ec471332cadbebf3e3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture/MTUM_issuer.xls": "c4cc618c974ced8cc5ccdde5e4164ee57a0a0e0fb7f5f43b1ee8fb7d0c813ecb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture/MTUM_yahoo.json": "8bd6a616389bd6b0636d8164f92d396c760175eb1eeb121a36daec44ba5a9db2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture/QQQ_yahoo.json": "9826b23bd2cab7bc97cd599f09367d5fe9c29379e8c2b4a4fbd73a52e40ac66a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture/QUAL_issuer.xls": "5e55abbf60f849aad19088c9b4c8909e5cef4ed41970492dff7fc62f258f84e1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture/QUAL_yahoo.json": "9383a5f0c10123bb9aaa2ac305fcbdf3f06764c73cd0a6f7194d5d1c304d86a0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture/SPY_yahoo.json": "c6432a6560c95713e5709394a4087dc4c9ac41be246ddfe4b30e292bc577f798",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture/USMV_issuer.xls": "14309114c5c1582d5ecec4e056792bbff487d921c402db9c41680dcc6bb288f0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture/USMV_yahoo.json": "d4dd34c17074bc17331368522b884574c90b29823caddf4b4ab095fd981162f6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture/VLUE_issuer.xls": "0b944d670d98bbfa6aff3cb50f859ff908b3efe183b4848c984f7cae817f7426",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture/VLUE_yahoo.json": "d49990f21d9e515d3a7e3724099960d5b763dcf89ed8cb7711b0e249b194d56a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture/receipts.json": "3f7f04c806247e1b148e2f66248f277b6893c08aec726deff8f8f3f27683a145",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture_extra/QQQ_distributions.json": "8cac48440d684d73a51016d1b98323b2ffd85a378bd82f987c43c807f0ae1aa2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture_extra/QQQ_distributions.receipt.json": "b7a6d9f26e36ae21783008849d735ec19c3723f469aadede410ebd84cd3491f0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture_extra/QQQ_issuer.html": "a7e3525586e93c1c0dd916ae7f73feb1c8627df24eb58b7db431477b6fbfe4c9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture_extra/SPY_issuer.xlsx": "4add18439e505ba6c114bea5d352ac68b1ea5420bc99abdf2e21500dd6f1faa2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture_extra/receipts.json": "59adb7f78a20c75f2e14fafe4bf21bc264295dd9225dcd15b71265e455aa5730",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture_extra/split_notice.pdf": "4aaffd4a73c36b49de818ae72683f85c142edfeacdd6bb1f497dee4a8a59ce0f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/data_admission.json": "9798197331f828bae58189b492bba99197f6b96b93086acbb7722b6f362b6473",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/data_corrections_v2.json": "1b7614519d556afc76d7313f35460dbfb89103ac084e02a1746b97e6a867f7f2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/extract_issuer.py": "37cf6a7999c9b60cd8a0fd7068bcbef4dec92f96481437c68b4ba7553482d82c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/issuer_data.json": "0c5177ee10837743515da968f4e71688dd23556df4dc6425b645a758d324390c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/protocol.json": "365507c82287eaaf1f24ef46a68c07604df934d527736e3795108d7226c16ef5"
+  },
+  "split_units": "Captured Yahoo bars end Nov04 at pre-split QUAL227.02/MTUM272.86, issuer NAV227.058194/272.845877. Entire historical close/NAV ratios near1. No 4:1 transformation applied. Nov05 split outside study; frozen bytes only, future downloads need fresh unit check.",
+  "status": "PASS_WITH_DECLARED_LIMITS"
+}

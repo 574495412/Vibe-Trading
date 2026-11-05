@@ -1,0 +1,38 @@
+{
+  "account": "USD100000, whole shares, previous-close target quantities, next-open execution,30/10bp and60/20bp costs,minimum fee1,proportional settled-cash buy allocation,0.1% previous-volume cap,native modeled T+2/T+1 sale settlement.",
+  "cash_merger": "SEE fixed gross42.15/share replaces old common on legal/halt date; nonspendable until actual cash evidence, which is unavailable. Source was available during that session, before closing valuation. No same-open buying power or decision uses the consideration. Unknown withholding and delivery stay labeled. Zero-value stress is deliberately severe, not an estimate.",
+  "date_conflicts": "Ignore MKTX2024-08-12 and ETN2025-11-05 package-only events; publisher histories identify Aug21 and Nov6 respectively. Report held direct cash sensitivity; never double pay.",
+  "dividends": "Published nominal amounts; 30% withholding; first session on/after pay date close+5min. JNPR/PEAK missing payment clocks remain nonspendable net receivables, separately zero-valued in a preregistered stress. No zero-filling of unknown source values.",
+  "hypotheses_targets_or_selection_changed": false,
+  "no_new_economic_returns_viewed": true,
+  "orders_enabled": false,
+  "production_eligible": false,
+  "registered_at_utc": "2026-11-05T10:42:15.854720+00:00",
+  "role": "FIRST_COSTED_RESEARCH_SCREEN_NOT_NATIVE_EXECUTION_OR_PAPER_ADMISSION",
+  "sensitivity_cases": [
+    "standard",
+    "unresolved_cash_zero"
+  ],
+  "sensitivity_definition": "Zero-value case sets only modeled fractional CIL, unknown-payment dividends and SEE cash-merger receivables to zero from entitlement. Replays the complete account path. Does not change target weights or any signal.",
+  "share_splits": "Integer forward splits use existing leads. WRB2024-07-11 actual3:2 and AMCR2026-01-15 actual1:5 use issuer evidence, independently of the fixed feature exclusion rule. Whole shares rounded down; fractional residual valued at event-day opening price less proportional fees/slippage and converted to modeled cash after that close. No tax on split principal assumed. This is not the broker CIL price or timing.",
+  "small_conflict_bound": "Direct dollar sensitivities for excluded package-only dates are not total reinvestment bounds.",
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/action_leads.json": "16d5b46f7f5996b6cfe5b1ce5a4f9b07d301e0edf3e34f428bf4147240868903",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/nominal_price_candidates.parquet": "116cf8b8eddf87e37b3d3d89cd57ff9b24e44c2023711b926bd870f8ea3ec235",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/normalization_plan.json": "17e084b52b6a0981e15703a4bf89fde655c68bc58ba03b6d98e2c77fbacc9c41",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/release_subset.parquet": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/lifecycle_events.json": "b2ef8c67a3030c4ea626b602fe74241969b9a4b54cf0c82808997a39c0058f79",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/ATVI_AMCR_primary_web.json": "a6d762573ea3285c31c633077dfe8b8a6614974d82d13ad73e90a76ae3f9c647",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/WRB_primary_web.json": "30a973d10f553ca5aea4aedf59f523e35447c5b80dc412aee32eaf25345c16d6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/dividend_inputs_screen.json": "1825950c3fd737fb822046f9c13de4f6ea5491bba3e44fca62ed59d5baef4eb3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/execution_requirements.json": "9b01c2916f2b620c0a7c3b965a60f1e42b03acb41af71b5dd009e84e447d6c80",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/formation/decisions.json": "76533692cfb7a93948744ab3176438ebe1813b3b8c63b02cb5b0e753fde6ca8f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/formation/verification.json": "ba9bf5ccf19b90a69112ad2f7c1cdc0449cfafa8ad966906d7534522e7ebf908",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/protocol.json": "8f9d587f625b745e15c3e554011b57e24a660d15b23ec2a12cfac4bcd066463b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/validation_accounts.py": "a3a43dfa5f52737ed322c2a0b2e23fc0f166c74001e679f218d17f1939de6b50",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/data.json": "f23e08b78dd0c8ed5937f5a7f78fda39d5f7984f29c7600eb0672e7909423b8c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_execution.py": "7283fc64ac4ebabf81d4fe791fd93259fa293508624f2cade60cd743369239ef"
+  },
+  "unsupported_material_actions": "Stop affected account and retain its prefix; do not discard that issuer from the strategy or stop unrelated candidates.",
+  "user_instruction": "\u8fd9\u79cd\u5c0f\u70b9\u4e0d\u7528\u8003\u8651\u5427"
+}

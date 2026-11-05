@@ -254,7 +254,12 @@ _VALUE_ORACLE_SYMBOLS = (_SYMBOL, 16)
 
 
 def _all_alpha_ids() -> list[str]:
-    return list(get_default_registry().list())
+    registry = get_default_registry()
+    # This fixture has naive business-day indices and only the legacy fields.
+    # Core requires UTC daily or weekly decision clocks and extra fields such
+    # as point-in-time availability; its per-dependency gap oracle runs on
+    # valid contract-specific panels in test_core_registry.py instead.
+    return [alpha_id for alpha_id in registry.list() if registry.get(alpha_id).zoo != "core"]
 
 
 @pytest.mark.parametrize("alpha_id", _all_alpha_ids())

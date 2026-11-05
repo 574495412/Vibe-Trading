@@ -1,0 +1,19 @@
+{
+  "actual_registered_at": "2026-11-04T17:26:06.330863+00:00",
+  "snapshot": "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/snapshots/20261104T154625.973337Z",
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/snapshots/20261104T154625.973337Z/signal.json": "63995ac9522d547f780df13e77834232c8b0d69b7489181c86061f503b212755",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/snapshots/20261104T154625.973337Z/policy.json": "30ad44b55d417e3bff1823d73383d72cd3015acd019293fea0a93af032e10505",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/snapshots/20261104T154625.973337Z/capture.json": "c48f2d4ffac85eae6ef2b1bbc256aa8cf6d3dd2cc338d6c8dac99935fd286b05",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/original_filing_audit.py": "0112b15dee27d576e6bf7d8e0f087cf274534bf447eabe124c127a6c3a3ef799"
+  },
+  "fields": {
+    "cfo": "NetCashProvidedByUsedInOperatingActivities",
+    "income": "NetIncomeLoss",
+    "assets": "Assets"
+  },
+  "scope": "Exact current accession, period, CIK and dimensionless USD original values; not a return evaluation or full historical vintage certification.",
+  "amendment_review": "A nonfinancial amendment is evidence for a future explicit policy review; frozen UNKNOWN and weights stay unchanged.",
+  "orders_enabled": false,
+  "promotion": "NOT_PROMOTED"
+}

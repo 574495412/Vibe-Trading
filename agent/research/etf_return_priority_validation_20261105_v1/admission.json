@@ -1,0 +1,43 @@
+{
+  "admitted_at_utc": "2026-11-05T14:09:19.721481+00:00",
+  "best_available_strategy_proven": false,
+  "better_than_every_component": false,
+  "broker_authenticated": false,
+  "candidate": "quality_momentum",
+  "checked_at_utc": "2026-11-05T14:19:44.674839+00:00",
+  "first_decision_session": "2026-11-30",
+  "first_execution_session": "2026-12-01",
+  "historical_holdout_is_new_unseen_OOS": false,
+  "historical_return_drawdown_and_holdout_gates_passed_both_costs": true,
+  "initial_forward_fills": 0,
+  "initial_forward_profit": "0",
+  "initial_state": "WAIT_POST_SPLIT_COMPLETED_SESSION",
+  "native_daily_states_verified": 29530,
+  "native_execution_accounts_verified": 10,
+  "native_model_fills_verified": 920,
+  "native_order_requests_verified": 1117,
+  "native_summary_sha256": "93e1d71a479ba426d3074d54b66280ef35781b472930163f2298807ceceeb4d0",
+  "new_account_policy_hashes": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/paper_runtime/accounts/MTUM_monthly/policy.json": "e5774f263574465e521c208e78c38c76fb18d2deb07c8e8c8c5fc33c43a409dc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/paper_runtime/accounts/QQQ_monthly/policy.json": "5f7d0dc0bb567c82b9daa543434f6d13c17495bd89764b37a83e1266a260481d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/paper_runtime/accounts/QUAL_monthly/policy.json": "45cce2a3954175b5900f4b9c062bb712951da419cb4487a8aba8249b224b50a3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/paper_runtime/accounts/SPY_monthly/policy.json": "11b941e62d6b861c59f26fab030183ac2f18b76fb53f521a0f49441338f06203",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/paper_runtime/accounts/quality_momentum/policy.json": "10ed6dd5a45744438ed385a36d234a2eb20ad5e7404c36132628c5ea95f493d7"
+  },
+  "new_hypotheses": 0,
+  "new_paper_candidate_accounts": 1,
+  "new_paper_control_accounts": 4,
+  "old_balanced_failure_preserved": true,
+  "orders_enabled": false,
+  "paper_protocol_sha256": "3967e12690125ba787ee22312a17c7147cb464ff9a5abdf5f951b5658fbd292f",
+  "post_split_completed_prices_verified": false,
+  "production_eligible": false,
+  "statistical_alpha_proven": false,
+  "status": "ADMITTED_INDEPENDENT_MODEL_PAPER",
+  "tests_passed": 12,
+  "user_mandate_confirmed": true,
+  "weights": {
+    "MTUM": ".5",
+    "QUAL": ".5"
+  }
+}

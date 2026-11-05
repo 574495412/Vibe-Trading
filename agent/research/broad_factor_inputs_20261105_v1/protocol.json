@@ -1,0 +1,2545 @@
+{
+  "account_returns_calculated": false,
+  "code": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_factor_inputs_20261105_v1/build.py": "0cb21d87878310f146d7347c52db34850af28b4a20cad493aeb57be239789cde",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_factor_inputs_20261105_v1/factors.py": "f92dd21b644f27179d36dee16d4c29ebc110b936b5cdb1ac53e9f01d3cf5b208",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_factor_inputs_20261105_v1/test_factors.py": "8f3f9be651241e9f3abec165028e0ef216b0d600b08013a9f353ae0479b66710",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_factor_inputs_20261105_v1/verify.py": "3eaa437aeee2c0ab33676aa5d1fce8777b864cb66ccb3795a6da810a97400538"
+  },
+  "created_at_utc": "2026-11-05T07:07:09.911713+00:00",
+  "diagnostics": "Per-date pairwise Spearman; median/min/max over 45 decisions; no return labels or significance claim",
+  "direction": "higher values hypothesized better; no direction changes",
+  "formulas": {
+    "C": "(CFO_t - CFO_t_1) / Assets_t",
+    "D": "min(CFO_t, parent_NI_t, CFO_t_1, parent_NI_t_1, CFO_t_2, parent_NI_t_2) / Assets_t",
+    "F": "(CFO_t - PPandE_cash_capex_t) / Assets_t",
+    "G": "GrossProfit_t / Assets_t",
+    "I": "-(Assets_t - Assets_t_1) / Assets_t_1",
+    "O": "OperatingIncomeLoss_t / Assets_t",
+    "Q": "min(CFO_t, parent_NI_t) / Assets_t",
+    "S": "(CFO_t - stock_based_compensation_t) / Assets_t"
+  },
+  "historical_security_labels": 503,
+  "historical_unique_issuers": 500,
+  "issuer_members": {
+    "0000001800": [
+      "ABT"
+    ],
+    "0000002488": [
+      "AMD"
+    ],
+    "0000002969": [
+      "APD"
+    ],
+    "0000004127": [
+      "SWKS"
+    ],
+    "0000004281": [
+      "HWM"
+    ],
+    "0000004447": [
+      "HES"
+    ],
+    "0000004904": [
+      "AEP"
+    ],
+    "0000004962": [
+      "AXP"
+    ],
+    "0000004977": [
+      "AFL"
+    ],
+    "0000005272": [
+      "AIG"
+    ],
+    "0000006201": [
+      "AAL"
+    ],
+    "0000006281": [
+      "ADI"
+    ],
+    "0000006951": [
+      "AMAT"
+    ],
+    "0000007084": [
+      "ADM"
+    ],
+    "0000008670": [
+      "ADP"
+    ],
+    "0000008818": [
+      "AVY"
+    ],
+    "0000009389": [
+      "BALL"
+    ],
+    "0000010456": [
+      "BAX"
+    ],
+    "0000010795": [
+      "BDX"
+    ],
+    "0000011544": [
+      "WRB"
+    ],
+    "0000012208": [
+      "BIO"
+    ],
+    "0000012927": [
+      "BA"
+    ],
+    "0000014272": [
+      "BMY"
+    ],
+    "0000014693": [
+      "BF.B"
+    ],
+    "0000016732": [
+      "CPB"
+    ],
+    "0000016918": [
+      "STZ"
+    ],
+    "0000018230": [
+      "CAT"
+    ],
+    "0000018926": [
+      "LUMN"
+    ],
+    "0000019617": [
+      "JPM"
+    ],
+    "0000020286": [
+      "CINF"
+    ],
+    "0000021076": [
+      "CLX"
+    ],
+    "0000021344": [
+      "KO"
+    ],
+    "0000021665": [
+      "CL"
+    ],
+    "0000023217": [
+      "CAG"
+    ],
+    "0000024545": [
+      "TAP"
+    ],
+    "0000024741": [
+      "GLW"
+    ],
+    "0000026172": [
+      "CMI"
+    ],
+    "0000027419": [
+      "TGT"
+    ],
+    "0000027904": [
+      "DAL"
+    ],
+    "0000028412": [
+      "CMA"
+    ],
+    "0000029534": [
+      "DG"
+    ],
+    "0000029905": [
+      "DOV"
+    ],
+    "0000029989": [
+      "OMC"
+    ],
+    "0000031462": [
+      "ECL"
+    ],
+    "0000031791": [
+      "PKI"
+    ],
+    "0000032604": [
+      "EMR"
+    ],
+    "0000033185": [
+      "EFX"
+    ],
+    "0000033213": [
+      "EQT"
+    ],
+    "0000034088": [
+      "XOM"
+    ],
+    "0000034903": [
+      "FRT"
+    ],
+    "0000035527": [
+      "FITB"
+    ],
+    "0000036104": [
+      "USB"
+    ],
+    "0000036270": [
+      "MTB"
+    ],
+    "0000037785": [
+      "FMC"
+    ],
+    "0000037996": [
+      "F"
+    ],
+    "0000038777": [
+      "BEN"
+    ],
+    "0000040533": [
+      "GD"
+    ],
+    "0000040545": [
+      "GE"
+    ],
+    "0000040704": [
+      "GIS"
+    ],
+    "0000040987": [
+      "GPC"
+    ],
+    "0000045012": [
+      "HAL"
+    ],
+    "0000046080": [
+      "HAS"
+    ],
+    "0000047111": [
+      "HSY"
+    ],
+    "0000047217": [
+      "HPQ"
+    ],
+    "0000048465": [
+      "HRL"
+    ],
+    "0000049071": [
+      "HUM"
+    ],
+    "0000049196": [
+      "HBAN"
+    ],
+    "0000049826": [
+      "ITW"
+    ],
+    "0000050863": [
+      "INTC"
+    ],
+    "0000051143": [
+      "IBM"
+    ],
+    "0000051253": [
+      "IFF"
+    ],
+    "0000051434": [
+      "IP"
+    ],
+    "0000051644": [
+      "IPG"
+    ],
+    "0000052988": [
+      "J"
+    ],
+    "0000055067": [
+      "K"
+    ],
+    "0000055785": [
+      "KMB"
+    ],
+    "0000056873": [
+      "KR"
+    ],
+    "0000059478": [
+      "LLY"
+    ],
+    "0000059558": [
+      "LNC"
+    ],
+    "0000060086": [
+      "L"
+    ],
+    "0000060667": [
+      "LOW"
+    ],
+    "0000062709": [
+      "MMC"
+    ],
+    "0000062996": [
+      "MAS"
+    ],
+    "0000063754": [
+      "MKC"
+    ],
+    "0000063908": [
+      "MCD"
+    ],
+    "0000064040": [
+      "SPGI"
+    ],
+    "0000064803": [
+      "CVS"
+    ],
+    "0000065984": [
+      "ETR"
+    ],
+    "0000066740": [
+      "MMM"
+    ],
+    "0000068505": [
+      "MSI"
+    ],
+    "0000070858": [
+      "BAC"
+    ],
+    "0000072331": [
+      "NDSN"
+    ],
+    "0000072741": [
+      "ES"
+    ],
+    "0000072903": [
+      "XEL"
+    ],
+    "0000072971": [
+      "WFC"
+    ],
+    "0000073124": [
+      "NTRS"
+    ],
+    "0000073309": [
+      "NUE"
+    ],
+    "0000074208": [
+      "UDR"
+    ],
+    "0000075362": [
+      "PCAR"
+    ],
+    "0000075677": [
+      "PKG"
+    ],
+    "0000076334": [
+      "PH"
+    ],
+    "0000077360": [
+      "PNR"
+    ],
+    "0000077476": [
+      "PEP"
+    ],
+    "0000078003": [
+      "PFE"
+    ],
+    "0000079282": [
+      "BRO"
+    ],
+    "0000079879": [
+      "PPG"
+    ],
+    "0000080424": [
+      "PG"
+    ],
+    "0000080661": [
+      "PGR"
+    ],
+    "0000084839": [
+      "ROL"
+    ],
+    "0000086312": [
+      "TRV"
+    ],
+    "0000087347": [
+      "SLB"
+    ],
+    "0000089800": [
+      "SHW"
+    ],
+    "0000091142": [
+      "AOS"
+    ],
+    "0000091419": [
+      "SJM"
+    ],
+    "0000091440": [
+      "SNA"
+    ],
+    "0000091576": [
+      "KEY"
+    ],
+    "0000092122": [
+      "SO"
+    ],
+    "0000092230": [
+      "TFC"
+    ],
+    "0000092380": [
+      "LUV"
+    ],
+    "0000093410": [
+      "CVX"
+    ],
+    "0000093556": [
+      "SWK"
+    ],
+    "0000093751": [
+      "STT"
+    ],
+    "0000096021": [
+      "SYY"
+    ],
+    "0000096943": [
+      "TFX"
+    ],
+    "0000097210": [
+      "TER"
+    ],
+    "0000097476": [
+      "TXN"
+    ],
+    "0000097745": [
+      "TMO"
+    ],
+    "0000100493": [
+      "TSN"
+    ],
+    "0000100517": [
+      "UAL"
+    ],
+    "0000100885": [
+      "UNP"
+    ],
+    "0000101778": [
+      "MRO"
+    ],
+    "0000101829": [
+      "RTX"
+    ],
+    "0000103379": [
+      "VFC"
+    ],
+    "0000104169": [
+      "WMT"
+    ],
+    "0000105770": [
+      "WST"
+    ],
+    "0000106040": [
+      "WDC"
+    ],
+    "0000106535": [
+      "WY"
+    ],
+    "0000106640": [
+      "WHR"
+    ],
+    "0000107263": [
+      "WMB"
+    ],
+    "0000109198": [
+      "TJX"
+    ],
+    "0000109380": [
+      "ZION"
+    ],
+    "0000200406": [
+      "JNJ"
+    ],
+    "0000202058": [
+      "LHX"
+    ],
+    "0000217346": [
+      "TXT"
+    ],
+    "0000277135": [
+      "GWW"
+    ],
+    "0000277948": [
+      "CSX"
+    ],
+    "0000310158": [
+      "MRK"
+    ],
+    "0000310764": [
+      "SYK"
+    ],
+    "0000313616": [
+      "DHR"
+    ],
+    "0000313927": [
+      "CHD"
+    ],
+    "0000315189": [
+      "DE"
+    ],
+    "0000315213": [
+      "RHI"
+    ],
+    "0000315293": [
+      "AON"
+    ],
+    "0000316709": [
+      "SCHW"
+    ],
+    "0000318154": [
+      "AMGN"
+    ],
+    "0000319201": [
+      "KLAC"
+    ],
+    "0000320187": [
+      "NKE"
+    ],
+    "0000320193": [
+      "AAPL"
+    ],
+    "0000320335": [
+      "GL"
+    ],
+    "0000352541": [
+      "LNT"
+    ],
+    "0000352915": [
+      "UHS"
+    ],
+    "0000354190": [
+      "AJG"
+    ],
+    "0000354950": [
+      "HD"
+    ],
+    "0000701985": [
+      "BBWI"
+    ],
+    "0000702165": [
+      "NSC"
+    ],
+    "0000707549": [
+      "LRCX"
+    ],
+    "0000711404": [
+      "COO"
+    ],
+    "0000712515": [
+      "EA"
+    ],
+    "0000713676": [
+      "PNC"
+    ],
+    "0000715957": [
+      "D"
+    ],
+    "0000718877": [
+      "ATVI"
+    ],
+    "0000719739": [
+      "SIVB"
+    ],
+    "0000720005": [
+      "RJF"
+    ],
+    "0000721371": [
+      "CAH"
+    ],
+    "0000723125": [
+      "MU"
+    ],
+    "0000723254": [
+      "CTAS"
+    ],
+    "0000723531": [
+      "PAYX"
+    ],
+    "0000726728": [
+      "O"
+    ],
+    "0000728535": [
+      "JBHT"
+    ],
+    "0000731766": [
+      "UNH"
+    ],
+    "0000731802": [
+      "ATO"
+    ],
+    "0000732712": [
+      "VZ"
+    ],
+    "0000732717": [
+      "T"
+    ],
+    "0000740260": [
+      "VTR"
+    ],
+    "0000745732": [
+      "ROST"
+    ],
+    "0000746515": [
+      "EXPD"
+    ],
+    "0000749251": [
+      "IT"
+    ],
+    "0000753308": [
+      "NEE"
+    ],
+    "0000759944": [
+      "CFG"
+    ],
+    "0000764180": [
+      "MO"
+    ],
+    "0000764478": [
+      "BBY"
+    ],
+    "0000764622": [
+      "PNW"
+    ],
+    "0000765880": [
+      "PEAK"
+    ],
+    "0000766421": [
+      "ALK"
+    ],
+    "0000766704": [
+      "WELL"
+    ],
+    "0000769397": [
+      "ADSK"
+    ],
+    "0000773840": [
+      "HON"
+    ],
+    "0000779152": [
+      "JKHY"
+    ],
+    "0000783325": [
+      "WEC"
+    ],
+    "0000788784": [
+      "PEG"
+    ],
+    "0000789019": [
+      "MSFT"
+    ],
+    "0000789570": [
+      "MGM"
+    ],
+    "0000796343": [
+      "ADBE"
+    ],
+    "0000797468": [
+      "OXY"
+    ],
+    "0000798354": [
+      "FISV"
+    ],
+    "0000804328": [
+      "QCOM"
+    ],
+    "0000811156": [
+      "CMS"
+    ],
+    "0000813672": [
+      "CDNS"
+    ],
+    "0000813828": [
+      "PARA"
+    ],
+    "0000814453": [
+      "NWL"
+    ],
+    "0000815097": [
+      "CCL"
+    ],
+    "0000815556": [
+      "FAST"
+    ],
+    "0000818479": [
+      "XRAY"
+    ],
+    "0000820027": [
+      "AMP"
+    ],
+    "0000820313": [
+      "APH"
+    ],
+    "0000821189": [
+      "EOG"
+    ],
+    "0000822416": [
+      "PHM"
+    ],
+    "0000823768": [
+      "WM"
+    ],
+    "0000827052": [
+      "EIX"
+    ],
+    "0000827054": [
+      "MCHP"
+    ],
+    "0000829224": [
+      "SBUX"
+    ],
+    "0000831001": [
+      "C"
+    ],
+    "0000831259": [
+      "FCX"
+    ],
+    "0000832101": [
+      "IEX"
+    ],
+    "0000833444": [
+      "JCI"
+    ],
+    "0000842023": [
+      "TECH"
+    ],
+    "0000849399": [
+      "GEN"
+    ],
+    "0000851968": [
+      "MHK"
+    ],
+    "0000857005": [
+      "PTC"
+    ],
+    "0000858470": [
+      "CTRA"
+    ],
+    "0000858877": [
+      "CSCO"
+    ],
+    "0000859737": [
+      "HOLX"
+    ],
+    "0000860730": [
+      "HCA"
+    ],
+    "0000860731": [
+      "TYL"
+    ],
+    "0000864749": [
+      "TRMB"
+    ],
+    "0000865752": [
+      "MNST"
+    ],
+    "0000866787": [
+      "AZO"
+    ],
+    "0000872589": [
+      "REGN"
+    ],
+    "0000874716": [
+      "IDXX"
+    ],
+    "0000874761": [
+      "AES"
+    ],
+    "0000874766": [
+      "HIG"
+    ],
+    "0000875045": [
+      "BIIB"
+    ],
+    "0000875320": [
+      "VRTX"
+    ],
+    "0000877212": [
+      "ZBRA"
+    ],
+    "0000878927": [
+      "ODFL"
+    ],
+    "0000879101": [
+      "KIM"
+    ],
+    "0000879169": [
+      "INCY"
+    ],
+    "0000882095": [
+      "GILD"
+    ],
+    "0000882184": [
+      "DHI"
+    ],
+    "0000882835": [
+      "ROP"
+    ],
+    "0000883241": [
+      "SNPS"
+    ],
+    "0000884887": [
+      "RCL"
+    ],
+    "0000885725": [
+      "BSX"
+    ],
+    "0000886982": [
+      "GS"
+    ],
+    "0000891103": [
+      "MTCH"
+    ],
+    "0000895421": [
+      "MS"
+    ],
+    "0000896159": [
+      "CB"
+    ],
+    "0000896878": [
+      "INTU"
+    ],
+    "0000898173": [
+      "ORLY"
+    ],
+    "0000899051": [
+      "ALL"
+    ],
+    "0000899689": [
+      "VNO"
+    ],
+    "0000900075": [
+      "CPRT"
+    ],
+    "0000906107": [
+      "EQR"
+    ],
+    "0000906163": [
+      "NVR"
+    ],
+    "0000906345": [
+      "CPT"
+    ],
+    "0000908255": [
+      "BWA"
+    ],
+    "0000909832": [
+      "COST"
+    ],
+    "0000910606": [
+      "REG"
+    ],
+    "0000912595": [
+      "MAA"
+    ],
+    "0000914208": [
+      "IVZ"
+    ],
+    "0000915389": [
+      "EMN"
+    ],
+    "0000915912": [
+      "AVB"
+    ],
+    "0000915913": [
+      "ALB"
+    ],
+    "0000916076": [
+      "MLM"
+    ],
+    "0000916365": [
+      "TSCO"
+    ],
+    "0000920148": [
+      "LH"
+    ],
+    "0000920522": [
+      "ESS"
+    ],
+    "0000920760": [
+      "LEN"
+    ],
+    "0000922224": [
+      "PPL"
+    ],
+    "0000927066": [
+      "DVA"
+    ],
+    "0000927628": [
+      "COF"
+    ],
+    "0000927653": [
+      "MCK"
+    ],
+    "0000935703": [
+      "DLTR"
+    ],
+    "0000936340": [
+      "DTE"
+    ],
+    "0000936468": [
+      "LMT"
+    ],
+    "0000940944": [
+      "DRI"
+    ],
+    "0000943452": [
+      "WAB"
+    ],
+    "0000943819": [
+      "RMD"
+    ],
+    "0000945841": [
+      "POOL"
+    ],
+    "0000946581": [
+      "TTWO"
+    ],
+    "0000947484": [
+      "ACGL"
+    ],
+    "0001000228": [
+      "HSIC"
+    ],
+    "0001000697": [
+      "WAT"
+    ],
+    "0001001082": [
+      "DISH"
+    ],
+    "0001001250": [
+      "EL"
+    ],
+    "0001002047": [
+      "NTAP"
+    ],
+    "0001002910": [
+      "AEE"
+    ],
+    "0001004980": [
+      "PCG"
+    ],
+    "0001012100": [
+      "SEE"
+    ],
+    "0001013237": [
+      "FDS"
+    ],
+    "0001013462": [
+      "ANSS"
+    ],
+    "0001013871": [
+      "NRG"
+    ],
+    "0001014473": [
+      "VRSN"
+    ],
+    "0001018724": [
+      "AMZN"
+    ],
+    "0001020569": [
+      "IRM"
+    ],
+    "0001022079": [
+      "DGX"
+    ],
+    "0001022671": [
+      "STLD"
+    ],
+    "0001024478": [
+      "ROK"
+    ],
+    "0001031296": [
+      "FE"
+    ],
+    "0001032208": [
+      "SRE"
+    ],
+    "0001034054": [
+      "SBAC"
+    ],
+    "0001035002": [
+      "VLO"
+    ],
+    "0001035267": [
+      "ISRG"
+    ],
+    "0001035443": [
+      "ARE"
+    ],
+    "0001037038": [
+      "RL"
+    ],
+    "0001037540": [
+      "BXP"
+    ],
+    "0001037646": [
+      "MTD"
+    ],
+    "0001037868": [
+      "AME"
+    ],
+    "0001038357": [
+      "PXD"
+    ],
+    "0001039684": [
+      "OKE"
+    ],
+    "0001041061": [
+      "YUM"
+    ],
+    "0001043277": [
+      "CHRW"
+    ],
+    "0001043604": [
+      "JNPR"
+    ],
+    "0001045609": [
+      "PLD"
+    ],
+    "0001045810": [
+      "NVDA"
+    ],
+    "0001047862": [
+      "ED"
+    ],
+    "0001048286": [
+      "MAR"
+    ],
+    "0001048695": [
+      "FFIV"
+    ],
+    "0001048911": [
+      "FDX"
+    ],
+    "0001050915": [
+      "PWR"
+    ],
+    "0001051470": [
+      "CCI"
+    ],
+    "0001053507": [
+      "AMT"
+    ],
+    "0001057352": [
+      "CSGP"
+    ],
+    "0001058090": [
+      "CMG"
+    ],
+    "0001058290": [
+      "CTSH"
+    ],
+    "0001059556": [
+      "MCO"
+    ],
+    "0001060391": [
+      "RSG"
+    ],
+    "0001063761": [
+      "SPG"
+    ],
+    "0001065088": [
+      "EBAY"
+    ],
+    "0001065280": [
+      "NFLX"
+    ],
+    "0001065696": [
+      "LKQ"
+    ],
+    "0001067701": [
+      "URI"
+    ],
+    "0001067983": [
+      "BRK.B"
+    ],
+    "0001070750": [
+      "HST"
+    ],
+    "0001071739": [
+      "CNC"
+    ],
+    "0001075531": [
+      "BKNG"
+    ],
+    "0001086222": [
+      "AKAM"
+    ],
+    "0001090012": [
+      "DVN"
+    ],
+    "0001090727": [
+      "UPS"
+    ],
+    "0001090872": [
+      "A"
+    ],
+    "0001091667": [
+      "CHTR"
+    ],
+    "0001093557": [
+      "DXCM"
+    ],
+    "0001094285": [
+      "TDY"
+    ],
+    "0001095073": [
+      "RE"
+    ],
+    "0001097149": [
+      "ALGN"
+    ],
+    "0001097864": [
+      "ON"
+    ],
+    "0001099219": [
+      "MET"
+    ],
+    "0001099800": [
+      "EW"
+    ],
+    "0001100682": [
+      "CRL"
+    ],
+    "0001101239": [
+      "EQIX"
+    ],
+    "0001103982": [
+      "MDLZ"
+    ],
+    "0001108524": [
+      "CRM"
+    ],
+    "0001109357": [
+      "EXC"
+    ],
+    "0001110803": [
+      "ILMN"
+    ],
+    "0001111711": [
+      "NI"
+    ],
+    "0001113169": [
+      "TROW"
+    ],
+    "0001116132": [
+      "TPR"
+    ],
+    "0001120193": [
+      "NDAQ"
+    ],
+    "0001121788": [
+      "GRMN"
+    ],
+    "0001123360": [
+      "GPN"
+    ],
+    "0001126328": [
+      "PFG"
+    ],
+    "0001130310": [
+      "CNP"
+    ],
+    "0001133421": [
+      "NOC"
+    ],
+    "0001136869": [
+      "ZBH"
+    ],
+    "0001136893": [
+      "FIS"
+    ],
+    "0001137774": [
+      "PRU"
+    ],
+    "0001137789": [
+      "STX"
+    ],
+    "0001138118": [
+      "CBRE"
+    ],
+    "0001140536": [
+      "WTW"
+    ],
+    "0001140859": [
+      "ABC"
+    ],
+    "0001141391": [
+      "MA"
+    ],
+    "0001156039": [
+      "ELV"
+    ],
+    "0001156375": [
+      "CME"
+    ],
+    "0001158449": [
+      "AAP"
+    ],
+    "0001163165": [
+      "COP"
+    ],
+    "0001164727": [
+      "NEM"
+    ],
+    "0001166691": [
+      "CMCSA"
+    ],
+    "0001170010": [
+      "KMX"
+    ],
+    "0001174922": [
+      "WYNN"
+    ],
+    "0001175454": [
+      "FLT"
+    ],
+    "0001179929": [
+      "MOH"
+    ],
+    "0001260221": [
+      "TDG"
+    ],
+    "0001262039": [
+      "FTNT"
+    ],
+    "0001267238": [
+      "AIZ"
+    ],
+    "0001274494": [
+      "FSLR"
+    ],
+    "0001278021": [
+      "MKTX"
+    ],
+    "0001280452": [
+      "MPWR"
+    ],
+    "0001281761": [
+      "RF"
+    ],
+    "0001283699": [
+      "TMUS"
+    ],
+    "0001285785": [
+      "MOS"
+    ],
+    "0001286681": [
+      "DPZ"
+    ],
+    "0001289490": [
+      "EXR"
+    ],
+    "0001297996": [
+      "DLR"
+    ],
+    "0001300514": [
+      "LVS"
+    ],
+    "0001306830": [
+      "CE"
+    ],
+    "0001318605": [
+      "TSLA"
+    ],
+    "0001324404": [
+      "CF"
+    ],
+    "0001324424": [
+      "EXPE"
+    ],
+    "0001326160": [
+      "DUK"
+    ],
+    "0001326801": [
+      "META"
+    ],
+    "0001335258": [
+      "LYV"
+    ],
+    "0001336920": [
+      "LDOS"
+    ],
+    "0001341439": [
+      "ORCL"
+    ],
+    "0001352010": [
+      "EPAM"
+    ],
+    "0001364742": [
+      "BLK"
+    ],
+    "0001370637": [
+      "ETSY"
+    ],
+    "0001373715": [
+      "NOW"
+    ],
+    "0001374310": [
+      "CBOE"
+    ],
+    "0001383312": [
+      "BR"
+    ],
+    "0001385157": [
+      "TEL"
+    ],
+    "0001389170": [
+      "TRGP"
+    ],
+    "0001390777": [
+      "BK"
+    ],
+    "0001393311": [
+      "PSA"
+    ],
+    "0001393612": [
+      "DFS"
+    ],
+    "0001396009": [
+      "VMC"
+    ],
+    "0001402057": [
+      "CDW"
+    ],
+    "0001403161": [
+      "V"
+    ],
+    "0001403568": [
+      "ULTA"
+    ],
+    "0001408198": [
+      "MSCI"
+    ],
+    "0001410636": [
+      "AWK"
+    ],
+    "0001413329": [
+      "PM"
+    ],
+    "0001413447": [
+      "NXPI"
+    ],
+    "0001418135": [
+      "KDP"
+    ],
+    "0001419612": [
+      "SEDG"
+    ],
+    "0001437107": [
+      "WBD"
+    ],
+    "0001442145": [
+      "VRSK"
+    ],
+    "0001463101": [
+      "ENPH"
+    ],
+    "0001466258": [
+      "TT"
+    ],
+    "0001467373": [
+      "ACN"
+    ],
+    "0001467858": [
+      "GM"
+    ],
+    "0001474735": [
+      "GNRC"
+    ],
+    "0001478242": [
+      "IQV"
+    ],
+    "0001489393": [
+      "LYB"
+    ],
+    "0001501585": [
+      "HII"
+    ],
+    "0001506307": [
+      "KMI"
+    ],
+    "0001510295": [
+      "MPC"
+    ],
+    "0001513761": [
+      "NCLH"
+    ],
+    "0001521332": [
+      "APTV"
+    ],
+    "0001524472": [
+      "XYL"
+    ],
+    "0001534701": [
+      "PSX"
+    ],
+    "0001539838": [
+      "FANG"
+    ],
+    "0001551152": [
+      "ABBV"
+    ],
+    "0001551182": [
+      "ETN"
+    ],
+    "0001555280": [
+      "ZTS"
+    ],
+    "0001564708": [
+      "NWS",
+      "NWSA"
+    ],
+    "0001571949": [
+      "ICE"
+    ],
+    "0001579241": [
+      "ALLE"
+    ],
+    "0001585689": [
+      "HLT"
+    ],
+    "0001590895": [
+      "CZR"
+    ],
+    "0001590955": [
+      "PAYC"
+    ],
+    "0001596532": [
+      "ANET"
+    ],
+    "0001596783": [
+      "CTLT"
+    ],
+    "0001601046": [
+      "KEYS"
+    ],
+    "0001601712": [
+      "SYF"
+    ],
+    "0001604778": [
+      "QRVO"
+    ],
+    "0001613103": [
+      "MDT"
+    ],
+    "0001618921": [
+      "WBA"
+    ],
+    "0001633917": [
+      "PYPL"
+    ],
+    "0001637459": [
+      "KHC"
+    ],
+    "0001645590": [
+      "HPE"
+    ],
+    "0001652044": [
+      "GOOG",
+      "GOOGL"
+    ],
+    "0001659166": [
+      "FTV"
+    ],
+    "0001666700": [
+      "DD"
+    ],
+    "0001679273": [
+      "LW"
+    ],
+    "0001682852": [
+      "MRNA"
+    ],
+    "0001687229": [
+      "INVH"
+    ],
+    "0001688568": [
+      "DXC"
+    ],
+    "0001699150": [
+      "IR"
+    ],
+    "0001701605": [
+      "BKR"
+    ],
+    "0001705696": [
+      "VICI"
+    ],
+    "0001707925": [
+      "LIN"
+    ],
+    "0001711269": [
+      "EVRG"
+    ],
+    "0001725057": [
+      "CDAY"
+    ],
+    "0001730168": [
+      "AVGO"
+    ],
+    "0001732845": [
+      "WRK"
+    ],
+    "0001739940": [
+      "CI"
+    ],
+    "0001744489": [
+      "DIS"
+    ],
+    "0001748790": [
+      "AMCR"
+    ],
+    "0001751788": [
+      "DOW"
+    ],
+    "0001754301": [
+      "FOX",
+      "FOXA"
+    ],
+    "0001755672": [
+      "CTVA"
+    ],
+    "0001757898": [
+      "STE"
+    ],
+    "0001781335": [
+      "OTIS"
+    ],
+    "0001783180": [
+      "CARR"
+    ],
+    "0001792044": [
+      "VTRS"
+    ],
+    "0001821825": [
+      "OGN"
+    ],
+    "0001841666": [
+      "APA"
+    ],
+    "0001868275": [
+      "CEG"
+    ]
+  },
+  "issuer_sectors": {
+    "0000001800": "Health Care",
+    "0000002488": "Information Technology",
+    "0000002969": "Materials",
+    "0000004127": "Information Technology",
+    "0000004281": "Industrials",
+    "0000004447": "Energy",
+    "0000004904": "Utilities",
+    "0000004962": "Financials",
+    "0000004977": "Financials",
+    "0000005272": "Financials",
+    "0000006201": "Industrials",
+    "0000006281": "Information Technology",
+    "0000006951": "Information Technology",
+    "0000007084": "Consumer Staples",
+    "0000008670": "Information Technology",
+    "0000008818": "Materials",
+    "0000009389": "Materials",
+    "0000010456": "Health Care",
+    "0000010795": "Health Care",
+    "0000011544": "Financials",
+    "0000012208": "Health Care",
+    "0000012927": "Industrials",
+    "0000014272": "Health Care",
+    "0000014693": "Consumer Staples",
+    "0000016732": "Consumer Staples",
+    "0000016918": "Consumer Staples",
+    "0000018230": "Industrials",
+    "0000018926": "Communication Services",
+    "0000019617": "Financials",
+    "0000020286": "Financials",
+    "0000021076": "Consumer Staples",
+    "0000021344": "Consumer Staples",
+    "0000021665": "Consumer Staples",
+    "0000023217": "Consumer Staples",
+    "0000024545": "Consumer Staples",
+    "0000024741": "Information Technology",
+    "0000026172": "Industrials",
+    "0000027419": "Consumer Discretionary",
+    "0000027904": "Industrials",
+    "0000028412": "Financials",
+    "0000029534": "Consumer Discretionary",
+    "0000029905": "Industrials",
+    "0000029989": "Communication Services",
+    "0000031462": "Materials",
+    "0000031791": "Health Care",
+    "0000032604": "Industrials",
+    "0000033185": "Industrials",
+    "0000033213": "Energy",
+    "0000034088": "Energy",
+    "0000034903": "Real Estate",
+    "0000035527": "Financials",
+    "0000036104": "Financials",
+    "0000036270": "Financials",
+    "0000037785": "Materials",
+    "0000037996": "Consumer Discretionary",
+    "0000038777": "Financials",
+    "0000040533": "Industrials",
+    "0000040545": "Industrials",
+    "0000040704": "Consumer Staples",
+    "0000040987": "Consumer Discretionary",
+    "0000045012": "Energy",
+    "0000046080": "Consumer Discretionary",
+    "0000047111": "Consumer Staples",
+    "0000047217": "Information Technology",
+    "0000048465": "Consumer Staples",
+    "0000049071": "Health Care",
+    "0000049196": "Financials",
+    "0000049826": "Industrials",
+    "0000050863": "Information Technology",
+    "0000051143": "Information Technology",
+    "0000051253": "Materials",
+    "0000051434": "Materials",
+    "0000051644": "Communication Services",
+    "0000052988": "Industrials",
+    "0000055067": "Consumer Staples",
+    "0000055785": "Consumer Staples",
+    "0000056873": "Consumer Staples",
+    "0000059478": "Health Care",
+    "0000059558": "Financials",
+    "0000060086": "Financials",
+    "0000060667": "Consumer Discretionary",
+    "0000062709": "Financials",
+    "0000062996": "Industrials",
+    "0000063754": "Consumer Staples",
+    "0000063908": "Consumer Discretionary",
+    "0000064040": "Financials",
+    "0000064803": "Health Care",
+    "0000065984": "Utilities",
+    "0000066740": "Industrials",
+    "0000068505": "Information Technology",
+    "0000070858": "Financials",
+    "0000072331": "Industrials",
+    "0000072741": "Utilities",
+    "0000072903": "Utilities",
+    "0000072971": "Financials",
+    "0000073124": "Financials",
+    "0000073309": "Materials",
+    "0000074208": "Real Estate",
+    "0000075362": "Industrials",
+    "0000075677": "Materials",
+    "0000076334": "Industrials",
+    "0000077360": "Industrials",
+    "0000077476": "Consumer Staples",
+    "0000078003": "Health Care",
+    "0000079282": "Financials",
+    "0000079879": "Materials",
+    "0000080424": "Consumer Staples",
+    "0000080661": "Financials",
+    "0000084839": "Industrials",
+    "0000086312": "Financials",
+    "0000087347": "Energy",
+    "0000089800": "Materials",
+    "0000091142": "Industrials",
+    "0000091419": "Consumer Staples",
+    "0000091440": "Industrials",
+    "0000091576": "Financials",
+    "0000092122": "Utilities",
+    "0000092230": "Financials",
+    "0000092380": "Industrials",
+    "0000093410": "Energy",
+    "0000093556": "Industrials",
+    "0000093751": "Financials",
+    "0000096021": "Consumer Staples",
+    "0000096943": "Health Care",
+    "0000097210": "Information Technology",
+    "0000097476": "Information Technology",
+    "0000097745": "Health Care",
+    "0000100493": "Consumer Staples",
+    "0000100517": "Industrials",
+    "0000100885": "Industrials",
+    "0000101778": "Energy",
+    "0000101829": "Industrials",
+    "0000103379": "Consumer Discretionary",
+    "0000104169": "Consumer Staples",
+    "0000105770": "Health Care",
+    "0000106040": "Information Technology",
+    "0000106535": "Real Estate",
+    "0000106640": "Consumer Discretionary",
+    "0000107263": "Energy",
+    "0000109198": "Consumer Discretionary",
+    "0000109380": "Financials",
+    "0000200406": "Health Care",
+    "0000202058": "Industrials",
+    "0000217346": "Industrials",
+    "0000277135": "Industrials",
+    "0000277948": "Industrials",
+    "0000310158": "Health Care",
+    "0000310764": "Health Care",
+    "0000313616": "Health Care",
+    "0000313927": "Consumer Staples",
+    "0000315189": "Industrials",
+    "0000315213": "Industrials",
+    "0000315293": "Financials",
+    "0000316709": "Financials",
+    "0000318154": "Health Care",
+    "0000319201": "Information Technology",
+    "0000320187": "Consumer Discretionary",
+    "0000320193": "Information Technology",
+    "0000320335": "Financials",
+    "0000352541": "Utilities",
+    "0000352915": "Health Care",
+    "0000354190": "Financials",
+    "0000354950": "Consumer Discretionary",
+    "0000701985": "Consumer Discretionary",
+    "0000702165": "Industrials",
+    "0000707549": "Information Technology",
+    "0000711404": "Health Care",
+    "0000712515": "Communication Services",
+    "0000713676": "Financials",
+    "0000715957": "Utilities",
+    "0000718877": "Communication Services",
+    "0000719739": "Financials",
+    "0000720005": "Financials",
+    "0000721371": "Health Care",
+    "0000723125": "Information Technology",
+    "0000723254": "Industrials",
+    "0000723531": "Information Technology",
+    "0000726728": "Real Estate",
+    "0000728535": "Industrials",
+    "0000731766": "Health Care",
+    "0000731802": "Utilities",
+    "0000732712": "Communication Services",
+    "0000732717": "Communication Services",
+    "0000740260": "Real Estate",
+    "0000745732": "Consumer Discretionary",
+    "0000746515": "Industrials",
+    "0000749251": "Information Technology",
+    "0000753308": "Utilities",
+    "0000759944": "Financials",
+    "0000764180": "Consumer Staples",
+    "0000764478": "Consumer Discretionary",
+    "0000764622": "Utilities",
+    "0000765880": "Real Estate",
+    "0000766421": "Industrials",
+    "0000766704": "Real Estate",
+    "0000769397": "Information Technology",
+    "0000773840": "Industrials",
+    "0000779152": "Information Technology",
+    "0000783325": "Utilities",
+    "0000788784": "Utilities",
+    "0000789019": "Information Technology",
+    "0000789570": "Consumer Discretionary",
+    "0000796343": "Information Technology",
+    "0000797468": "Energy",
+    "0000798354": "Information Technology",
+    "0000804328": "Information Technology",
+    "0000811156": "Utilities",
+    "0000813672": "Information Technology",
+    "0000813828": "Communication Services",
+    "0000814453": "Consumer Discretionary",
+    "0000815097": "Consumer Discretionary",
+    "0000815556": "Industrials",
+    "0000818479": "Health Care",
+    "0000820027": "Financials",
+    "0000820313": "Information Technology",
+    "0000821189": "Energy",
+    "0000822416": "Consumer Discretionary",
+    "0000823768": "Industrials",
+    "0000827052": "Utilities",
+    "0000827054": "Information Technology",
+    "0000829224": "Consumer Discretionary",
+    "0000831001": "Financials",
+    "0000831259": "Materials",
+    "0000832101": "Industrials",
+    "0000833444": "Industrials",
+    "0000842023": "Health Care",
+    "0000849399": "Information Technology",
+    "0000851968": "Consumer Discretionary",
+    "0000857005": "Information Technology",
+    "0000858470": "Energy",
+    "0000858877": "Information Technology",
+    "0000859737": "Health Care",
+    "0000860730": "Health Care",
+    "0000860731": "Information Technology",
+    "0000864749": "Information Technology",
+    "0000865752": "Consumer Staples",
+    "0000866787": "Consumer Discretionary",
+    "0000872589": "Health Care",
+    "0000874716": "Health Care",
+    "0000874761": "Utilities",
+    "0000874766": "Financials",
+    "0000875045": "Health Care",
+    "0000875320": "Health Care",
+    "0000877212": "Information Technology",
+    "0000878927": "Industrials",
+    "0000879101": "Real Estate",
+    "0000879169": "Health Care",
+    "0000882095": "Health Care",
+    "0000882184": "Consumer Discretionary",
+    "0000882835": "Information Technology",
+    "0000883241": "Information Technology",
+    "0000884887": "Consumer Discretionary",
+    "0000885725": "Health Care",
+    "0000886982": "Financials",
+    "0000891103": "Communication Services",
+    "0000895421": "Financials",
+    "0000896159": "Financials",
+    "0000896878": "Information Technology",
+    "0000898173": "Consumer Discretionary",
+    "0000899051": "Financials",
+    "0000899689": "Real Estate",
+    "0000900075": "Industrials",
+    "0000906107": "Real Estate",
+    "0000906163": "Consumer Discretionary",
+    "0000906345": "Real Estate",
+    "0000908255": "Consumer Discretionary",
+    "0000909832": "Consumer Staples",
+    "0000910606": "Real Estate",
+    "0000912595": "Real Estate",
+    "0000914208": "Financials",
+    "0000915389": "Materials",
+    "0000915912": "Real Estate",
+    "0000915913": "Materials",
+    "0000916076": "Materials",
+    "0000916365": "Consumer Discretionary",
+    "0000920148": "Health Care",
+    "0000920522": "Real Estate",
+    "0000920760": "Consumer Discretionary",
+    "0000922224": "Utilities",
+    "0000927066": "Health Care",
+    "0000927628": "Financials",
+    "0000927653": "Health Care",
+    "0000935703": "Consumer Discretionary",
+    "0000936340": "Utilities",
+    "0000936468": "Industrials",
+    "0000940944": "Consumer Discretionary",
+    "0000943452": "Industrials",
+    "0000943819": "Health Care",
+    "0000945841": "Consumer Discretionary",
+    "0000946581": "Communication Services",
+    "0000947484": "Financials",
+    "0001000228": "Health Care",
+    "0001000697": "Health Care",
+    "0001001082": "Communication Services",
+    "0001001250": "Consumer Staples",
+    "0001002047": "Information Technology",
+    "0001002910": "Utilities",
+    "0001004980": "Utilities",
+    "0001012100": "Materials",
+    "0001013237": "Financials",
+    "0001013462": "Information Technology",
+    "0001013871": "Utilities",
+    "0001014473": "Information Technology",
+    "0001018724": "Consumer Discretionary",
+    "0001020569": "Real Estate",
+    "0001022079": "Health Care",
+    "0001022671": "Materials",
+    "0001024478": "Industrials",
+    "0001031296": "Utilities",
+    "0001032208": "Utilities",
+    "0001034054": "Real Estate",
+    "0001035002": "Energy",
+    "0001035267": "Health Care",
+    "0001035443": "Real Estate",
+    "0001037038": "Consumer Discretionary",
+    "0001037540": "Real Estate",
+    "0001037646": "Health Care",
+    "0001037868": "Industrials",
+    "0001038357": "Energy",
+    "0001039684": "Energy",
+    "0001041061": "Consumer Discretionary",
+    "0001043277": "Industrials",
+    "0001043604": "Information Technology",
+    "0001045609": "Real Estate",
+    "0001045810": "Information Technology",
+    "0001047862": "Utilities",
+    "0001048286": "Consumer Discretionary",
+    "0001048695": "Information Technology",
+    "0001048911": "Industrials",
+    "0001050915": "Industrials",
+    "0001051470": "Real Estate",
+    "0001053507": "Real Estate",
+    "0001057352": "Industrials",
+    "0001058090": "Consumer Discretionary",
+    "0001058290": "Information Technology",
+    "0001059556": "Financials",
+    "0001060391": "Industrials",
+    "0001063761": "Real Estate",
+    "0001065088": "Consumer Discretionary",
+    "0001065280": "Communication Services",
+    "0001065696": "Consumer Discretionary",
+    "0001067701": "Industrials",
+    "0001067983": "Financials",
+    "0001070750": "Real Estate",
+    "0001071739": "Health Care",
+    "0001075531": "Consumer Discretionary",
+    "0001086222": "Information Technology",
+    "0001090012": "Energy",
+    "0001090727": "Industrials",
+    "0001090872": "Health Care",
+    "0001091667": "Communication Services",
+    "0001093557": "Health Care",
+    "0001094285": "Information Technology",
+    "0001095073": "Financials",
+    "0001097149": "Health Care",
+    "0001097864": "Information Technology",
+    "0001099219": "Financials",
+    "0001099800": "Health Care",
+    "0001100682": "Health Care",
+    "0001101239": "Real Estate",
+    "0001103982": "Consumer Staples",
+    "0001108524": "Information Technology",
+    "0001109357": "Utilities",
+    "0001110803": "Health Care",
+    "0001111711": "Utilities",
+    "0001113169": "Financials",
+    "0001116132": "Consumer Discretionary",
+    "0001120193": "Financials",
+    "0001121788": "Consumer Discretionary",
+    "0001123360": "Information Technology",
+    "0001126328": "Financials",
+    "0001130310": "Utilities",
+    "0001133421": "Industrials",
+    "0001136869": "Health Care",
+    "0001136893": "Information Technology",
+    "0001137774": "Financials",
+    "0001137789": "Information Technology",
+    "0001138118": "Real Estate",
+    "0001140536": "Financials",
+    "0001140859": "Health Care",
+    "0001141391": "Information Technology",
+    "0001156039": "Health Care",
+    "0001156375": "Financials",
+    "0001158449": "Consumer Discretionary",
+    "0001163165": "Energy",
+    "0001164727": "Materials",
+    "0001166691": "Communication Services",
+    "0001170010": "Consumer Discretionary",
+    "0001174922": "Consumer Discretionary",
+    "0001175454": "Information Technology",
+    "0001179929": "Health Care",
+    "0001260221": "Industrials",
+    "0001262039": "Information Technology",
+    "0001267238": "Financials",
+    "0001274494": "Information Technology",
+    "0001278021": "Financials",
+    "0001280452": "Information Technology",
+    "0001281761": "Financials",
+    "0001283699": "Communication Services",
+    "0001285785": "Materials",
+    "0001286681": "Consumer Discretionary",
+    "0001289490": "Real Estate",
+    "0001297996": "Real Estate",
+    "0001300514": "Consumer Discretionary",
+    "0001306830": "Materials",
+    "0001318605": "Consumer Discretionary",
+    "0001324404": "Materials",
+    "0001324424": "Consumer Discretionary",
+    "0001326160": "Utilities",
+    "0001326801": "Communication Services",
+    "0001335258": "Communication Services",
+    "0001336920": "Industrials",
+    "0001341439": "Information Technology",
+    "0001352010": "Information Technology",
+    "0001364742": "Financials",
+    "0001370637": "Consumer Discretionary",
+    "0001373715": "Information Technology",
+    "0001374310": "Financials",
+    "0001383312": "Information Technology",
+    "0001385157": "Information Technology",
+    "0001389170": "Energy",
+    "0001390777": "Financials",
+    "0001393311": "Real Estate",
+    "0001393612": "Financials",
+    "0001396009": "Materials",
+    "0001402057": "Information Technology",
+    "0001403161": "Information Technology",
+    "0001403568": "Consumer Discretionary",
+    "0001408198": "Financials",
+    "0001410636": "Utilities",
+    "0001413329": "Consumer Staples",
+    "0001413447": "Information Technology",
+    "0001418135": "Consumer Staples",
+    "0001419612": "Information Technology",
+    "0001437107": "Communication Services",
+    "0001442145": "Industrials",
+    "0001463101": "Information Technology",
+    "0001466258": "Industrials",
+    "0001467373": "Information Technology",
+    "0001467858": "Consumer Discretionary",
+    "0001474735": "Industrials",
+    "0001478242": "Health Care",
+    "0001489393": "Materials",
+    "0001501585": "Industrials",
+    "0001506307": "Energy",
+    "0001510295": "Energy",
+    "0001513761": "Consumer Discretionary",
+    "0001521332": "Consumer Discretionary",
+    "0001524472": "Industrials",
+    "0001534701": "Energy",
+    "0001539838": "Energy",
+    "0001551152": "Health Care",
+    "0001551182": "Industrials",
+    "0001555280": "Health Care",
+    "0001564708": "Communication Services",
+    "0001571949": "Financials",
+    "0001579241": "Industrials",
+    "0001585689": "Consumer Discretionary",
+    "0001590895": "Consumer Discretionary",
+    "0001590955": "Information Technology",
+    "0001596532": "Information Technology",
+    "0001596783": "Health Care",
+    "0001601046": "Information Technology",
+    "0001601712": "Financials",
+    "0001604778": "Information Technology",
+    "0001613103": "Health Care",
+    "0001618921": "Consumer Staples",
+    "0001633917": "Information Technology",
+    "0001637459": "Consumer Staples",
+    "0001645590": "Information Technology",
+    "0001652044": "Communication Services",
+    "0001659166": "Industrials",
+    "0001666700": "Materials",
+    "0001679273": "Consumer Staples",
+    "0001682852": "Health Care",
+    "0001687229": "Real Estate",
+    "0001688568": "Information Technology",
+    "0001699150": "Industrials",
+    "0001701605": "Energy",
+    "0001705696": "Real Estate",
+    "0001707925": "Materials",
+    "0001711269": "Utilities",
+    "0001725057": "Information Technology",
+    "0001730168": "Information Technology",
+    "0001732845": "Materials",
+    "0001739940": "Health Care",
+    "0001744489": "Communication Services",
+    "0001748790": "Materials",
+    "0001751788": "Materials",
+    "0001754301": "Communication Services",
+    "0001755672": "Materials",
+    "0001757898": "Health Care",
+    "0001781335": "Industrials",
+    "0001783180": "Industrials",
+    "0001792044": "Health Care",
+    "0001821825": "Health Care",
+    "0001841666": "Energy",
+    "0001868275": "Utilities"
+  },
+  "linked_unique_issuers": 498,
+  "minimum_pairwise_issuers": 30,
+  "missing": "None, no zero fill; multi-class issuer counted once; every original label retained",
+  "orders_enabled": false,
+  "production_eligible": false,
+  "returns_loaded": false,
+  "sector_rank_minimum_issuers": 10,
+  "sector_vintage": "2022-12-30 GitHub snapshot; fixed descriptive group, not current-sector reconstruction",
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_factor_inputs_20261105_v1/references/receipts.json": "7411858af1af0df10474cf390f512bee2448c62b16db205398901282f9701635",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_factor_inputs_20261105_v1/source_study.md": "533735547af9eefbe4a847c480682c7fdd736ea40bcb3ceec8eaefaf2e41c05f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/anchor_security_links_v2.json": "e05097245e1d0ea221c066018fd47c56f7b910a2cb377acc28dc7a31efc93e8f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000001800.json": "ae5bc9bceb07fc39282a45c6168664459015225426f19c33dcec5db07cadcd3e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000002488.json": "757a3372a0c8799abbecce16ad9e2e7d2f7c305f6040434fd70b5589907f6d21",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000002969.json": "74e887df8ab342d86e2a568fd504194aed58d6502baec253ea842c1c2d15161b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000004127.json": "d9a3189f0d0f474b126e445af1599362a8f5591993004b4a58b1a3c59f5ac7c9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000004281.json": "aae9991c42f56d55627090a6d9639235dccc4769136c246bf5db8dd072582ad1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000004447.json": "a3c3f3222e1d9e618e99dea477b18ccfae87d552614ed716676f59918e443d98",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000004904.json": "b4a2121250259b27c4caf8797c37e12d36b824489494ba2feb3ef00f69534e56",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000004962.json": "065f80e575fcd46395c57e3acfcd89c67d4fbd3419e67f8968c9c3117c3c9f7a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000004977.json": "46926a37c4413b6bbac484a06f79fe3f5c492d5e06560b52180a1af7a46bc02f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000005272.json": "744cbf33cc7f26209ed5efdb7c2daa2104da952394ec19b92b8c35930c2c6e98",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000006201.json": "05d1e30799919f389127bbc62679eb594f0704635e41cc11b69b73142a6a4a83",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000006281.json": "7556998b3dadfdcc71a0a7d8ae41b8f8bfbffaf22de9a11fd3dca487d923670a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000006951.json": "87297ae5612712a6196f3971216a6c22cabd08bcd0e64b9c0cf59355f17009b6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000007084.json": "d767a96c833a4d29527dcaa8a0ce992d3ece74596f33ce1f8e95bf6f2a4fa47e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000008670.json": "46dad5a9aa3572f80dd252b30d8cbcb7856dcfb81273c76b273f2b484347a28f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000008818.json": "baf6b6880cfa4620bd340bf6d87e47b7167f2f09519e2391da75d4e27a863e8f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000009389.json": "6e5e84cf789ceb5d785c638ff829e7cb61da7ccb3e247e12a96ce0450616a0b2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000010456.json": "3a67f69cd8a479d0076b9b4a6a17b661bcdb035ad0ab08ad8d020ee5d0a99180",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000010795.json": "44dff9524e41efa8c66a04ebb67730c826023a58693d51017b561c2767f0385e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000011544.json": "bf1cd51ac87f16315600dead5ffc466be3faa06323aded29e18879804b105965",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000012208.json": "42766935f576598f6ef024bb4fe2bc2a5738d2af02244695071e62e403f3f131",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000012927.json": "4d4ac1e002d1fb7b7ef8e1e484b0d7e059856dd771ce46fbd9c409e81240f02d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000014272.json": "12b1e5f27302d86e78d03603fcef35e148263053cdf2b935cabcb6a09d336b7e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000014693.json": "4c638d3d99d3d7cc3a18ce10746820b4918abdf04ace1cf053d6b8eec24a95a8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000016732.json": "197756cf6cee861346f2d56f3d81586f7a1e2eea0cb5d1029c2c91c338297b08",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000016918.json": "8e9311d56297e6f7621e5b76d7ae2a6bbf77b4e75fb203d6ad33bea539566a8b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000018230.json": "3c1fec4884b788da2564ba4f32449845de8e8ac67e8543d1a78a4ec4a170bfe5",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000018926.json": "6bb11d474aa3d43bddc78024cf8cb37da99ae26cc92ac68686a05c4ecb80b1ad",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000019617.json": "2a99848df325cc78251a7954aa9f769785ac7fa60c26a43fb51719534125a461",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000020286.json": "18bfea1a230559db9dbf030ed385fe1836ebcd56270e124c5f91c72e1a81ccb7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000021076.json": "290d3b516036e674d64bd89b6426e0b493e1e29cf98d41a2ca5a60f812bfe92c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000021344.json": "7aded6cd4edfc537a9f14193fa61de31f84c5259e86cc8b04a7648e6aef74bd8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000021665.json": "f5fd0b42aaa0ee6fc7c426e7e600a6954fca5419ca251144879e119f52b49c9c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000023217.json": "e77677ccd206d8f8285c097cc7ede26cd2cd4e442b150b12c72061c7c4da49b3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000024545.json": "63e0725bdb6c81ad91682e580730c1ba724629ae4a8d63fd87e32c28b85f4c60",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000024741.json": "7c1374df946222a1d63c18cc66addba45690a0137e8923e9726889497ac4a48b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000026172.json": "f5e64257e83b59d46dfb7cc6228215a26399346ab4ee6a49ce08550455b3e52d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000027419.json": "8e72c8c9579e8ec312bda4953f81047ec15907fe73d11f091e4c23989b64535a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000027904.json": "a987cad1a33708754e563366c577932ca2a2f8c7d6e3eb105e6f567b952e6db0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000028412.json": "e939d74fb0e101b6303925aa409b23746265a0d1f0373a9220e3a754288e176d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000029534.json": "c66230117fdec1496606717d7b39717f1f8b4634ca0519a05adbb383cc9a4468",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000029905.json": "187c60a6e713c9af4862f6acb20b20525e38fe1f4b92af85c72883533d94f217",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000029989.json": "ef2c89e0d4852dc609003590685f09674fcbdb390832d5da2250aa07327be8a8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000031462.json": "45cbd03c301fb8bbdbcee953849f0db46448890af3c4bfff5cb746a89f14bfc0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000031791.json": "56ca738002df1f5c0185c30c8258eae95271ed5672200f2c3da7ab557c3711e8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000032604.json": "1f6e489442755f9e7451de9f2bec05cef73fb02b31fd4ded1011a9bf50eab75a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000033185.json": "10b76207cb8f854fc71604616cac2bcc3284960df4c8140fff880636e066e10a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000033213.json": "4fa2aec2d54c62460f1900dc4d9c2fd626ec9ba451ad1abbb3e2b786af45c0ae",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000034088.json": "571cea0307f2d647d629472d87a65edd3597b07fdcd6da3eaa331a621bf9cf12",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000034903.json": "6e5cdd8bf2db564d2355c3924250a9a250bc145020c5a62180c762767ad4c10a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000035527.json": "c7b112a697a069a4d53ec9966285480b54cc8bcf68f314e36c71d7824d78efc9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000036104.json": "9ec00866a97b8d8a60996d55ab4ea69769503bea46c44eb54b8c6a21fe9c765b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000036270.json": "e38be7321ba7571282e480075b454a8de7166cf6601dcd0f815dd68289868a76",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000037785.json": "cfcb6b870ea15db44fde0438277f966ce6dfd639bc3a75a1c6187b13aa0f3ffb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000037996.json": "9551f47efd5d32f7dcc282dc105075f0a5af15d7f630cb6e27baaf1c724c3676",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000038777.json": "382f0c246ce800bdeadb723a7093821ddc8de7c8cc3ab136b6912e94d6422640",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000040533.json": "f4e3624846417e0b749e370fff7fe06d66e92932d6e7d8a45478f6eb0fbd4826",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000040545.json": "489c06ef65d5d6dfe11a0308d977fe6393806a054095aa029765b363fd6370b3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000040704.json": "1e649a5fb8886416c98690ef34e380dbc64f68623298fe6625168ee54177361a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000040987.json": "8eb1611521180fa0bfa4463bf0c16f96bf52f5cace1edbc449532087ecdfb561",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000045012.json": "6b665deb7bdd408361844a18f402b0dbcb68eb9ed3059bba78b6e8474c2ad3ce",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000046080.json": "023bfa80e3a687eee4dd0eb5dcbb5f4eafd8a8c0a59553dcdad70823bdd8abd1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000047111.json": "54dc26e39a0bb20178fa3940e29ad66f228c6748a2be8f32fd62573cb2bebe4a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000047217.json": "427ad9abc683e2e2d2723efdba48a778ceb347fea81f83e2b88eac2ba507dc58",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000048465.json": "fca64c4c7fedec3c6addf4d83d0325686c1d9081cd803d2d6f2932ab7e52113d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000049071.json": "72bf2adcbe3f77334e678bad560eaf82adc0cd73c28171a1bc12656ee517f656",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000049196.json": "f862f47c7bc93bbd9166cadbc27d40049a370f1c74a50b027680d052fca794e3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000049826.json": "f56224b0968cca4a2285fe350a4efded4fe0624748004a5f48a0cbe4ce9e4d04",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000050863.json": "8dae99be8f5e24ffd72f784984421bcf534bd8565abb31f3ff000578144409ed",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000051143.json": "14b2c5eeacc9291f08b575b24ca30222e1f3256d98dfe471568260ad9371801a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000051253.json": "e3a84a93ef2e7174efeafe197d7fd567bcfb75af8d8abd305125e29b058b31c7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000051434.json": "8ec8a6af3cd64bf289588921029ee4a3252b260cb2143298b53c787c60593a20",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000051644.json": "1a42e27a51f1baa50a5290a3b5bd68816383acfdf6b827587066b25987b84ae4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000052988.json": "58753dca5eb054ca9799133459ab17e9c87752a869f7570835b64423bdd73326",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000055067.json": "636c0ffc7cd254d045c1f8526c1f5e6127ae0048aa870799d19cbaf3bbb98bdd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000055785.json": "ca24a2044609645f3bdd6bdad3985cf256751b8d2e421c5966fc3bf887c430ce",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000056873.json": "ad285b84ad8ac60a2e1a08b31578645582cb3f2063433eb44e562c700afe33e4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000059478.json": "c29f8a995f5335ec4dabe55eafbfdbe5ba933147ba8e79a876fdf95c9f87ba1d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000059558.json": "b9e147b7e8cd43cb5382033ebe9e41574ef44c5d562feab0e34fcc752d91fd4a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000060086.json": "55a62980e2533c498a02a55b12af18f999ea813c8fb33362c9f1d814adff5aa7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000060667.json": "c1a2efa176189dc9cac1cb9de4ebd8847f2512f2ba03a4e43868cf78d2ad60ac",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000062709.json": "e32998f61a24a74728a09d89a95d7aa5d45051c8c76cf9d204bb4079c73c78b7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000062996.json": "4fd5d60bfcfaeeeb45084cbf67fc597d73d3876801cc1c6bdd76cbe37ca8f0bf",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000063754.json": "0df25f88cba8c2c5a90067aa5c2b3b803bce3cd9749dcee1b84e11b2e7190d6d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000063908.json": "b49dc860eeb2b7f71d392f58861ee79ed58d12764bb14e98322880fc5d897962",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000064040.json": "6302e44fe135fc945c72158059db21e81638c1073f46e1b2c29d4d259be60736",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000064803.json": "dc90da7c076431d6943655cd4bc4b07972fb92e1040938aecab6b6e21107de95",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000065984.json": "9d64f07e5853fa733942b2639e34901911d89e5f1761fd97e22347f855fe6722",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000066740.json": "0780af83420eb50ae4fdcbf39b1d7a935d7aef0a6eec91d67e5cec13d8fc9305",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000068505.json": "fb78b569b4c42acefdc6056331af7719a3460c2504d2ebeff439d7780d895273",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000070858.json": "60473a7a83767b727718583117a7c4d4464c51751bc48cae04ca242d7f7a909a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000072331.json": "498fb84064958f5b6879da71c79414cc0e8b18535537f4baadab7a3218bbe829",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000072741.json": "893412bf16a60ff7a772f3749ddaef19cbf49bb0f22968c4f6a51de360334244",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000072903.json": "777567232c28fe0954fc430baa390e776560b9701c00908206a525725b7dda21",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000072971.json": "329271cad02801fcfe984f6a42cd91596fffd47af68d95b5442dba8c7845a387",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000073124.json": "a7fc2e66dba2874e38fa1e7f6a52a9886bfda98f30be8389052f17dc1347e7cc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000073309.json": "c1c67a5dd507b381602e68d36e2e0cc315c4ebcfa8fbda2629ecc95042229bdf",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000074208.json": "3db6146d54026cd37097cc949808426478c38a34679244fcf700a6605ce5b77a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000075362.json": "4575a9a4a9fb5d1cea8028f2462b9ead924e2217432f248bb10ec29e435771ff",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000075677.json": "dfe883ab2a7d1a3fa63714a50fea15933f3aef5b01c4c439186639c79892c26d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000076334.json": "42a61b28d816aff89ab0328387b0b0350f0dc68ef01c73a8855d04c9c72fbf11",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000077360.json": "07012e6c385fc322cfc9a71658884a76dbc08aa75a376c79f539de9fb24b19c6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000077476.json": "6e4fc9344fdb702ee82c3e138c6f3ce58bf3538c629bb5cbb979293dbf0c825c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000078003.json": "c7ba20749a98f3f5d295cbb3ef6cf0ca1f6ad58452b6227354efd9fba6a0632b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000079282.json": "d037f9c953e285fad432ce4fd8a2fe9dc5fd4545383ae6e1b1a237d0ae9e0545",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000079879.json": "1cfdb330fb8c1e7ce6953b1be3aa7da11013f90d72d9ceb4d0dd44bc5aaaf801",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000080424.json": "468a363361c951ab4db240f0424aa21d44ed9ca789e863c4d9404dfedc45c5a0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000080661.json": "1fa90d6d7aa71eb0c098b746293bf09cd2936c656eb072a935547352c66a9082",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000084839.json": "0a35ba7eac47acd87ab286afa2c376c613618ef3262fcbab4144364de9bb7607",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000086312.json": "e18bd8a5fa4ebec9909b7659537873985e55512655ec6c5c0a5af4542c83a932",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000087347.json": "2115112aa687265e9a4dd9cf799db3d1bc6677da4e5caf09837310e741f7ea1e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000089800.json": "e04982e10edeed41d23baeec36707fd8ec25f637563f9ac6ed27adfa468f34dc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000091142.json": "4832a4e69357b2d77278a8400dd38034b05dac4739163f42b8075dfd42741ca9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000091419.json": "1e1e9fcc4cfc449181d98af38ba7352f6a72a5f9eb9f2fd5228e3477a50235bc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000091440.json": "106dedbf6d78f04b3c6d7a7b40d4b27cb8de910d0ba8a3cf4ccfd5a4b54e265f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000091576.json": "e42d2661322cfbbc20569edcb34bdac210a2432d2461ddf33da5c3b90270ab88",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000092122.json": "ae607e522b4293fda67ea533339246ca4d4c9c7fc97cd05f38c16b5c9ea6a99e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000092230.json": "b50839fe14616d7afed8c0bb22563b6819ff74f6b4b62bf5a4fb612227ee91d1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000092380.json": "901c5f7f024a20e6cb18fd7e2756528f1232349af32b6ec228a3a9d62ab6e2b9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000093410.json": "a2412b3908f046fbe2037d8ad54c7c17329bf5b31b515084d5d01acb645fc19e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000093556.json": "075d233799017cb87c5f4070ae1b9dfce4bae1335a0b973f3d88a7310ba649aa",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000093751.json": "bd05d6da5ac4e901f557824a942bf4b2c1819b8423a1bb066754f4e53ceccc1b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000096021.json": "976700ab102bd2d2f13f13a557d410af7c0a9d58de0eaa61e5ef3d79ced7c8ca",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000096943.json": "e6a45533d6c3df4f451a657a140c01cad4400c1c7ca96c66d0c0f9ff1a261779",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000097210.json": "62cfa532c9b48c736d820d98fc989c58e12082326b0c0ad52f2021c1a0582f3c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000097476.json": "ac32c2c59a9e03474f612e8b80daf911b21703b1b847f0373f890ef90d976fbe",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000097745.json": "dc185076c5672591e7c91ab09785d3594d09d5e486916e79d42aa8e4bb14a4e1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000100493.json": "d1d15d54c4500c5b0ecab3ee9749004d3b71ce28118c3216cc790ca69f84fe91",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000100517.json": "8c511d6e9f864a248c49f191135ba4e005c37212472b7c9749c4aa189a0adfad",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000100885.json": "751e759dbdb3434555fd4c4cac522563fd357766ba952ec3b24a0247ef1265a9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000101778.json": "ae28d2ab8eee0f7c59ae81dc409e46d20f6748cb7a3e4bef7154fe89ffaf98f7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000101829.json": "f6d134cbef9553813b4819fd616a3ae35dd6e8c1d68ce8d610f6a1b7621d7425",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000103379.json": "57d4d9270eb8ea17361cb72439af5a233b8ef2ed5fd353b0d2efb84c17f1901d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000104169.json": "f0957f5435f0a2d1edf39f23f619bc8727d74fa0d9f5b1bde39a0e14383a2f53",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000105770.json": "7cc185ae9dfbc711147926e7584b2190bdd4468e75c47935353eae79b2733437",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000106040.json": "9404ee9de0377294a23b47991a2a195a81d1b2035560d240e47d91619fb3709b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000106535.json": "169fd9e94d23b6d8f4fcaf5cb1abd01c4db5b22c961802bc97b07e7422b12613",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000106640.json": "159b496c43a42ef64dd9789321539e73608d0534490f031c816b94d3dc26deb2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000107263.json": "1f0641b659675108c1e0eaefd5eff84925a84c971a904b6f454dfb7cbee52ec4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000109198.json": "ea4adbc178d3d4fa5e64cf1c20531df3338e5e5c446688af6329e64300d305cb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000109380.json": "f04e503348b51f603322f186f8626ce82bd9fd12f1293e0136a91c2dcbe1c108",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000200406.json": "c9f5bfd10a51310bc83f17110be27e6c63dcf0b610c9d26c1f24aaeae208b365",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000202058.json": "d1aeff4e567357dbc8a16c4fd5d8bccfaa57c415b155a0cbeb8646e3860f96de",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000217346.json": "b5ef6655f93423014a0cea7403f6d7533937020451afb7c29682eb3077104fb3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000277135.json": "c80afb9c67839d8af3225be92b2071bc3ace9a582bc9783474d78b7f9f96c8d7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000277948.json": "40c8c8418682e7450aff401c9a481ed11c643b0861845b3b2b3cafdd1e549428",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000310158.json": "f0d248b63f120daaf9a93e128d33aa372feebb6cad7f5b4c43475cfd1f078357",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000310764.json": "de84ec8d068415f912532bf85ad7f97bca726fe747a0848047bd5ac23d03af47",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000313616.json": "a4679a067597f725d0bcc9470f714e78c6dc4495a7c6c90dbc97649eebd42d2b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000313927.json": "52da885f6ed40443733fab53000cf2313e28a1f23a269b520769ff7c813340a2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000315189.json": "705b397adf8cca1ec1ff38cda764f29333941fd5492ba4961d93f4e9a0e9a8d7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000315213.json": "abaf7bec77c5e1aebfe724d5e0129d6807cdd9da3f1b5b7a81cb53d72c564680",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000315293.json": "836a0a5bf83f4b7351a0dde0add30a47ad321583b4908f5696383ed55a023b68",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000316709.json": "9770512d1677d895091ce52b6b5436927edbdf9e1665237bc7bc62dc6cb15508",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000318154.json": "0240499193a62710a00e459c93837fb8a4cc27f423641a75775d4e3786dc13dd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000319201.json": "05e472bd43a06d787eaa208de5e299b5e4e374ebec151b2a7bc3142f6b03394e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000320187.json": "725181e83d15b9d3dcd8224d8ac279992da20dd9cc61a2e8e232cf67bc8915b3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000320193.json": "f4134691839d4d0e7573ad7c18ffa101cdba1c8e9c2729253a0760f0c8a9885c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000320335.json": "3d4563d43e33cbf623ae401bcd86d3970cd7c0d23ce7f04ec2f83b667e2eb299",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000352541.json": "0ced33f9f19bc7ee58287eddfedac6689ca7219a7fb51197de550cf473615b56",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000352915.json": "d0ccb349cd73044cda77e6ac9ec72174328a64fdf3f2acf9ba23596b87a36e0c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000354190.json": "589bcf864ba22179ac4addbcfaba9740f4051af0cab47af0c3af8e857cb47817",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000354950.json": "fb5c9509fc64d618480a83f24d7b6fddab2892f325364b9dbcb2eaba5cce85e0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000701985.json": "f1d8c3454cd42a95904b564e326a677666ed70610920e0a2d0bba15c47a30772",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000702165.json": "f3a161e74e8baa2d99bbb5a5caac681f4f9135bc4eff50d47c46acc75267a268",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000707549.json": "d9efa2d50ec187886dc9bb257c32d6bd510b8b6abcdb9f431b1c7fdad6e996a3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000711404.json": "8249bb5d82a28cac4865d4efbb1274f714ed2bc63be14f60d45b3fec5e038448",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000712515.json": "c7a062a28ba47b5047e5bd97d57c9be7fccf6ddd655d8890bfc1580303fc765c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000713676.json": "32d9a05848cd7bde42c640b86c5379130a1d45e3c74dce7090c32fa6947ab86a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000715957.json": "40911ef5a87604001bc787fd420685e2409b8e92966f9738e6565d115d96b03b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000718877.json": "f3698b6ef540282ccabcd97a7e0218a2de8deea0e874252fa14e521ac6f1efee",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000719739.json": "5e6f87a1635f1e4951c37a42f5b1796e1725860bad67246a13212593c62270ff",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000720005.json": "15e07700bad17da39c9f716893d571234300dcb50fa23945b654e727539b3a6b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000721371.json": "5581ecb40a04d0878b72d78ea7e05b4e3ab18df68d9bed404daf683d3a6d3a93",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000723125.json": "9d0d45077635eeffff4733c7098d6bd35132c426b3e955a738ef159dfad251d4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000723254.json": "2927b3ec398031fabf5a841fb39b134d2d007da518d940e05d29a13e1c82d971",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000723531.json": "056bd6111a02d3b0d46f51fd2b008c7670adaddf2cae66236a4e02cfc5d50d1a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000726728.json": "22660b86a1361ab4dce07733e26f360ccf7dc21a484a16dbb9a8521e8cf816b7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000728535.json": "7abbf62a78b11a8bfde47fd89d36c047e166e198df840372dd071c427e716cac",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000731766.json": "a18661f2b62ff6e82279bfa00c62d756c8318d37cd918ba0a4faff6c85eb3768",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000731802.json": "34a2d96f05e497d0ff664f4a919555f4ee5da3eae17a6946dc0ac4d1dba6569f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000732712.json": "39b6a6dda146caab9a3ab9772b1a7393a9d3fec42aa6e17f081f3e77ff425a9e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000732717.json": "2a059c97d0af713c76deef73ee4c109544e91c48dc13a0588f9801854feaf8e4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000740260.json": "eff0956658e3acf9cdbcc3f15185d4105124eb808ccd22473eafb34c4a21183a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000745732.json": "a140dd0fe9464eaf9fe74e84a1eb764a9087f3a34eaab67a699c5e0ca0cf846c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000746515.json": "70286fb3755d9297f3a3c8c28d5398d5a0eddda043d14420565646fb84935a1e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000749251.json": "8f45f14d608c061b50a2737fbdbbb6f9fe5bde1ccbbc26f04531808b738e1606",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000753308.json": "183b582cdc6ec96c90083772eb70457bde337a91df493fddaee753acaeded3c9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000759944.json": "59468a7271a73dd7bc5fe0475acedd656b8ebe060f9ba78242ec29f340b7ce36",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000764180.json": "3f35337bccdfc39e2521aafa3122605650b438f7565007d7fb59367e7314e21b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000764478.json": "3b623cec9a27e7d5b8c419efe48bf8100f576cab00194fa4e1807d69b46fcbcb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000764622.json": "23c9731760f89af5c2cfb61b536097455e32793f7997f9db43e68035ed110382",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000765880.json": "328c333f3ab1fbc56a65ca1b55ba384a72f168f3090fe44a0e1378cad3ac0716",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000766421.json": "b8d414a6ed950ef8725f0082704ec6b9c2fb42ab2bafcc85c7a8b8dd23e28c5f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000766704.json": "0a8adee64d408412071d90d6552d0ffd178b9e825e34198f2cbd6ae2e8db4854",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000769397.json": "bdf0ec3fc033eb88a89b44cd3f1ec93063b866da098d042deba43d64416d8c4e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000773840.json": "d0465cfd650b45cc9bb2ba6e70a97f64adcd51a2790b150b768f092f4532e104",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000779152.json": "ca892a170f4f9d79d661e3d0f1944d352274b846b269017fa868b3d648e840f8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000783325.json": "d7711fabf3d18c654924ec25e8a016ce08dd48badb338864407b98b71f445142",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000788784.json": "cfb732af77167f34c07d453c9faae55eccb124044bd99d69a6ceb5a7ef78bfbd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000789019.json": "d8a5f03730fe2c9addd6d3219d9bccca6dae31a260b845cfe91846abf92e50ed",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000789570.json": "0b51f1ca39a403ee27d7c7a8b07ec4477d66fb8dded0b254f4a0e1f031551528",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000796343.json": "103f5a9139a331569779b344a8b45ab272faaad08a2dc2e6d4e7fb8ee694e9e7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000797468.json": "d7b4b33309aff6d357a04a848c73d210ed2b68bc7d14cd9ab4acc4910b769704",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000798354.json": "1357d609332341fe70829c426d02e647eaa212a386df197c80324a22c8f7a0fb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000804328.json": "fb7660184e017cf29896419eb8c519328ee40bac978a120cd70a6de44ba29159",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000811156.json": "08df6ab186da4e13e925819ecc991b035f5cda178a4bf5ca97201b3e36054723",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000813672.json": "3d0645c337853a4b83835e91bcfcd9528a6d31844f38ebb27bea55a1413948dc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000813828.json": "54c2e624ab5499a52b3818909227d874c081c3043bba022cd72ad04840d84e2a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000814453.json": "a3abe0d9087a7bb3246dac62351f4588855587aeef751d03c88a4c8965a686d0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000815097.json": "f0985f45703db7ef4405f57cebcf25123d8a30e1e1f745ef78c224ae5a540db0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000815556.json": "878a0e33221d9534fe07ef0fdc643e56ab5ab8eaa6eb1d50cc842bb4101e020f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000818479.json": "633df1158bb47340ee248bc31cabab8ce485b3b0fa2054f17f49c3c534aee987",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000820027.json": "63a32e766c3d7641fb2436795e14febef30e7c3d1e12ab5714b4882798242e43",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000820313.json": "e4a702e0de4ce78f7d3aa7c6c6b47b3d48add151d0cb589b3edc1e5c4e7f9faf",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000821189.json": "b7b941d2d4bb00cef676e69234cd748ea85b7635535e9b14fafc5326a39eb622",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000822416.json": "d4a4bf3872fdf64e5dd3512a9e074faaa3aa16224ec3852b4709548fc49c8c07",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000823768.json": "25d84316c8c2cc128cd21d0a291e2d187964702464e672bfb804af1adae6c02a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000827052.json": "7b1ef130b9ee39b7d0924370a8ee994eee30af7005eda86526abcd38c07dc8fe",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000827054.json": "e862fa1346c31c09ab427489151eed288fac804a342e6139f58f83df302e1dff",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000829224.json": "d934ddfeae8d869ea1ea33d6a844e95eb18a3933e4760b08061544e870d6945b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000831001.json": "d901fbe4f26246340614a587ea4d936ad95e40a2cf451970138b46dd1c758577",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000831259.json": "6ca99f9cf37e6071edcf48986b57a12394340f5973236632803a8fa5f7be2e59",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000832101.json": "c6801584af0766fa2da0841f0facb9a7c0750cdcb6b659a1abcb35333199b5f6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000833444.json": "dd416d869512d152cf10c3ba5cf187404d1ca305824f37637daac90255d94560",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000842023.json": "bccf873dd3e7c3205faab0e0ed7dc69a01cd3fdc29b9acbbcc50dd1e17ce4490",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000849399.json": "81b55ede69a00d18490e63e2e0182d5f3fd9baed751fe55f46f46ed519797bc4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000851968.json": "cdc8b0149f6a1a6bbd60868ac75374738575a61e2628d464a2e071e6819b4e7b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000857005.json": "c70011842659599f4fe9af8b975eb39f87da054ec775300ad3943703a46b45e2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000858470.json": "6d36ef2731a3e389590676960909d7765d2340880ed22641df0739d544fe6942",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000858877.json": "db9054089d855b6759575319623e51a9b84705eb138878c486cc2a0a8779ba1e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000859737.json": "f64985be964e48549ea35a569d0bcc5ee1f27d501690c1b7dc37527d0ff955e9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000860730.json": "c700c694abff7d99259be8f3045f580c4079a6b50774d6e78271246a1acc5bf3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000860731.json": "d867b9e57dbb61a380b500a66ac40e9d70403bce8b2b82f076eee19591baa52d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000864749.json": "d1779e070fa58e9c9e1c6684d4110a519072c8609db1ccf9f5f0902e88ccf971",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000865752.json": "d0a15b14fcd3b38581b803acce5c1990313fcce705603dd58c27e26dd4beedaf",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000866787.json": "1e43bcb8df47148eadae0828b10c2670f16734399365e9c0b0f43083de2dbcf3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000872589.json": "a338aa031fdbc8bc61448a083482fa66dbf2f056108bd8ac5b302a3c72d32d08",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000874716.json": "400823e414445a20ac782455162cd73ad2c3e4a5ba5ef87fdb8581c8b578ca0e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000874761.json": "2b4c732f7b91967e53597bad75dbc4b3c56fc8d53d50994d86eccfadfd6680f0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000874766.json": "605140647815666cadb866867b12db7486653c004801e09679e8118210821d95",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000875045.json": "524957161d342792972c1eb7d1480b1d8f10fa65053ef63ac4a3b0f4c410b4cf",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000875320.json": "50a452640d4862b82bd8ce885c8e9eaa3d256b03a716f10ebc513a5657c8769b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000877212.json": "95593cf8beb012435d5b3d8818f109bafac0bd0e76789053d232e2de3e104e18",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000878927.json": "476bbd914b8ec7f554816b88cc8f8dcd514768cab8af633dfc246febba1225fa",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000879101.json": "5d7da08bf168740eb75d15e4cac6cfcce296ab5c227a4c4056a61142ee7134bf",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000879169.json": "4e2bd356bda054d105b1f91eea5b63a9f920424934861d9a004b68d362355f8f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000882095.json": "0392835d650b9e881f2c045ce0b1cc227dbcb3988cf69bf5168d400286a18786",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000882184.json": "f35eed401606b8037170be0b867598d39be637052e7cf96b783b3c51c14ab323",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000882835.json": "e936d0170f6631944fd2b4881303048c083c18b7c6dfae0159f9cdf8cf728f90",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000883241.json": "d0c61ba5538b870290c493c5fa3e919f7c4f5cfde75436677f4690b370aa7b59",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000884887.json": "7b8d9ee86497389c69200d85dfabb8e0214349b5d39ede6b23793f17b204b893",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000885725.json": "8cdb40513b82940e7aac96be72e74051b7cde6a4d5e106bc18048af7e3f250bc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000886982.json": "c2f4b880831daa00f3838cebcd8e8c97fac6b36508b9b0e1df3af4b7850f5ed2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000891103.json": "cf1d431cf485883c1ecf62ddf3203e0262f7d422263707ef2bbb6ccfa671d5b8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000895421.json": "0c159ffd1c58fee314c0476fee10732396ac727131b04402a66826b815c1223c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000896159.json": "9829e073e87214a79d63c411a5fdf763761c20bfba5faf58a9704a41d3cb878c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000896878.json": "9d797850f5d4add7aaa37dae4c82a61eae60c6ef764309db391cba556d359b85",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000898173.json": "da6f16a49744ec110e2e5d313e3959fb5bf42b6679f323a49389b3de32eb5819",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000899051.json": "62e27135485a5d0fd7e0176458fde4a90b7549a6fde6dd7478eba2eff701e9a9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000899689.json": "5c4c5d9a5de9032c4e79370d8a21d648ac9eb0f055a2121aa3163537f680c0e5",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000900075.json": "b42292024a49e2c0297b9e328814c77a4ceb3a087726dd8f7462b7d41913db63",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000906107.json": "f669bf47755e1eb151f32824284ae50539432424e434385f23c2d9063979f2f2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000906163.json": "dbe8dce68c6bf2c88a97f3a69acf02bc278a77fe9fce92fe6a941cca7775f90b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000906345.json": "f18faeb3ff0b8083ad7a25b279586fa55e6e640786c25bf6fd1af12cce2ad64e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000908255.json": "4375847ecf7cd1fa32e69dccad922149ae89e29ca824fe33cab3b87eb8d2513d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000909832.json": "4c44fe306c044a4c5b38cdaef2efae95e723a916c41387c11290a9147ff8fbb6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000910606.json": "3d84131cb29cf57bb6eac9b7d3be592994f3d38fc27e08aded81e990d87cc93e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000912595.json": "7ebdfa87ff8a7352517fdcb9b3e70a5cea548c9ae1c8f759943268ab3132841e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000914208.json": "b9950a864f532aac4a55bf7dd069856906afc54032cdb7a3b1a78df3a017aec3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000915389.json": "3fdb3c7b4f7604ef7fd942c524fbbeb92004b9485ef43f342b733655b3db654d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000915912.json": "76cf6967ca1c7e5fcdc9645ca21d85e613c12c365d2ee3ad9007ec5de2ea778d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000915913.json": "7a1757cbd082c463facc1ba43436ee4d270bc1d154a59694094cb4e75b4b5f6c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000916076.json": "c61725341c831832db766a3503512743e33ab7d666e615fc0f8343c0b1874358",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000916365.json": "89be82f476bad2086458592e73a953b3e5af18d4a0e2e5026e610dc4713eaabf",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000920148.json": "46ca460cf7f064da22a122e73c7b5c6d61da6b2afa16fb8e5349d8dc3fffad94",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000920522.json": "7577596e394ffd8e00a1d05fdb5ba770a932e2d64c7a002382ede790ac844da4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000920760.json": "6ccbcc6fc852963822a1b98186edde3b9ce3a6ce49ee69b2ddcee6cfef14c725",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000922224.json": "8b8f8864c8770e8eefc5a2c32575723ac85bcdbe885a266ccf894591ad99acc0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000927066.json": "8ca70f3b285bf837764a9f06896c193b7ae4830468603f723017f5264058e54e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000927628.json": "244e22468ccef3c9f5e5190f5925f3ae030e66407db30822c27c6f2b3cbb9766",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000927653.json": "534fdd9365b5be6b58ee8f56d039c66a2910a8d2e928a9726e0bf1edcbbb88e7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000935703.json": "d0711ecd247e945d1ebc60d4bdd7f7f203a73be4d76412e2678892c2ee475891",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000936340.json": "4d91779e04ab542e636d94fd308f45ee5a7aaba1d14cd3d2be92083dd373309c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000936468.json": "c77d8a50e4dc5decdb44bf4da5d4721dd20fb8c20b9ac2fcf8f3502dc813675c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000940944.json": "f5e86c003cd36f95bf4ab494bf3982853926e43e82ef77b8c799599a414971ca",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000943452.json": "0f7681dfc0eb535280ffc57988e123fd8d8031a7783bef83d76a68634274b8a6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000943819.json": "23d7fe44b519b78b1d32e02b55a9d8f4c6aef7605d56a507e1d35b294ecbd2fb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000945841.json": "b5f7abfb482bd17991695ef74aa0638c979f4c4a3a8e05c9739cd42bffc81900",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000946581.json": "52b4b6fd263d6c27cff5d60ad57688a994cc9a6d57e44fff7ce0d0341e233060",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0000947484.json": "707ee6849b25a696424fa1d45d3fbad6ae2006d72cb8adb00e0f1e6ac3b22082",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001000228.json": "48126b51e4bea9d09f056a8415d7fd6e507fd17943cb166c1444be733cb2205a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001000697.json": "9579dd44fa6e0a74eaea23a5e0626dde575800300c81353fd57dd0f8110044bb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001001082.json": "c067a651ba42da04a656c79092f2b02d1c616c4896f5d68819b090368eb19c14",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001001250.json": "c08145b086cff149a7c756916ca9e07226eaded58aec5f5f52664752329583bd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001002047.json": "c9718c83c89c032f50d3afcacb27bf7d1cddd847c29b0c3c329f4eba23656d11",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001002910.json": "4dc182365e8f5b4b598ee2f494ec16a7ae4d26cb6abbde5adde670d96eb66899",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001004980.json": "5b26ea7782c3c1787b1c7169c9dd7f0b1dc2367cae97d174abd320649fcc3823",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001012100.json": "c9d60c4fcae66fbc572cfe18b6c89e111c06fe9c1ea9ea9ea4d8c52e6bd3c9e0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001013237.json": "3d22cff7d620346c3691e6f6c90edc44c2477524c5be4650d3111e9cce16810d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001013462.json": "30795d95f0f7817e66c558a3ec6cc0e72be4e5924278cb14aab4348facb6f711",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001013871.json": "253d0157f58b708dfec9467bbaf5ac5a377270a5c1c5ba28d2689940b07345ec",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001014473.json": "ea43a4b8322fb4c389663383a1bf79730bf7228a71137345cb7dfa6d69129467",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001018724.json": "7432df385e5d27449ac412cee77f6a1efd534481f388ae7977fadb393279cc9a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001020569.json": "7488162743fc71369580bc466a0df1dc6efe51a0b1c44501c7031ed29551f212",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001022079.json": "cf7f30e26dfe8b10f651e6e06524c15cdbca0ee520ea94c761364f7decac810b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001022671.json": "0a18c9bd2ca70259fe5ce53a84dab60e664ece8b40e72be8f2969a4f9eeb3617",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001024478.json": "06a7305c4649487e73ec59117c8c1b10a1826091ea31f8749b3aafc738c506e9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001031296.json": "f0103088818c878f38d59353ae36a0e983b64cd8abf0c4f3084e4d1c50f709fc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001032208.json": "8b01cb4526477def757e4d81cd1c5519626829ce5c15ad57e008a0173a38e7c4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001034054.json": "8098af6d912b1486b088983072f2609361391ffc44f6492115ceeb50f897bd4c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001035002.json": "0e8ccc468807233788af18d66600909fba2ea073dc166d56ffeee461a748851b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001035267.json": "b95c4514910e25a70a46cf95fb8cf1560184f262493a2bf98bfa548cfaa95970",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001035443.json": "d820730fda7f20bc30981b334c92e35a9c67e70093edf86f9710e778ab459fbb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001037038.json": "1ea1b66aaf73db09bdecd14e876d5c2ef1f055a4a6c47247b8d15428122a7fc0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001037540.json": "c408b25bee7ef8a61eb60d4da52d8ec7602610d09719beab2458a79e8318579a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001037646.json": "3d58847010db9854f8277113b1692eeecb3c989bdc043c3af5ea78ca237118d7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001037868.json": "a645faf3e0843e32242743d5e0a48c5b1b2f5c11b46baddbad9d9e56ad2faf5c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001038357.json": "5fda36bdb2054cc5bb034e7d717208ffedd580fff4916f9293979441da8c2e04",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001039684.json": "dde0462214f03de35a16aa45c020f775daf44d58f370f49688767675fc161d70",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001041061.json": "3fad7a894c7ec3d5ce4da69c2789cb596f733cb22c703e560f1e34b7106dcc88",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001043277.json": "5b676e75cbb62f81ca38e20e4cdc8211c2deb7833d921f980ebeba8fd5996ef1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001043604.json": "6933b3304b06487c79e20fd2900bd1c9fa22c4db6f020d8504dea1fe2547f4a1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001045609.json": "10b0044c48cebf2cc3e0fd93cebaa42c68907d29197aff5b9dd32ddcf2d798b3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001045810.json": "37e92a404d26471e983121baa6b520f1340ff35412872b03a17cdd3aa69fec46",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001047862.json": "e2e1bbedae1bbd3e7e8a8b19f45872bafb4bda3377cb892c0eaa30e74f7d302a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001048286.json": "d1dec6fae1292b0beef4d1ae6b465210dbc7b50b3d9658e0846e4f103a61045a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001048695.json": "dca2703b74babf55154f01619f50f01325bf2009089ed237eb1dd08b198efb5c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001048911.json": "852c932c175acc215a80fd8abded4b8935695598eb937ea512e2c070f0c468be",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001050915.json": "2b11d865ed2e926f7b565eec3d843c3b1486858dd31470180541561dc7e9f91f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001051470.json": "62dfd9266ba2a8d7aaa1bdd9a6bcfaa8c06744b849cbaebacda36c39abf28b1e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001053507.json": "0e5fab93049ffaab73ba1636f0355b4f42ada527857cb15654d3d3cded542073",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001057352.json": "0247c949a907e3600d1e6284fe98ef11e447cc64a302b28f05b6642350c57a69",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001058090.json": "f85f5752550557138d42adba46a9ae75792db3fab60e9bab4bc5f12d619ffe25",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001058290.json": "6bef9c3d4b9e071c60670dda517fa32e66d86587d69bd63b405b67b5c22b95f4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001059556.json": "3b7a6dc9b1e15221993318dfbfcff0e9f44af681556771f39fce9236bc9f7da8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001060391.json": "5255472c58c46dc5685d75861787c8d1bfe4787f93eee764d2b4254446dca330",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001063761.json": "4a0d75e32899c127f1934d10d9237a373fce4755a291bf90a98daffc3fa33e44",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001065088.json": "0c9164f76d949518bbc4b5944aebe2c55d722c3cd478a8eea8c1ffd7c0ba695c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001065280.json": "17fc54d511029a452fe496b49d365a120654870d57c50ec533765e8501863256",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001065696.json": "f7f6c260a2d9ec615e55fa45c41e31fcad00e1634de923e68913f1a3b25b98b7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001067701.json": "ccb63c13c6b730945940406672234e60a60da7713dfdeb9538fc64c84bebc95f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001067983.json": "d87c8fb13dd920abf3349cd3801817407b2a7b95b36f08d07cfdcdfc47e295ba",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001070750.json": "96df33e9ed918bbea27594d27a9c883e195eb2be78a278639b4c7650695c22c6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001071739.json": "66e134f1eb34a1b1b0250be4baaa5a1e467be640f1952df62115d0a38ca4a600",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001075531.json": "0482308ddbfd47b9a7026989a4150e7f62d1f53e54ab231220b924e1c4f2e9d6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001086222.json": "02b274e49ae218dff5d7b82eaa4688d63ed7318684b11c680b8e0a33c95eee4b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001090012.json": "07f454f638781920e9d1cda492cb22269d8986ee3669a274c65eee14f68bfd96",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001090727.json": "1bfb2a5e7f74ac391e34587d9b68eb4a806ab2e2e5c6b4bedead4d0bb37028f8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001090872.json": "617c3bc253562457af315f935e19774b39a2ea677aee6bfc524c79d046c6c617",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001091667.json": "f824a6991256324a565742b6db4bd45ca48edacc1c83de0b1fd89fa1a2b10715",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001093557.json": "1afc259e7db45a0c2634404f0f3931a9e25ea1f8a66a43847887e0ed05bfa715",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001094285.json": "16972274d577bced334b55933833093af2b3fbabb4dce6f835417fd13b02b840",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001095073.json": "425dbb5deb74d55b4a4a1f6a31c0236b7ab6862264750fe2b67592b76e830241",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001097149.json": "61e023f6eeadf65fbae7c4d2f8a1abdcb31aa6a0872c324ee1e1d3a040fdc44a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001097864.json": "779bcc5f747fb3fd4d75dd7d5377b9f5437ad91ce9e61e62e4eec2f41087ee7a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001099219.json": "871aa37b3006a680d77100731793177514b7276c62e0dbee2c79c9c4ccbe2e38",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001099800.json": "bfe5436c0062200f8057b03615a950ca252e902c5b7c5e7e440c4fff49d71451",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001100682.json": "6d40a83c675f5b2420d18b318aafda2a249fb6a322e2ee8e32d6e216d522f686",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001101239.json": "235a5d100b966628f040bba3e217c3bcd36ffe99092a64673e70469bf098613c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001103982.json": "1b3b46d3501c2d1ea48891cf22cc99c9da2cf6ab39f36de28fa4f8e21870e87d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001108524.json": "1579f2248bcb4f8b0461d496e1b81acdc25198d516104209f00593e3910d3e42",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001109357.json": "951752618a2a504d5cccb8e97bb277d17b9a7284c3fdd6272de782dd53b173e0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001110803.json": "8b73382ea875d796f97397076b4653c7e3f8aa902c8078b80b08aabaab76e69b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001111711.json": "cd9a73b235e7f24fdaea765b5b38d080c04654b324126751101251bc719353a1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001113169.json": "e1ce766c6a46257025c5706b0bb68b45849230fcabc4db9a6bffd1d9d5532dc4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001116132.json": "f12da89bd8289ef0ccd5cd28af5e100ad11206f82ee9fcb482cffb8814fdc55a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001120193.json": "9d0371863c45aefdac0c3e9ee7b66bb0ab3a0b7f56bc357b8c9636a9ae1392ae",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001121788.json": "930895369405fb914563b757983b9c5d190f1b68642df4d2056ff8b52f00a885",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001123360.json": "a8602323eeb4905bfca0145fa97750890181e93ccab0f3b9ce2f8ab1f8c99573",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001126328.json": "a2af320326830e00fe5b72a195cefec4080e3fe0be545a642e3d1b3c21ca1b7b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001130310.json": "e005857b41a86e7861f31637cf4d9de72ecbdeec59279a889ca64f5a7ebb0a80",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001133421.json": "4d83f48800cc4b7fda437db7d852098f78501e0e49febbf0136795b216e42f08",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001136869.json": "4dbfcdda9ce3af044998a7fbe0058798d28833af5bc0fd9e3a947813ccb44ce7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001136893.json": "c2665cbdb78264006ae762c6bedb2c833d224fcd5d063118cf5bb4d2351c0b17",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001137774.json": "99d7b9894d6c61ede62bf576807013335fdd1799d0edd0147ed4544d742764de",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001137789.json": "6e63bc72eb5bb9f58018e7a227b3bd928c3488b83fe4066168282327d7fcf4d2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001138118.json": "450ae5bdfe5ee6fa185ca7bd30d64ecd0006786531819f3d164f04b5ab4b73dc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001140536.json": "60c1f758c719798fed08a6182b5f870dd569cc239bbaee6a3d283363739d56a8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001140859.json": "76fe855107890d1bc7a7840e0978014d7780092430e7ba458b9d2dd68ca337d4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001141391.json": "67e94bdbf79b1ee4359412544a83b20bb738fe28e47b69050829c9074b036396",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001156039.json": "d26ab302e856de9ea117f2be7faf134813d6b77953ce2f26420941f4d5e3e657",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001156375.json": "e7f3512a2805791e1516b597a9e853049b08c53f42f1204110d8d5d5221e1cd6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001158449.json": "6508cc52ccf8c3f903ba0526bcb890ec1d018a42a7ebd1accf9e24a1e55048a2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001163165.json": "fa1fe5007a4f40025c1992f430cfdee20183828936cc98678dd87476478b0e78",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001164727.json": "bba84e05b6883e5c9b9313a73b745c0d4e385574fd68800be4232e1f4a4c53dd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001166691.json": "c2e0011fa6ba8c9c753c59cccac650b44fbcb2693b12b81337fef2df9e93d92d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001170010.json": "6014c26d09c50d36007c60a216ddef1ce247dffdb3170f9578d17f9596897946",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001174922.json": "427e840bec221ac88d1fdcbb206cdf20dcaf917376469b99752749c38831b983",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001175454.json": "f90aa866e3fdb7aedda5a02abb05709ba1bba5cf715f36e5f30d9b2012a43de3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001179929.json": "f9dd1edd2e69b5d0e7f219026ba9beed418c3cda0f5f7c884b2b7899fed11272",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001260221.json": "f2ad5b9ae8a6a13c7c2dacfb4eab34e60362e6780e6a83a70eb927d15b32e634",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001262039.json": "df890bdaa1feee8bb152e2dd007d18f5f01136f3d1e5e504259e6f86036da855",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001267238.json": "42db225f122090068eed9f35b772a8f3e240c98b08304db29c5900160fb211e8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001274494.json": "e21275351668dcb418632f2344a295c3ea09fd11896f5fbf1d01af26ab250cc4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001278021.json": "6afccdc52b6143647611096505e0aa89635ecdb9fc6af08300531a38c23d841e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001280452.json": "f95e90b95b9a6dc2263d5b04af02b9176c513b3cff5a395e9b940a047e217a38",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001281761.json": "c9477265c4f6edd3c4afdf79822cf00f03e0c121fdf1ecbf127209d7a07c92b2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001283699.json": "79813aed545577c0f5dbea17eafc0c03e0032274e56efd664d462457f3cb7318",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001285785.json": "1946eedd2ffdc86045e3f702783f83aaa9f57609694b901e2147c17699623546",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001286681.json": "16cbf660c956450d3cc5da06478837b5a01e4f31a7030a5d2c06332c817400ab",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001289490.json": "296aec40fc42672d7f8f87f0eac3f9eefd0f3f139d7790f1efab083140b975ff",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001297996.json": "440df9a6309fd33444f1033bf8b83b8850e05064810a61b4bd8b40c8422ccf7d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001300514.json": "9eacb450eb956262492eb0020fcfa5f89089cfbf10d8752aa17c6687151d545a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001306830.json": "15090efd0d02d85157636295b3ee7a575c48e2f60fb97bcb72bc027777679a40",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001318605.json": "c36ea0efe841f8536ae1bd81b7aed1dd7e05f43333d61f4892b79df9a03a29d6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001324404.json": "8e6ad10b44f12bf62059da2ae33aef0fcc22d29704eddbe09a669e15c6d416e1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001324424.json": "445ed5837a91db95f19d9cbf1be60598f60eabad0b2d278c23817c52000b2268",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001326160.json": "3744a9046024f0bbb0d22fb7da717e57d9a72780a8590ae478f550adc76235c2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001326801.json": "e221fa3f594b1a0bb1333e30b211be1105429082f68b70a3a74afb6cce82d9a7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001335258.json": "e6d754177eb2019bf322a18c41949665725bb89b912f92bac31a947f49f66d96",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001336920.json": "6db46904164ba6c4e2cdf66c401ea08e4b0c46f0f4e0794f663ada91a1afc658",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001341439.json": "e4f7324d1799c87465c8a1fa83fef70001e3d71bafe6c162f223a1e672647f57",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001352010.json": "50691a79a381a4811b816d546b05047677f05944ff5d17c298f72b364f129393",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001364742.json": "2ac5b6ae1999fee0f3e018b8b0398fb5d7710d235aab9a2145e979163e90f3d5",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001370637.json": "0673db0382f49d264e1ce8823875dfc61c3b41c0bfa34de41772640ce420bda6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001373715.json": "0a63c22d2966801e0e1fa7f2ba02d4150685ed8981ab935c667c98c95d639e56",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001374310.json": "e5d8515089b6798c12fb1405b1ac52142a0f896b26daa1b0e5ab81a0b1063e0d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001383312.json": "3af0ecbd7517bf119d03d510e0bf945aef6e44e8a96dc174eea8d783311f226b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001385157.json": "5ff4016b0c7f16a1c9121de497d7b3a674c437477f0eaa367a4cab9f3da8dc51",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001389170.json": "b432b7b9dd8e17ed2d226c8e09f1ac7e285dc1e37fc9f5b5a5853c97a27fc04b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001390777.json": "0990e560c093fa20adb311fb9785ffd5545b1793b2ae9701fdf5849f339f41b6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001393311.json": "7f5d8719c78a1273bc7e82c3aff9f4e0b823d5763cc18dbd34d8344f9454732e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001393612.json": "6d5dcde3b1dec216cc170e96185d45a07eebe4fa29bc513a8292fe0e09376039",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001396009.json": "754082d706e0425325b801f75210f8ff8e78e2a6ff2c181332d87be78dc1aacc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001402057.json": "b9cc9a59dfa0792745a95acb7467ceee747f8cec799f8435c9db40e832358449",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001403161.json": "32a46ff04225cb7483d86d5c71a4630981f26ad230f032d3f4840e77387293c5",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001403568.json": "81919bd1e50aa7ce68f1b78e1790214ca2f59609f868c21db03bfce3e4ed8b74",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001408198.json": "a5f0de5d137a58662689dc3f911573ca5595fa123573d35de76b7dfb566c8386",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001410636.json": "eb59ef2c6b9d4850e79ac1dd2c3c25a1d411dab42474fcae601dd0f4fc357dc2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001413329.json": "2f3f527d2d7f5fca6016c4fa3da48b12978f6baf619b024df39b13cf67ffd2e7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001413447.json": "fb1d710846fc966739a5102994de06255f3b7c2fbf4a7f58f42b51d3798b5fdd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001418135.json": "8ff5bb5b7a61e2c26461ed4e5f44894fc2f49cdd767d4a022de5810d7ac22df4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001419612.json": "722399950059c01f88b2ee98e51fef81be2455a3a4f17aa55947da5bcf75be60",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001437107.json": "4aaddfe9e3731ce7b56007ece30eaa83cefc785ad1c8358879e5b8b4af60d449",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001442145.json": "9d1ac82f0acaf74e7f07b0cf3609f3d64f15333c41890235ca2a711cbd84f34b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001463101.json": "ca27c29b702704832ba3d63a7287e4ecd0cd5a49bf59eaa42d844865f9b413ac",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001466258.json": "e805241044a1dd4717961183eb20205953bd7f567be2247747482635483a3f25",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001467373.json": "11316601f94e7c370cfcc9b78e1edf1588b805002e7daea3f69a230c39021fee",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001467858.json": "f5113f712586ebf3fd304c43f735adc1d62421efa295ea7e68e81238e8126e02",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001474735.json": "3c1a71a16bae70cd329c0319580c96ec77e95c391b549ac78dc6c889b2d5b646",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001478242.json": "e2500e15d75d15db59aa555c4b73db8c836f0b4c340ecab26730db29cd5abde4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001489393.json": "ef6e8cdaaff0c7f13dee2a495d1afb7040d3e13c3e1844e4a9aac24994b2271d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001501585.json": "061c17b45a059387b8d35af2985a37aea32977c52accdf8f2079d169aa842a4e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001506307.json": "30d1da9dada96b1cd3d3007449e3cfb4ef75c38878fd8360cb3b25076c88fc43",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001510295.json": "f082a10f1d953e3edca77e6fbda957915beeb3dcdfd63ea987367cb1c6522101",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001513761.json": "04c1f2975148c387c0b527ab34db61c543074b9fe84478fa67cc89b70702fff3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001521332.json": "36d78147945f36263818b7f3dc0f5624758c22b14be5a334506cbb2c433b97af",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001524472.json": "d8de5a7b7e46cda710c5935ae338b466499cbad91c24c90ca17d87aec1cf1760",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001534701.json": "37c0e8b3ec655dd3e324d460d918f35381471f84da956b35a3fbed2820f2294c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001539838.json": "6d32c7b57583ce916c9e01bf5fb38fcc3b7049f25f62e70e2b1a0a62a1a046c6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001551152.json": "0cfea3affc5b1430b717a1ae8dad66a6e891041deb1ff8990adc751a5fdffacc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001551182.json": "78b974a1a469fe95a609fd3d5c46df36d0ade590d9a7e05b39a028b3db66d02e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001555280.json": "62176840da03d428cf4df3c7371ce01b98172c51139c6ea769cd487632e40e31",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001564708.json": "ce5e64abd75ba57de60485af106a33765b73ed4b28028f7bdaac18aa32f1b299",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001571949.json": "1b8f909e0794dde8b9de18b60494e5d44d73d60227fe2722915ac6ac52f9d74c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001579241.json": "5b4a105d1510b271287419db199d7819db5c822391d2ee017df0916070ee4b4e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001585689.json": "ade6569453cfb5c11472e4230c73e73fd7532d42be9fb7523110f4a0994f7593",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001590895.json": "8b62cf56c52caed4b8d622c3c93042909f054c59a6d35ff8ef8ac2f3b7e84be8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001590955.json": "888e8ad43ed8681e6ddfc80e7979b6a644b2c989042b8d1edca42a72490954e9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001596532.json": "6ce0d6191ba57f979e87442327ec326fba2b05ed5c819ee58a46e5dfeb8a5421",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001596783.json": "30b86ba55d20501b82c41c2de453cae88c8461e3c038f422e1fe84b35e50ec54",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001601046.json": "47c271c2d5b869fb92ea0dab14eee6f695acd8acec55b31a60b2ab3862d65267",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001601712.json": "15bc861e83ce0d89b0d467b129bca0e826f543a4c907b446d1ff7711f8e00df3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001604778.json": "6c5cce4dacf9cddbf7e8db7c09dadb872c84a0d351b4114d15307e41bca9a5b8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001613103.json": "392d45900590e1eecdc84a82344ace5711e5e901e4fc871c293ce67f61595b29",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001618921.json": "f22bf693993f9b5c94a57b081950df6b5c0a76cf2409c68eee529bb6e3223afb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001633917.json": "13907d5ed8a2746753d77f03c729501370805f57e991d5c4508867eb85eed97d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001637459.json": "ad1b894ec4b625d4cfba99774667b5f9fe2640cc1bcbd3f298652030c33c95f1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001645590.json": "c462d53cbfae02212b48f7369f5bc394fdaa6130198a0829df61ab1b09899127",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001652044.json": "bbc468eeef9f7657e40b81b98bb1f802bf1e0a2d827e52c46872829a30fced57",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001659166.json": "f9c55b8e2e69f7b2766bfcd84b941e4ffee7a29d59d8e3a3a0d104ca427b9dac",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001666700.json": "ac72e91a992293ad82f449713888d58beda16c67988cc208663ef1fd916f9c58",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001679273.json": "d5f88437e0b300a1bd7d6ca062ca1c5043b0e83b3db2ee1b80f25344be7db8d4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001682852.json": "2e427a4f5a77738d058931370fc752ddf35ea831ec6031f991b5fe1bc8245120",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001687229.json": "e489d523f1c09d00c8bf30db04c4a9262bc58c4fee823facac6e77b18a6bb577",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001688568.json": "e89a6363aca838dcf888a3453a20b9ce0545803093595b5956d7ed4651105b6c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001699150.json": "690aa2f9d48cd39c9662b43abfa4df557120a54644cf2ec014d2ff40b5b5af54",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001701605.json": "c4776a022ae1e060ba17f9ab71f243867b254c52b35ab8d79b14c2104a4c2088",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001705696.json": "585085c24e2c37438e9c0cda6379d43f3304eed52ac154ad721718972e813970",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001707925.json": "735a32d7535dec2dc7f3c535631dec5d7b8a13ffc9f3285e400b9800f207b1b6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001711269.json": "5a9154e65e93b67b532054ce73032a7ac5770d912c305c8a4054c3749b9a4a3c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001725057.json": "04bf036bd13f259ba2bcd0ef3efb7a0f3628acf5e77722f32f0076e9cc539128",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001730168.json": "ce6907b9e0c73e6bee168bd06765488aa6a578ae67b939718a6815f80d0d4ec0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001732845.json": "516beff9b0750a586fe54b34c96b72558d49ebd8373fb615315a7ce26c8abf47",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001739940.json": "8effa161342692ccebc98173443288d96831f6bd37248b877381854884325450",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001744489.json": "e5d80cdbde6ba7c35fcdad899048680766caa9694533dbaf1ae6841774a526dc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001748790.json": "32b4dec939227a45f9f84ed6d053439794a6657eb2187ae70ec6c76e1739ca05",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001751788.json": "e587c5fdcb8a3644e9cb7027b1940ae4c3130a83df598cee880a9bbbbb42b92c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001754301.json": "3d1c8259ddd8b7aa1dad3a3df6c446a74a84dce41894d0275d91a7cae1a14084",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001755672.json": "3436fc8781e86f4f963db5089d3da1918e9b7b2a58faf2ebdc9acbe2ac134549",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001757898.json": "a5cca7755b9b3af84d7664701a67c4b2a5a552dc9fd8a5d25c045b0944a5c849",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001781335.json": "4c5dcdc69cef0655011091e5f3e6374a4bcacb17889adfe89c75706fa9dec20f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001783180.json": "8e8cfccd3ddec03bf3779de31c3dadcd64aba87e990d7af926efcb22f6a7c6f7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001792044.json": "8068a28b65fecd5a0cd6caf8d5efd300a1794d6b9ce5a65906323b3ba0cab1c9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001821825.json": "14fc0885819073d143d3032fae83cd1f129bcf8c6d0714260c7e26c518eaa854",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001841666.json": "ae5c63318176d7c8c5b6fc93c1372ab93e53c8db63a279c17af874bcd9e8378a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage/0001868275.json": "374b915ad3b7fbf82b83005d90f7f2a70e85cf84b72d3cd3bf2c53bccfdab557",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage_summary.json": "d3162169ede66956335bfa88a2062d4dea03ed07d76abc57c09696562ac3eb00",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/financial_coverage_verification.json": "4ab3408ab4fd8e16ad5d804447839f7ea26ebf71ad4108a1b8d0434c6a09ef52",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_universe_source_audit_20261105_v1/stock_input_coverage.json": "45aee45f1caedb4a10f1f799450ef5a3048695b72f50a717c02ec798f90c2d61",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/financial_factor_expansion_20261105_v1/formation/decisions.json": "8db84f0803237c2ca7f5133de35c2eea8a426a43e41fe3f1f6624181102740dd"
+  },
+  "status": "FROZEN_INPUT_DIAGNOSTIC_NOT_STRATEGY_REGISTRATION",
+  "strategy_candidates_registered": 0,
+  "time": "same accepted filing +1h, freshness550d; exact adjacent annual windows, no fallback to older filing",
+  "unlinked_labels_retained": [
+    "FRC",
+    "SBNY"
+  ]
+}

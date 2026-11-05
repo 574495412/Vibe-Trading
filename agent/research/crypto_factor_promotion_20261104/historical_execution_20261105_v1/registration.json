@@ -1,0 +1,48 @@
+{
+  "registered_at_utc": "2026-11-04T19:18:43.583236+00:00",
+  "script_sha256": "8d105b6200331a63c75a998666fcae7e1691c042acfc71eac783fd4669d9212a",
+  "source_order": [
+    "official GitHub commit/package",
+    "official Binance monthly ZIP and CHECKSUM"
+  ],
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "months": [
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "data_range": [
+    "2024-12-01",
+    "2026-11-01"
+  ],
+  "intended_execution_window": [
+    "2025-01-01",
+    "2026-10-31"
+  ],
+  "evidence": "Retrospective current-vintage official archives; not contemporaneously captured forecasts.",
+  "orders_enabled": false,
+  "admitted": false
+}

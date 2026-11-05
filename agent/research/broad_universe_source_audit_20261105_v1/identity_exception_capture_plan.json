@@ -1,0 +1,13 @@
+{
+  "code_sha256": "3c9a8f4f96296a77fc7638b81eaae80a5ca8321d50c27230e616cdde42ab389f",
+  "created_at_utc": "2026-11-05T07:01:44.092246+00:00",
+  "documents": {
+    "ABC_COR_rename": "https://www.sec.gov/Archives/edgar/data/1140859/000110465923096698/tm2324358d1_8k.htm",
+    "FLT_CPAY_rename": "https://www.sec.gov/Archives/edgar/data/1175454/000162828024010593/flt-20240307.htm",
+    "GEHC_spin_information": "https://www.sec.gov/Archives/edgar/data/1932393/000119312522301053/d432941dex991.htm",
+    "GE_GEHC_spin_announcement": "https://www.sec.gov/Archives/edgar/data/40545/000119312522295436/d416221dex991.htm",
+    "PARA_current_issuer": "https://www.sec.gov/Archives/edgar/data/1826011/000143774926034210/para20261030_8k.htm",
+    "PKI_RVTY_rename": "https://www.sec.gov/Archives/edgar/data/31791/000115752323000815/a53397725ex99_1.htm"
+  },
+  "returns_loaded": false
+}

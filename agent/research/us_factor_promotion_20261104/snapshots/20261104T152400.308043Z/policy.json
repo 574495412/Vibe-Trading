@@ -1,0 +1,115 @@
+{
+  "schema": "us-negaccr-forward-policy.v1",
+  "candidate_id": "US-NEGACCR-EW-ARK10-FWD-v1",
+  "registered_at_utc": "2026-11-04T14:46:15.590559+00:00",
+  "parent_strategy": "strict-asof NEGACCR plus equal-weight; new explicit ten-member research version, not restored original 26-member study",
+  "members": [
+    {
+      "symbol": "TSLA",
+      "cik": "0001318605",
+      "cusip_seed_2022": "88160R101",
+      "historical_identity_source": "https://www.sec.gov/Archives/edgar/data/1318605/000095017022000796/tsla-20211231.htm"
+    },
+    {
+      "symbol": "ZM",
+      "cik": "0001585521",
+      "cusip_seed_2022": "98980L101",
+      "historical_identity_source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552122000037/zm-20220131.htm"
+    },
+    {
+      "symbol": "ROKU",
+      "cik": "0001428439",
+      "cusip_seed_2022": "77543R102",
+      "historical_identity_source": "https://www.sec.gov/Archives/edgar/data/1428439/000142843922000010/roku-20211231.htm"
+    },
+    {
+      "symbol": "PATH",
+      "cik": "0001734722",
+      "cusip_seed_2022": "90364P105",
+      "historical_identity_source": "https://www.sec.gov/Archives/edgar/data/1734722/000173472222000006/path-20220131.htm"
+    },
+    {
+      "symbol": "EXAS",
+      "cik": "0001124140",
+      "cusip_seed_2022": "30063P105",
+      "historical_identity_source": "https://www.sec.gov/Archives/edgar/data/1124140/000112414022000022/exas-20211231.htm"
+    },
+    {
+      "symbol": "NTLA",
+      "cik": "0001652130",
+      "cusip_seed_2022": "45826J105",
+      "historical_identity_source": "https://www.sec.gov/Archives/edgar/data/1652130/000095017022001981/ntla-20211231.htm"
+    },
+    {
+      "symbol": "CRSP",
+      "cik": "0001674416",
+      "cusip_seed_2022": "H17182108",
+      "historical_identity_source": "https://www.sec.gov/Archives/edgar/data/1674416/000095017022001282/crsp-20211231.htm"
+    },
+    {
+      "symbol": "TDOC",
+      "cik": "0001477449",
+      "cusip_seed_2022": "87918A105",
+      "historical_identity_source": "https://www.sec.gov/Archives/edgar/data/1477449/000155837022002260/tdoc-20211231x10k.htm"
+    },
+    {
+      "symbol": "XYZ",
+      "cik": "0001512673",
+      "cusip_seed_2022": "852234103",
+      "historical_identity_source": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/sq-20211231.htm"
+    },
+    {
+      "symbol": "COIN",
+      "cik": "0001679788",
+      "cusip_seed_2022": "19260Q107",
+      "historical_identity_source": "https://www.sec.gov/Archives/edgar/data/1679788/000167978822000031/coin-20211231.htm"
+    }
+  ],
+  "universe_source_path": "/Users/chrise/GitHub/TradingAgents/data/research/equity_pit_20261026_v001/identities.json",
+  "universe_source_sha256": "55e49ffb1757148a16ab5948a40e30cb89314fd0f26c5b174eda7aaefed041f3",
+  "universe_rule": "Fixed complete 2022-09-30 ARK disclosed top ten cohort; no source/result-based drops or replacements. Known delisted EXAS remains in denominator and cash budget. Current listings individually verified.",
+  "formula": {
+    "score": "(CFO - NetIncomeLoss attributable to parent) / Assets",
+    "taxonomy": "us-gaap",
+    "cfo_tag": "NetCashProvidedByUsedInOperatingActivities",
+    "income_tag": "NetIncomeLoss",
+    "assets_tag": "Assets",
+    "units": "USD",
+    "annual_forms": [
+      "10-K",
+      "10-K/A"
+    ],
+    "annual_duration_days_inclusive": [
+      330,
+      400
+    ],
+    "availability_delay_hours": 1,
+    "freshness_days": 550,
+    "latest_unusable_filing": "unknown, no fallback to older annual filing; exact accession and annual period required"
+  },
+  "portfolio": {
+    "equal_weight_budget": "0.32",
+    "quality_budget": "0.48",
+    "top_n": 5,
+    "quality_available_fraction_denominator": 10,
+    "fewer_than_five_known": "entire quality budget remains cash",
+    "untradable_or_unknown_member": "retain member and its base budget as cash; no rescaling among survivors",
+    "ties": "symbol ascending",
+    "schedule": "initial prospective snapshot and exchange month-end after close; input capture timestamp bounds earliest observation time",
+    "entry": "earliest next exchange-session open strictly after actual signal capture; no same-day/past backfill"
+  },
+  "evidence": {
+    "performance_stage": "AWAITING_FUTURE_OBSERVATIONS",
+    "economic_admission": "UNKNOWN",
+    "paper_admitted": false,
+    "orders_enabled": false,
+    "production_eligible": false,
+    "historical_results_inherited": false
+  },
+  "source_limits": [
+    "Current SEC extraction observed now, not a certified past extraction vintage",
+    "Daily Yahoo bars are observed reference data, not firm bid/ask or guaranteed fills",
+    "US common-stock/ADR security-class history and exhaustive corporate actions not certified",
+    "New narrow cohort differs from original 26-stock strategy and is not full-market evidence"
+  ]
+}

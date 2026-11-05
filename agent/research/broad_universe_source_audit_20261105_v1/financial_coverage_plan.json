@@ -1,0 +1,113 @@
+{
+  "annual_forms": [
+    "10-K",
+    "10-K/A",
+    "20-F",
+    "20-F/A",
+    "40-F",
+    "40-F/A"
+  ],
+  "availability_delay_hours": 1,
+  "capture_summary_sha256": "0437ab23d1d3219f44108367774d57743e6ad4900349052ec2edb50c8aaf8e9a",
+  "code_sha256": "2ea8e53a0527757191c1c40ea1180135c8adf5a22bacecda43483718e55a821b",
+  "created_at_utc": "2026-11-05T06:37:14.367367+00:00",
+  "current_capture_vintage": true,
+  "decision_dates_sha256": "8db84f0803237c2ca7f5133de35c2eea8a426a43e41fe3f1f6624181102740dd",
+  "duration_days_inclusive": [
+    330,
+    400
+  ],
+  "freshness_days": 550,
+  "latest_annual_including_amendments_wins": true,
+  "returns_loaded": false,
+  "same_accession_comparatives": true,
+  "strategy_registered": false,
+  "tags": {
+    "assets": [
+      [
+        "Assets"
+      ],
+      "USD",
+      true
+    ],
+    "capex": [
+      [
+        "PaymentsToAcquirePropertyPlantAndEquipment"
+      ],
+      "USD",
+      false
+    ],
+    "cash": [
+      [
+        "CashAndCashEquivalentsAtCarryingValue"
+      ],
+      "USD",
+      true
+    ],
+    "cfo": [
+      [
+        "NetCashProvidedByUsedInOperatingActivities"
+      ],
+      "USD",
+      false
+    ],
+    "equity": [
+      [
+        "StockholdersEquity"
+      ],
+      "USD",
+      true
+    ],
+    "gross_profit": [
+      [
+        "GrossProfit"
+      ],
+      "USD",
+      false
+    ],
+    "income": [
+      [
+        "NetIncomeLoss"
+      ],
+      "USD",
+      false
+    ],
+    "operating_income": [
+      [
+        "OperatingIncomeLoss"
+      ],
+      "USD",
+      false
+    ],
+    "revenue": [
+      [
+        "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "SalesRevenueNet"
+      ],
+      "USD",
+      false
+    ],
+    "share_compensation": [
+      [
+        "ShareBasedCompensation"
+      ],
+      "USD",
+      false
+    ],
+    "shares_outstanding": [
+      [
+        "CommonStockSharesOutstanding"
+      ],
+      "shares",
+      true
+    ],
+    "weighted_average_diluted_shares": [
+      [
+        "WeightedAverageNumberOfDilutedSharesOutstanding"
+      ],
+      "shares",
+      false
+    ]
+  }
+}

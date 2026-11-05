@@ -1,0 +1,108 @@
+{
+  "accounts": {
+    "MTUM_monthly": {
+      "role": "STRONGER_RETURN_COMPONENT_CONTROL",
+      "weights": {
+        "MTUM": "1"
+      }
+    },
+    "QQQ_monthly": {
+      "role": "OPPORTUNITY_COST_CONTROL_NOT_DD35_ADMISSION",
+      "weights": {
+        "QQQ": "1"
+      }
+    },
+    "QUAL_monthly": {
+      "role": "COMPONENT_CONTROL",
+      "weights": {
+        "QUAL": "1"
+      }
+    },
+    "SPY_monthly": {
+      "role": "BENCHMARK_CONTROL",
+      "weights": {
+        "SPY": "1"
+      }
+    },
+    "quality_momentum": {
+      "role": "ADMITTED_CANDIDATE",
+      "weights": {
+        "MTUM": ".5",
+        "QUAL": ".5"
+      }
+    }
+  },
+  "admission": "ADMITTED_INDEPENDENT_MODEL_PAPER",
+  "authority": "Explicit historical costed holdout plus execution validation authorization; explicit return-priority and historical drawdown35 mandate.",
+  "broker_authenticated": false,
+  "calendar_version": "4.13.2",
+  "capital_per_separate_account_USD": "100000",
+  "clock": "Financial results use recorded source data; actual recorded_at timestamps. Missing/late sessions with exposure stop for reconciliation. Cash-only gaps can be skipped and missed decisions reported without backfilled targets.",
+  "costs": {
+    "dividend_withholding": ".3",
+    "fee_bps": 30,
+    "minimum_fee": 1,
+    "slippage_bps": 10
+  },
+  "data": "Immutable actual-time Yahoo daily OHLC/volume captures plus BlackRock, SSGA and Invesco distribution records. No adjusted-close signal or historical profit inheritance.",
+  "decision": "Unchanged fixed monthly weights at completed XNYS month-end; actual source capture and target persistence strictly before next session open. No immediate or backdated initial trade.",
+  "dividends": "Issuer gross cash distribution, entitlement from prior holdings at ex-date open, fixed30percent deduction, payable at first XNYS close on/after issuer pay date. Model assumption, not customer tax or broker receipt.",
+  "drawdown": "Historical35percent is admission criterion, not guaranteed future cap. Observed dailyclose drawdown above35 triggers an explicit status alert while frozen paper observation continues; no untested stop or retuning.",
+  "execution": "Preserve the original ETF account: sells then buys, each symbol alphabetical; whole shares; prior-session0.1percent volume cap; zero current volume prevents fills; max feasible quantity from settled cash; DAYexpiry. This dedicated cohort is not the older proportional allocator account.",
+  "first_decision_session": "2026-11-30",
+  "first_execution_session": "2026-12-01",
+  "historical_user_mandate_pass": true,
+  "native_execution_parity_pass": true,
+  "new_paper_candidate_accounts": 1,
+  "new_paper_control_accounts": 4,
+  "new_strategy_hypotheses": 0,
+  "orders_enabled": false,
+  "original_balanced_rejection_preserved": true,
+  "pool_accounts": false,
+  "production_eligible": false,
+  "protected_existing_files": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/admissions/crypto_btceth28_retrospective_paper_20261105_v1.json": "14252a9970b58541800a564b167dfd0abd6e82529604df8d16e72b21f11f3098",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/admissions/hk_risk_momentum_20261105_v1.json": "631b5d261a82841e5a9daa8915ef6eb7ac8f5a64757c92f82db0fe92db67a5d1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/admissions/registry.json": "89de28a240b41bb1a98daaacb716c378edbe2fb21152225339931fd5727f0cae",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/admissions/us_ark10_retrospective_paper_20261105_v1.json": "ae93afc47e678b9a464e66f3e69650766449b33baedd791655d884153faab4d8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/crypto_btceth28_validation_v1/engine.json": "93bae95b505ca2c39543f0cfc2bab76279212ba42478911b62520bdf0e8bc2b1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/crypto_btceth28_validation_v1/policy.json": "514a8dfd27a90bbb776900422953103e5a4e6ec83c806f584bdfdb8598495c1a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/crypto_equal_gross_control_v1/engine.json": "93bae95b505ca2c39543f0cfc2bab76279212ba42478911b62520bdf0e8bc2b1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/crypto_equal_gross_control_v1/policy.json": "028faa9360c52a4c6faa3f24100e80d615f7f3769ce6b9dccbae8fa2aa672e08",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/crypto_fixed80_control_v1/engine.json": "93bae95b505ca2c39543f0cfc2bab76279212ba42478911b62520bdf0e8bc2b1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/crypto_fixed80_control_v1/policy.json": "450fafd1f9a3e3ffc2043128ec8fa37a6bf57283261f2dbbde610d934517d595",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/hk_equal_gross_control_v1/engine.json": "93bae95b505ca2c39543f0cfc2bab76279212ba42478911b62520bdf0e8bc2b1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/hk_equal_gross_control_v1/policy.json": "866e24d02c8bd8345b752d5a8527e4306c9caf2d586318f338e72ee12459d4c9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/hk_risk_momentum_validation_v1/engine.json": "93bae95b505ca2c39543f0cfc2bab76279212ba42478911b62520bdf0e8bc2b1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/hk_risk_momentum_validation_v1/policy.json": "38ec0bfe2d4549e6836bc72ac57e98e0bfb516a30b4dbcbe9ee3b37ec2efcc28",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/us_ark10_quality_validation_v1/engine.json": "93bae95b505ca2c39543f0cfc2bab76279212ba42478911b62520bdf0e8bc2b1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/us_ark10_quality_validation_v1/policy.json": "4061190fbf29e878d8195b9a3be3bbec08d18e3046630ae9e72971873d656fe5",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/us_equal_gross_control_v1/engine.json": "93bae95b505ca2c39543f0cfc2bab76279212ba42478911b62520bdf0e8bc2b1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/runtime/validation_accounts/us_equal_gross_control_v1/policy.json": "0473f1b88fe8a02e001cab9ca71ef4cee38bc55787dc534782385f9551a4d97e"
+  },
+  "registered_at_utc": "2026-11-05T14:09:19.721481+00:00",
+  "registration_code_sha256": "239b10802a158ce5b65360bfbe7e7749dc12287495db17cf7d5398d59b2b9e53",
+  "retrospective_mandate_change_disclosed": true,
+  "review": "Daily account, source-age, missing-session and cash/order checks; compare every completed month with all4controls. Preserve short losses and all outcomes. No automatic live promotion or profit threshold.",
+  "runtime": "Separate local supervisor process; requires machine/process online. This does not install login persistence or a broker connection.",
+  "settlement": "T+1 eligible XNYS session excluding USFederalHolidayCalendar banking holidays; sale proceeds become modeled cash at settlement close; no same-day reuse.",
+  "source_hashes": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/observer_supervisor.py": "4cec423f8b70348b5805e77d19b87d985ff2b41d5f47cce4211ee159be0ac368",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/paper_ledger.py": "bf8a4f6f27463f7a2396c5498aef6336f5039675df882741c91e88f743ce64c7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/paper_store.py": "bedae8b3a7942850963b770c30ec0381cea8b50a1ef63a404d195b07eea5e7bd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/forward.py": "ca2aececbe5b672980a4fde2023c1026c3c81ea9a6c59d8ed3677ce6d4e4faa3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/forward_sources.py": "0c65af3072ff2864e32f1eebf921021543eff2d72dfbfb763ec2d03d49f7d3a3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/mandate_review.json": "f9a65ac3c69572d3badf5242b3504c2e8c56beeb5e98ccc1088d7283e67d1aab",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/native_execution/summary.json": "93e1d71a479ba426d3074d54b66280ef35781b472930163f2298807ceceeb4d0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/native_replay.py": "be7eb7c03cffe2c1c1856767c620fac4a3e1ed5aace269e132eebc20f6f10d74",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/paper_calendar.json": "7dafd46c10c284beeca492cded3a0b8715ec134f59187074d419a79f9cd724b3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/protocol.json": "c15a893fcb8fa3bbe4dbe6dda0b25685cd9e25aa692083f103bac5913c9c7bab",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/etf_return_priority_validation_20261105_v1/register.py": "d115b3089ce1e9c0f5630f8eb28b6c6375ef73712cd8a6cdacbcecb5e9bd5d67",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/capture_extra/split_notice.pdf": "4aaffd4a73c36b49de818ae72683f85c142edfeacdd6bb1f497dee4a8a59ce0f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/extract_issuer.py": "37cf6a7999c9b60cd8a0fd7068bcbef4dec92f96481437c68b4ba7553482d82c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/run.py": "393f7a281f22ee8bca3707bb78304c6c20777a11c769581d21a4f3128e164062",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/paper_trade/order_lifecycle.py": "9063d73713420b8e07f3223be645d80fd2f183bb3f99ff19a425089fce162fad"
+  },
+  "unit_guard": "QUAL/MTUM4:1Nov5split acknowledged before account creation; no preexisting positions. Initial and later completed-session close/issuerNAV ratio must be0.8-1.2. Additional splits stop for explicit adaptation. Same-day NAV availability may delay observation.",
+  "user_reply_question_id": "call_1edc766044b14e5d9dda9dbb9e941acd:0"
+}

@@ -1,0 +1,22 @@
+{
+  "registered_utc": "2026-11-04T14:53:28.366933+00:00",
+  "stage": "PROSPECTIVE_OBSERVATION_ONLY",
+  "promotion": "NOT_PROMOTED",
+  "real_orders_enabled": false,
+  "paper_orders_enabled": false,
+  "protocol_sha256": "eeba781927bea2c449af98e9f680c89d83b619c3abd77fb10f5d3acf5f826c48",
+  "factor_path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/zoo/core/spot_trend_28d.py",
+  "factor_sha256": "39333f04c44db3eef179bd6a70564fbf4eafe1bc00c399491a5b15c01b392b0d",
+  "existing_rule": "core_spot_trend_28d",
+  "first_scheduled_decision_utc": "2026-11-09T00:05:00+00:00",
+  "source_report": "/Users/chrise/Downloads/\u5df2\u7c98\u8d34\u7684\u6587\u672c.txt",
+  "source_report_sha256": "e110809d645f62e040f0a89fa80046af2403791018ecfa833b7a8b4f0db47a37",
+  "initial_protocol_sha256": "ebf5a90c2967e998a656fa95046f868656b6d7d4c4a4da66d7a2d109da154e08",
+  "transport_amendment_utc": "2026-11-04T14:48:08.728294+00:00",
+  "transport_amendment": "Permit official read-only REST in repeatable CLI; no rule or outcome change; before stored prospective capture.",
+  "supersedes_registration_sha256": "a8197090521de74f65e41cae22c144538ef84a5807d1ed9aa475ee962d90bc7b",
+  "protocol_path": "PROTOCOL_V002.md",
+  "policy_version": "v002",
+  "decision_grace_seconds": 60,
+  "amendment_reason": "Before first prospective Monday, require capture and actual forecast generation within 60 seconds of scheduled 00:05 UTC; old snapshots preserved."
+}

@@ -1,0 +1,38 @@
+{
+  "registered_at_utc": "2026-11-04T19:04:23.822122+00:00",
+  "script_sha256": "20c169217e626f84ff061cedbce6fdae939fec6bfea975ec5c962b36d88d6ccf",
+  "documents": {
+    "jd_declaration.pdf": "https://static.www.tencent.com/uploads/2021/12/23/ccd32f4f14059f0d22f44983c3994e41.pdf",
+    "jd_payment.pdf": "https://static.www.tencent.com/uploads/2022/03/25/74608e2aecdd9669e1174e9c4d5fad50.pdf",
+    "meituan_payment.pdf": "https://static.www.tencent.com/uploads/2023/03/24/a902bc1d78ebee80a4c239c4a7e290f2.pdf"
+  },
+  "price_windows": {
+    "9618.HK": [
+      "2022-01-01",
+      "2026-11-05"
+    ],
+    "3690.HK": [
+      "2023-01-01",
+      "2026-11-05"
+    ]
+  },
+  "github_first_search": {
+    "queries": [
+      "\"9618.HK\" \"2022-01-20\" site:github.com",
+      "\"3690.HK\" \"2023-01-05\" site:github.com"
+    ],
+    "outcome": "No relevant data package found in these targeted searches; unrelated gist not downloaded or executed.",
+    "exhaustive_github_search": false
+  },
+  "price_sources": [
+    "Tencent unadjusted daily OHLCV",
+    "Yahoo chart raw quote and events"
+  ],
+  "signal_method": "For each known ex-date, include child ex-date close times distribution ratio in the parent's one-day gross economic return, alongside ordinary cash dividend. Reinvesting index only; no assertion of cash receipt or tradability.",
+  "fixed_rules": "Use original factors, cohort, lookbacks, month ends and top-three. Compare every monthly target, including unchanged targets. Do not pick source or rule based on returns.",
+  "account_scope": "No return recalculation until entitlement, delivery, fractional cash and execution assumptions have explicit coverage. Existing results remain untouched.",
+  "historical_source_vintage_certified": false,
+  "all_actions_covered": false,
+  "orders_enabled": false,
+  "promotion": "NOT_PROMOTED"
+}

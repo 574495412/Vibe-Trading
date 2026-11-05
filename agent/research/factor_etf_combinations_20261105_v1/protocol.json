@@ -1,0 +1,73 @@
+{
+  "account_window": [
+    "2015-01-02",
+    "2026-09-30"
+  ],
+  "candidates": {
+    "absolute_relative_momentum_two": "Same top2 as relative_momentum_two; each selected .5 sleeve invested only if its total-return index at t exceeds its trailing200-session mean; failing sleeve cash, no replacement",
+    "inverse_vol_four": "Monthly each of four weighted inversely to trailing63 daily total-return sample standard deviation, normalize to1",
+    "quality_momentum": "Monthly QUAL .5 MTUM .5",
+    "relative_momentum_two": "Monthly top2 equal weight by average cross-sectional percentile ranks of total-return252-21 and126-21; symbol ascending ties"
+  },
+  "capital": 100000,
+  "controls": [
+    "equal_four",
+    "QUAL_buyhold",
+    "MTUM_buyhold",
+    "USMV_buyhold",
+    "VLUE_buyhold",
+    "SPY_buyhold",
+    "QQQ_buyhold"
+  ],
+  "costs": {
+    "base": {
+      "fee_bps": 30,
+      "minimum_fee": 1,
+      "slippage_bps": 10
+    },
+    "double": {
+      "fee_bps": 60,
+      "minimum_fee": 2,
+      "slippage_bps": 20
+    }
+  },
+  "data_admission": "No filled missing prices; exact exchange-session coverage, actions, identity USD and symbol; source hashes. Current vintage not historical revisions database.",
+  "dividends": "Raw unadjusted bars plus dividends reconciled to issuer; 30% cash haircut for comparison. Issuer payment-date close if verified; otherwise nonspendable receivable, never impute payment. No double-counting adjusted close.",
+  "evaluation": "Report both costs and each time block. Balanced candidate must beat full SPY cumulative return, have DD no greater than SPY, beat SPY in last block and at least2of3 blocks. Also report return-priority diagnostic: beat SPY both costs with DD<=35%, no user preference acceptance presumed. QQQ opportunity-cost control retained.",
+  "execution": "Prior-close target, next-open whole shares; sell before buys, historical T+2/T+1 US cash settlement, no borrowing, volume cap prior-day0.1%, unfilled quantities expire; next-month target recomputed. No intraday execution claims.",
+  "fit_parameters": 0,
+  "gross_limit": 1,
+  "history_seen": "Broad index and fund page headline performance already seen; ETF daily strategies not computed. Temporal blocks are retrospective, never independent OOS.",
+  "independent_oos_verified": false,
+  "leverage": false,
+  "multiple_testing": "Four candidates retained,21-session paired circular moving block bootstrap2000draws,seed20261105,one-sided95pct Bonferroni across4 per cost/control",
+  "orders_enabled": false,
+  "production_eligible": false,
+  "registered_at_utc": "2026-11-05T05:32:06.542735+00:00",
+  "schema": "factor-etf-family.v1",
+  "scope": "Trade listed diversified factor ETF sleeves; not stock-level replication of academic factors",
+  "splits": "Reconcile issuer actions and vendor adjustment units including 2026-11-05 QUAL/MTUM 4:1 outside test window. Ambiguous scale must block data admission.",
+  "stop_rule": "Evaluate this fixed family once; preserve every failure; no weight/window search to rescue results. Only qualified retrospective candidates proceed to isolated execution verification and future observation plan.",
+  "target_first": "2014-12-31",
+  "time_blocks": [
+    [
+      "2015-01-02",
+      "2018-12-31"
+    ],
+    [
+      "2019-01-01",
+      "2022-12-31"
+    ],
+    [
+      "2023-01-01",
+      "2026-09-30"
+    ]
+  ],
+  "universe": [
+    "QUAL",
+    "MTUM",
+    "USMV",
+    "VLUE"
+  ],
+  "warmup_from": "2013-01-01"
+}

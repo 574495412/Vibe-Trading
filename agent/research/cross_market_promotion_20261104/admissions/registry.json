@@ -1,0 +1,22 @@
+{
+  "created_at_utc": "2026-11-04T20:27:00.648349+00:00",
+  "decisions": [
+    {
+      "decision_file": "hk_risk_momentum_20261105_v1.json",
+      "market": "HK",
+      "sha256": "631b5d261a82841e5a9daa8915ef6eb7ac8f5a64757c92f82db0fe92db67a5d1"
+    },
+    {
+      "decision_file": "us_ark10_retrospective_paper_20261105_v1.json",
+      "market": "US",
+      "sha256": "ae93afc47e678b9a464e66f3e69650766449b33baedd791655d884153faab4d8"
+    },
+    {
+      "decision_file": "crypto_btceth28_retrospective_paper_20261105_v1.json",
+      "market": "CRYPTO",
+      "sha256": "14252a9970b58541800a564b167dfd0abd6e82529604df8d16e72b21f11f3098"
+    }
+  ],
+  "schema": "local-paper-admission-registry.v1",
+  "updated_at_utc": "2026-11-05T04:02:02.086090+00:00"
+}

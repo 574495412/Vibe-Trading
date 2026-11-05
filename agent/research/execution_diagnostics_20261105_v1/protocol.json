@@ -1,0 +1,51 @@
+{
+  "candidate_discovery_count_increment": 0,
+  "cash": "No borrowing or early use of unsettled proceeds. Existing modeled historical T+2/T+1 settlement clocks retained.",
+  "comparisons": "Same execution/cost SPY and QQQ; paired changes in return, daily drawdown, holdout, gross, cash, turnover and fees. Cost effect and completion effect may interact; report a 2x2 table, not an additive causal claim.",
+  "completion_rule": "First next-open execution is unchanged. Remaining original BUY quantities get exactly one completion attempt at the first regular opening strictly after all same-day sale proceeds settle. With no sales, retry next opening. Use only then-settled cash, current opening prices, and original quantities adjusted for intervening real splits. No new scores or target recalculation. Remaining retry orders expire. Sells are never retried.",
+  "costs": {
+    "normal": {
+      "fee_bps": "30",
+      "minimum_fee": "1",
+      "slippage_bps": "10"
+    },
+    "zero": {
+      "fee_bps": "0",
+      "minimum_fee": "0",
+      "slippage_bps": "0"
+    }
+  },
+  "execution_modes": [
+    "day",
+    "settlement_completion"
+  ],
+  "fees_reference_limit": "Current IBKR public fixed US pricing is context only, not historical2023-2026 or user-specific execution proof. Original30bp model is not asserted to be an IBKR charge. No calibrated broker-fee rerun in this diagnostic.",
+  "history_seen": "All three original trend combinations failed both original cost screens. No new diagnostic account returns viewed.",
+  "orders_enabled": false,
+  "paper_eligibility_from_this_diagnostic": false,
+  "portfolios": [
+    "momentum_quality",
+    "risk_adjusted_momentum_quality",
+    "momentum_low_risk",
+    "SPY_full_monthly",
+    "QQQ_full_monthly"
+  ],
+  "question": "How much of the frozen trend portfolios lag comes from research trading costs and uncompleted monthly buys after sales settle?",
+  "registered_at_utc": "2026-11-05T10:56:51.122955+00:00",
+  "registration_code_sha256": "d68bacb2c322f4874eb703af6303f6e154b911c36fdc65aaec784ad834495d68",
+  "security_events": "Unchanged sealed trend source inputs and standard distribution/receivable approximation. Unknown material events stop an account.",
+  "source_and_rule_changes": false,
+  "sources": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/distribution_screen_amendment.json": "8e1a768fa84a2ce8b80c4d3637d33c2dd0991aa79131c01554532bfa1664041f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/evaluation.json": "bd26fa463800db32769978fe1c7ef0726db2a76649469aea3b4903f7d2397db3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/formation/decisions.json": "76533692cfb7a93948744ab3176438ebe1813b3b8c63b02cb5b0e753fde6ca8f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/protocol.json": "8f9d587f625b745e15c3e554011b57e24a660d15b23ec2a12cfac4bcd066463b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/screen_completion.json": "0b25345fbd7dc5be2124655b8c3d62012e4fd3a0d5b5efa5d5adb27c684fa848",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/screen_policy.json": "815e104332d6ebae76a714029de891a8018c9e0c420e74ad34df9177d13b9e20",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/screen_spinoff_v2.py": "10c86b94397edcdea089dfeb84d3c7f7ae8d94e5508d5fbfcad66b78cd053a00",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/execution_diagnostics_20261105_v1/broker_and_settlement_reference.json": "bca7e5e7d26ff9473c17a0d04607414bc9bebb9eabc816dddaf195ff8a76e96d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/execution_diagnostics_20261105_v1/ibkr_fee_reference.json": "2db25ed9013c1a9c7de83c41be84f807342db764616f13b75ea667320fdfaff3"
+  },
+  "stage": "POST_RESULT_EXECUTION_DIAGNOSTIC",
+  "zero_cost_role": "Diagnostic removing trading costs only. Dividend withholding30% and all other capital/source assumptions retained. Not an achievable fee quote, not a mathematical upper bound on all portfolio paths."
+}

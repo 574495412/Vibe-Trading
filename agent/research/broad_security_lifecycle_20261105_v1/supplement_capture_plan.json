@@ -1,0 +1,15 @@
+{
+  "code_sha256": "8dcc6b506b548bdc537c85334ee990216d8f43ea768dfe47b1e09850e854a7c2",
+  "created_at_utc": "2026-11-05T07:38:12.129494+00:00",
+  "orders_enabled": false,
+  "sources": {
+    "BNY_2026q2": "https://www.sec.gov/Archives/edgar/data/1390777/000139077726000086/bk-20260630.htm",
+    "BNY_ticker_announcement": "https://www.bny.com/corporate/global/en/about-us/newsroom/press-release/bny-announces-planned-change-of-stock-ticker-symbol-to-bny-130465.html",
+    "Everest_2023q2": "https://www.sec.gov/Archives/edgar/data/1095073/000109507323000039/eg-20230630.htm",
+    "Everest_ticker_announcement": "https://investors.everestglobal.com/news/news-details/2023/Everest-to-Rebrand-Company-Name-and-NYSE-Ticker-to-Reflect-its-Evolution-Global-Growth-and-Diversification-Strategy/default.aspx",
+    "FRC_receivership": "https://www.fdic.gov/resources/resolutions/bank-failures/failed-bank-list/first-republic.html",
+    "JPM_FRC_assets_not_stock": "https://www.sec.gov/Archives/edgar/data/19617/000001961723000304/jpmc2023exhibit99.htm",
+    "MMC_2025annual": "https://www.sec.gov/Archives/edgar/data/62709/000006270926000022/mrsh-20251231.htm",
+    "SBNY_receivership": "https://www.fdic.gov/news/press-releases/2023/pr23018.html"
+  }
+}
