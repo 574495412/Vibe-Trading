@@ -1,0 +1,19 @@
+{
+  "tests_passed": 28,
+  "native_nav_rows": 15024,
+  "fills_reconciled": 6308,
+  "executed_target_cells_checked": 172800,
+  "preflight_target_cells_checked": 86220,
+  "max_nav_error": 1.0913936421275139e-11,
+  "max_cash_error": 7.275957614183426e-12,
+  "prepared_price_hashes_verified": 480,
+  "protected_files_unchanged": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_paper_runtime.py": true,
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_paper_execution.py": true,
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_etf_paper.py": true,
+    "/Users/chrise/.vibe-trading/longbridge-paper-10000/diagnostic/receipt.json": true
+  },
+  "protected_release_unchanged": true,
+  "incomplete_accounts_not_counted_as_success": true,
+  "main_v1_superseded": true
+}

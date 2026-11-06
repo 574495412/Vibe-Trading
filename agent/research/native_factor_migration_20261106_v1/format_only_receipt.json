@@ -1,0 +1,8 @@
+{
+  "file": "/Users/chrise/GitHub/Vibe-Trading/agent/backtest/engines/global_equity.py",
+  "execution_source_sha256": "0985ffffa487a0e0c8849006b0d50f2ef767d5d5a6e0a682cdf8a4a9471b6fb7",
+  "final_source_sha256": "55b0109b89892011ca1c6690de4e2f85e64e8fecae6e13a7bb064a1810e042e6",
+  "ast_equal": true,
+  "ast_sha256": "97ae53abd028b0f47ff9621dc1ee43295e5514c2c81293e04be103a605f990cf",
+  "reason": "Expand three compound statements to satisfy Ruff; no semantic change after completed native runs."
+}

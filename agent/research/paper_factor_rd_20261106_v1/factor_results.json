@@ -1,0 +1,86 @@
+{
+  "MAX_LOW": {
+    "artifact_id": "art_5e43e8f08305",
+    "registry_id": "core_equity_max_month",
+    "result": {
+      "status": "ok",
+      "ic_mean": -0.048266,
+      "ic_std": 0.188482,
+      "ir": -0.2561,
+      "ic_positive_ratio": 0.4667,
+      "ic_count": 45,
+      "n_groups": 5,
+      "long_short_spread": -0.9415,
+      "group_final_equity": {
+        "Group_1": 2.198,
+        "Group_2": 1.8115,
+        "Group_3": 1.5151,
+        "Group_4": 1.2144,
+        "Group_5": 1.2565
+      },
+      "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/factor_run/artifacts/factor/MAX_LOW",
+      "files": [
+        "ic_series.csv",
+        "ic_summary.json",
+        "group_equity.csv"
+      ]
+    },
+    "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/factor_run/artifacts/factor/MAX_LOW"
+  },
+  "FIP_CONT": {
+    "artifact_id": "art_d130c09b262d",
+    "registry_id": "core_equity_fip_id",
+    "result": {
+      "status": "ok",
+      "ic_mean": -0.001358,
+      "ic_std": 0.185626,
+      "ir": -0.0073,
+      "ic_positive_ratio": 0.4667,
+      "ic_count": 45,
+      "n_groups": 5,
+      "long_short_spread": 0.1054,
+      "group_final_equity": {
+        "Group_1": 1.8411,
+        "Group_2": 2.1521,
+        "Group_3": 2.2218,
+        "Group_4": 1.8247,
+        "Group_5": 1.9465
+      },
+      "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/factor_run/artifacts/factor/FIP_CONT",
+      "files": [
+        "ic_series.csv",
+        "ic_summary.json",
+        "group_equity.csv"
+      ]
+    },
+    "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/factor_run/artifacts/factor/FIP_CONT"
+  },
+  "FIP_PRET": {
+    "artifact_id": "art_5ac0415e1380",
+    "registry_id": "core_equity_fip_pret",
+    "result": {
+      "status": "ok",
+      "ic_mean": 0.033722,
+      "ic_std": 0.202652,
+      "ir": 0.1664,
+      "ic_positive_ratio": 0.5778,
+      "ic_count": 45,
+      "n_groups": 5,
+      "long_short_spread": 0.6555,
+      "group_final_equity": {
+        "Group_1": 1.3741,
+        "Group_2": 1.466,
+        "Group_3": 1.4224,
+        "Group_4": 1.5956,
+        "Group_5": 2.0296
+      },
+      "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/factor_run/artifacts/factor/FIP_PRET",
+      "files": [
+        "ic_series.csv",
+        "ic_summary.json",
+        "group_equity.csv"
+      ]
+    },
+    "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/factor_run/artifacts/factor/FIP_PRET"
+  }
+}

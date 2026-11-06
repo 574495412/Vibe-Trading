@@ -1,0 +1,10 @@
+/sources/
+/inputs/
+/runtime/
+/runs/
+!protocol.json
+!source_manifest.json
+!factor_results.json
+!results_summary.json
+!verification_summary.json
+!completion.json

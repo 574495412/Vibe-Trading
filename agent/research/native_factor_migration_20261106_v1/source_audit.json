@@ -1,0 +1,50 @@
+{
+  "upstream": "https://github.com/HKUDS/Vibe-Trading",
+  "upstream_local_ref_commit": "8172827ec537146920e112a9952e8e7e063e218b",
+  "latest_remote_claimed": false,
+  "files": [
+    {
+      "path": "agent/backtest/engines/global_equity.py",
+      "upstream_sha256": "991adf784a4d6977d5f8e32be9d70aac20ec23ce60d6f71ea9ff4702adf9d25d",
+      "local_before_sha256": "991adf784a4d6977d5f8e32be9d70aac20ec23ce60d6f71ea9ff4702adf9d25d",
+      "identical_before_extension": true
+    },
+    {
+      "path": "agent/backtest/engines/base.py",
+      "upstream_sha256": "d9414dd1338a986f778441fe6d8c0f058048fd824b585b47068def56dc9e3f66",
+      "local_before_sha256": "c1948a665d16449bdfd2ead43c9d13b62c6fcc30d1dd8dbbaedf9a6f503c653b",
+      "identical_before_extension": false
+    },
+    {
+      "path": "agent/src/tools/backtest_tool.py",
+      "upstream_sha256": "41373329cc834d67a61d6ab399bdfab7de86413065adf3bf53711b558bb4bfa4",
+      "local_before_sha256": "41373329cc834d67a61d6ab399bdfab7de86413065adf3bf53711b558bb4bfa4",
+      "identical_before_extension": true
+    },
+    {
+      "path": "agent/src/tools/factor_analysis_tool.py",
+      "upstream_sha256": "027eaaf1628a55f2c9ca8e8bff480c0f2751e23b574a063917add63acdf150d3",
+      "local_before_sha256": "027eaaf1628a55f2c9ca8e8bff480c0f2751e23b574a063917add63acdf150d3",
+      "identical_before_extension": true
+    },
+    {
+      "path": "agent/src/tools/autopilot_tool.py",
+      "upstream_sha256": "fda61828260eeef3ff9620ac5af63705b3b43943e102f7f6ffab65a3d61df85c",
+      "local_before_sha256": "fda61828260eeef3ff9620ac5af63705b3b43943e102f7f6ffab65a3d61df85c",
+      "identical_before_extension": true
+    },
+    {
+      "path": "agent/src/skills/strategy-dev-manager/SKILL.md",
+      "upstream_sha256": "eff76765184912e8038d15a45cfc6a600aabdc764c5b69db4b491de45ecd244d",
+      "local_before_sha256": "eff76765184912e8038d15a45cfc6a600aabdc764c5b69db4b491de45ecd244d",
+      "identical_before_extension": true
+    }
+  ],
+  "protected_release_sha256": "3d16b37afa290eaffd475e7c4ba39cfe596ab0bbd28fce841e72f1fe312fe5ac",
+  "protected_source_hashes": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_paper_runtime.py": "f68e6da1ad350a927398a5fbc070fccff49da48047648d1ebd6914a698baa06f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_paper_execution.py": "79d1428fca879e489fe1362841f7948b7821f927dd574198d594c57a92f6fe6c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_etf_paper.py": "0688f6c9b89c0551257ca462fdd3a6dbeb59a314ba42aa9257cf96a1fe44296d",
+    "/Users/chrise/.vibe-trading/longbridge-paper-10000/diagnostic/receipt.json": "48780c0898ab13f7c7b018e8e8b2646e9ed3c4dec2bafe42eb2860e565661d63"
+  }
+}

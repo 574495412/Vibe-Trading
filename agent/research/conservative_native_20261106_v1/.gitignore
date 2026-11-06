@@ -1,0 +1,6 @@
+inputs/
+runtime/
+__pycache__/
+sources/*.html
+sources/published_paper.txt
+sources/ipg_completion.txt

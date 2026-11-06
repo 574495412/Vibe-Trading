@@ -1,0 +1,119 @@
+{
+  "accounts": [
+    {
+      "key": "EQ_standard_gross_no",
+      "name": "EQ",
+      "cost": "standard",
+      "claim": "gross",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/allocator_control_v2/runs/autopilot_ac8eac032843",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_15e3046cb83b",
+        "bench_type": "initial"
+      },
+      "artifact_id": "art_15e3046cb83b",
+      "hypothesis_id": "hyp_f2beb7badaa8",
+      "bench_rows": 1,
+      "complete": true,
+      "final_value": 16138.998991693246,
+      "total_return": 0.6138998991693245,
+      "calendar_cagr": 0.13653653549024702,
+      "native_annual_return": 0.1370720066173432,
+      "max_drawdown": -0.1733893250941697,
+      "sharpe": 1.1022777996103632,
+      "fees": 1075.8739917742582,
+      "gross_dividend_entitlement": 450.3020999999998,
+      "average_gross": 0.64168969285122,
+      "fill_count": 855,
+      "equity_rows": 939,
+      "target_cells_checked": 9990,
+      "max_nav_error": 3.637978807091713e-12,
+      "max_cash_error": 3.637978807091713e-12,
+      "blocks": {
+        "development": 0.0810225141144576,
+        "validation": 0.17784683829267833,
+        "seen_holdout": 0.2675147882533109
+      },
+      "promotion_eligible": false
+    },
+    {
+      "key": "EQ_M12_standard_gross_no",
+      "name": "EQ_M12",
+      "cost": "standard",
+      "claim": "gross",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/allocator_control_v2/runs/autopilot_cc1b7935dbf2",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_686e3ad85263",
+        "bench_type": "initial"
+      },
+      "artifact_id": "art_686e3ad85263",
+      "hypothesis_id": "hyp_28bc3f56d7b8",
+      "bench_rows": 1,
+      "complete": true,
+      "final_value": 15538.635273832602,
+      "total_return": 0.5538635273832602,
+      "calendar_cagr": 0.12507435093445984,
+      "native_annual_return": 0.1255624312895968,
+      "max_drawdown": -0.1777256545200477,
+      "sharpe": 0.9864799135345356,
+      "fees": 1021.154268856952,
+      "gross_dividend_entitlement": 322.83147000000014,
+      "average_gross": 0.6277225480074413,
+      "fill_count": 796,
+      "equity_rows": 939,
+      "target_cells_checked": 9720,
+      "max_nav_error": 5.4569682106375694e-12,
+      "max_cash_error": 2.2737367544323206e-12,
+      "blocks": {
+        "development": 0.19470872376844195,
+        "validation": 0.04234173441089362,
+        "seen_holdout": 0.24778773125943965
+      },
+      "promotion_eligible": false
+    },
+    {
+      "key": "M12_common_standard_gross_no",
+      "name": "M12_common",
+      "cost": "standard",
+      "claim": "gross",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/allocator_control_v2/runs/autopilot_7c2cb275816c",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_fd37fb0b71c5",
+        "bench_type": "initial"
+      },
+      "artifact_id": "art_fd37fb0b71c5",
+      "hypothesis_id": "hyp_b458326ef21c",
+      "bench_rows": 1,
+      "complete": true,
+      "final_value": 17967.30960262044,
+      "total_return": 0.796730960262044,
+      "calendar_cagr": 0.16962149236018753,
+      "native_annual_return": 0.1702961356444672,
+      "max_drawdown": -0.1748482060111557,
+      "sharpe": 1.2497782665964337,
+      "fees": 1124.9982226324196,
+      "gross_dividend_entitlement": 353.80073,
+      "average_gross": 0.6144005889882965,
+      "fill_count": 838,
+      "equity_rows": 939,
+      "target_cells_checked": 10710,
+      "max_nav_error": 3.637978807091713e-12,
+      "max_cash_error": 1.8189894035458565e-12,
+      "blocks": {
+        "development": 0.24214335265917208,
+        "validation": 0.08807789762166074,
+        "seen_holdout": 0.32938674235704934
+      },
+      "promotion_eligible": false
+    }
+  ],
+  "complete": 3,
+  "failed": 0,
+  "all_complete_nav_and_cash_reconciled": true,
+  "promotion_eligible": false
+}

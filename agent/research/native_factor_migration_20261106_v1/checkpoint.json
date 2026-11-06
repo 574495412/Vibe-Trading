@@ -1,0 +1,9 @@
+{
+  "status": "COMPLETE_WITH_REJECTED_CANDIDATES_AND_EXPLICIT_UNKNOWN_CONTROL",
+  "completion_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/completion.json",
+  "native_research_completed": true,
+  "native_bench_rows": 31,
+  "economic_success": false,
+  "unknown_controls": 4,
+  "real_orders_submitted": 0
+}

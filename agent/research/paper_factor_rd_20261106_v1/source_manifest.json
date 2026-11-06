@@ -1,0 +1,56 @@
+[
+  {
+    "id": "max",
+    "url": "https://pages.stern.nyu.edu/~rwhitela/papers/max%20jfe11.pdf",
+    "final_url": "https://pages.stern.nyu.edu/~rwhitela/papers/max%20jfe11.pdf",
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/sources/max.pdf",
+    "sha256": "b36dd9997e5377cd88f67bd4d6837d31c8feb0996695040f1a4972e1fddcdbe3",
+    "captured_at_utc": "2026-11-06T03:10:17.410338+00:00",
+    "read_document": {
+      "status": "ok",
+      "file": "max.pdf",
+      "format": "pdf",
+      "char_count": 115241,
+      "truncated": true,
+      "total_pages": 20,
+      "pages_read": 20,
+      "ocr_pages": 0,
+      "skipped_pages": 0,
+      "ocr_engine": null,
+      "ocr_quality": {
+        "ocr_pages": 0,
+        "text_density": 5762.1,
+        "quality_flag": "no_ocr_needed"
+      }
+    },
+    "full_text_sha256": "22c68982b02ee0bcc69302ff574a707d75bad079f7e2a26aff17c52c98e8fae8",
+    "all_pages_read_without_truncation": true
+  },
+  {
+    "id": "frog",
+    "url": "https://academicweb.nd.edu/~zda/Frog.pdf",
+    "final_url": "https://academicweb.nd.edu/~zda/Frog.pdf",
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/sources/frog.pdf",
+    "sha256": "7202cb813e00031e96c6a101cc49cd243a0bb55dc554a3bf960e0bbca14c525f",
+    "captured_at_utc": "2026-11-06T03:10:20.544448+00:00",
+    "read_document": {
+      "status": "ok",
+      "file": "frog.pdf",
+      "format": "pdf",
+      "char_count": 147920,
+      "truncated": true,
+      "total_pages": 48,
+      "pages_read": 48,
+      "ocr_pages": 0,
+      "skipped_pages": 0,
+      "ocr_engine": null,
+      "ocr_quality": {
+        "ocr_pages": 0,
+        "text_density": 3081.7,
+        "quality_flag": "no_ocr_needed"
+      }
+    },
+    "full_text_sha256": "8068a348c44590ef7c912997804c02f0c1173aaeee9543faf82e5efdef695f57",
+    "all_pages_read_without_truncation": true
+  }
+]

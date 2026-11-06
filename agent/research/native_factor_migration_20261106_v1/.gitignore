@@ -1,0 +1,16 @@
+!source_audit.json
+!checkpoint.json
+!protocol.json
+!verification_summary.json
+!results_summary.json
+!completion.json
+/runs/
+/runtime/
+/inputs/
+/inputs_v*/
+!factor_results.json
+!protocol_v1.json
+!verification_full_v2.json
+!verification_allocator_control_v2.json
+!format_only_receipt.json
+!upstream_cash_hooks.patch
