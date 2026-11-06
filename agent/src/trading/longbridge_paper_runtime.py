@@ -141,6 +141,8 @@ def probe(credentials, root=None):
                 for filename, expected in settings["source_hashes"].items():
                     if hashlib.sha256(Path(filename).read_bytes()).hexdigest() != expected:
                         raise ValueError("execution_source_changed")
+                result['first_decision_session'] = settings.get('first_decision_session', result['first_decision_session'])
+                result['first_execution_session'] = settings.get('first_execution_session', result['first_execution_session'])
                 from .longbridge_etf_paper import strategy_step
                 result.update(strategy_step(credentials, root, result))
     except Exception as error:
@@ -167,7 +169,8 @@ def notify(root, notification_env, result):
             "WAIT_USD_CASH": "等待美元虚拟现金；融资买入关闭",
             "FUNDED_EXECUTION_VALIDATION_PENDING": "美元资金已就绪；待完成模拟成交及重启对账验证",
             "BORROWED_CURRENCY_REQUIRES_REVIEW": "检测到负币种现金，等待核对",
-            "WAIT_MONTH_END": "服务运行中，等待月末信号；首次正式建仓为美东12月1日开盘",
+            "WAIT_MONTH_END": "服务运行中，等待下次月末调仓信号",
+            "INITIAL_TARGET_READY_WAIT_OPEN": "首次建仓目标已保存，等待最近交易日开盘执行",
             "TARGET_READY_WAIT_NEXT_OPEN": "月末目标已记录，等待下一交易日开盘",
             "EXECUTING_MONTHLY_TARGET": "正在执行月度模拟调仓",
         }

@@ -111,10 +111,15 @@ def test_wechat_success_is_deduplicated(tmp_path, monkeypatch):
     assert len(calls)==1
 
 
-def test_monthly_dispatch_restart_does_not_duplicate_or_spend_other_account_cash(tmp_path, monkeypatch):
+@pytest.mark.parametrize("early_entry", [False, True])
+def test_monthly_dispatch_restart_does_not_duplicate_or_spend_other_account_cash(tmp_path, monkeypatch, early_entry):
     import src.trading.longbridge_etf_paper as strategy
     from src.trading.longbridge_paper_runtime import save
-    clock = [datetime(2026,11,30,21,6,tzinfo=timezone.utc)]
+    decision = "2026-11-05" if early_entry else "2026-11-30"
+    session = "2026-11-06" if early_entry else "2026-12-01"
+    clock = [datetime.fromisoformat(decision + "T21:06:00+00:00")]
+    if early_entry:
+        save(tmp_path/"execution_release.json", {"initial_entry": {"enabled": True, "decision_session": decision, "execution_session": session, "authorized_at_utc": clock[0].isoformat()}})
     class Clock:
         @staticmethod
         def now(tz): return clock[0]
@@ -122,7 +127,7 @@ def test_monthly_dispatch_restart_does_not_duplicate_or_spend_other_account_cash
     monkeypatch.setattr(strategy,'datetime',Clock)
     proof=tmp_path/'diagnostic';proof.mkdir()
     save(proof/'receipt.json',{'passed':True,'buy_fills':[{}],'sell_fills':[{}]})
-    pack={'bars':{s:{'2026-11-30':{'close':price,'volume':'1000000'}} for s,price in [('QUAL','50'),('MTUM','60')]}}
+    pack={'bars':{s:{decision:{'close':price,'volume':'1000000'}} for s,price in [('QUAL','50'),('MTUM','60')]}}
     monkeypatch.setattr(strategy,'verified_pack',lambda day:(pack,'test-source-hash'))
     submitted=[]
     class Engine:
@@ -143,12 +148,12 @@ def test_monthly_dispatch_restart_does_not_duplicate_or_spend_other_account_cash
     snapshot={'existing_positions':[{'symbol':'3690.HK','quantity':'900'}], 'broker_orders':[],
               'indicative_prices':{'MTUM.US':'60','QUAL.US':'50'}}
     before=strategy.strategy_step('unused',tmp_path,snapshot)
-    assert before['state']=='TARGET_READY_WAIT_NEXT_OPEN' and submitted==[]
-    clock[0]=datetime(2026,12,1,14,30,10,tzinfo=timezone.utc)
+    assert before['state']==('INITIAL_TARGET_READY_WAIT_OPEN' if early_entry else 'TARGET_READY_WAIT_NEXT_OPEN') and submitted==[]
+    clock[0]=datetime.fromisoformat(session + "T14:30:10+00:00")
     after=strategy.strategy_step('unused',tmp_path,snapshot)
     assert len(submitted)==2 and D(after['strategy_cash_usd'])>=0
     snapshot['existing_positions'] += [{'symbol':s,'quantity':q} for s,q in after['strategy_positions'].items()]
-    clock[0]=datetime(2026,12,1,14,31,10,tzinfo=timezone.utc)
+    clock[0]=datetime.fromisoformat(session + "T14:31:10+00:00")
     again=strategy.strategy_step('unused',tmp_path,snapshot)
     assert len(submitted)==2 and again['strategy_positions']==after['strategy_positions']
 
@@ -166,3 +171,37 @@ def test_missing_month_end_target_is_not_backfilled_at_open(tmp_path, monkeypatc
     snapshot={'existing_positions':[],'broker_orders':[], 'indicative_prices':{'MTUM.US':'60','QUAL.US':'50'}}
     result=strategy.strategy_step('unused',tmp_path,snapshot)
     assert result['state']=='MISSED_DECISION_NO_BACKFILL' and result['strategy_orders']==0
+
+
+def test_initial_entry_requires_adjacent_future_session_and_actual_authorization():
+    from src.trading.longbridge_etf_paper import initial_entry_slot
+    calendar = json.loads((SOURCE/'paper_calendar.json').read_text())
+    now = datetime(2026, 11, 6, 6, tzinfo=timezone.utc)
+    release = {'initial_entry': {'enabled': True, 'decision_session': '2026-11-05', 'execution_session': '2026-11-06', 'authorized_at_utc': now.isoformat()}}
+    assert initial_entry_slot(calendar, now, release) == ('2026-11-05', '2026-11-06')
+    assert initial_entry_slot(calendar, now, {}) is None
+    release['initial_entry']['execution_session'] = '2026-11-09'
+    with pytest.raises(ValueError, match='NEXT_SESSION'):
+        initial_entry_slot(calendar, now, release)
+    release['initial_entry']['execution_session'] = '2026-11-06'
+    release['initial_entry']['authorized_at_utc'] = '2026-11-06T14:31:00+00:00'
+    with pytest.raises(ValueError, match='PREOPEN'):
+        initial_entry_slot(calendar, now, release)
+
+
+def test_hk_executor_enforces_lots_cap_and_preserves_three_decimal_price(tmp_path):
+    engine = PaperExecution.__new__(PaperExecution)
+    engine.root = tmp_path
+    engine.symbols = ('3988.HK',)
+    engine.currency = 'HKD'
+    engine.capital_limit = D(100000)
+    engine.board_lots = {'3988.HK': 1000}
+    for quantity, budget in [(1, 100), (1000, 100001)]:
+        with pytest.raises(ValueError):
+            engine.submit('invalid', '3988.HK', 'Buy', quantity, budget)
+    engine.quote = SimpleNamespace(depth=lambda s: SimpleNamespace(asks=[SimpleNamespace(price=D('4.123'))]))
+    engine.api = SimpleNamespace(OrderType=SimpleNamespace(LO='LO'), OrderSide=SimpleNamespace(Buy='Buy'))
+    engine.trade = SimpleNamespace(estimate_max_purchase_quantity=lambda **kw: SimpleNamespace(cash_max_qty=0, margin_max_qty=100000))
+    with pytest.raises(ValueError, match='buying_power'):
+        engine.submit('no_margin', '3988.HK', 'Buy', 1000, 5000, limit_price=D('4.123'))
+    assert not list(tmp_path.glob('*.json'))

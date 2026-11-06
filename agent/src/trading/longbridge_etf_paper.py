@@ -91,6 +91,23 @@ def verified_pack(day):
     return pack, receipt["pack_sha256"]
 
 
+def initial_entry_slot(calendar, now, release):
+    """An explicitly released one-time entry; monthly policy stays unchanged."""
+    entry = release.get('initial_entry')
+    if not entry or entry.get('enabled') is not True:
+        return None
+    decision, session = entry['decision_session'], entry['execution_session']
+    days = sorted(calendar)
+    if decision not in days or days.index(decision) + 1 >= len(days) or days[days.index(decision) + 1] != session:
+        raise ValueError('INITIAL_ENTRY_NOT_NEXT_SESSION')
+    authorized = instant(entry['authorized_at_utc'])
+    if not instant(calendar[decision]['close']) + timedelta(minutes=5) <= authorized < instant(calendar[session]['open']):
+        raise ValueError('INITIAL_ENTRY_AUTHORIZATION_OUTSIDE_PREOPEN')
+    if now < authorized:
+        raise ValueError('INITIAL_ENTRY_FUTURE_AUTHORIZATION')
+    return decision, session
+
+
 def strategy_step(credentials, root, snapshot):
     root = Path(root)
     now = datetime.now(timezone.utc)
@@ -145,6 +162,13 @@ def strategy_step(credentials, root, snapshot):
                   peak_nav=str(peak), indicative_drawdown=str(1 - nav / peak), updated_at_utc=stamp())
     state = "WAIT_MONTH_END"
     slot = monthly_slot(calendar, now)
+    release_path = root / 'execution_release.json'
+    initial = initial_entry_slot(calendar, now, read(release_path)) if release_path.exists() else None
+    initial_active = initial is not None and now <= instant(calendar[initial[1]]['close'])
+    if initial_active:
+        slot = initial
+    elif initial and not ledger['orders']:
+        state = 'INITIAL_ENTRY_MISSED_REVIEW_REQUIRED'
     if slot:
         decision, session = slot
         opening, closing = instant(calendar[session]["open"]), instant(calendar[session]["close"])
@@ -157,6 +181,8 @@ def strategy_step(credentials, root, snapshot):
                     state = "WAIT_VERIFIED_MONTH_END_SOURCE"
                 else:
                     pack, pack_hash = data
+                    if instant(pack.get('captured_at_utc', now.isoformat())) > now:
+                        raise ValueError('SOURCE_CAPTURE_FROM_FUTURE')
                     marks = {s: D(pack["bars"][s.split('.')[0]][decision]["close"]) for s in SYMBOLS}
                     signal_nav = cash + unsettled + sum(positions[s] * marks[s] for s in SYMBOLS)
                     target = {s: str((signal_nav * D('.5') / marks[s]).to_integral_value(rounding=ROUND_DOWN)) for s in SYMBOLS}
@@ -165,12 +191,13 @@ def strategy_step(credentials, root, snapshot):
                         "decision_prices": {s:str(p) for s,p in marks.items()},
                         "capacity": {s: int(D(pack["bars"][s.split('.')[0]][decision]["volume"]) * D('.001')) for s in SYMBOLS},
                         "source_session": decision}
+                    ledger['targets'][decision]['origin'] = 'USER_AUTHORIZED_INITIAL_ENTRY' if initial_active else 'MONTH_END'
                     save(path, ledger)
                     state = "TARGET_READY_WAIT_NEXT_OPEN"
         target = ledger["targets"].get(decision)
         if target:
             if now < opening:
-                state = "TARGET_READY_WAIT_NEXT_OPEN"
+                state = "INITIAL_TARGET_READY_WAIT_OPEN" if initial_active else "TARGET_READY_WAIT_NEXT_OPEN"
             elif opening <= now < opening + timedelta(minutes=5):
                 state = "EXECUTING_MONTHLY_TARGET"
                 for side in ("Sell", "Buy"):

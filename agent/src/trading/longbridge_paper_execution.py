@@ -17,16 +17,28 @@ TERMINAL = {"Filled", "Canceled", "Rejected", "Expired", "PartialWithdrawal"}
 
 
 class PaperExecution:
-    def __init__(self, credentials, root):
+    symbols = SYMBOLS
+    currency = 'USD'
+    capital_limit = D(10000)
+    board_lots = None
+
+    def __init__(self, credentials, root, *, hk_board_lots=None):
         from longbridge import openapi
         self.api = openapi
         self.root = Path(root)
         self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if hk_board_lots is not None:
+            if not hk_board_lots or any(not s.endswith('.HK') or int(n) != n or n < 1 for s, n in hk_board_lots.items()):
+                raise ValueError('invalid_hk_board_lots')
+            self.symbols = tuple(hk_board_lots)
+            self.board_lots = hk_board_lots
+            self.currency = 'HKD'
+            self.capital_limit = D(100000)
         values = private_values(credentials, ("LONGBRIDGE_APP_KEY", "LONGBRIDGE_APP_SECRET", "LONGBRIDGE_ACCESS_TOKEN"))
         cfg = paper_config(openapi, values)
         self.trade = openapi.TradeContext(cfg)
         # This authenticated read must succeed under the server-enforced guard.
-        self.trade.account_balance(currency="USD")
+        self.trade.account_balance(currency=self.currency)
         self.quote = openapi.QuoteContext(cfg)
 
     def positions(self):
@@ -72,11 +84,13 @@ class PaperExecution:
         return entry
 
     def submit(self, name, symbol, side, quantity, budget, *, owned_quantity=0, diagnostic=False, limit_price=None, execution_session=None):
-        if symbol not in SYMBOLS or side not in {"Buy", "Sell"}:
+        if symbol not in self.symbols or side not in {"Buy", "Sell"}:
             raise ValueError("unsupported_order")
         quantity, budget = D(str(quantity)), D(str(budget))
-        if quantity <= 0 or quantity != quantity.to_integral_value() or not 0 < budget <= 10000:
+        if quantity <= 0 or quantity != quantity.to_integral_value() or not 0 < budget <= self.capital_limit:
             raise ValueError("invalid_quantity_or_budget")
+        if self.board_lots and quantity % self.board_lots[symbol] != 0:
+            raise ValueError('not_a_hk_board_lot')
         if diagnostic and (symbol != "QUAL.US" or quantity != 1):
             raise ValueError("diagnostic_is_exactly_one_QUAL_share")
         path = self.root / (name + ".json")
@@ -87,23 +101,32 @@ class PaperExecution:
         if best is None or best <= 0:
             raise ValueError("no_executable_book")
         price = D(str(limit_price)) if limit_price is not None else (best + D(".01") if side == "Buy" else best - D(".01"))
-        price = price.quantize(D(".01"), rounding=ROUND_UP if side == "Buy" else ROUND_DOWN)
-        if price <= 0 or quantity * price + max(D(10), quantity * price * D(".006")) > budget:
+        if self.currency == 'USD':
+            price = price.quantize(D(".01"), rounding=ROUND_UP if side == "Buy" else ROUND_DOWN)
+        reserve = D(30) if self.currency == 'HKD' else D(10)
+        if price <= 0 or quantity * price + max(reserve, quantity * price * D(".006")) > budget:
             raise ValueError("order_exceeds_budget_including_fee_reserve")
         if side == "Buy":
             buying_power = self.trade.estimate_max_purchase_quantity(symbol=symbol, order_type=self.api.OrderType.LO,
-                           side=self.api.OrderSide.Buy, price=price, currency="USD")
-            if quantity > buying_power.margin_max_qty:
+                           side=self.api.OrderSide.Buy, price=price, currency=self.currency)
+            limit = buying_power.cash_max_qty if self.currency == 'HKD' else buying_power.margin_max_qty
+            if quantity > limit:
                 raise ValueError("broker_buying_power_insufficient")
+            if self.currency == 'HKD':
+                balances = self.trade.account_balance(currency='HKD')
+                available = sum(D(i.available_cash) for a in balances for i in a.cash_infos if i.currency == 'HKD')
+                if quantity * price + max(reserve, quantity * price * D('.006')) > available:
+                    raise ValueError('hk_cash_insufficient_no_borrowing')
         else:
             p = self.positions().get(symbol, {"available_quantity": "0"})
             if quantity > min(D(p["available_quantity"]), D(str(owned_quantity))):
                 raise ValueError("cannot_sell_unowned_or_unavailable_shares")
         request_id = str(uuid.uuid4())
         entry = {"created_at_utc": stamp(), "symbol": symbol, "side": side, "quantity": str(quantity),
-                 "price": str(price), "budget_usd": str(budget), "request_id": request_id,
+                 "price": str(price), "budget_usd" if self.currency == 'USD' else "budget_hkd": str(budget), "request_id": request_id,
                  "remark": "vibe-paper-" + request_id[:18], "paper_server_guard": True,
-                 "diagnostic": diagnostic, "cross_currency_paper_buying_power_authorized": True,
+                 "diagnostic": diagnostic, "currency": self.currency,
+                 "cross_currency_paper_buying_power_authorized": self.currency == 'USD',
                  "execution_session": execution_session,
                  "state": "INTENT_PERSISTED_BEFORE_SUBMIT"}
         save(path, entry)
