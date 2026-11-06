@@ -1,0 +1,244 @@
+{
+  "accounts": [
+    {
+      "account": "10000__standard__lean_ema15_30",
+      "days": 2953,
+      "fills": 78,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__standard__MTUM_vol15_63",
+      "days": 2953,
+      "fills": 95,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__standard__SPY_monthly",
+      "days": 2953,
+      "fills": 7,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__standard__QQQ_monthly",
+      "days": 2953,
+      "fills": 6,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__standard__QUAL_monthly",
+      "days": 2953,
+      "fills": 24,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__standard__MTUM_monthly",
+      "days": 2953,
+      "fills": 17,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__standard__quality_momentum",
+      "days": 2953,
+      "fills": 166,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__standard__cash",
+      "days": 2953,
+      "fills": 0,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__stress__lean_ema15_30",
+      "days": 2953,
+      "fills": 77,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__stress__MTUM_vol15_63",
+      "days": 2953,
+      "fills": 92,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__stress__SPY_monthly",
+      "days": 2953,
+      "fills": 6,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__stress__QQQ_monthly",
+      "days": 2953,
+      "fills": 6,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__stress__QUAL_monthly",
+      "days": 2953,
+      "fills": 23,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__stress__MTUM_monthly",
+      "days": 2953,
+      "fills": 17,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__stress__quality_momentum",
+      "days": 2953,
+      "fills": 168,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "10000__stress__cash",
+      "days": 2953,
+      "fills": 0,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "100000__standard__lean_ema15_30",
+      "days": 2953,
+      "fills": 83,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "100000__standard__MTUM_vol15_63",
+      "days": 2953,
+      "fills": 114,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "100000__standard__SPY_monthly",
+      "days": 2953,
+      "fills": 47,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    },
+    {
+      "account": "100000__standard__QQQ_monthly",
+      "days": 2953,
+      "fills": 47,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    },
+    {
+      "account": "100000__standard__QUAL_monthly",
+      "days": 2953,
+      "fills": 53,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    },
+    {
+      "account": "100000__standard__MTUM_monthly",
+      "days": 2953,
+      "fills": 55,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    },
+    {
+      "account": "100000__standard__quality_momentum",
+      "days": 2953,
+      "fills": 259,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    },
+    {
+      "account": "100000__standard__cash",
+      "days": 2953,
+      "fills": 0,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    },
+    {
+      "account": "100000__stress__lean_ema15_30",
+      "days": 2953,
+      "fills": 101,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "100000__stress__MTUM_vol15_63",
+      "days": 2953,
+      "fills": 114,
+      "max_cash_or_nav_difference_usd": "0",
+      "status": "PASS"
+    },
+    {
+      "account": "100000__stress__SPY_monthly",
+      "days": 2953,
+      "fills": 49,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    },
+    {
+      "account": "100000__stress__QQQ_monthly",
+      "days": 2953,
+      "fills": 46,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    },
+    {
+      "account": "100000__stress__QUAL_monthly",
+      "days": 2953,
+      "fills": 53,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    },
+    {
+      "account": "100000__stress__MTUM_monthly",
+      "days": 2953,
+      "fills": 54,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    },
+    {
+      "account": "100000__stress__quality_momentum",
+      "days": 2953,
+      "fills": 257,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    },
+    {
+      "account": "100000__stress__cash",
+      "days": 2953,
+      "fills": 0,
+      "max_cash_or_nav_difference_usd": "0",
+      "old_ledger_exact_parity": true,
+      "status": "PASS"
+    }
+  ],
+  "native_engine_parity_verified": false,
+  "status": "PASS",
+  "total_days": 94496,
+  "total_fills": 2114
+}

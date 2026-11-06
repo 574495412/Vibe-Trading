@@ -1,0 +1,55 @@
+{
+  "status": "PASS_WITH_EXPLICIT_RESEARCH_LIMITATIONS",
+  "checked_at_utc": "2026-11-05T17:24:25.783786+00:00",
+  "formation": {
+    "status": "PASS_INDEPENDENT_COMMON_MASK_RANK_AND_TARGETS",
+    "periods": 45,
+    "rank_scalars": 30372,
+    "candidate_and_momentum_targets": 135,
+    "decisions_sha256": "2c2d2180bad868e55cc4da74a0711db98dbb94b2db3f0be43359b0d37a4f9566",
+    "orders_enabled": false
+  },
+  "batches": {
+    "v1": {
+      "status": "PASS_INDEPENDENT_EQ_ACCOUNT_ARITHMETIC_COMPLETE_AND_PARTIAL_PATHS",
+      "attempts": 40,
+      "full_accounts": 28,
+      "partial_prefixes": 12,
+      "daily_states": 32836,
+      "fills": 9400,
+      "max_cash_nav_difference_usd": "0",
+      "native_benchmark_parity_count": 0,
+      "verification_sha256": "ce72a834a864f192cffbd5f1abff6f134fa085da888a39fb2ce7d0eda19fc108"
+    },
+    "v2_ctlt": {
+      "status": "PASS_INDEPENDENT_EQ_ACCOUNT_ARITHMETIC_COMPLETE_AND_PARTIAL_PATHS",
+      "attempts": 40,
+      "full_accounts": 36,
+      "partial_prefixes": 4,
+      "daily_states": 36404,
+      "fills": 12461,
+      "max_cash_nav_difference_usd": "0",
+      "native_benchmark_parity_count": 0,
+      "verification_sha256": "6e1d192e980c48616e0092804883858aa5752a175e35b11e8b33e8b6ffbd7410"
+    }
+  },
+  "total_daily_states": 69240,
+  "total_fills": 21861,
+  "independent_complete_account_metric_checks": 64,
+  "max_metric_difference": 4.440892098500626e-16,
+  "source_hash_checks": {
+    "protocol_inputs": 16,
+    "protocol_inherited": 58,
+    "quarterly_seal": 527
+  },
+  "behavior_tests": {
+    "passed": 6,
+    "sockets_disabled": true,
+    "command": ".venv/bin/python -m pytest -q --import-mode=importlib --disable-socket agent/research/earnings_factor_rd_20261106_v1/test_formation.py agent/research/earnings_factor_rd_20261106_v1/test_execution.py"
+  },
+  "native_execution_parity_claimed": false,
+  "original_academic_replication_claimed": false,
+  "independent_new_oos": false,
+  "equal_common_full_window": "UNKNOWN_PARA_2025_08_07",
+  "orders_enabled": false
+}

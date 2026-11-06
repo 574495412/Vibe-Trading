@@ -1,0 +1,24 @@
+{
+  "status": "OFFICIAL_RESEARCH_REGISTERED_REJECTED_ISOLATED",
+  "at_utc": "2026-11-06T01:44:18.868213+00:00",
+  "candidates": [
+    {
+      "candidate": "tracking_rounding",
+      "hypothesis_id": "hyp_ec5c35ddb923",
+      "artifact_id": "art_1cd0639cc783",
+      "validation_status": "rejected",
+      "paper_admission": false
+    }
+  ],
+  "outbound_connections": 0,
+  "blocked_dependency_probes": [
+    {
+      "event": "socket.bind",
+      "known_dependency_probe": true
+    }
+  ],
+  "web_runtime_modified": false,
+  "bench_records_created": 0,
+  "orders_enabled": false,
+  "summary_sha256": "ddcb0369ce63ba0e21c28e73885a284075c480aab2f19a3002a2ae1bedff1a45"
+}

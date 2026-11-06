@@ -1,0 +1,12 @@
+!protocol.json
+!formation_summary.json
+!verification_summary.json
+!results_summary.json
+!source_manifest.json
+!completion.json
+!ctlt_completion_protocol.json
+!funding_diagnostics.json
+!official_registration_summary.json
+/runs/
+/formation/
+/official_registration_*/

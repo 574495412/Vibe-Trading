@@ -1,0 +1,17 @@
+{
+  "accounts": 32,
+  "candidates": [
+    "lean_ema15_30",
+    "MTUM_vol15_63"
+  ],
+  "economic_results_computed": false,
+  "no_parameter_search": true,
+  "not_broker_certification": true,
+  "only_change": "Sell fee is deducted from gross sale proceeds; net sale proceeds remain unavailable until original settlement close. No pre-existing cash requirement to sell. Buy costs and all other quantities, signals, date ranges, scenarios and clocks unchanged.",
+  "orders_enabled": false,
+  "parent_protocol_sha256": "8a153b784be28c4cb514688da1b08f72d798960b066e1a463b1b32ad1e4a823a",
+  "posthoc": true,
+  "reason": "Independent review found legacy sell fees require existing settled cash, limiting exits; test robustness of already observed failure without tuning.",
+  "registered_at_utc": "2026-11-05T16:45:44.977734+00:00",
+  "v1_implementation_sha256": "5596d776d623a4fc14598dda75a4562646e66034ef1717235a66926edc80a464"
+}

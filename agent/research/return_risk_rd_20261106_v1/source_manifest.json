@@ -1,0 +1,547 @@
+{
+  "schema": "vibetrading.return_risk.source_audit.v1",
+  "as_of_date_shanghai": "2026-11-06",
+  "retrieved_at_utc": "2026-11-05T16:38:16.926907+00:00",
+  "scope": "seven_official_GitHub_repositories_and_existing_local_audits; bounded_source_audit_not_global_profitability_rank",
+  "private_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1",
+  "repositories": [
+    {
+      "repo": "QuantConnect/Lean",
+      "commit": "d1c09284c438b70eb965b7dc40f44e7dca69e7b5",
+      "error": null,
+      "license": "Apache-2.0",
+      "decision": "adopt_example_signal_rule_and_EMA_semantics_for_local_daily_reproduction; risk_interface_reference_only",
+      "url": "https://github.com/QuantConnect/Lean/tree/d1c09284c438b70eb965b7dc40f44e7dca69e7b5",
+      "upstream_tests_executed_this_audit": false,
+      "profitability_certified": false
+    },
+    {
+      "repo": "microsoft/qlib",
+      "commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+      "error": null,
+      "license": "MIT",
+      "decision": "reuse_existing_factor_definition_audit; no_new_model_or_runtime_adoption",
+      "url": "https://github.com/microsoft/qlib/tree/54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+      "upstream_tests_executed_this_audit": false,
+      "profitability_certified": false
+    },
+    {
+      "repo": "AI4Finance-Foundation/FinRL-Trading",
+      "commit": "4409abe925c904e570be78ebfb5e77ac3491dff8",
+      "error": null,
+      "license": "Apache-2.0",
+      "decision": "defer_full_return_reproduction_until_two_known_runner_wiring_issues_recorded; reuse_existing_native_capture",
+      "url": "https://github.com/AI4Finance-Foundation/FinRL-Trading/tree/4409abe925c904e570be78ebfb5e77ac3491dff8",
+      "upstream_tests_executed_this_audit": false,
+      "profitability_certified": false
+    },
+    {
+      "repo": "dcajasn/Riskfolio-Lib",
+      "commit": "344b899eb72e5636330647f08e3c5d88a8f71a84",
+      "error": null,
+      "license": "BSD-3-Clause",
+      "decision": "reference_only; defer_optimizer_until_simple_baseline_increment_exists",
+      "url": "https://github.com/dcajasn/Riskfolio-Lib/tree/344b899eb72e5636330647f08e3c5d88a8f71a84",
+      "upstream_tests_executed_this_audit": false,
+      "profitability_certified": false
+    },
+    {
+      "repo": "skfolio/skfolio",
+      "commit": "0db206ed812622088cbd33af2e34a0f4762fa71e",
+      "error": null,
+      "license": "BSD-3-Clause",
+      "decision": "reference_only; future_walk_forward_and_risk_budgeting_candidate",
+      "url": "https://github.com/skfolio/skfolio/tree/0db206ed812622088cbd33af2e34a0f4762fa71e",
+      "upstream_tests_executed_this_audit": false,
+      "profitability_certified": false
+    },
+    {
+      "repo": "freqtrade/freqtrade",
+      "commit": "0789f5d5c3e7649e2b83f82d65ecb2e1381f02ad",
+      "error": null,
+      "license": "GPLv3 (LICENSE text)",
+      "decision": "cross_market_execution_and_protection_semantics_reference_only",
+      "url": "https://github.com/freqtrade/freqtrade/tree/0789f5d5c3e7649e2b83f82d65ecb2e1381f02ad",
+      "upstream_tests_executed_this_audit": false,
+      "profitability_certified": false
+    },
+    {
+      "repo": "iterativv/NostalgiaForInfinity",
+      "commit": "817aeb787a894f22b9d005fcdafd3c17d46d4879",
+      "error": null,
+      "license": "GPLv3 (LICENSE text)",
+      "decision": "crypto_only_reference; no_US_ETF_strategy_transfer",
+      "url": "https://github.com/iterativv/NostalgiaForInfinity/tree/817aeb787a894f22b9d005fcdafd3c17d46d4879",
+      "upstream_tests_executed_this_audit": false,
+      "profitability_certified": false
+    }
+  ],
+  "downloaded_and_failed_requests": [
+    {
+      "repo": "microsoft/qlib",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/microsoft/qlib/LICENSE"
+    },
+    {
+      "repo": "microsoft/qlib",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md",
+      "sha256": "e9f7cc8eeb60e3fe3784ec496e350ecb584157c3240cda0651c20acb26fd9037",
+      "bytes": 44277,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/microsoft/qlib/README.md"
+    },
+    {
+      "repo": "microsoft/qlib",
+      "path": "qlib/contrib/data/loader.py",
+      "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/qlib/contrib/data/loader.py",
+      "sha256": "814b7f7ab3d418ae3c87ce352220080b239eba2670eac9e38376b794be4075cb",
+      "bytes": 16080,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/microsoft/qlib/qlib/contrib/data/loader.py"
+    },
+    {
+      "repo": "microsoft/qlib",
+      "path": "qlib/contrib/evaluate.py",
+      "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/qlib/contrib/evaluate.py",
+      "sha256": "f4440ebaab095d7f239f5ea53fc8d9f686a304262a10223afb07d93b9d1da636",
+      "bytes": 14842,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/microsoft/qlib/qlib/contrib/evaluate.py"
+    },
+    {
+      "repo": "AI4Finance-Foundation/FinRL-Trading",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/AI4Finance-Foundation/FinRL-Trading/4409abe925c904e570be78ebfb5e77ac3491dff8/LICENSE",
+      "sha256": "ef3d97b5113a0f224425680aceb7a9ed3baaa4fd9aa21e8ff445cb963fddcbf5",
+      "bytes": 11352,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/AI4Finance-Foundation/FinRL-Trading/LICENSE"
+    },
+    {
+      "repo": "AI4Finance-Foundation/FinRL-Trading",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/AI4Finance-Foundation/FinRL-Trading/4409abe925c904e570be78ebfb5e77ac3491dff8/README.md",
+      "sha256": "87b6d384f7b9f98ab2d091cf52391c5a0246a342c61213bf5cf7eec1c366d6d2",
+      "bytes": 16808,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/AI4Finance-Foundation/FinRL-Trading/README.md"
+    },
+    {
+      "repo": "AI4Finance-Foundation/FinRL-Trading",
+      "path": "src/strategies/adaptive_rotation/core_engine.py",
+      "url": "https://raw.githubusercontent.com/AI4Finance-Foundation/FinRL-Trading/4409abe925c904e570be78ebfb5e77ac3491dff8/src/strategies/adaptive_rotation/core_engine.py",
+      "status": "failed",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repo": "AI4Finance-Foundation/FinRL-Trading",
+      "path": "src/strategies/adaptive_rotation/backtest_runner.py",
+      "url": "https://raw.githubusercontent.com/AI4Finance-Foundation/FinRL-Trading/4409abe925c904e570be78ebfb5e77ac3491dff8/src/strategies/adaptive_rotation/backtest_runner.py",
+      "status": "failed",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repo": "AI4Finance-Foundation/FinRL-Trading",
+      "path": "src/strategies/AdaptiveRotationConf_v1.2.2.yaml",
+      "url": "https://raw.githubusercontent.com/AI4Finance-Foundation/FinRL-Trading/4409abe925c904e570be78ebfb5e77ac3491dff8/src/strategies/AdaptiveRotationConf_v1.2.2.yaml",
+      "sha256": "a485ace3b3222228bef83ec6a63b1c0d235244a1ae4a2ee2e33c31f20853e82f",
+      "bytes": 4621,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/AI4Finance-Foundation/FinRL-Trading/src/strategies/AdaptiveRotationConf_v1.2.2.yaml"
+    },
+    {
+      "repo": "dcajasn/Riskfolio-Lib",
+      "path": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/dcajasn/Riskfolio-Lib/344b899eb72e5636330647f08e3c5d88a8f71a84/LICENSE.txt",
+      "sha256": "7f7a68d261604e432e818993f92b74b636c632e31f207730dd189267044aa5e6",
+      "bytes": 1486,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/dcajasn/Riskfolio-Lib/LICENSE.txt"
+    },
+    {
+      "repo": "dcajasn/Riskfolio-Lib",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/dcajasn/Riskfolio-Lib/344b899eb72e5636330647f08e3c5d88a8f71a84/README.md",
+      "sha256": "8db26f0be7829031031c8f5996d7a66676decc255916a729489f2d091570f795",
+      "bytes": 17589,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/dcajasn/Riskfolio-Lib/README.md"
+    },
+    {
+      "repo": "dcajasn/Riskfolio-Lib",
+      "path": "riskfolio/src/Portfolio.py",
+      "url": "https://raw.githubusercontent.com/dcajasn/Riskfolio-Lib/344b899eb72e5636330647f08e3c5d88a8f71a84/riskfolio/src/Portfolio.py",
+      "sha256": "0657ce3e2b481a368cd423afecab7e6418aeb3e720429299b1b35a4c59bad26f",
+      "bytes": 243494,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/dcajasn/Riskfolio-Lib/riskfolio/src/Portfolio.py"
+    },
+    {
+      "repo": "dcajasn/Riskfolio-Lib",
+      "path": "riskfolio/src/RiskFunctions.py",
+      "url": "https://raw.githubusercontent.com/dcajasn/Riskfolio-Lib/344b899eb72e5636330647f08e3c5d88a8f71a84/riskfolio/src/RiskFunctions.py",
+      "sha256": "9b3f1b505386e642367e42f535af5faeb4120a03416dab4348eb56a116ef309b",
+      "bytes": 110070,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/dcajasn/Riskfolio-Lib/riskfolio/src/RiskFunctions.py"
+    },
+    {
+      "repo": "skfolio/skfolio",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/skfolio/skfolio/0db206ed812622088cbd33af2e34a0f4762fa71e/LICENSE",
+      "sha256": "07b8dfceb7b319e5145e7b1594d2cdaf94d924d78166d28951d4b360a4dc5844",
+      "bytes": 1526,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/skfolio/skfolio/LICENSE"
+    },
+    {
+      "repo": "skfolio/skfolio",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/skfolio/skfolio/0db206ed812622088cbd33af2e34a0f4762fa71e/README.md",
+      "status": "failed",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repo": "skfolio/skfolio",
+      "path": "src/skfolio/model_selection/_walk_forward.py",
+      "url": "https://raw.githubusercontent.com/skfolio/skfolio/0db206ed812622088cbd33af2e34a0f4762fa71e/src/skfolio/model_selection/_walk_forward.py",
+      "sha256": "46fcb59a20e1a259f1ef6d380ac4d90b2e320643e7658e45d564253635d63a81",
+      "bytes": 28355,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/skfolio/skfolio/src/skfolio/model_selection/_walk_forward.py"
+    },
+    {
+      "repo": "skfolio/skfolio",
+      "path": "src/skfolio/optimization/convex/_risk_budgeting.py",
+      "url": "https://raw.githubusercontent.com/skfolio/skfolio/0db206ed812622088cbd33af2e34a0f4762fa71e/src/skfolio/optimization/convex/_risk_budgeting.py",
+      "sha256": "198aa936f41ef219315939aee6b1fbdd6c80f69eabe8cc0f6cb87e717b3ee53b",
+      "bytes": 32359,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/skfolio/skfolio/src/skfolio/optimization/convex/_risk_budgeting.py"
+    },
+    {
+      "repo": "freqtrade/freqtrade",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/freqtrade/freqtrade/0789f5d5c3e7649e2b83f82d65ecb2e1381f02ad/LICENSE",
+      "sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+      "bytes": 35141,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/freqtrade/freqtrade/LICENSE"
+    },
+    {
+      "repo": "freqtrade/freqtrade",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/freqtrade/freqtrade/0789f5d5c3e7649e2b83f82d65ecb2e1381f02ad/README.md",
+      "sha256": "119d586166ae397b05f9763caf7f90e2d27792f90c8455c04ac3455e14a40d89",
+      "bytes": 12770,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/freqtrade/freqtrade/README.md"
+    },
+    {
+      "repo": "freqtrade/freqtrade",
+      "path": "freqtrade/plugins/protections/max_drawdown_protection.py",
+      "url": "https://raw.githubusercontent.com/freqtrade/freqtrade/0789f5d5c3e7649e2b83f82d65ecb2e1381f02ad/freqtrade/plugins/protections/max_drawdown_protection.py",
+      "sha256": "614328466e2e90e3dc57dff909e18e7f87bc817cef5ac9b9d1d89ef94b1cccc7",
+      "bytes": 5095,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/freqtrade/freqtrade/freqtrade/plugins/protections/max_drawdown_protection.py"
+    },
+    {
+      "repo": "freqtrade/freqtrade",
+      "path": "freqtrade/optimize/analysis/lookahead.py",
+      "url": "https://raw.githubusercontent.com/freqtrade/freqtrade/0789f5d5c3e7649e2b83f82d65ecb2e1381f02ad/freqtrade/optimize/analysis/lookahead.py",
+      "sha256": "25b02b2d4f6e4317d8855b01976a3fef112e56280b7a33954634ed4dc51e2cca",
+      "bytes": 12470,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/freqtrade/freqtrade/freqtrade/optimize/analysis/lookahead.py"
+    },
+    {
+      "repo": "iterativv/NostalgiaForInfinity",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/iterativv/NostalgiaForInfinity/817aeb787a894f22b9d005fcdafd3c17d46d4879/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/iterativv/NostalgiaForInfinity/LICENSE"
+    },
+    {
+      "repo": "iterativv/NostalgiaForInfinity",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/iterativv/NostalgiaForInfinity/817aeb787a894f22b9d005fcdafd3c17d46d4879/README.md",
+      "sha256": "d81c3f3169edced9d20cb79c108c05497c7a34acffb4f8101977f6f4684ae132",
+      "bytes": 5228,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/iterativv/NostalgiaForInfinity/README.md"
+    },
+    {
+      "repo": "iterativv/NostalgiaForInfinity",
+      "path": "NostalgiaForInfinityX8.py",
+      "url": "https://raw.githubusercontent.com/iterativv/NostalgiaForInfinity/817aeb787a894f22b9d005fcdafd3c17d46d4879/NostalgiaForInfinityX8.py",
+      "sha256": "2526af1affa4e6650be239ae1d495f03d987b28e8cb8f8cfd36ac2293b04c603",
+      "bytes": 3289193,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/iterativv/NostalgiaForInfinity/NostalgiaForInfinityX8.py"
+    },
+    {
+      "repo": "AI4Finance-Foundation/FinRL-Trading",
+      "path": "src/strategies/adaptive_rotation/adaptive_rotation_engine.py",
+      "url": "https://raw.githubusercontent.com/AI4Finance-Foundation/FinRL-Trading/4409abe925c904e570be78ebfb5e77ac3491dff8/src/strategies/adaptive_rotation/adaptive_rotation_engine.py",
+      "sha256": "4d324d3235576dc8060fe9c412badd4f01f1756314377ba6a7e61e5d36519c67",
+      "bytes": 23865,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/AI4Finance-Foundation/FinRL-Trading/src/strategies/adaptive_rotation/adaptive_rotation_engine.py"
+    },
+    {
+      "repo": "AI4Finance-Foundation/FinRL-Trading",
+      "path": "src/strategies/run_adaptive_rotation_strategy.py",
+      "url": "https://raw.githubusercontent.com/AI4Finance-Foundation/FinRL-Trading/4409abe925c904e570be78ebfb5e77ac3491dff8/src/strategies/run_adaptive_rotation_strategy.py",
+      "sha256": "968071fd23ff8dd1dea47ed096e9f4454efc12e58a5b42618c095a9c434b0c1f",
+      "bytes": 28365,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/AI4Finance-Foundation/FinRL-Trading/src/strategies/run_adaptive_rotation_strategy.py"
+    },
+    {
+      "repo": "AI4Finance-Foundation/FinRL-Trading",
+      "path": "src/strategies/adaptive_rotation/risk_manager.py",
+      "url": "https://raw.githubusercontent.com/AI4Finance-Foundation/FinRL-Trading/4409abe925c904e570be78ebfb5e77ac3491dff8/src/strategies/adaptive_rotation/risk_manager.py",
+      "sha256": "bc318baab45ff356646f28288a355c057794ac0e00ca3fe7e1574fc510fc9ce1",
+      "bytes": 16580,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/AI4Finance-Foundation/FinRL-Trading/src/strategies/adaptive_rotation/risk_manager.py"
+    },
+    {
+      "repo": "AI4Finance-Foundation/FinRL-Trading",
+      "path": "src/strategies/adaptive_rotation/walk_forward.py",
+      "url": "https://raw.githubusercontent.com/AI4Finance-Foundation/FinRL-Trading/4409abe925c904e570be78ebfb5e77ac3491dff8/src/strategies/adaptive_rotation/walk_forward.py",
+      "sha256": "581feaf57f666c1bc41b1dcf68c5b27cb00a34e3900a82f5330090bef7d9c545",
+      "bytes": 19632,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/AI4Finance-Foundation/FinRL-Trading/src/strategies/adaptive_rotation/walk_forward.py"
+    },
+    {
+      "repo": "skfolio/skfolio",
+      "path": "README.rst",
+      "url": "https://raw.githubusercontent.com/skfolio/skfolio/0db206ed812622088cbd33af2e34a0f4762fa71e/README.rst",
+      "sha256": "d0d28cf27c7476ddad4a46e4eba31960f19738261e4e74bb33da4b689aff49f9",
+      "bytes": 28167,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/skfolio/skfolio/README.rst"
+    },
+    {
+      "repo": "skfolio/skfolio",
+      "path": "tests/test_model_selection/test_walk_forward.py",
+      "url": "https://raw.githubusercontent.com/skfolio/skfolio/0db206ed812622088cbd33af2e34a0f4762fa71e/tests/test_model_selection/test_walk_forward.py",
+      "sha256": "79bc36fb43d93d2bde0585f2b497be8fd3baa98d5848f977d835a61cb3040508",
+      "bytes": 42975,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/skfolio/skfolio/tests/test_model_selection/test_walk_forward.py"
+    },
+    {
+      "repo": "skfolio/skfolio",
+      "path": "tests/test_optimization/test_convex/test_risk_budgeting.py",
+      "url": "https://raw.githubusercontent.com/skfolio/skfolio/0db206ed812622088cbd33af2e34a0f4762fa71e/tests/test_optimization/test_convex/test_risk_budgeting.py",
+      "sha256": "18db2035cc100784b9a7fd211f6cdf9aa4f8463b0c5b968f84c4e3d19ee385d5",
+      "bytes": 12166,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/skfolio/skfolio/tests/test_optimization/test_convex/test_risk_budgeting.py"
+    },
+    {
+      "repo": "microsoft/qlib",
+      "path": "tests/test_contrib/test_evaluate.py",
+      "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/tests/test_contrib/test_evaluate.py",
+      "status": "failed",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repo": "microsoft/qlib",
+      "path": "tests/test_contrib/test_data.py",
+      "url": "https://raw.githubusercontent.com/microsoft/qlib/54355232463878d2eebb91fe0ee5fa7fa1f5976c/tests/test_contrib/test_data.py",
+      "status": "failed",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repo": "freqtrade/freqtrade",
+      "path": "tests/plugins/test_protections.py",
+      "url": "https://raw.githubusercontent.com/freqtrade/freqtrade/0789f5d5c3e7649e2b83f82d65ecb2e1381f02ad/tests/plugins/test_protections.py",
+      "sha256": "f2247a60f0b9ff1e8eff9c98590e2aeadd33545711025600440f9d7dc66894c4",
+      "bytes": 38279,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/freqtrade/freqtrade/tests/plugins/test_protections.py"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Algorithm.CSharp/MovingAverageCrossAlgorithm.cs",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Algorithm.CSharp/MovingAverageCrossAlgorithm.cs",
+      "sha256": "ed11af7392c7c4daa1af1239f50baa20688d201cfb579abb55c7dd3a4d17b63b",
+      "bytes": 4512,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Algorithm.CSharp/MovingAverageCrossAlgorithm.cs"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Algorithm.Framework/Risk/MaximumDrawdownPercentPerSecurity.py",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Algorithm.Framework/Risk/MaximumDrawdownPercentPerSecurity.py",
+      "sha256": "16487d56a439767450cac6b39b07db6443e63cf1624fa993e52802f453cf1c1d",
+      "bytes": 2007,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Algorithm.Framework/Risk/MaximumDrawdownPercentPerSecurity.py"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Algorithm.Framework/Risk/MaximumDrawdownPercentPortfolio.py",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Algorithm.Framework/Risk/MaximumDrawdownPercentPortfolio.py",
+      "sha256": "3dc179099b1d2b8792a78ecee2e05c6aabb91ac52b149a7eb26f15ad2b33ccb3",
+      "bytes": 3065,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Algorithm.Framework/Risk/MaximumDrawdownPercentPortfolio.py"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Algorithm.Framework/Risk/TrailingStopRiskManagementModel.py",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Algorithm.Framework/Risk/TrailingStopRiskManagementModel.py",
+      "sha256": "f1022dbd75ce33d63966d2d67ba3e946e370941ba78bb8ab3f9c4413d473bbd5",
+      "bytes": 3856,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Algorithm.Framework/Risk/TrailingStopRiskManagementModel.py"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Algorithm.Python/BasicTemplateAlgorithm.py",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Algorithm.Python/BasicTemplateAlgorithm.py",
+      "sha256": "6494f3c2779fb1b59b140408b3291600694cb32816dc1271289c4d3e66c430a9",
+      "bytes": 2028,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Algorithm.Python/BasicTemplateAlgorithm.py"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Algorithm.Python/MovingAverageCrossAlgorithm.py",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Algorithm.Python/MovingAverageCrossAlgorithm.py",
+      "sha256": "1db7156684722fd9ddeefdffa2a20d5c60bb02bca39cf973027378ea0c660edf",
+      "bytes": 3450,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Algorithm.Python/MovingAverageCrossAlgorithm.py"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Common/AlgorithmSettings.cs",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Common/AlgorithmSettings.cs",
+      "sha256": "76bce8783cdb8ca9d38e1b49c6d3c1ed1f6d990fc12eb5ec22ede8914dd12585",
+      "bytes": 9767,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Common/AlgorithmSettings.cs"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Indicators/ExponentialMovingAverage.cs",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Indicators/ExponentialMovingAverage.cs",
+      "sha256": "dfc0ce32bf17259a18c2ebe19dcdcd412a1f7cf090b9a6063dbf07cca250575b",
+      "bytes": 5436,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Indicators/ExponentialMovingAverage.cs"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/LICENSE",
+      "sha256": "522cf0a716ce03f67d46f8fceb5bf78c5b84400ec5cd8d14bf9f02cddc1cb6ba",
+      "bytes": 10737,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/LICENSE"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Tests/Algorithm/Framework/Risk/MaximumDrawdownPercentPerSecurityTests.cs",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Tests/Algorithm/Framework/Risk/MaximumDrawdownPercentPerSecurityTests.cs",
+      "sha256": "25484842d43630e96623e468577cce81c9c9dadf1a37996a52f9250e1026b6ca",
+      "bytes": 4120,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Tests/Algorithm/Framework/Risk/MaximumDrawdownPercentPerSecurityTests.cs"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Tests/Algorithm/Framework/Risk/MaximumDrawdownPercentPortfolioTests.cs",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Tests/Algorithm/Framework/Risk/MaximumDrawdownPercentPortfolioTests.cs",
+      "sha256": "8437f0833490f2430ee940add2844d09a3211974a30ad1730796971b04e5c407",
+      "bytes": 6875,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Tests/Algorithm/Framework/Risk/MaximumDrawdownPercentPortfolioTests.cs"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Tests/Algorithm/Framework/Risk/TrailingStopRiskManagementModelTests.cs",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Tests/Algorithm/Framework/Risk/TrailingStopRiskManagementModelTests.cs",
+      "sha256": "39c47e86a0d5c41e88c326c5b00660e0b49338e5fc9cfddd672ff214d71d838b",
+      "bytes": 11571,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Tests/Algorithm/Framework/Risk/TrailingStopRiskManagementModelTests.cs"
+    },
+    {
+      "repo": "QuantConnect/Lean",
+      "path": "Tests/Indicators/ExponentialMovingAverageTests.cs",
+      "url": "https://raw.githubusercontent.com/QuantConnect/Lean/d1c09284c438b70eb965b7dc40f44e7dca69e7b5/Tests/Indicators/ExponentialMovingAverageTests.cs",
+      "sha256": "f943b2d44ec1ecf08679588fff94f54840d6f717f677455be726dae3ba349d9b",
+      "bytes": 2940,
+      "status": "downloaded",
+      "local_cache": "/Users/chrise/.cache/vibetrading/rd_sources_20261106_v1/Lean/Tests/Indicators/ExponentialMovingAverageTests.cs"
+    }
+  ],
+  "local_audit_evidence": [
+    {
+      "path": "/Users/chrise/GitHub/TradingAgents/docs/research/equities_github_reference_20261027/adoption.md",
+      "sha256": "ffb19eeaf351d7f80582419156f09fc671fdbbc237f0ec0f937b873a11a0ce74",
+      "bytes": 4887
+    },
+    {
+      "path": "/Users/chrise/GitHub/TradingAgents/docs/research/equities_github_reference_20261027/catalog.json",
+      "sha256": "800674d7a2861fa642203e5e69d0911053940e23fc4f1b4218ae5e228fcf9b4b",
+      "bytes": 17129
+    },
+    {
+      "path": "/Users/chrise/GitHub/TradingAgents/docs/research/regime_program/nfi_original_reproduction_20261027/README.md",
+      "sha256": "9632176f4b664e1d7215cac2163822031e95693d84da24230f2e0114fb9bcd3c",
+      "bytes": 8420
+    },
+    {
+      "path": "/Users/chrise/GitHub/TradingAgents/docs/research/regime_program/existing_strategy_review_20261028/README.md",
+      "sha256": "1646c73cf5d0e9d15e4a3b7e15d2da27eba75f7ea19a63d3e074278817d0e4e9",
+      "bytes": 8041
+    },
+    {
+      "path": "/Users/chrise/GitHub/CZ-Agent/docs/equities-native-readiness.md",
+      "sha256": "1ee114b50c4efa5b63ff59f34253217a20c0700a7f5af6e080eaebb2a61649c9",
+      "bytes": 4372
+    },
+    {
+      "path": "/Users/chrise/GitHub/CZ-Agent/docs/crypto-spot-baseline-20261105/README.md",
+      "sha256": "5fd2504185b25b91d2fe280a2cfc8143fede98c7d41204e040752edfb662df46",
+      "bytes": 8061
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/docs/crypto-rd-roadmap-20261105.md",
+      "sha256": "efe5eb6b257bf9d05c569866ca26be3ca47f55116e8cad2b70e812ef527a4930",
+      "bytes": 32176
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/position-management/derisking-system.md",
+      "sha256": "f4dafc97409b3348f1e3e9bb9415c26e8f66ae9f4ea34fb0b68ce9be6ae3e7b6",
+      "bytes": 16789
+    }
+  ],
+  "failures": [
+    {
+      "step": "GitHub metadata API parallel requests",
+      "result": "HTTP 403 rate limit; fixed HEAD resolved with git ls-remote; raw files fetched by immutable commit"
+    },
+    {
+      "step": "initial python shell alias",
+      "result": "python unavailable; used python3 without dependency changes"
+    }
+  ],
+  "copy_boundary": "Downloaded source retained outside Git; this audit adopts LEAN rule semantics only, no full runtime installed, no strategy/broker deployment changed."
+}

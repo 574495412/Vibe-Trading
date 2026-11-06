@@ -1,0 +1,513 @@
+{
+  "kind": "post_run_diagnostics_no_selection_changes",
+  "summary_sha256": "4cf4a526a1c6562a1f8ce973503dbc118a4f428111e49b64b705fe2ce81cdc82",
+  "accounts": [
+    {
+      "account": "10000__standard__lean_ema15_30",
+      "ledger_sha256": "e42a14c53bd3bcb7a6a64614320ea8b8b988443f4f47e131dc0551bc18590a63",
+      "annualized_daily_volatility_ddof1": 0.10445284732600121,
+      "worst_calendar_month": -0.07665244820225336,
+      "longest_underwater_trading_sessions": 593,
+      "underwater_at_end_trading_sessions": 83,
+      "max_drawdown_peak": "2022-01-03",
+      "max_drawdown_trough": "2023-01-19",
+      "max_drawdown_recovered": "2024-03-20",
+      "average_settlement_receivables_nav": 0.02665307241346688,
+      "average_dividend_receivables_nav": 0.0009355986115746955
+    },
+    {
+      "account": "10000__standard__MTUM_vol15_63",
+      "ledger_sha256": "d3d910deadef19f0c570b26d1b45b056c5fdafc75f383cea6d9ec3a227add7e9",
+      "annualized_daily_volatility_ddof1": 0.16572577029275323,
+      "worst_calendar_month": -0.1159442900370855,
+      "longest_underwater_trading_sessions": 559,
+      "underwater_at_end_trading_sessions": 70,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2021-10-21",
+      "average_settlement_receivables_nav": 0.003382697099274385,
+      "average_dividend_receivables_nav": 0.0001022551581538061
+    },
+    {
+      "account": "10000__standard__SPY_monthly",
+      "ledger_sha256": "e538e69bd4fd4bd2ef732d9e287ec50efed3178e039376ac26f112dab08ddd5d",
+      "annualized_daily_volatility_ddof1": 0.17333056094597846,
+      "worst_calendar_month": -0.12529464997362272,
+      "longest_underwater_trading_sessions": 488,
+      "underwater_at_end_trading_sessions": 33,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-08-12",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.001292632227374045
+    },
+    {
+      "account": "10000__standard__QQQ_monthly",
+      "ledger_sha256": "08d07312cab469b98b88b57f0760af2bb61d758bc9d0d31c08fc0d3281f856a1",
+      "annualized_daily_volatility_ddof1": 0.2176295740246893,
+      "worst_calendar_month": -0.13572177158755805,
+      "longest_underwater_trading_sessions": 517,
+      "underwater_at_end_trading_sessions": 6,
+      "max_drawdown_peak": "2021-11-19",
+      "max_drawdown_trough": "2022-11-03",
+      "max_drawdown_recovered": "2023-12-13",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.0004472079799473928
+    },
+    {
+      "account": "10000__standard__QUAL_monthly",
+      "ledger_sha256": "72bf2a02bbfd54ef44367f3d9afc3523ae4c992cc59823e77a62af2556a05186",
+      "annualized_daily_volatility_ddof1": 0.17492935035039117,
+      "worst_calendar_month": -0.11503138835422311,
+      "longest_underwater_trading_sessions": 489,
+      "underwater_at_end_trading_sessions": 33,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-08-21",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.00015907665050992717
+    },
+    {
+      "account": "10000__standard__MTUM_monthly",
+      "ledger_sha256": "7f109efee4b911e5aa91ac6356d7f3e3e8c266c0809cc0de61a1a244761d4c1d",
+      "annualized_daily_volatility_ddof1": 0.2083915888691576,
+      "worst_calendar_month": -0.12604860307129595,
+      "longest_underwater_trading_sessions": 586,
+      "underwater_at_end_trading_sessions": 70,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-07-06",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.00012103316709431613
+    },
+    {
+      "account": "10000__standard__quality_momentum",
+      "ledger_sha256": "25fc4ecd37e2f2675f46de342354ae20fa6d40c8325e5c3dff330d4674a959ff",
+      "annualized_daily_volatility_ddof1": 0.18372473050657814,
+      "worst_calendar_month": -0.11528144937030138,
+      "longest_underwater_trading_sessions": 560,
+      "underwater_at_end_trading_sessions": 64,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-07-20",
+      "average_settlement_receivables_nav": 0.00036724036680986445,
+      "average_dividend_receivables_nav": 0.00014042074653028763
+    },
+    {
+      "account": "10000__standard__cash",
+      "ledger_sha256": "4fa33fc5c3f8b4c39ed4b2905102f8d57e569bdfad25d931892baaf08fa8eb83",
+      "annualized_daily_volatility_ddof1": 0.0,
+      "worst_calendar_month": 0.0,
+      "longest_underwater_trading_sessions": 0,
+      "underwater_at_end_trading_sessions": 0,
+      "max_drawdown_peak": "initial_capital_before_first_session",
+      "max_drawdown_trough": "initial_capital_before_first_session",
+      "max_drawdown_recovered": null,
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.0
+    },
+    {
+      "account": "10000__stress__lean_ema15_30",
+      "ledger_sha256": "2542581e1812660ab0cf407fa73c21951ecf38b9967d8f08cec206c63464dd34",
+      "annualized_daily_volatility_ddof1": 0.10505599172189264,
+      "worst_calendar_month": -0.08091411384094094,
+      "longest_underwater_trading_sessions": 931,
+      "underwater_at_end_trading_sessions": 230,
+      "max_drawdown_peak": "2022-01-03",
+      "max_drawdown_trough": "2023-01-19",
+      "max_drawdown_recovered": "2025-09-22",
+      "average_settlement_receivables_nav": 0.025063041460482563,
+      "average_dividend_receivables_nav": 0.0009360306132954602
+    },
+    {
+      "account": "10000__stress__MTUM_vol15_63",
+      "ledger_sha256": "bc9d366d65f6016804ffceee6979a2aaac07f8f68f92ff3e972a6448dd0e3a6e",
+      "annualized_daily_volatility_ddof1": 0.16610321615042567,
+      "worst_calendar_month": -0.116167440879969,
+      "longest_underwater_trading_sessions": 563,
+      "underwater_at_end_trading_sessions": 70,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2021-10-25",
+      "average_settlement_receivables_nav": 0.0033693283080783983,
+      "average_dividend_receivables_nav": 0.00010247861446493689
+    },
+    {
+      "account": "10000__stress__SPY_monthly",
+      "ledger_sha256": "32da329301b332e7f6ec77295562d7bc3aadc702992dbbf72e2ccb64e8818ef6",
+      "annualized_daily_volatility_ddof1": 0.17385661857872214,
+      "worst_calendar_month": -0.1261937998359588,
+      "longest_underwater_trading_sessions": 488,
+      "underwater_at_end_trading_sessions": 33,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-08-12",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.0012926356112899062
+    },
+    {
+      "account": "10000__stress__QQQ_monthly",
+      "ledger_sha256": "5a0febaf1c23dff3f2c5c9456100db7fdc2212fed9f0450ee7f0f7526ed73731",
+      "annualized_daily_volatility_ddof1": 0.21787995058914897,
+      "worst_calendar_month": -0.13471907656272764,
+      "longest_underwater_trading_sessions": 517,
+      "underwater_at_end_trading_sessions": 6,
+      "max_drawdown_peak": "2021-11-19",
+      "max_drawdown_trough": "2022-11-03",
+      "max_drawdown_recovered": "2023-12-13",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.0004473504232578834
+    },
+    {
+      "account": "10000__stress__QUAL_monthly",
+      "ledger_sha256": "885e576b2dc7527c4fd461de622acf7725dcbaf3fb336a8c94d0864113743c20",
+      "annualized_daily_volatility_ddof1": 0.17487615476969912,
+      "worst_calendar_month": -0.11496237651678187,
+      "longest_underwater_trading_sessions": 489,
+      "underwater_at_end_trading_sessions": 33,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-08-21",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.00015904561701379075
+    },
+    {
+      "account": "10000__stress__MTUM_monthly",
+      "ledger_sha256": "cbdecff1f32d562f949d079649784b64c46064c5d75fae4c1c37951ed3c760e2",
+      "annualized_daily_volatility_ddof1": 0.2081415602380832,
+      "worst_calendar_month": -0.12636222935867503,
+      "longest_underwater_trading_sessions": 586,
+      "underwater_at_end_trading_sessions": 70,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-07-06",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.00012097065735863347
+    },
+    {
+      "account": "10000__stress__quality_momentum",
+      "ledger_sha256": "68674bc65f24627957724cb03a6314dbf140d39798abafc80028fc28570f3a7b",
+      "annualized_daily_volatility_ddof1": 0.18369713114211247,
+      "worst_calendar_month": -0.11518945011944504,
+      "longest_underwater_trading_sessions": 563,
+      "underwater_at_end_trading_sessions": 64,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-07-20",
+      "average_settlement_receivables_nav": 0.00036937174850581946,
+      "average_dividend_receivables_nav": 0.0001404996665962484
+    },
+    {
+      "account": "10000__stress__cash",
+      "ledger_sha256": "05b71b1773c48a89eb37242dbc2cf190e606489b5b0d5c136085817a927b0dc8",
+      "annualized_daily_volatility_ddof1": 0.0,
+      "worst_calendar_month": 0.0,
+      "longest_underwater_trading_sessions": 0,
+      "underwater_at_end_trading_sessions": 0,
+      "max_drawdown_peak": "initial_capital_before_first_session",
+      "max_drawdown_trough": "initial_capital_before_first_session",
+      "max_drawdown_recovered": null,
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.0
+    },
+    {
+      "account": "100000__standard__lean_ema15_30",
+      "ledger_sha256": "3fd060cd23013bc5e65f8900fc74b2c3ed4a9fb76d2b4d7f6bd44b1893a15ba6",
+      "annualized_daily_volatility_ddof1": 0.1075185084951847,
+      "worst_calendar_month": -0.07795518840996574,
+      "longest_underwater_trading_sessions": 592,
+      "underwater_at_end_trading_sessions": 83,
+      "max_drawdown_peak": "2015-03-02",
+      "max_drawdown_trough": "2015-08-25",
+      "max_drawdown_recovered": "2017-02-21",
+      "average_settlement_receivables_nav": 0.022843631576882937,
+      "average_dividend_receivables_nav": 0.0009355607303973219
+    },
+    {
+      "account": "100000__standard__MTUM_vol15_63",
+      "ledger_sha256": "8d167b2242b70e50fcc9b2075c4592c9c14beee630ef29cacbbc93a00db474de",
+      "annualized_daily_volatility_ddof1": 0.16331080996577615,
+      "worst_calendar_month": -0.11662960592531746,
+      "longest_underwater_trading_sessions": 559,
+      "underwater_at_end_trading_sessions": 70,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2021-10-21",
+      "average_settlement_receivables_nav": 0.0029108531925927284,
+      "average_dividend_receivables_nav": 9.812788793729198e-05
+    },
+    {
+      "account": "100000__standard__SPY_monthly",
+      "ledger_sha256": "46b4e30987f06c37537712781706aaf6dfbe4bcb4648f08507d1e4f953d18ad7",
+      "annualized_daily_volatility_ddof1": 0.1750944484734218,
+      "worst_calendar_month": -0.1266299723694665,
+      "longest_underwater_trading_sessions": 488,
+      "underwater_at_end_trading_sessions": 33,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-08-12",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.001303981433600175
+    },
+    {
+      "account": "100000__standard__QQQ_monthly",
+      "ledger_sha256": "53bdaf17b85738e29d1d6922645f548c5da9671fa4067905d0addea727717b97",
+      "annualized_daily_volatility_ddof1": 0.2187511190321307,
+      "worst_calendar_month": -0.13577333538287162,
+      "longest_underwater_trading_sessions": 517,
+      "underwater_at_end_trading_sessions": 6,
+      "max_drawdown_peak": "2021-11-19",
+      "max_drawdown_trough": "2022-11-03",
+      "max_drawdown_recovered": "2023-12-13",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.000449518286960919
+    },
+    {
+      "account": "100000__standard__QUAL_monthly",
+      "ledger_sha256": "18c822e9cbf8a279aa35d5773bf4e358f1046e7df892b2b8de39e97c0da6cf07",
+      "annualized_daily_volatility_ddof1": 0.1746977977195714,
+      "worst_calendar_month": -0.11550245896840694,
+      "longest_underwater_trading_sessions": 489,
+      "underwater_at_end_trading_sessions": 33,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-08-21",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.00015651392502536042
+    },
+    {
+      "account": "100000__standard__MTUM_monthly",
+      "ledger_sha256": "eb3e23cfbd2961503d5d436203367e1472272f44a674343d0b5285bc4fef80e2",
+      "annualized_daily_volatility_ddof1": 0.20592085207185717,
+      "worst_calendar_month": -0.12677370492623985,
+      "longest_underwater_trading_sessions": 586,
+      "underwater_at_end_trading_sessions": 70,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-07-06",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.000116313029477021
+    },
+    {
+      "account": "100000__standard__quality_momentum",
+      "ledger_sha256": "fd4620fe4557d80ac430f222b00b07b14002cd616b24640d0dbde434ef6cbabd",
+      "annualized_daily_volatility_ddof1": 0.18276529815281334,
+      "worst_calendar_month": -0.11589722470824892,
+      "longest_underwater_trading_sessions": 560,
+      "underwater_at_end_trading_sessions": 64,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-07-20",
+      "average_settlement_receivables_nav": 0.0003207191661490337,
+      "average_dividend_receivables_nav": 0.00013733944034759947
+    },
+    {
+      "account": "100000__standard__cash",
+      "ledger_sha256": "6671919f1e1263591d9dd721c9695b066d0931726dc20cb63737954b03728ce6",
+      "annualized_daily_volatility_ddof1": 0.0,
+      "worst_calendar_month": 0.0,
+      "longest_underwater_trading_sessions": 0,
+      "underwater_at_end_trading_sessions": 0,
+      "max_drawdown_peak": "initial_capital_before_first_session",
+      "max_drawdown_trough": "initial_capital_before_first_session",
+      "max_drawdown_recovered": null,
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.0
+    },
+    {
+      "account": "100000__stress__lean_ema15_30",
+      "ledger_sha256": "037007fd6d9ee3a1d98e24bf423b7a7c7a14914f4d77da17c44b1257abb50b0e",
+      "annualized_daily_volatility_ddof1": 0.10472709990983142,
+      "worst_calendar_month": -0.08163212608688242,
+      "longest_underwater_trading_sessions": 911,
+      "underwater_at_end_trading_sessions": 230,
+      "max_drawdown_peak": "2022-01-03",
+      "max_drawdown_trough": "2023-04-26",
+      "max_drawdown_recovered": "2025-08-22",
+      "average_settlement_receivables_nav": 0.023123137295291578,
+      "average_dividend_receivables_nav": 0.0009386316196257013
+    },
+    {
+      "account": "100000__stress__MTUM_vol15_63",
+      "ledger_sha256": "18386b39fb10c23486e1b0624534c645cd1b3e0ed9b4f6976985c1f1545ac886",
+      "annualized_daily_volatility_ddof1": 0.16437115118390164,
+      "worst_calendar_month": -0.11669246522091548,
+      "longest_underwater_trading_sessions": 563,
+      "underwater_at_end_trading_sessions": 70,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2021-08-10",
+      "average_settlement_receivables_nav": 0.0029247979707549957,
+      "average_dividend_receivables_nav": 9.842795597471937e-05
+    },
+    {
+      "account": "100000__stress__SPY_monthly",
+      "ledger_sha256": "fa584f5da4dc29faf0e99c24c38d8f1fc62f86c8091dcd00c1f987bd5b5e33ea",
+      "annualized_daily_volatility_ddof1": 0.1751132424222034,
+      "worst_calendar_month": -0.12666573831163452,
+      "longest_underwater_trading_sessions": 488,
+      "underwater_at_end_trading_sessions": 33,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-08-12",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.0013038345224325877
+    },
+    {
+      "account": "100000__stress__QQQ_monthly",
+      "ledger_sha256": "54d3aa418c041b66f74e1d499b367c9f2756a56a2c7cfd2a2802a06eaa20cf43",
+      "annualized_daily_volatility_ddof1": 0.2187677037643556,
+      "worst_calendar_month": -0.13584351600784705,
+      "longest_underwater_trading_sessions": 517,
+      "underwater_at_end_trading_sessions": 6,
+      "max_drawdown_peak": "2021-11-19",
+      "max_drawdown_trough": "2022-11-03",
+      "max_drawdown_recovered": "2023-12-13",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.00044951678795938184
+    },
+    {
+      "account": "100000__stress__QUAL_monthly",
+      "ledger_sha256": "74f6c4eda53ade48fb59ec430fccfd35c8289866e61d918f850377ee1f23a30a",
+      "annualized_daily_volatility_ddof1": 0.1747044273082004,
+      "worst_calendar_month": -0.11548241976378593,
+      "longest_underwater_trading_sessions": 489,
+      "underwater_at_end_trading_sessions": 33,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-08-21",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.00015653611146688748
+    },
+    {
+      "account": "100000__stress__MTUM_monthly",
+      "ledger_sha256": "cae954af6d1d45df1d757ba1b9d75086f5c4806043271931060d77a047569350",
+      "annualized_daily_volatility_ddof1": 0.20591517903274584,
+      "worst_calendar_month": -0.12677116750191741,
+      "longest_underwater_trading_sessions": 586,
+      "underwater_at_end_trading_sessions": 70,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-07-06",
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.00011631033423889762
+    },
+    {
+      "account": "100000__stress__quality_momentum",
+      "ledger_sha256": "e71b631b090b75025efc392208b2fe967c17ab12e49a8eb2797c54b9797ee162",
+      "annualized_daily_volatility_ddof1": 0.18281443374345044,
+      "worst_calendar_month": -0.11608252702262911,
+      "longest_underwater_trading_sessions": 561,
+      "underwater_at_end_trading_sessions": 64,
+      "max_drawdown_peak": "2020-02-19",
+      "max_drawdown_trough": "2020-03-23",
+      "max_drawdown_recovered": "2020-07-20",
+      "average_settlement_receivables_nav": 0.0003199959877543155,
+      "average_dividend_receivables_nav": 0.0001373395456915061
+    },
+    {
+      "account": "100000__stress__cash",
+      "ledger_sha256": "7acfb53390a6ea203e4a66238cde710577980daba5c457c68813c530c1768fb8",
+      "annualized_daily_volatility_ddof1": 0.0,
+      "worst_calendar_month": 0.0,
+      "longest_underwater_trading_sessions": 0,
+      "underwater_at_end_trading_sessions": 0,
+      "max_drawdown_peak": "initial_capital_before_first_session",
+      "max_drawdown_trough": "initial_capital_before_first_session",
+      "max_drawdown_recovered": null,
+      "average_settlement_receivables_nav": 0.0,
+      "average_dividend_receivables_nav": 0.0
+    }
+  ],
+  "bootstrap": [
+    {
+      "capital_usd": 10000,
+      "cost": "standard",
+      "candidate": "lean_ema15_30",
+      "annualized_mean_log_excess": -0.07484515429454636,
+      "two_candidate_bonferroni_two_sided95_interval": [
+        -0.15339397715180098,
+        -0.0034386611862165474
+      ]
+    },
+    {
+      "capital_usd": 10000,
+      "cost": "standard",
+      "candidate": "MTUM_vol15_63",
+      "annualized_mean_log_excess": -0.027173238933176257,
+      "two_candidate_bonferroni_two_sided95_interval": [
+        -0.08737069568624364,
+        0.028487115284392288
+      ]
+    },
+    {
+      "capital_usd": 10000,
+      "cost": "stress",
+      "candidate": "lean_ema15_30",
+      "annualized_mean_log_excess": -0.09670913489915378,
+      "two_candidate_bonferroni_two_sided95_interval": [
+        -0.1791534180527116,
+        -0.022396158860659536
+      ]
+    },
+    {
+      "capital_usd": 10000,
+      "cost": "stress",
+      "candidate": "MTUM_vol15_63",
+      "annualized_mean_log_excess": -0.03039904157205089,
+      "two_candidate_bonferroni_two_sided95_interval": [
+        -0.09297012475395681,
+        0.02145095240347304
+      ]
+    },
+    {
+      "capital_usd": 100000,
+      "cost": "standard",
+      "candidate": "lean_ema15_30",
+      "annualized_mean_log_excess": -0.07055359692838543,
+      "two_candidate_bonferroni_two_sided95_interval": [
+        -0.15071805890735418,
+        0.00025675337939041717
+      ]
+    },
+    {
+      "capital_usd": 100000,
+      "cost": "standard",
+      "candidate": "MTUM_vol15_63",
+      "annualized_mean_log_excess": -0.026874193597301747,
+      "two_candidate_bonferroni_two_sided95_interval": [
+        -0.09035956630717883,
+        0.0271646777364525
+      ]
+    },
+    {
+      "capital_usd": 100000,
+      "cost": "stress",
+      "candidate": "lean_ema15_30",
+      "annualized_mean_log_excess": -0.09081598111835688,
+      "two_candidate_bonferroni_two_sided95_interval": [
+        -0.17182396109936018,
+        -0.017943340360963088
+      ]
+    },
+    {
+      "capital_usd": 100000,
+      "cost": "stress",
+      "candidate": "MTUM_vol15_63",
+      "annualized_mean_log_excess": -0.027935170585376472,
+      "two_candidate_bonferroni_two_sided95_interval": [
+        -0.08853926981480108,
+        0.026235018637915282
+      ]
+    }
+  ],
+  "bootstrap_method": "2000 paired moving 21-session blocks; fixed seed 20261106; two candidate Bonferroni two-sided family 95%; annual log difference, not arithmetic CAGR",
+  "limitations": [
+    "Already observed history, not new out of sample",
+    "Adjustment covers only this two-candidate batch, not all historical research selection",
+    "Unrecovered drawdowns are right censored",
+    "Settlement share is occupancy, not causal opportunity-cost estimate"
+  ],
+  "diagnostic_source_sha256": "ed2bf353d45d8992db5c3472129f70ba9842a4bc99e049d730be7dc15a6fa423",
+  "format_note": "For zero drawdown cash accounts recovery is not applicable (null). No economic result changed."
+}

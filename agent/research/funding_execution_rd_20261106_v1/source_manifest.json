@@ -1,0 +1,21 @@
+{
+  "status": "SOURCE_AND_RESULT_SEALS_VERIFIED",
+  "at_utc": "2026-11-06T01:48:37.875579+00:00",
+  "frozen_protocol_sha256": "ff6f567a11601e23d4a69b416310bd890c5badf78d71470b0f02fd7a9b543c97",
+  "frozen_dependencies_checked": 98,
+  "prior_completion_sha256": "504cb6630d73c9519ca0c24ab9349b9df15fbdfdbc76048d1f5d240f0bde2097",
+  "prior_sealed_files_unchanged": 23,
+  "prior_same_account_results_matched": 40,
+  "signal_formation_sha256": "2c2d2180bad868e55cc4da74a0711db98dbb94b2db3f0be43359b0d37a4f9566",
+  "new_market_or_fundamental_data": false,
+  "modified_existing_sources": false,
+  "unresolved_actions": [
+    "MRO 2024-11-22 (candidate equal-common)",
+    "PARA 2025-08-07 (other equal-common)"
+  ],
+  "canonical_sources": "Inherited frozen source paths/hashes in protocol.json;no issuer/pay-date/price repair in this stage",
+  "verifier_symbol_alias_repair": "Map historical symbols via frozen nominal_price_candidates.package_label to release_subset.ticker",
+  "result_sha256": "ddcb0369ce63ba0e21c28e73885a284075c480aab2f19a3002a2ae1bedff1a45",
+  "verification_sha256": "339398ec7a510d9ab8f82b89942f8699a9dde42759fd5ff3f352af960ffb5813",
+  "figure_sha256": "a6eec1f97258928b146b1441e9fc0e4857ff91f6962cc4d2a9a66099defdb6fc"
+}

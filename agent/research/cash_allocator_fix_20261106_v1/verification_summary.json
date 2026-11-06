@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "daily_states": 72112,
+  "fills": 26721,
+  "target_decisions": 3460,
+  "max_cash_nav_error_usd": "0",
+  "full_account_cagr_checks": 72,
+  "behavior_tests": 3,
+  "seeded_random_budget_cases": 150,
+  "sockets_disabled_during_tests": true,
+  "source_hashes_checked": 104,
+  "prior_seals_unchanged": true,
+  "native_parity_claimed": false
+}

@@ -1,0 +1,138 @@
+{
+  "capital_usd": "10000",
+  "kind": "illustrative_not_backtest_or_forecast",
+  "financing": [
+    {
+      "debt_fraction_of_initial_capital": "0",
+      "assumed_annual_simple_rate": "0",
+      "annual_cost_usd": "0",
+      "initial_nav_cost_fraction": "0"
+    },
+    {
+      "debt_fraction_of_initial_capital": "0",
+      "assumed_annual_simple_rate": "0.03",
+      "annual_cost_usd": "0.00",
+      "initial_nav_cost_fraction": "0.00"
+    },
+    {
+      "debt_fraction_of_initial_capital": "0",
+      "assumed_annual_simple_rate": "0.06",
+      "annual_cost_usd": "0.00",
+      "initial_nav_cost_fraction": "0.00"
+    },
+    {
+      "debt_fraction_of_initial_capital": "0",
+      "assumed_annual_simple_rate": "0.10",
+      "annual_cost_usd": "0.00",
+      "initial_nav_cost_fraction": "0.00"
+    },
+    {
+      "debt_fraction_of_initial_capital": "0.5",
+      "assumed_annual_simple_rate": "0",
+      "annual_cost_usd": "0.0",
+      "initial_nav_cost_fraction": "0.0"
+    },
+    {
+      "debt_fraction_of_initial_capital": "0.5",
+      "assumed_annual_simple_rate": "0.03",
+      "annual_cost_usd": "150.000",
+      "initial_nav_cost_fraction": "0.015"
+    },
+    {
+      "debt_fraction_of_initial_capital": "0.5",
+      "assumed_annual_simple_rate": "0.06",
+      "annual_cost_usd": "300.000",
+      "initial_nav_cost_fraction": "0.030"
+    },
+    {
+      "debt_fraction_of_initial_capital": "0.5",
+      "assumed_annual_simple_rate": "0.10",
+      "annual_cost_usd": "500.000",
+      "initial_nav_cost_fraction": "0.050"
+    },
+    {
+      "debt_fraction_of_initial_capital": "1",
+      "assumed_annual_simple_rate": "0",
+      "annual_cost_usd": "0",
+      "initial_nav_cost_fraction": "0"
+    },
+    {
+      "debt_fraction_of_initial_capital": "1",
+      "assumed_annual_simple_rate": "0.03",
+      "annual_cost_usd": "300.00",
+      "initial_nav_cost_fraction": "0.03"
+    },
+    {
+      "debt_fraction_of_initial_capital": "1",
+      "assumed_annual_simple_rate": "0.06",
+      "annual_cost_usd": "600.00",
+      "initial_nav_cost_fraction": "0.06"
+    },
+    {
+      "debt_fraction_of_initial_capital": "1",
+      "assumed_annual_simple_rate": "0.10",
+      "annual_cost_usd": "1000.00",
+      "initial_nav_cost_fraction": "0.10"
+    }
+  ],
+  "overnight_gaps_before_possible_exit": [
+    {
+      "case": "single_etf_gap",
+      "nav_change": "-0.2",
+      "pnl_usd": "-2000.0"
+    },
+    {
+      "case": "two_etfs_one_gap",
+      "nav_change": "-0.10",
+      "pnl_usd": "-1000.00"
+    },
+    {
+      "case": "two_etfs_correlated_gap",
+      "nav_change": "-0.20",
+      "pnl_usd": "-2000.00"
+    },
+    {
+      "case": "twenty_stocks_one_gap",
+      "nav_change": "-0.010",
+      "pnl_usd": "-100.000"
+    },
+    {
+      "case": "twenty_stocks_correlated_gap",
+      "nav_change": "-0.200",
+      "pnl_usd": "-2000.000"
+    }
+  ],
+  "hkd_collateral_only_fx_haircut": [
+    {
+      "assumed_usd_equivalent_collateral": "10000",
+      "haircut": "0.05",
+      "collateral_value_loss_usd": "500.00"
+    },
+    {
+      "assumed_usd_equivalent_collateral": "10000",
+      "haircut": "0.1",
+      "collateral_value_loss_usd": "1000.0"
+    }
+  ],
+  "extra_roundtrip_slippage_fixed_notional": [
+    {
+      "per_side_bps": 10,
+      "roundtrip_cost_usd": "20"
+    },
+    {
+      "per_side_bps": 50,
+      "roundtrip_cost_usd": "100"
+    },
+    {
+      "per_side_bps": 100,
+      "roundtrip_cost_usd": "200"
+    }
+  ],
+  "limitations": [
+    "No probabilities assigned",
+    "No broker rates asserted",
+    "Fixed debt and notional, not compound daily P&L",
+    "Collateral FX loss is separate from USD strategy NAV",
+    "No stop can guarantee an exit before the assumed overnight gap"
+  ]
+}

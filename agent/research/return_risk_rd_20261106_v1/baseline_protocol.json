@@ -1,0 +1,117 @@
+{
+  "account_count": 32,
+  "admission": "positive net CAGR excess versus same-account SPY and max close drawdown <= .35 in both costs; positive historical holdout excess; execution parity separately required",
+  "blocks": [
+    [
+      "development",
+      "2015-01-02",
+      "2018-12-31"
+    ],
+    [
+      "validation",
+      "2019-01-01",
+      "2022-12-31"
+    ],
+    [
+      "historical_holdout_already_seen",
+      "2023-01-01",
+      "2026-09-30"
+    ]
+  ],
+  "candidates": [
+    "lean_ema15_30",
+    "MTUM_vol15_63"
+  ],
+  "capital_usd": [
+    10000,
+    100000
+  ],
+  "controls": [
+    "SPY_monthly",
+    "QQQ_monthly",
+    "QUAL_monthly",
+    "MTUM_monthly",
+    "quality_momentum",
+    "cash"
+  ],
+  "costs": {
+    "standard": {
+      "fee_bps": 30,
+      "minimum_fee": 1,
+      "slippage_bps": 10
+    },
+    "stress": {
+      "fee_bps": 60,
+      "minimum_fee": 2,
+      "slippage_bps": 20
+    }
+  },
+  "economic_results_computed": false,
+  "ema": {
+    "decision": "after completed daily close; next session open",
+    "entry": "holdings == 0 and fast > slow * 1.00015",
+    "exit": "holdings > 0 and fast < slow",
+    "fast": 15,
+    "observations_begin": "2015-01-02",
+    "rebalance_while_invested": false,
+    "seed": "first N observations SMA; zero before N",
+    "signal_price": "frozen unadjusted close; dividend cash is independently in ledger",
+    "slow": 30,
+    "smoothing": "2/(period+1)",
+    "warmup_before_start": false
+  },
+  "end": "2026-09-30",
+  "execution": {
+    "capital_gains_tax": "not modeled for any account",
+    "cash_available": "settlement/payment close, usable following open",
+    "cash_interest": 0,
+    "day_orders": "unfilled quantity expires",
+    "dividend_withholding_model": 0.3,
+    "fx": "USD-funded model; no FX borrowing or conversion assumed",
+    "integer_shares": true,
+    "leverage": 1,
+    "quantity": "floor(prior-close target weight * prior-close NAV / prior-close price)",
+    "settlement": "T+3 before 2017-09-05; T+2 before 2024-05-28; T+1 thereafter, bank holiday aware",
+    "volume_cap": "0.1% prior session volume; current zero volume forbids fills"
+  },
+  "frozen_at_utc": "2026-11-05T16:40:11.288705+00:00",
+  "independent_oos_verified": false,
+  "inputs": {
+    "agent/research/factor_etf_combinations_20261105_v1/account.py": "8f17c6e65ff5a073ba520615a750ed7333c061edcccdde97df6becec2a4a3a9d",
+    "agent/research/factor_etf_combinations_20261105_v1/data.json": "f23e08b78dd0c8ed5937f5a7f78fda39d5f7984f29c7600eb0672e7909423b8c",
+    "agent/research/factor_etf_combinations_20261105_v1/data_admission_v2.json": "3c0edaabd9a6de954420f6eb4e4bef4b9588781112fdeb490966ef7e63c79c5d",
+    "agent/research/factor_etf_combinations_20261105_v1/run.py": "393f7a281f22ee8bca3707bb78304c6c20777a11c769581d21a4f3128e164062",
+    "agent/research/return_risk_rd_20261106_v1/upstream/ExponentialMovingAverage.cs": "dfc0ce32bf17259a18c2ebe19dcdcd412a1f7cf090b9a6063dbf07cca250575b",
+    "agent/research/return_risk_rd_20261106_v1/upstream/LEAN_LICENSE": "522cf0a716ce03f67d46f8fceb5bf78c5b84400ec5cd8d14bf9f02cddc1cb6ba",
+    "agent/research/return_risk_rd_20261106_v1/upstream/MovingAverageCrossAlgorithm.py": "1db7156684722fd9ddeefdffa2a20d5c60bb02bca39cf973027378ea0c660edf"
+  },
+  "not_reproduced": [
+    "LEAN engine",
+    "original minute scheduling and adjusted normalization",
+    "2009-2015 author window",
+    "author return claim",
+    "broker execution",
+    "future profit"
+  ],
+  "orders_enabled": false,
+  "reproduction_scope": "original EMA arithmetic and entry/exit rule verified against vendored source; local raw-close/day-close decision/next-open cash-account adaptation",
+  "risk_ablation": {
+    "annualization": 252,
+    "control": "MTUM_monthly",
+    "ddof": 1,
+    "formation": "2014-12-31 then actual NYSE month end using only prices through that close",
+    "missing_data": "fail; no imputation",
+    "name": "MTUM_vol15_63",
+    "return_type": "simple raw close-to-close",
+    "risk_remaining": "equity beta, momentum reversals, correlation and gap risk; no loss cap",
+    "target": "min(1, .15 / realized_volatility)",
+    "target_annual_volatility": 0.15,
+    "window_closes": 64,
+    "window_returns": 63,
+    "zero_volatility_weight": 1
+  },
+  "search_budget": "one upstream baseline plus one fixed risk ablation; no tuning or alternative windows",
+  "seen_history": true,
+  "start": "2015-01-02",
+  "upstream_commit": "d1c09284c438b70eb965b7dc40f44e7dca69e7b5"
+}

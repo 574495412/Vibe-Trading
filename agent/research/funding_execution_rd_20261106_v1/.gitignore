@@ -1,0 +1,8 @@
+!protocol.json
+!verification_summary.json
+!results_summary.json
+!completion.json
+!source_manifest.json
+!official_registration_summary.json
+/runs/
+/official_registration_*/

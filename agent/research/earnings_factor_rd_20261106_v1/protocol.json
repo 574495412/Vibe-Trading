@@ -1,0 +1,2148 @@
+{
+  "accounts": [
+    "EQ",
+    "EQ_M12",
+    "M12_common",
+    "equal_common",
+    "SPY",
+    "QQQ",
+    "QUAL",
+    "MTUM",
+    "quality_momentum",
+    "cash"
+  ],
+  "admission": "Both costs full netCAGR>sameSPY,maxDD<=.35,2026seen-holdout excess>0;required controls complete;native execution separate;assumption-dependent success unresolved",
+  "assumptions": [
+    "standard",
+    "unresolved_cash_zero"
+  ],
+  "candidates": [
+    "EQ",
+    "EQ_M12"
+  ],
+  "costs": {
+    "standard": {
+      "fee_bps": "30",
+      "minimum_fee": "1",
+      "slippage_bps": "10"
+    },
+    "stress": {
+      "fee_bps": "60",
+      "minimum_fee": "2",
+      "slippage_bps": "20"
+    }
+  },
+  "created_at_utc": "2026-11-05T17:05:07.004400+00:00",
+  "end": "2026-09-30",
+  "historical_blocks": {
+    "development": [
+      "2023-01-03",
+      "2024-12-31"
+    ],
+    "seen_holdout": [
+      "2026-01-01",
+      "2026-09-30"
+    ],
+    "validation": [
+      "2025-01-01",
+      "2025-12-31"
+    ]
+  },
+  "increment": "Report EQ versus M12_common/equal_common and EQ_M12 versus both components;no combination benefit claim without net return increment",
+  "independent_oos_verified": false,
+  "inherited_source_hashes": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/action_leads.json": "16d5b46f7f5996b6cfe5b1ce5a4f9b07d301e0edf3e34f428bf4147240868903",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/exhibit_text/0000040545__0000040545-24-000040__ex991spinapprovalpressrele.htm.txt": "9bd81c38916aea1671b90e3bb359a19d88833f4457ec526216fcc7be19b769c6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/exhibit_text/0001048911__0001104659-26-060233__tm2520565d14_ex99-4.htm.txt": "c0b5772d1557d2313661ebec2e832bac861b5efb04d0bb96357ac8801462c97c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/filing_text/0000908255__0001628280-23-021988.txt": "cab65a7a1fb7850b8c1ce2ed6f93f0b48d339bbdc0d15e34dde0e2ab850baf9f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/filings/0000066740__0000066740-24-000023.html": "6aec235c55367a573da1dd788d3d80fd7dd6943c5f2683200c474aaaba78589e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/filings/0000066740__0000066740-24-000023__pressrelease3-8x24.htm.html": "2079b5fa646c310e7f9f999103c53f46627e1bb6caaf8275d8319246eddb3fb3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/filings/0000066740__0000066740-24-000044.html": "bb1c2e095ba666b9400ba02886c1cd68ae29bed8d018af4f7d6efaab1b7888fa",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/filings/0000908255__0001104659-23-079180.html": "49ef33dda19b15e809c9abec76738830021493455899311cbc2ae95b7745b3fb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/filings/0000908255__0001628280-23-021988.html": "4d8c2f64382ba6fd7e1384a6775ae9cf5de16393cf17b62cb5d64ab113eb74c8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/filings/0001521332__0001193125-26-138225.html": "85a96405e6ef820623a09e1bb0c38a711d224c4f0a0559438625ec81f6874379",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/filings/0001521332__0001521332-26-000022.html": "a2fc1ef89cf8b5a0883dc07c902e2205743b49728e57de3cc446cf8356e4d3a2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/filings/0001521332__0001521332-26-000022__exhibit991-march520268xkxs.htm.html": "1d3396ca7c9ce43d5f26fc4788a1def1ccd64d2ca5748fd193b5dc0265b01851",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/nominal_price_candidates.parquet": "116cf8b8eddf87e37b3d3d89cd57ff9b24e44c2023711b926bd870f8ea3ec235",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/normalization_plan.json": "17e084b52b6a0981e15703a4bf89fde655c68bc58ba03b6d98e2c77fbacc9c41",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_price_units_20261105_v1/release_subset.parquet": "8c499822e82d8ac59e9174f7690a5b77f097d4ec02c04199ebaa8f1ca12557c1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/lifecycle_events.json": "b2ef8c67a3030c4ea626b602fe74241969b9a4b54cf0c82808997a39c0058f79",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/distribution_child_quotes.json": "3161645d1c2e35734b946351f1394acc6077e5a3e5023881ac19285f4a050130",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/screen_audit/verification.json": "dec8452ea9681cdc153dfcc1daa42315554d496cb89b4068f375e7cd24edb7c4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/screen_policy.json": "815e104332d6ebae76a714029de891a8018c9e0c420e74ad34df9177d13b9e20",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_trend_combinations_20261105_v1/screen_v1/summary.json": "90532efd34c88594ad8eee0e9710aa21d106a875bd0900a5801181bc9faac1ab",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_child_quotes.json": "af18a8665c0cbb43719ed51fd296b40a8d88f6c2b0bd85ccbec8eae51da9174b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_child_quotes_v2.json": "8a42e45f7b07d90da5d8ed5a26baa570025a6d7feedd57c36c7e4c40a5059868",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_child_quotes_v3.json": "97a5ff2f9ac0edd4985f986053807681fe8423799e15cece43b59d8a1a12e76e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_screen_amendment.json": "316d91c23c25077a00587d145fb08c5febcd8d98a1586ccb4e4c0dc79bd9e771",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_screen_amendment_v2.json": "880f99dda5ab639f6276732a3880274b6f2530606e5cf54a788566b21d879a08",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_screen_amendment_v3.json": "997db76b7cc013d5e026c565b09d03bfbe6d7f500bdd5c8585374b215914a0fc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/dividend_inputs.json": "65dd8ac3e9e38a01b50fece93a9beaac05f58394a41c8db350948446abcf19e1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/execution_requirements.json": "482c4300376e78cfe611b6cbdab526fab055d0e31acfe1dac700b266acedb04b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/formation/decisions.json": "9b459f6dd60f125e61ddc1abc94031a895db7702a6dd8c182fd4f61b9d80292c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/formation/verification.json": "de2fcab16e316ed02d12f7070b36122e3b20420eade235f7c2e943fca89f0cbe",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/phin_capture/yahoo.json": "ad5a344e20a32574b6efe04eae55dd570f73157f16e7976f66024c2c48d6b8bd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/phin_capture/yahoo.receipt.json": "eb224520120208b6f9255efd4c5d31b8c28c631d6d2dddc917079dbe0a63f991",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/phin_capture/yahoo_full.json": "d3a124fce6ab63037f37a5396921f85ebeec7a66bcfbbb63a78dad634d990917",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/phin_capture/yahoo_full.receipt.json": "cadf1437a746394cf743ab0c1e773bf3f1639e80481582c4473110f18da7d5d8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/protocol.json": "bbbacbc779383bdf9ba0d49f09f19f6b306f1c7d588fcbb0989005c80574f9fb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/remaining_distribution_capture/vgnt_full.json": "d509dc4f286878298de7e64323857f87fbb13b9224d598340ee941cc901f14a2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/remaining_distribution_capture/vgnt_full.receipt.json": "5cb9043babaea1052a8cf08511953b5cad6a9c6c7cbf7fa9c85d92eae598082a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/remaining_distribution_capture/vgnt_narrow.json": "4c55d8db9d45f2ca2d2bc650b367f6078c69e4ca60e613eed9e264a96a9d6205",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/remaining_distribution_capture/vgnt_narrow.receipt.json": "0d21487e29c66c67b015c21f46262c885d7dfd5a984350c93e1b900a248c3870",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/screen_audit/verification.json": "50a4a41fa987b162e89e754318524c8d841818e359c0f703cb7a9cfb3b1cec1d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/screen_phin_audit/verification.json": "ec3cfdd5715db3d134e5c9a54ec6078bac443e2987eee26f4b9e40dded33fd04",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/screen_phin_v2/summary.json": "a87cf051bb7841dfc35d2436c81b57d0ff780fb2a906c3c7586aa2c937843e44",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/screen_v1/summary.json": "2060a0d052bf4358174e6b1659c883f0c2d76221b0f8b7cd462511ab026a8f06",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cross_market_promotion_20261104/validation_accounts.py": "a3a43dfa5f52737ed322c2a0b2e23fc0f166c74001e679f218d17f1939de6b50",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/data.json": "f23e08b78dd0c8ed5937f5a7f78fda39d5f7984f29c7600eb0672e7909423b8c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/high_quality_factors/data/public_backfill_20261104/johnbrick/prices.parquet": "e60bb63c211ebcfa5f147d0e1436a7f7152175094d54b9cae4405b856392eaeb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_component_completion_20261105_v1/completion.json": "197b8aa93fcd857979ac3880c558a1c674f1ab08c249f9888c33e3e3eb7a4c2c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_component_completion_20261105_v1/protocol.json": "2ae0649be130cf44bb66fe1800d04dd5734845d73c0d5e1c40d80958eae09af4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/BDX_nominal_dividend_source.json": "b87b5c3ca7cd163a4860aea9d46819dc67b6b6f6a2308e361ded73712cbb0333",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/distribution_child_quotes.json": "af18a8665c0cbb43719ed51fd296b40a8d88f6c2b0bd85ccbec8eae51da9174b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/distribution_screen_amendment.json": "316d91c23c25077a00587d145fb08c5febcd8d98a1586ccb4e4c0dc79bd9e771",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/dividend_inputs.json": "65dd8ac3e9e38a01b50fece93a9beaac05f58394a41c8db350948446abcf19e1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/execution_requirements.json": "b3f67a7ae37f526391f1a5276c5cfcf74f18feeebd4fbc29f118779c1ca4aaa5",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/formation/decisions.json": "28656240e894ab03bb9724518d9295992036f80d269c8a7db34da87ff938ce88",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/formation/verification.json": "d0f46595d97e7b804b73decb4b14d6a2cfa0d4ff96fb0f2ff845f91109d5390e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/protocol.json": "1899a8c77ddb8ab7132bc82244a8bf58372d9bd371273e27d720bc52b0ab01f2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/trend_structure_combinations_20261105_v1/screen_completion.json": "6c80e5ea33584ed05b8ab88cd218d5b01df89b96962a5f0d214ada2d4897d0c4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/us_factor_promotion_20261104/historical_execution.py": "7283fc64ac4ebabf81d4fe791fd93259fa293508624f2cade60cd743369239ef"
+  },
+  "initial_cash_usd": 10000,
+  "inputs": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_child_quotes_v3.json": "97a5ff2f9ac0edd4985f986053807681fe8423799e15cece43b59d8a1a12e76e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/distribution_screen_amendment_v3.json": "997db76b7cc013d5e026c565b09d03bfbe6d7f500bdd5c8585374b215914a0fc",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/dividend_inputs.json": "65dd8ac3e9e38a01b50fece93a9beaac05f58394a41c8db350948446abcf19e1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/formation/decisions.json": "9b459f6dd60f125e61ddc1abc94031a895db7702a6dd8c182fd4f61b9d80292c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/protocol.json": "bbbacbc779383bdf9ba0d49f09f19f6b306f1c7d588fcbb0989005c80574f9fb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/screen_distributions_v3.py": "111497e732a1f15ad44511814ec9a32a3c27d75b53625c9e9d651a6b27a39ab8",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/cash_yield_combinations_20261105_v1/screen_policy_v3.json": "eb463631770f3e7fc78a1750dce9922a68a77c2a89bb7deeff5ec866182af6be",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/prepare.py": "780ce7ca4a8915b4e5a7f92547fde71c279a8c005f1a2bb64fb2a78fd9c2c4b9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/screen_engine.py": "25472e676db1b2319386d9db319500647537f978c4bb5f3ec7cff5743fb70146",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/data.json": "f23e08b78dd0c8ed5937f5a7f78fda39d5f7984f29c7600eb0672e7909423b8c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/quarterly_earnings_inputs_20261105_v1/factor_protocol.json": "24d1455702f239229a542c61e3025493a0e78120ea37c16cf608c0a63c472739",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/quarterly_earnings_inputs_20261105_v1/factors.py": "617e2d58e23a0230184c8048095f73bc19d07bd04f95a76ae77fd70c5fb646b0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/quarterly_earnings_inputs_20261105_v1/features.json": "44d10adf0420e661cd2cb4d37b573ced36de538cdf5d642dc68ef4d6d893bd2d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/quarterly_earnings_inputs_20261105_v1/input_completion.json": "5d8ddf12588fd03e8adc34c7579d5c89e6dec2680ce3c6d42ef0dcee434d9f7a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/quarterly_earnings_inputs_20261105_v1/references/receipts.json": "68b27216695c8e0849b302b44da89ba66d55bfa8b712a809e4baf29238909f6b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/quarterly_earnings_inputs_20261105_v1/verification.json": "89c3c82e64ab708ccd016281673d9cf1352b9cbc02600420abcf8cc2b4bdd75c"
+  },
+  "issuer_members": {
+    "0000001800": [
+      "ABT"
+    ],
+    "0000002488": [
+      "AMD"
+    ],
+    "0000002969": [
+      "APD"
+    ],
+    "0000004127": [
+      "SWKS"
+    ],
+    "0000004281": [
+      "HWM"
+    ],
+    "0000004447": [
+      "HES"
+    ],
+    "0000004904": [
+      "AEP"
+    ],
+    "0000004962": [
+      "AXP"
+    ],
+    "0000004977": [
+      "AFL"
+    ],
+    "0000005272": [
+      "AIG"
+    ],
+    "0000006201": [
+      "AAL"
+    ],
+    "0000006281": [
+      "ADI"
+    ],
+    "0000006951": [
+      "AMAT"
+    ],
+    "0000007084": [
+      "ADM"
+    ],
+    "0000008670": [
+      "ADP"
+    ],
+    "0000008818": [
+      "AVY"
+    ],
+    "0000009389": [
+      "BALL"
+    ],
+    "0000010456": [
+      "BAX"
+    ],
+    "0000010795": [
+      "BDX"
+    ],
+    "0000011544": [
+      "WRB"
+    ],
+    "0000012208": [
+      "BIO"
+    ],
+    "0000012927": [
+      "BA"
+    ],
+    "0000014272": [
+      "BMY"
+    ],
+    "0000014693": [
+      "BF.B"
+    ],
+    "0000016732": [
+      "CPB"
+    ],
+    "0000016918": [
+      "STZ"
+    ],
+    "0000018230": [
+      "CAT"
+    ],
+    "0000018926": [
+      "LUMN"
+    ],
+    "0000019617": [
+      "JPM"
+    ],
+    "0000020286": [
+      "CINF"
+    ],
+    "0000021076": [
+      "CLX"
+    ],
+    "0000021344": [
+      "KO"
+    ],
+    "0000021665": [
+      "CL"
+    ],
+    "0000023217": [
+      "CAG"
+    ],
+    "0000024545": [
+      "TAP"
+    ],
+    "0000024741": [
+      "GLW"
+    ],
+    "0000026172": [
+      "CMI"
+    ],
+    "0000027419": [
+      "TGT"
+    ],
+    "0000027904": [
+      "DAL"
+    ],
+    "0000028412": [
+      "CMA"
+    ],
+    "0000029534": [
+      "DG"
+    ],
+    "0000029905": [
+      "DOV"
+    ],
+    "0000029989": [
+      "OMC"
+    ],
+    "0000031462": [
+      "ECL"
+    ],
+    "0000031791": [
+      "PKI"
+    ],
+    "0000032604": [
+      "EMR"
+    ],
+    "0000033185": [
+      "EFX"
+    ],
+    "0000033213": [
+      "EQT"
+    ],
+    "0000034088": [
+      "XOM"
+    ],
+    "0000034903": [
+      "FRT"
+    ],
+    "0000035527": [
+      "FITB"
+    ],
+    "0000036104": [
+      "USB"
+    ],
+    "0000036270": [
+      "MTB"
+    ],
+    "0000037785": [
+      "FMC"
+    ],
+    "0000037996": [
+      "F"
+    ],
+    "0000038777": [
+      "BEN"
+    ],
+    "0000040533": [
+      "GD"
+    ],
+    "0000040545": [
+      "GE"
+    ],
+    "0000040704": [
+      "GIS"
+    ],
+    "0000040987": [
+      "GPC"
+    ],
+    "0000045012": [
+      "HAL"
+    ],
+    "0000046080": [
+      "HAS"
+    ],
+    "0000047111": [
+      "HSY"
+    ],
+    "0000047217": [
+      "HPQ"
+    ],
+    "0000048465": [
+      "HRL"
+    ],
+    "0000049071": [
+      "HUM"
+    ],
+    "0000049196": [
+      "HBAN"
+    ],
+    "0000049826": [
+      "ITW"
+    ],
+    "0000050863": [
+      "INTC"
+    ],
+    "0000051143": [
+      "IBM"
+    ],
+    "0000051253": [
+      "IFF"
+    ],
+    "0000051434": [
+      "IP"
+    ],
+    "0000051644": [
+      "IPG"
+    ],
+    "0000052988": [
+      "J"
+    ],
+    "0000055067": [
+      "K"
+    ],
+    "0000055785": [
+      "KMB"
+    ],
+    "0000056873": [
+      "KR"
+    ],
+    "0000059478": [
+      "LLY"
+    ],
+    "0000059558": [
+      "LNC"
+    ],
+    "0000060086": [
+      "L"
+    ],
+    "0000060667": [
+      "LOW"
+    ],
+    "0000062709": [
+      "MMC"
+    ],
+    "0000062996": [
+      "MAS"
+    ],
+    "0000063754": [
+      "MKC"
+    ],
+    "0000063908": [
+      "MCD"
+    ],
+    "0000064040": [
+      "SPGI"
+    ],
+    "0000064803": [
+      "CVS"
+    ],
+    "0000065984": [
+      "ETR"
+    ],
+    "0000066740": [
+      "MMM"
+    ],
+    "0000068505": [
+      "MSI"
+    ],
+    "0000070858": [
+      "BAC"
+    ],
+    "0000072331": [
+      "NDSN"
+    ],
+    "0000072741": [
+      "ES"
+    ],
+    "0000072903": [
+      "XEL"
+    ],
+    "0000072971": [
+      "WFC"
+    ],
+    "0000073124": [
+      "NTRS"
+    ],
+    "0000073309": [
+      "NUE"
+    ],
+    "0000074208": [
+      "UDR"
+    ],
+    "0000075362": [
+      "PCAR"
+    ],
+    "0000075677": [
+      "PKG"
+    ],
+    "0000076334": [
+      "PH"
+    ],
+    "0000077360": [
+      "PNR"
+    ],
+    "0000077476": [
+      "PEP"
+    ],
+    "0000078003": [
+      "PFE"
+    ],
+    "0000079282": [
+      "BRO"
+    ],
+    "0000079879": [
+      "PPG"
+    ],
+    "0000080424": [
+      "PG"
+    ],
+    "0000080661": [
+      "PGR"
+    ],
+    "0000084839": [
+      "ROL"
+    ],
+    "0000086312": [
+      "TRV"
+    ],
+    "0000087347": [
+      "SLB"
+    ],
+    "0000089800": [
+      "SHW"
+    ],
+    "0000091142": [
+      "AOS"
+    ],
+    "0000091419": [
+      "SJM"
+    ],
+    "0000091440": [
+      "SNA"
+    ],
+    "0000091576": [
+      "KEY"
+    ],
+    "0000092122": [
+      "SO"
+    ],
+    "0000092230": [
+      "TFC"
+    ],
+    "0000092380": [
+      "LUV"
+    ],
+    "0000093410": [
+      "CVX"
+    ],
+    "0000093556": [
+      "SWK"
+    ],
+    "0000093751": [
+      "STT"
+    ],
+    "0000096021": [
+      "SYY"
+    ],
+    "0000096943": [
+      "TFX"
+    ],
+    "0000097210": [
+      "TER"
+    ],
+    "0000097476": [
+      "TXN"
+    ],
+    "0000097745": [
+      "TMO"
+    ],
+    "0000100493": [
+      "TSN"
+    ],
+    "0000100517": [
+      "UAL"
+    ],
+    "0000100885": [
+      "UNP"
+    ],
+    "0000101778": [
+      "MRO"
+    ],
+    "0000101829": [
+      "RTX"
+    ],
+    "0000103379": [
+      "VFC"
+    ],
+    "0000104169": [
+      "WMT"
+    ],
+    "0000105770": [
+      "WST"
+    ],
+    "0000106040": [
+      "WDC"
+    ],
+    "0000106535": [
+      "WY"
+    ],
+    "0000106640": [
+      "WHR"
+    ],
+    "0000107263": [
+      "WMB"
+    ],
+    "0000109198": [
+      "TJX"
+    ],
+    "0000109380": [
+      "ZION"
+    ],
+    "0000200406": [
+      "JNJ"
+    ],
+    "0000202058": [
+      "LHX"
+    ],
+    "0000217346": [
+      "TXT"
+    ],
+    "0000277135": [
+      "GWW"
+    ],
+    "0000277948": [
+      "CSX"
+    ],
+    "0000310158": [
+      "MRK"
+    ],
+    "0000310764": [
+      "SYK"
+    ],
+    "0000313616": [
+      "DHR"
+    ],
+    "0000313927": [
+      "CHD"
+    ],
+    "0000315189": [
+      "DE"
+    ],
+    "0000315213": [
+      "RHI"
+    ],
+    "0000315293": [
+      "AON"
+    ],
+    "0000316709": [
+      "SCHW"
+    ],
+    "0000318154": [
+      "AMGN"
+    ],
+    "0000319201": [
+      "KLAC"
+    ],
+    "0000320187": [
+      "NKE"
+    ],
+    "0000320193": [
+      "AAPL"
+    ],
+    "0000320335": [
+      "GL"
+    ],
+    "0000352541": [
+      "LNT"
+    ],
+    "0000352915": [
+      "UHS"
+    ],
+    "0000354190": [
+      "AJG"
+    ],
+    "0000354950": [
+      "HD"
+    ],
+    "0000701985": [
+      "BBWI"
+    ],
+    "0000702165": [
+      "NSC"
+    ],
+    "0000707549": [
+      "LRCX"
+    ],
+    "0000711404": [
+      "COO"
+    ],
+    "0000712515": [
+      "EA"
+    ],
+    "0000713676": [
+      "PNC"
+    ],
+    "0000715957": [
+      "D"
+    ],
+    "0000718877": [
+      "ATVI"
+    ],
+    "0000719739": [
+      "SIVB"
+    ],
+    "0000720005": [
+      "RJF"
+    ],
+    "0000721371": [
+      "CAH"
+    ],
+    "0000723125": [
+      "MU"
+    ],
+    "0000723254": [
+      "CTAS"
+    ],
+    "0000723531": [
+      "PAYX"
+    ],
+    "0000726728": [
+      "O"
+    ],
+    "0000728535": [
+      "JBHT"
+    ],
+    "0000731766": [
+      "UNH"
+    ],
+    "0000731802": [
+      "ATO"
+    ],
+    "0000732712": [
+      "VZ"
+    ],
+    "0000732717": [
+      "T"
+    ],
+    "0000740260": [
+      "VTR"
+    ],
+    "0000745732": [
+      "ROST"
+    ],
+    "0000746515": [
+      "EXPD"
+    ],
+    "0000749251": [
+      "IT"
+    ],
+    "0000753308": [
+      "NEE"
+    ],
+    "0000759944": [
+      "CFG"
+    ],
+    "0000764180": [
+      "MO"
+    ],
+    "0000764478": [
+      "BBY"
+    ],
+    "0000764622": [
+      "PNW"
+    ],
+    "0000765880": [
+      "PEAK"
+    ],
+    "0000766421": [
+      "ALK"
+    ],
+    "0000766704": [
+      "WELL"
+    ],
+    "0000769397": [
+      "ADSK"
+    ],
+    "0000773840": [
+      "HON"
+    ],
+    "0000779152": [
+      "JKHY"
+    ],
+    "0000783325": [
+      "WEC"
+    ],
+    "0000788784": [
+      "PEG"
+    ],
+    "0000789019": [
+      "MSFT"
+    ],
+    "0000789570": [
+      "MGM"
+    ],
+    "0000796343": [
+      "ADBE"
+    ],
+    "0000797468": [
+      "OXY"
+    ],
+    "0000798354": [
+      "FISV"
+    ],
+    "0000804328": [
+      "QCOM"
+    ],
+    "0000811156": [
+      "CMS"
+    ],
+    "0000813672": [
+      "CDNS"
+    ],
+    "0000813828": [
+      "PARA"
+    ],
+    "0000814453": [
+      "NWL"
+    ],
+    "0000815097": [
+      "CCL"
+    ],
+    "0000815556": [
+      "FAST"
+    ],
+    "0000818479": [
+      "XRAY"
+    ],
+    "0000820027": [
+      "AMP"
+    ],
+    "0000820313": [
+      "APH"
+    ],
+    "0000821189": [
+      "EOG"
+    ],
+    "0000822416": [
+      "PHM"
+    ],
+    "0000823768": [
+      "WM"
+    ],
+    "0000827052": [
+      "EIX"
+    ],
+    "0000827054": [
+      "MCHP"
+    ],
+    "0000829224": [
+      "SBUX"
+    ],
+    "0000831001": [
+      "C"
+    ],
+    "0000831259": [
+      "FCX"
+    ],
+    "0000832101": [
+      "IEX"
+    ],
+    "0000833444": [
+      "JCI"
+    ],
+    "0000842023": [
+      "TECH"
+    ],
+    "0000849399": [
+      "GEN"
+    ],
+    "0000851968": [
+      "MHK"
+    ],
+    "0000857005": [
+      "PTC"
+    ],
+    "0000858470": [
+      "CTRA"
+    ],
+    "0000858877": [
+      "CSCO"
+    ],
+    "0000859737": [
+      "HOLX"
+    ],
+    "0000860730": [
+      "HCA"
+    ],
+    "0000860731": [
+      "TYL"
+    ],
+    "0000864749": [
+      "TRMB"
+    ],
+    "0000865752": [
+      "MNST"
+    ],
+    "0000866787": [
+      "AZO"
+    ],
+    "0000872589": [
+      "REGN"
+    ],
+    "0000874716": [
+      "IDXX"
+    ],
+    "0000874761": [
+      "AES"
+    ],
+    "0000874766": [
+      "HIG"
+    ],
+    "0000875045": [
+      "BIIB"
+    ],
+    "0000875320": [
+      "VRTX"
+    ],
+    "0000877212": [
+      "ZBRA"
+    ],
+    "0000878927": [
+      "ODFL"
+    ],
+    "0000879101": [
+      "KIM"
+    ],
+    "0000879169": [
+      "INCY"
+    ],
+    "0000882095": [
+      "GILD"
+    ],
+    "0000882184": [
+      "DHI"
+    ],
+    "0000882835": [
+      "ROP"
+    ],
+    "0000883241": [
+      "SNPS"
+    ],
+    "0000884887": [
+      "RCL"
+    ],
+    "0000885725": [
+      "BSX"
+    ],
+    "0000886982": [
+      "GS"
+    ],
+    "0000891103": [
+      "MTCH"
+    ],
+    "0000895421": [
+      "MS"
+    ],
+    "0000896159": [
+      "CB"
+    ],
+    "0000896878": [
+      "INTU"
+    ],
+    "0000898173": [
+      "ORLY"
+    ],
+    "0000899051": [
+      "ALL"
+    ],
+    "0000899689": [
+      "VNO"
+    ],
+    "0000900075": [
+      "CPRT"
+    ],
+    "0000906107": [
+      "EQR"
+    ],
+    "0000906163": [
+      "NVR"
+    ],
+    "0000906345": [
+      "CPT"
+    ],
+    "0000908255": [
+      "BWA"
+    ],
+    "0000909832": [
+      "COST"
+    ],
+    "0000910606": [
+      "REG"
+    ],
+    "0000912595": [
+      "MAA"
+    ],
+    "0000914208": [
+      "IVZ"
+    ],
+    "0000915389": [
+      "EMN"
+    ],
+    "0000915912": [
+      "AVB"
+    ],
+    "0000915913": [
+      "ALB"
+    ],
+    "0000916076": [
+      "MLM"
+    ],
+    "0000916365": [
+      "TSCO"
+    ],
+    "0000920148": [
+      "LH"
+    ],
+    "0000920522": [
+      "ESS"
+    ],
+    "0000920760": [
+      "LEN"
+    ],
+    "0000922224": [
+      "PPL"
+    ],
+    "0000927066": [
+      "DVA"
+    ],
+    "0000927628": [
+      "COF"
+    ],
+    "0000927653": [
+      "MCK"
+    ],
+    "0000935703": [
+      "DLTR"
+    ],
+    "0000936340": [
+      "DTE"
+    ],
+    "0000936468": [
+      "LMT"
+    ],
+    "0000940944": [
+      "DRI"
+    ],
+    "0000943452": [
+      "WAB"
+    ],
+    "0000943819": [
+      "RMD"
+    ],
+    "0000945841": [
+      "POOL"
+    ],
+    "0000946581": [
+      "TTWO"
+    ],
+    "0000947484": [
+      "ACGL"
+    ],
+    "0001000228": [
+      "HSIC"
+    ],
+    "0001000697": [
+      "WAT"
+    ],
+    "0001001082": [
+      "DISH"
+    ],
+    "0001001250": [
+      "EL"
+    ],
+    "0001002047": [
+      "NTAP"
+    ],
+    "0001002910": [
+      "AEE"
+    ],
+    "0001004980": [
+      "PCG"
+    ],
+    "0001012100": [
+      "SEE"
+    ],
+    "0001013237": [
+      "FDS"
+    ],
+    "0001013462": [
+      "ANSS"
+    ],
+    "0001013871": [
+      "NRG"
+    ],
+    "0001014473": [
+      "VRSN"
+    ],
+    "0001018724": [
+      "AMZN"
+    ],
+    "0001020569": [
+      "IRM"
+    ],
+    "0001022079": [
+      "DGX"
+    ],
+    "0001022671": [
+      "STLD"
+    ],
+    "0001024478": [
+      "ROK"
+    ],
+    "0001031296": [
+      "FE"
+    ],
+    "0001032208": [
+      "SRE"
+    ],
+    "0001034054": [
+      "SBAC"
+    ],
+    "0001035002": [
+      "VLO"
+    ],
+    "0001035267": [
+      "ISRG"
+    ],
+    "0001035443": [
+      "ARE"
+    ],
+    "0001037038": [
+      "RL"
+    ],
+    "0001037540": [
+      "BXP"
+    ],
+    "0001037646": [
+      "MTD"
+    ],
+    "0001037868": [
+      "AME"
+    ],
+    "0001038357": [
+      "PXD"
+    ],
+    "0001039684": [
+      "OKE"
+    ],
+    "0001041061": [
+      "YUM"
+    ],
+    "0001043277": [
+      "CHRW"
+    ],
+    "0001043604": [
+      "JNPR"
+    ],
+    "0001045609": [
+      "PLD"
+    ],
+    "0001045810": [
+      "NVDA"
+    ],
+    "0001047862": [
+      "ED"
+    ],
+    "0001048286": [
+      "MAR"
+    ],
+    "0001048695": [
+      "FFIV"
+    ],
+    "0001048911": [
+      "FDX"
+    ],
+    "0001050915": [
+      "PWR"
+    ],
+    "0001051470": [
+      "CCI"
+    ],
+    "0001053507": [
+      "AMT"
+    ],
+    "0001057352": [
+      "CSGP"
+    ],
+    "0001058090": [
+      "CMG"
+    ],
+    "0001058290": [
+      "CTSH"
+    ],
+    "0001059556": [
+      "MCO"
+    ],
+    "0001060391": [
+      "RSG"
+    ],
+    "0001063761": [
+      "SPG"
+    ],
+    "0001065088": [
+      "EBAY"
+    ],
+    "0001065280": [
+      "NFLX"
+    ],
+    "0001065696": [
+      "LKQ"
+    ],
+    "0001067701": [
+      "URI"
+    ],
+    "0001067983": [
+      "BRK.B"
+    ],
+    "0001070750": [
+      "HST"
+    ],
+    "0001071739": [
+      "CNC"
+    ],
+    "0001075531": [
+      "BKNG"
+    ],
+    "0001086222": [
+      "AKAM"
+    ],
+    "0001090012": [
+      "DVN"
+    ],
+    "0001090727": [
+      "UPS"
+    ],
+    "0001090872": [
+      "A"
+    ],
+    "0001091667": [
+      "CHTR"
+    ],
+    "0001093557": [
+      "DXCM"
+    ],
+    "0001094285": [
+      "TDY"
+    ],
+    "0001095073": [
+      "RE"
+    ],
+    "0001097149": [
+      "ALGN"
+    ],
+    "0001097864": [
+      "ON"
+    ],
+    "0001099219": [
+      "MET"
+    ],
+    "0001099800": [
+      "EW"
+    ],
+    "0001100682": [
+      "CRL"
+    ],
+    "0001101239": [
+      "EQIX"
+    ],
+    "0001103982": [
+      "MDLZ"
+    ],
+    "0001108524": [
+      "CRM"
+    ],
+    "0001109357": [
+      "EXC"
+    ],
+    "0001110803": [
+      "ILMN"
+    ],
+    "0001111711": [
+      "NI"
+    ],
+    "0001113169": [
+      "TROW"
+    ],
+    "0001116132": [
+      "TPR"
+    ],
+    "0001120193": [
+      "NDAQ"
+    ],
+    "0001121788": [
+      "GRMN"
+    ],
+    "0001123360": [
+      "GPN"
+    ],
+    "0001126328": [
+      "PFG"
+    ],
+    "0001130310": [
+      "CNP"
+    ],
+    "0001133421": [
+      "NOC"
+    ],
+    "0001136869": [
+      "ZBH"
+    ],
+    "0001136893": [
+      "FIS"
+    ],
+    "0001137774": [
+      "PRU"
+    ],
+    "0001137789": [
+      "STX"
+    ],
+    "0001138118": [
+      "CBRE"
+    ],
+    "0001140536": [
+      "WTW"
+    ],
+    "0001140859": [
+      "ABC"
+    ],
+    "0001141391": [
+      "MA"
+    ],
+    "0001156039": [
+      "ELV"
+    ],
+    "0001156375": [
+      "CME"
+    ],
+    "0001158449": [
+      "AAP"
+    ],
+    "0001163165": [
+      "COP"
+    ],
+    "0001164727": [
+      "NEM"
+    ],
+    "0001166691": [
+      "CMCSA"
+    ],
+    "0001170010": [
+      "KMX"
+    ],
+    "0001174922": [
+      "WYNN"
+    ],
+    "0001175454": [
+      "FLT"
+    ],
+    "0001179929": [
+      "MOH"
+    ],
+    "0001260221": [
+      "TDG"
+    ],
+    "0001262039": [
+      "FTNT"
+    ],
+    "0001267238": [
+      "AIZ"
+    ],
+    "0001274494": [
+      "FSLR"
+    ],
+    "0001278021": [
+      "MKTX"
+    ],
+    "0001280452": [
+      "MPWR"
+    ],
+    "0001281761": [
+      "RF"
+    ],
+    "0001283699": [
+      "TMUS"
+    ],
+    "0001285785": [
+      "MOS"
+    ],
+    "0001286681": [
+      "DPZ"
+    ],
+    "0001289490": [
+      "EXR"
+    ],
+    "0001297996": [
+      "DLR"
+    ],
+    "0001300514": [
+      "LVS"
+    ],
+    "0001306830": [
+      "CE"
+    ],
+    "0001318605": [
+      "TSLA"
+    ],
+    "0001324404": [
+      "CF"
+    ],
+    "0001324424": [
+      "EXPE"
+    ],
+    "0001326160": [
+      "DUK"
+    ],
+    "0001326801": [
+      "META"
+    ],
+    "0001335258": [
+      "LYV"
+    ],
+    "0001336920": [
+      "LDOS"
+    ],
+    "0001341439": [
+      "ORCL"
+    ],
+    "0001352010": [
+      "EPAM"
+    ],
+    "0001364742": [
+      "BLK"
+    ],
+    "0001370637": [
+      "ETSY"
+    ],
+    "0001373715": [
+      "NOW"
+    ],
+    "0001374310": [
+      "CBOE"
+    ],
+    "0001383312": [
+      "BR"
+    ],
+    "0001385157": [
+      "TEL"
+    ],
+    "0001389170": [
+      "TRGP"
+    ],
+    "0001390777": [
+      "BK"
+    ],
+    "0001393311": [
+      "PSA"
+    ],
+    "0001393612": [
+      "DFS"
+    ],
+    "0001396009": [
+      "VMC"
+    ],
+    "0001402057": [
+      "CDW"
+    ],
+    "0001403161": [
+      "V"
+    ],
+    "0001403568": [
+      "ULTA"
+    ],
+    "0001408198": [
+      "MSCI"
+    ],
+    "0001410636": [
+      "AWK"
+    ],
+    "0001413329": [
+      "PM"
+    ],
+    "0001413447": [
+      "NXPI"
+    ],
+    "0001418135": [
+      "KDP"
+    ],
+    "0001419612": [
+      "SEDG"
+    ],
+    "0001437107": [
+      "WBD"
+    ],
+    "0001442145": [
+      "VRSK"
+    ],
+    "0001463101": [
+      "ENPH"
+    ],
+    "0001466258": [
+      "TT"
+    ],
+    "0001467373": [
+      "ACN"
+    ],
+    "0001467858": [
+      "GM"
+    ],
+    "0001474735": [
+      "GNRC"
+    ],
+    "0001478242": [
+      "IQV"
+    ],
+    "0001489393": [
+      "LYB"
+    ],
+    "0001501585": [
+      "HII"
+    ],
+    "0001506307": [
+      "KMI"
+    ],
+    "0001510295": [
+      "MPC"
+    ],
+    "0001513761": [
+      "NCLH"
+    ],
+    "0001521332": [
+      "APTV"
+    ],
+    "0001524472": [
+      "XYL"
+    ],
+    "0001534701": [
+      "PSX"
+    ],
+    "0001539838": [
+      "FANG"
+    ],
+    "0001551152": [
+      "ABBV"
+    ],
+    "0001551182": [
+      "ETN"
+    ],
+    "0001555280": [
+      "ZTS"
+    ],
+    "0001564708": [
+      "NWS",
+      "NWSA"
+    ],
+    "0001571949": [
+      "ICE"
+    ],
+    "0001579241": [
+      "ALLE"
+    ],
+    "0001585689": [
+      "HLT"
+    ],
+    "0001590895": [
+      "CZR"
+    ],
+    "0001590955": [
+      "PAYC"
+    ],
+    "0001596532": [
+      "ANET"
+    ],
+    "0001596783": [
+      "CTLT"
+    ],
+    "0001601046": [
+      "KEYS"
+    ],
+    "0001601712": [
+      "SYF"
+    ],
+    "0001604778": [
+      "QRVO"
+    ],
+    "0001613103": [
+      "MDT"
+    ],
+    "0001618921": [
+      "WBA"
+    ],
+    "0001633917": [
+      "PYPL"
+    ],
+    "0001637459": [
+      "KHC"
+    ],
+    "0001645590": [
+      "HPE"
+    ],
+    "0001652044": [
+      "GOOG",
+      "GOOGL"
+    ],
+    "0001659166": [
+      "FTV"
+    ],
+    "0001666700": [
+      "DD"
+    ],
+    "0001679273": [
+      "LW"
+    ],
+    "0001682852": [
+      "MRNA"
+    ],
+    "0001687229": [
+      "INVH"
+    ],
+    "0001688568": [
+      "DXC"
+    ],
+    "0001699150": [
+      "IR"
+    ],
+    "0001701605": [
+      "BKR"
+    ],
+    "0001705696": [
+      "VICI"
+    ],
+    "0001707925": [
+      "LIN"
+    ],
+    "0001711269": [
+      "EVRG"
+    ],
+    "0001725057": [
+      "CDAY"
+    ],
+    "0001730168": [
+      "AVGO"
+    ],
+    "0001732845": [
+      "WRK"
+    ],
+    "0001739940": [
+      "CI"
+    ],
+    "0001744489": [
+      "DIS"
+    ],
+    "0001748790": [
+      "AMCR"
+    ],
+    "0001751788": [
+      "DOW"
+    ],
+    "0001754301": [
+      "FOX",
+      "FOXA"
+    ],
+    "0001755672": [
+      "CTVA"
+    ],
+    "0001757898": [
+      "STE"
+    ],
+    "0001781335": [
+      "OTIS"
+    ],
+    "0001783180": [
+      "CARR"
+    ],
+    "0001792044": [
+      "VTRS"
+    ],
+    "0001821825": [
+      "OGN"
+    ],
+    "0001841666": [
+      "APA"
+    ],
+    "0001868275": [
+      "CEG"
+    ]
+  },
+  "issuer_sectors": {
+    "0000001800": "Health Care",
+    "0000002488": "Information Technology",
+    "0000002969": "Materials",
+    "0000004127": "Information Technology",
+    "0000004281": "Industrials",
+    "0000004447": "Energy",
+    "0000004904": "Utilities",
+    "0000004962": "Financials",
+    "0000004977": "Financials",
+    "0000005272": "Financials",
+    "0000006201": "Industrials",
+    "0000006281": "Information Technology",
+    "0000006951": "Information Technology",
+    "0000007084": "Consumer Staples",
+    "0000008670": "Information Technology",
+    "0000008818": "Materials",
+    "0000009389": "Materials",
+    "0000010456": "Health Care",
+    "0000010795": "Health Care",
+    "0000011544": "Financials",
+    "0000012208": "Health Care",
+    "0000012927": "Industrials",
+    "0000014272": "Health Care",
+    "0000014693": "Consumer Staples",
+    "0000016732": "Consumer Staples",
+    "0000016918": "Consumer Staples",
+    "0000018230": "Industrials",
+    "0000018926": "Communication Services",
+    "0000019617": "Financials",
+    "0000020286": "Financials",
+    "0000021076": "Consumer Staples",
+    "0000021344": "Consumer Staples",
+    "0000021665": "Consumer Staples",
+    "0000023217": "Consumer Staples",
+    "0000024545": "Consumer Staples",
+    "0000024741": "Information Technology",
+    "0000026172": "Industrials",
+    "0000027419": "Consumer Discretionary",
+    "0000027904": "Industrials",
+    "0000028412": "Financials",
+    "0000029534": "Consumer Discretionary",
+    "0000029905": "Industrials",
+    "0000029989": "Communication Services",
+    "0000031462": "Materials",
+    "0000031791": "Health Care",
+    "0000032604": "Industrials",
+    "0000033185": "Industrials",
+    "0000033213": "Energy",
+    "0000034088": "Energy",
+    "0000034903": "Real Estate",
+    "0000035527": "Financials",
+    "0000036104": "Financials",
+    "0000036270": "Financials",
+    "0000037785": "Materials",
+    "0000037996": "Consumer Discretionary",
+    "0000038777": "Financials",
+    "0000040533": "Industrials",
+    "0000040545": "Industrials",
+    "0000040704": "Consumer Staples",
+    "0000040987": "Consumer Discretionary",
+    "0000045012": "Energy",
+    "0000046080": "Consumer Discretionary",
+    "0000047111": "Consumer Staples",
+    "0000047217": "Information Technology",
+    "0000048465": "Consumer Staples",
+    "0000049071": "Health Care",
+    "0000049196": "Financials",
+    "0000049826": "Industrials",
+    "0000050863": "Information Technology",
+    "0000051143": "Information Technology",
+    "0000051253": "Materials",
+    "0000051434": "Materials",
+    "0000051644": "Communication Services",
+    "0000052988": "Industrials",
+    "0000055067": "Consumer Staples",
+    "0000055785": "Consumer Staples",
+    "0000056873": "Consumer Staples",
+    "0000059478": "Health Care",
+    "0000059558": "Financials",
+    "0000060086": "Financials",
+    "0000060667": "Consumer Discretionary",
+    "0000062709": "Financials",
+    "0000062996": "Industrials",
+    "0000063754": "Consumer Staples",
+    "0000063908": "Consumer Discretionary",
+    "0000064040": "Financials",
+    "0000064803": "Health Care",
+    "0000065984": "Utilities",
+    "0000066740": "Industrials",
+    "0000068505": "Information Technology",
+    "0000070858": "Financials",
+    "0000072331": "Industrials",
+    "0000072741": "Utilities",
+    "0000072903": "Utilities",
+    "0000072971": "Financials",
+    "0000073124": "Financials",
+    "0000073309": "Materials",
+    "0000074208": "Real Estate",
+    "0000075362": "Industrials",
+    "0000075677": "Materials",
+    "0000076334": "Industrials",
+    "0000077360": "Industrials",
+    "0000077476": "Consumer Staples",
+    "0000078003": "Health Care",
+    "0000079282": "Financials",
+    "0000079879": "Materials",
+    "0000080424": "Consumer Staples",
+    "0000080661": "Financials",
+    "0000084839": "Industrials",
+    "0000086312": "Financials",
+    "0000087347": "Energy",
+    "0000089800": "Materials",
+    "0000091142": "Industrials",
+    "0000091419": "Consumer Staples",
+    "0000091440": "Industrials",
+    "0000091576": "Financials",
+    "0000092122": "Utilities",
+    "0000092230": "Financials",
+    "0000092380": "Industrials",
+    "0000093410": "Energy",
+    "0000093556": "Industrials",
+    "0000093751": "Financials",
+    "0000096021": "Consumer Staples",
+    "0000096943": "Health Care",
+    "0000097210": "Information Technology",
+    "0000097476": "Information Technology",
+    "0000097745": "Health Care",
+    "0000100493": "Consumer Staples",
+    "0000100517": "Industrials",
+    "0000100885": "Industrials",
+    "0000101778": "Energy",
+    "0000101829": "Industrials",
+    "0000103379": "Consumer Discretionary",
+    "0000104169": "Consumer Staples",
+    "0000105770": "Health Care",
+    "0000106040": "Information Technology",
+    "0000106535": "Real Estate",
+    "0000106640": "Consumer Discretionary",
+    "0000107263": "Energy",
+    "0000109198": "Consumer Discretionary",
+    "0000109380": "Financials",
+    "0000200406": "Health Care",
+    "0000202058": "Industrials",
+    "0000217346": "Industrials",
+    "0000277135": "Industrials",
+    "0000277948": "Industrials",
+    "0000310158": "Health Care",
+    "0000310764": "Health Care",
+    "0000313616": "Health Care",
+    "0000313927": "Consumer Staples",
+    "0000315189": "Industrials",
+    "0000315213": "Industrials",
+    "0000315293": "Financials",
+    "0000316709": "Financials",
+    "0000318154": "Health Care",
+    "0000319201": "Information Technology",
+    "0000320187": "Consumer Discretionary",
+    "0000320193": "Information Technology",
+    "0000320335": "Financials",
+    "0000352541": "Utilities",
+    "0000352915": "Health Care",
+    "0000354190": "Financials",
+    "0000354950": "Consumer Discretionary",
+    "0000701985": "Consumer Discretionary",
+    "0000702165": "Industrials",
+    "0000707549": "Information Technology",
+    "0000711404": "Health Care",
+    "0000712515": "Communication Services",
+    "0000713676": "Financials",
+    "0000715957": "Utilities",
+    "0000718877": "Communication Services",
+    "0000719739": "Financials",
+    "0000720005": "Financials",
+    "0000721371": "Health Care",
+    "0000723125": "Information Technology",
+    "0000723254": "Industrials",
+    "0000723531": "Information Technology",
+    "0000726728": "Real Estate",
+    "0000728535": "Industrials",
+    "0000731766": "Health Care",
+    "0000731802": "Utilities",
+    "0000732712": "Communication Services",
+    "0000732717": "Communication Services",
+    "0000740260": "Real Estate",
+    "0000745732": "Consumer Discretionary",
+    "0000746515": "Industrials",
+    "0000749251": "Information Technology",
+    "0000753308": "Utilities",
+    "0000759944": "Financials",
+    "0000764180": "Consumer Staples",
+    "0000764478": "Consumer Discretionary",
+    "0000764622": "Utilities",
+    "0000765880": "Real Estate",
+    "0000766421": "Industrials",
+    "0000766704": "Real Estate",
+    "0000769397": "Information Technology",
+    "0000773840": "Industrials",
+    "0000779152": "Information Technology",
+    "0000783325": "Utilities",
+    "0000788784": "Utilities",
+    "0000789019": "Information Technology",
+    "0000789570": "Consumer Discretionary",
+    "0000796343": "Information Technology",
+    "0000797468": "Energy",
+    "0000798354": "Information Technology",
+    "0000804328": "Information Technology",
+    "0000811156": "Utilities",
+    "0000813672": "Information Technology",
+    "0000813828": "Communication Services",
+    "0000814453": "Consumer Discretionary",
+    "0000815097": "Consumer Discretionary",
+    "0000815556": "Industrials",
+    "0000818479": "Health Care",
+    "0000820027": "Financials",
+    "0000820313": "Information Technology",
+    "0000821189": "Energy",
+    "0000822416": "Consumer Discretionary",
+    "0000823768": "Industrials",
+    "0000827052": "Utilities",
+    "0000827054": "Information Technology",
+    "0000829224": "Consumer Discretionary",
+    "0000831001": "Financials",
+    "0000831259": "Materials",
+    "0000832101": "Industrials",
+    "0000833444": "Industrials",
+    "0000842023": "Health Care",
+    "0000849399": "Information Technology",
+    "0000851968": "Consumer Discretionary",
+    "0000857005": "Information Technology",
+    "0000858470": "Energy",
+    "0000858877": "Information Technology",
+    "0000859737": "Health Care",
+    "0000860730": "Health Care",
+    "0000860731": "Information Technology",
+    "0000864749": "Information Technology",
+    "0000865752": "Consumer Staples",
+    "0000866787": "Consumer Discretionary",
+    "0000872589": "Health Care",
+    "0000874716": "Health Care",
+    "0000874761": "Utilities",
+    "0000874766": "Financials",
+    "0000875045": "Health Care",
+    "0000875320": "Health Care",
+    "0000877212": "Information Technology",
+    "0000878927": "Industrials",
+    "0000879101": "Real Estate",
+    "0000879169": "Health Care",
+    "0000882095": "Health Care",
+    "0000882184": "Consumer Discretionary",
+    "0000882835": "Information Technology",
+    "0000883241": "Information Technology",
+    "0000884887": "Consumer Discretionary",
+    "0000885725": "Health Care",
+    "0000886982": "Financials",
+    "0000891103": "Communication Services",
+    "0000895421": "Financials",
+    "0000896159": "Financials",
+    "0000896878": "Information Technology",
+    "0000898173": "Consumer Discretionary",
+    "0000899051": "Financials",
+    "0000899689": "Real Estate",
+    "0000900075": "Industrials",
+    "0000906107": "Real Estate",
+    "0000906163": "Consumer Discretionary",
+    "0000906345": "Real Estate",
+    "0000908255": "Consumer Discretionary",
+    "0000909832": "Consumer Staples",
+    "0000910606": "Real Estate",
+    "0000912595": "Real Estate",
+    "0000914208": "Financials",
+    "0000915389": "Materials",
+    "0000915912": "Real Estate",
+    "0000915913": "Materials",
+    "0000916076": "Materials",
+    "0000916365": "Consumer Discretionary",
+    "0000920148": "Health Care",
+    "0000920522": "Real Estate",
+    "0000920760": "Consumer Discretionary",
+    "0000922224": "Utilities",
+    "0000927066": "Health Care",
+    "0000927628": "Financials",
+    "0000927653": "Health Care",
+    "0000935703": "Consumer Discretionary",
+    "0000936340": "Utilities",
+    "0000936468": "Industrials",
+    "0000940944": "Consumer Discretionary",
+    "0000943452": "Industrials",
+    "0000943819": "Health Care",
+    "0000945841": "Consumer Discretionary",
+    "0000946581": "Communication Services",
+    "0000947484": "Financials",
+    "0001000228": "Health Care",
+    "0001000697": "Health Care",
+    "0001001082": "Communication Services",
+    "0001001250": "Consumer Staples",
+    "0001002047": "Information Technology",
+    "0001002910": "Utilities",
+    "0001004980": "Utilities",
+    "0001012100": "Materials",
+    "0001013237": "Financials",
+    "0001013462": "Information Technology",
+    "0001013871": "Utilities",
+    "0001014473": "Information Technology",
+    "0001018724": "Consumer Discretionary",
+    "0001020569": "Real Estate",
+    "0001022079": "Health Care",
+    "0001022671": "Materials",
+    "0001024478": "Industrials",
+    "0001031296": "Utilities",
+    "0001032208": "Utilities",
+    "0001034054": "Real Estate",
+    "0001035002": "Energy",
+    "0001035267": "Health Care",
+    "0001035443": "Real Estate",
+    "0001037038": "Consumer Discretionary",
+    "0001037540": "Real Estate",
+    "0001037646": "Health Care",
+    "0001037868": "Industrials",
+    "0001038357": "Energy",
+    "0001039684": "Energy",
+    "0001041061": "Consumer Discretionary",
+    "0001043277": "Industrials",
+    "0001043604": "Information Technology",
+    "0001045609": "Real Estate",
+    "0001045810": "Information Technology",
+    "0001047862": "Utilities",
+    "0001048286": "Consumer Discretionary",
+    "0001048695": "Information Technology",
+    "0001048911": "Industrials",
+    "0001050915": "Industrials",
+    "0001051470": "Real Estate",
+    "0001053507": "Real Estate",
+    "0001057352": "Industrials",
+    "0001058090": "Consumer Discretionary",
+    "0001058290": "Information Technology",
+    "0001059556": "Financials",
+    "0001060391": "Industrials",
+    "0001063761": "Real Estate",
+    "0001065088": "Consumer Discretionary",
+    "0001065280": "Communication Services",
+    "0001065696": "Consumer Discretionary",
+    "0001067701": "Industrials",
+    "0001067983": "Financials",
+    "0001070750": "Real Estate",
+    "0001071739": "Health Care",
+    "0001075531": "Consumer Discretionary",
+    "0001086222": "Information Technology",
+    "0001090012": "Energy",
+    "0001090727": "Industrials",
+    "0001090872": "Health Care",
+    "0001091667": "Communication Services",
+    "0001093557": "Health Care",
+    "0001094285": "Information Technology",
+    "0001095073": "Financials",
+    "0001097149": "Health Care",
+    "0001097864": "Information Technology",
+    "0001099219": "Financials",
+    "0001099800": "Health Care",
+    "0001100682": "Health Care",
+    "0001101239": "Real Estate",
+    "0001103982": "Consumer Staples",
+    "0001108524": "Information Technology",
+    "0001109357": "Utilities",
+    "0001110803": "Health Care",
+    "0001111711": "Utilities",
+    "0001113169": "Financials",
+    "0001116132": "Consumer Discretionary",
+    "0001120193": "Financials",
+    "0001121788": "Consumer Discretionary",
+    "0001123360": "Information Technology",
+    "0001126328": "Financials",
+    "0001130310": "Utilities",
+    "0001133421": "Industrials",
+    "0001136869": "Health Care",
+    "0001136893": "Information Technology",
+    "0001137774": "Financials",
+    "0001137789": "Information Technology",
+    "0001138118": "Real Estate",
+    "0001140536": "Financials",
+    "0001140859": "Health Care",
+    "0001141391": "Information Technology",
+    "0001156039": "Health Care",
+    "0001156375": "Financials",
+    "0001158449": "Consumer Discretionary",
+    "0001163165": "Energy",
+    "0001164727": "Materials",
+    "0001166691": "Communication Services",
+    "0001170010": "Consumer Discretionary",
+    "0001174922": "Consumer Discretionary",
+    "0001175454": "Information Technology",
+    "0001179929": "Health Care",
+    "0001260221": "Industrials",
+    "0001262039": "Information Technology",
+    "0001267238": "Financials",
+    "0001274494": "Information Technology",
+    "0001278021": "Financials",
+    "0001280452": "Information Technology",
+    "0001281761": "Financials",
+    "0001283699": "Communication Services",
+    "0001285785": "Materials",
+    "0001286681": "Consumer Discretionary",
+    "0001289490": "Real Estate",
+    "0001297996": "Real Estate",
+    "0001300514": "Consumer Discretionary",
+    "0001306830": "Materials",
+    "0001318605": "Consumer Discretionary",
+    "0001324404": "Materials",
+    "0001324424": "Consumer Discretionary",
+    "0001326160": "Utilities",
+    "0001326801": "Communication Services",
+    "0001335258": "Communication Services",
+    "0001336920": "Industrials",
+    "0001341439": "Information Technology",
+    "0001352010": "Information Technology",
+    "0001364742": "Financials",
+    "0001370637": "Consumer Discretionary",
+    "0001373715": "Information Technology",
+    "0001374310": "Financials",
+    "0001383312": "Information Technology",
+    "0001385157": "Information Technology",
+    "0001389170": "Energy",
+    "0001390777": "Financials",
+    "0001393311": "Real Estate",
+    "0001393612": "Financials",
+    "0001396009": "Materials",
+    "0001402057": "Information Technology",
+    "0001403161": "Information Technology",
+    "0001403568": "Consumer Discretionary",
+    "0001408198": "Financials",
+    "0001410636": "Utilities",
+    "0001413329": "Consumer Staples",
+    "0001413447": "Information Technology",
+    "0001418135": "Consumer Staples",
+    "0001419612": "Information Technology",
+    "0001437107": "Communication Services",
+    "0001442145": "Industrials",
+    "0001463101": "Information Technology",
+    "0001466258": "Industrials",
+    "0001467373": "Information Technology",
+    "0001467858": "Consumer Discretionary",
+    "0001474735": "Industrials",
+    "0001478242": "Health Care",
+    "0001489393": "Materials",
+    "0001501585": "Industrials",
+    "0001506307": "Energy",
+    "0001510295": "Energy",
+    "0001513761": "Consumer Discretionary",
+    "0001521332": "Consumer Discretionary",
+    "0001524472": "Industrials",
+    "0001534701": "Energy",
+    "0001539838": "Energy",
+    "0001551152": "Health Care",
+    "0001551182": "Industrials",
+    "0001555280": "Health Care",
+    "0001564708": "Communication Services",
+    "0001571949": "Financials",
+    "0001579241": "Industrials",
+    "0001585689": "Consumer Discretionary",
+    "0001590895": "Consumer Discretionary",
+    "0001590955": "Information Technology",
+    "0001596532": "Information Technology",
+    "0001596783": "Health Care",
+    "0001601046": "Information Technology",
+    "0001601712": "Financials",
+    "0001604778": "Information Technology",
+    "0001613103": "Health Care",
+    "0001618921": "Consumer Staples",
+    "0001633917": "Information Technology",
+    "0001637459": "Consumer Staples",
+    "0001645590": "Information Technology",
+    "0001652044": "Communication Services",
+    "0001659166": "Industrials",
+    "0001666700": "Materials",
+    "0001679273": "Consumer Staples",
+    "0001682852": "Health Care",
+    "0001687229": "Real Estate",
+    "0001688568": "Information Technology",
+    "0001699150": "Industrials",
+    "0001701605": "Energy",
+    "0001705696": "Real Estate",
+    "0001707925": "Materials",
+    "0001711269": "Utilities",
+    "0001725057": "Information Technology",
+    "0001730168": "Information Technology",
+    "0001732845": "Materials",
+    "0001739940": "Health Care",
+    "0001744489": "Communication Services",
+    "0001748790": "Materials",
+    "0001751788": "Materials",
+    "0001754301": "Communication Services",
+    "0001755672": "Materials",
+    "0001757898": "Health Care",
+    "0001781335": "Industrials",
+    "0001783180": "Industrials",
+    "0001792044": "Health Care",
+    "0001821825": "Health Care",
+    "0001841666": "Energy",
+    "0001868275": "Utilities"
+  },
+  "new_paper_account_authorized_by_this_file": false,
+  "new_portfolio_returns_seen": false,
+  "orders_enabled": false,
+  "planned_accounts": 40,
+  "rules": {
+    "EQ": "(same_filing_parent_NI_current_quarter-parent_NI_year_ago_quarter)/current_assets",
+    "M12": "Existing split-consistent252/21 price momentum;231 daily returns product(g[t-251:t-21])-1; frozen inherited values, no new lookback",
+    "cash": "Integer shares;proportional settled-cash buys;no borrowing;fees on sells deducted from proceeds before historical settlement;DAY expiry",
+    "common": "EQ/M12 nonmissing;no contemporaneous lifecycle restriction;minimum10issuers per sector",
+    "dividend": "30% withholding;issuer pay-date close+5min, usable later;0interest;capital gains tax not modeled",
+    "equal_control": "All common issuers equally weighted, same target gross;integer rounding may cause material cash drag at10k",
+    "ranks": "Both EQ and M12 within fixed2022sector on identical valid common mask;average rank/(n+1),exact fractions,tie CIK ascending",
+    "selection": "Top20issuers;5%each;multiple classes split issuer weight equally;unused slots cash",
+    "timing": "Inherited monthend asof;SEC acceptance+1hour;next regular open;stale latest report unknown"
+  },
+  "start": "2023-01-03",
+  "unsupported_events": "Keep all original members;stop incomplete on unresolved material holdings event, preserve prefix;source repairs versioned and cannot change targets"
+}

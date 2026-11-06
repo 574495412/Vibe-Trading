@@ -1,0 +1,65 @@
+{
+  "created_at_utc": "2026-11-05T17:10:58.838169+00:00",
+  "post_first_partial_results": true,
+  "change": "Recognize CTLT gross $63.50 fixed nonspendable cash receivable at2024-12-18;zero unresolved-claim stress retained. No actual cash delivery date invented.",
+  "event": {
+    "accounting_values_are_gross_before_withholding": true,
+    "after_research_cutoff": false,
+    "cash_available_at": null,
+    "consideration": {
+      "contingent_rights": [],
+      "fixed_cash_usd_per_share": "63.50",
+      "stock": null
+    },
+    "effective_at": null,
+    "effective_date": "2024-12-18",
+    "effective_precision": "DATE_ONLY",
+    "evidence": [
+      {
+        "end": 3290,
+        "needle": "$63.50",
+        "start": 3284,
+        "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0001596783__0001193125-24-280922.txt",
+        "text_sha256": "ea1ba7b6c2f902847c533fadd82b43cbf146c14ca235009b2eb813924fc10d40"
+      },
+      {
+        "end": 12712,
+        "needle": "suspended prior to the opening of trading on December 18, 2024",
+        "start": 12650,
+        "text_file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_text/0001596783__0001193125-24-280922.txt",
+        "text_sha256": "ea1ba7b6c2f902847c533fadd82b43cbf146c14ca235009b2eb813924fc10d40"
+      }
+    ],
+    "execution_admitted": false,
+    "full_lifecycle_verified": false,
+    "halt": {
+      "actual_exchange_timestamp_verified": false,
+      "basis": "REPORTED_COMPLETED",
+      "date": "2024-12-18",
+      "session_phase": "BEFORE_OPEN"
+    },
+    "historical_issuer_cik": "0001596783",
+    "kind": "CASH_MERGER",
+    "note": "",
+    "old_common_terminates": true,
+    "old_share_class": "COMMON",
+    "precise_effective_timestamp_verified": false,
+    "review_method": "HUMAN_PRIMARY_TEXT_REVIEW_WITH_MACHINE_PASSAGE_BINDING",
+    "scope": "SELECTED_MATERIAL_EVENT_NOT_COMPLETE_SECURITY_TIMELINE",
+    "source": {
+      "accepted_at": "2024-12-18T14:49:29.000Z",
+      "accession": "0001193125-24-280922",
+      "available_at_is_not_effective_at_or_delivery_at": true,
+      "file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_filings/0001596783__0001193125-24-280922.html",
+      "research_available_at_with_one_hour_lag": "2024-12-18T15:49:29+00:00",
+      "sha256": "7a51b544d9777479510c2401325cc4bbff05864ff23ac2e46852afbad80d7507",
+      "url": "https://www.sec.gov/Archives/edgar/data/1596783/000119312524280922/d902883d8k.htm"
+    },
+    "source_issuer_cik": "0001596783",
+    "stock_available_at": null,
+    "symbol": "CTLT"
+  },
+  "source_sha256": "b2ef8c67a3030c4ea626b602fe74241969b9a4b54cf0c82808997a39c0058f79",
+  "targets_changed": false,
+  "old_attempts_retained": true
+}

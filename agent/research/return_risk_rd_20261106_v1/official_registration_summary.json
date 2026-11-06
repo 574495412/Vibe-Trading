@@ -1,0 +1,82 @@
+{
+  "schema": "vibetrading.isolated_official_registration.summary.v1",
+  "status": "OFFICIAL_RESEARCH_REGISTRATION_COMPLETED_ISOLATED_REJECTED",
+  "completed_at_utc": "2026-11-05T16:50:06.633739+00:00",
+  "current_repository_commit": "31f0253a2dc32c0f46cae2fbd2408deea7d4db3e",
+  "official_apis": [
+    "CreateHypothesisTool",
+    "SdmRegisterTool",
+    "LinkBacktestTool"
+  ],
+  "registered_candidates": [
+    {
+      "candidate": "lean_ema15_30",
+      "hypothesis_id": "hyp_11e8683cfd71",
+      "artifact_id": "art_86174cd4b1d4",
+      "hypothesis_status": "rejected",
+      "validation_status": "rejected",
+      "artifact_status": "created",
+      "paper_admission": false,
+      "account_count": 4,
+      "posthoc_sensitivity_account_count": 4
+    },
+    {
+      "candidate": "MTUM_vol15_63",
+      "hypothesis_id": "hyp_18c7cc39cc34",
+      "artifact_id": "art_23deca7229b9",
+      "hypothesis_status": "rejected",
+      "validation_status": "rejected",
+      "artifact_status": "created",
+      "paper_admission": false,
+      "account_count": 4,
+      "posthoc_sensitivity_account_count": 4
+    }
+  ],
+  "original_accounts_referenced": 32,
+  "posthoc_sell_fee_sensitivity_accounts_referenced": 32,
+  "benchmark_pass_records_created": 0,
+  "readback_verified": true,
+  "all_socket_operations_denied": true,
+  "outbound_connections": 0,
+  "guard_self_tests": [
+    {
+      "event": "socket.getaddrinfo",
+      "self_test": true,
+      "classification": "blocked_socket_operation"
+    },
+    {
+      "event": "open",
+      "self_test": true
+    }
+  ],
+  "blocked_dependency_probes": [
+    {
+      "event": "socket.bind",
+      "self_test": false,
+      "classification": "blocked_dependency_ipv6_capability_probe"
+    }
+  ],
+  "unexpected_network_or_write_attempts": [],
+  "paper_admission": false,
+  "orders_enabled": false,
+  "official_engine_executed": false,
+  "independent_oos_verified": false,
+  "web_runtime_modified": false,
+  "prior_attempt": {
+    "directory": "official_registration_v1",
+    "status": "FAILED_AFTER_REGISTRATION",
+    "reason": "Strict completion check rejected a blocked urllib3 local IPv6 capability probe; no socket bind was allowed. Partial rejected records retained in isolated directory."
+  },
+  "receipt_sha256": "a495d7dc32123b2bc5d7e8d3151289beeec389769fe156e4ae1e3b599ea81b57",
+  "registration_script_sha256": "b8c2e7488b366b128a5f4be35b2c1079aac21ea8e06d58c92a216861c6ce3127",
+  "summary_sha256": "4cf4a526a1c6562a1f8ce973503dbc118a4f428111e49b64b705fe2ce81cdc82",
+  "sensitivity_summary_sha256": "21a713a1dc35b4061e5eb9e446276a22710313706da018499481b5af84ba82ed",
+  "sensitivity_comparison_sha256": "97d65c9e58e1e6eb28089df6fa634c558f1bdd1cd59629a500cdaeaa7ff01d12",
+  "official_source_file_count": 66,
+  "schema_note": "SDM artifact_status=created is the registration state; validation_status=rejected carries the economic decision. No approver/validator/approval date is invented.",
+  "notes": [
+    "This is official API storage integration of external research results, not an official ETF-engine backtest.",
+    "Generated runtime databases, markdown mirrors, per-call receipts and full source/path manifest remain local and ignored.",
+    "The v2 registry is a new isolated store; failed v1 records are not merged or counted as new candidates."
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "accounts": [
+    {
+      "account": "10000__standard__lean_ema15_30",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 83,
+      "rows": 2953,
+      "source_account_sha256": "56a9b1a5aae002acd552522089ca5402c10eca21cc55261d42ddaad3a7192833"
+    },
+    {
+      "account": "10000__standard__MTUM_vol15_63",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 95,
+      "rows": 2953,
+      "source_account_sha256": "653032c5de3bea61dd30fa1ea938599b70ce5823d73a94c755d9225a79147834"
+    },
+    {
+      "account": "10000__standard__SPY_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 13,
+      "rows": 2953,
+      "source_account_sha256": "16e9da3e4a7d884b53c65f29a018191157dcc251e727d026141be554e63769a3"
+    },
+    {
+      "account": "10000__standard__QQQ_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 14,
+      "rows": 2953,
+      "source_account_sha256": "e4772f47ed00b568df209019a013cc37db1957a8e74e6a3cbc15c1aea919b802"
+    },
+    {
+      "account": "10000__standard__QUAL_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 27,
+      "rows": 2953,
+      "source_account_sha256": "78d4a262215391471dbc29583767495365cf25f2c48cdc6b5619b9f4fc853d03"
+    },
+    {
+      "account": "10000__standard__MTUM_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 20,
+      "rows": 2953,
+      "source_account_sha256": "ccedfa5111b78d36909dc89f145fe788878368b6a89a426f14c2933cf4fa0ddc"
+    },
+    {
+      "account": "10000__standard__quality_momentum",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 184,
+      "rows": 2953,
+      "source_account_sha256": "c7eeadcbf57000aba88c8ce0cef3ffee271c2f9607a1bed7a764a7f3aa6b7d9e"
+    },
+    {
+      "account": "10000__standard__cash",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 0,
+      "rows": 2953,
+      "source_account_sha256": "f86795c95ac394caad7283df0100fe39e10bcff433a824db20ab4fc0d6a5f952"
+    },
+    {
+      "account": "10000__stress__lean_ema15_30",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 83,
+      "rows": 2953,
+      "source_account_sha256": "25573173c8c66930fd39bb5779cd29b4439442303b83a1c554ff163efe101d55"
+    },
+    {
+      "account": "10000__stress__MTUM_vol15_63",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 93,
+      "rows": 2953,
+      "source_account_sha256": "d9bfcbe4b401355b92906af1128193f1401aa333ff4d54f7682080fcc95ced31"
+    },
+    {
+      "account": "10000__stress__SPY_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 11,
+      "rows": 2953,
+      "source_account_sha256": "aca7c64aa0dc75a0e4dc27ef7ac82ca2a485949b11273c91210460849f274add"
+    },
+    {
+      "account": "10000__stress__QQQ_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 11,
+      "rows": 2953,
+      "source_account_sha256": "863f8ebf7f33b0b39fedc584051d490586cd4a265cdcaaa9eb3265d721b722aa"
+    },
+    {
+      "account": "10000__stress__QUAL_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 26,
+      "rows": 2953,
+      "source_account_sha256": "2954d2e18fdeb8c16caaf941fffbcb8dc675d06ec1ff817ef99037bea2d3ca22"
+    },
+    {
+      "account": "10000__stress__MTUM_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 20,
+      "rows": 2953,
+      "source_account_sha256": "bb533bfd479571e716f80ee08785a8e22ce0dbe5d914c8892a217cff3170eade"
+    },
+    {
+      "account": "10000__stress__quality_momentum",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 183,
+      "rows": 2953,
+      "source_account_sha256": "e5bd28843501b7593b09ba530eb1b72b9e0797bc58aadbddcd75165098f06593"
+    },
+    {
+      "account": "10000__stress__cash",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 0,
+      "rows": 2953,
+      "source_account_sha256": "230b8cd77026642be6bf78b7d0d2fcf8a9c7212eb08d62e293084b932aaddac6"
+    },
+    {
+      "account": "100000__standard__lean_ema15_30",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 85,
+      "rows": 2953,
+      "source_account_sha256": "63876df76aba61ed41b7c70c0a1330dd0c7ae5a2ad2986961cfcf2a6ed6aece6"
+    },
+    {
+      "account": "100000__standard__MTUM_vol15_63",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 116,
+      "rows": 2953,
+      "source_account_sha256": "a49d67e593ad3240c5fc366f67aae752d68774a9108872e1b55ee21e3a6504ab"
+    },
+    {
+      "account": "100000__standard__SPY_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 93,
+      "rows": 2953,
+      "source_account_sha256": "588d4d202c823e5aa68db70394f08afc1ea0fffb85198b96a1a993c24c768717"
+    },
+    {
+      "account": "100000__standard__QQQ_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 78,
+      "rows": 2953,
+      "source_account_sha256": "79674b0d21d5a40017333477da9aeed8948931a130917b6de75de572287564ea"
+    },
+    {
+      "account": "100000__standard__QUAL_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 57,
+      "rows": 2953,
+      "source_account_sha256": "6ddc00d4582b51e69dbeed2bc9841c3c5f3300de685d744709538226e0429a39"
+    },
+    {
+      "account": "100000__standard__MTUM_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 58,
+      "rows": 2953,
+      "source_account_sha256": "adbe5c022129a8f610598aaa3b91a714cdb9e91cee27cf6da4bfff0eee3c3c12"
+    },
+    {
+      "account": "100000__standard__quality_momentum",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 275,
+      "rows": 2953,
+      "source_account_sha256": "9450c1b27e4cd8f6353c1f922a4727ffc1bd55a3f5db3d5608543eca749b4259"
+    },
+    {
+      "account": "100000__standard__cash",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 0,
+      "rows": 2953,
+      "source_account_sha256": "63d71187f2721791fa08815a230d0087400a14d2a46e2fa846fc563bf225d59f"
+    },
+    {
+      "account": "100000__stress__lean_ema15_30",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 84,
+      "rows": 2953,
+      "source_account_sha256": "dabebbae7cb8a880e3f1963997f7d771808eeaf11e74cd7e345d3f44d65eef61"
+    },
+    {
+      "account": "100000__stress__MTUM_vol15_63",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 116,
+      "rows": 2953,
+      "source_account_sha256": "61f6e58567432cc8336c1cbea4949687a6588180ad0937ac966076e3095381ce"
+    },
+    {
+      "account": "100000__stress__SPY_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 93,
+      "rows": 2953,
+      "source_account_sha256": "94fca30c1e22eaf186f9dca76d65515bef9e8e19dc1cfbaf2bccb565c24f5056"
+    },
+    {
+      "account": "100000__stress__QQQ_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 77,
+      "rows": 2953,
+      "source_account_sha256": "97426945d8989dde87a2e899d5d2919ab02df4d2085eb9971500ef4fe5a9a530"
+    },
+    {
+      "account": "100000__stress__QUAL_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 57,
+      "rows": 2953,
+      "source_account_sha256": "f2415dcb025df7f862d9b6227d10d31abe517406aceead392aa67852f5f3c4d7"
+    },
+    {
+      "account": "100000__stress__MTUM_monthly",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 57,
+      "rows": 2953,
+      "source_account_sha256": "7967152573cccf6f97f4ada4da4871e91a807a9d3b35300d87fc361c56e1bf7c"
+    },
+    {
+      "account": "100000__stress__quality_momentum",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 273,
+      "rows": 2953,
+      "source_account_sha256": "38177755235d4ca38042368c39530d3bce3e0341ea757d09adfab185c45c15c0"
+    },
+    {
+      "account": "100000__stress__cash",
+      "archived_100k_financial_and_order_semantic_parity": null,
+      "cash_limited_sell_attempts": 0,
+      "max_nav_error_usd": "0",
+      "orders_checked": 0,
+      "rows": 2953,
+      "source_account_sha256": "31be075bb5893e596670c6d7e702db0f9bc6e5c8f1ae46868815ff623d612268"
+    }
+  ],
+  "baseline_run_code_sha256": "ed2e5ea4aa749fb3c2caff98cd9266c664e1f4041399dee3a118637c3420995f",
+  "ema_action_disagreements": [],
+  "ema_max_absolute_float_vs_decimal_error": 9.094947017729282e-13,
+  "independence": "Does not import baseline.py or its verifier; Decimal EMA; statistics.stdev; actual holding/order reconstruction; binary-search affordability; event/claim replay; actual archived 100k controls.",
+  "limitations": [
+    "No LEAN runtime/broker equivalence; original mode inherits sell fee prefunding, sensitivity deducts sell fee from same-settlement sale proceeds.",
+    "Settlement/payment clocks are sealed source inputs, not independently reconstructed calendars.",
+    "Archived SPY/QQQ order weight strings are 1.0 versus new 1; compare Decimal meaning while other order fields/curves/events/hash are exact.",
+    "Historical data/source economic authenticity is not re-certified by arithmetic checks."
+  ],
+  "protocol_sha256": "8a153b784be28c4cb514688da1b08f72d798960b066e1a463b1b32ad1e4a823a",
+  "review_code_sha256": "16773f21ad7cbad88eab5edaf691dc2d956576c126f88f02157a2a4c3703af90",
+  "reviewed_at_utc": "2026-11-05T16:48:16.317111+00:00",
+  "risk_volatility_max_error": 1.1102230246251565e-16,
+  "sell_fee_from_proceeds": true,
+  "status": "PASS",
+  "summary_sha256": "21a713a1dc35b4061e5eb9e446276a22710313706da018499481b5af84ba82ed",
+  "total_orders": 2382,
+  "total_rows": 94496
+}

@@ -1,0 +1,21 @@
+# Explicit allowlist for public research contracts and sanitized summaries only.
+# Inherited ignore rules retain raw data, private receipts and account paths locally.
+!baseline_protocol.json
+!sell_fee_sensitivity_protocol.json
+!source_manifest.json
+!gap_evidence.json
+!risk_stress.json
+!metrics_diagnostics.json
+!results_summary.json
+!verification_summary.json
+!acceptance.json
+!sell_fee_sensitivity_comparison.json
+!review_verification_v1.json
+!review_verification_v2.json
+!review_sell_fee_sensitivity_verification.json
+!official_registration_summary.json
+!upstream/LEAN_LICENSE
+!upstream/ExponentialMovingAverage.cs
+/official_registration_v*/
+/results_sell_fee_sensitivity_v1/
+/reproductions/

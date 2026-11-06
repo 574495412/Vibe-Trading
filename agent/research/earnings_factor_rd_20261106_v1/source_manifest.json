@@ -1,0 +1,59 @@
+{
+  "checked_at_utc": "2026-11-05T17:24:25.785120+00:00",
+  "frozen_protocol_sha256": "098a7751046e935bec05a2b90717c8a29d8a4556278ae129caf6493c868b38ff",
+  "input_groups_checked": {
+    "protocol_inputs": 16,
+    "protocol_inherited": 58,
+    "quarterly_seal": 527
+  },
+  "pre_run_seals_sha256": {
+    "v1": "a6b9aa4a93af99b233c74268f12008420f830be9757b58e2a1e9d28d2adb92a8",
+    "v2_ctlt": "557d956dbe5454b1ba282112cf8ad7058b9463dbb87582aa9e437ea036f75bd6"
+  },
+  "quarterly_input_completion_sha256": "5d8ddf12588fd03e8adc34c7579d5c89e6dec2680ce3c6d42ef0dcee434d9f7a",
+  "fmc_dividend_addition": {
+    "events": 15,
+    "ex_date_and_amounts_match_frozen_price_package": true,
+    "max_amount_difference": "0.000",
+    "capture_sha256": "71f69c3a5cec852141201a06c53291b87b30a96dd2fdf42685945eb488cd0b5e",
+    "parsed_sha256": "05961f97db6964c6edde2d79cd474d2ac3e2694c4cf2b57eeb551ac23668469f",
+    "payment_dates_source": "Secondary StockAnalysis table; two issuer spot confirmations, not every event primary-certified",
+    "table_url": "https://stockanalysis.com/stocks/fmc/dividend/",
+    "issuer_spot_confirmation_urls": [
+      "https://investors.fmc.com/news/news-details/2026/FMC-Corporation-Declares-Quarterly-Dividend-9f0c6a8d6/default.aspx",
+      "https://www.fmc.com/en/articles/fmc-corporation-declares-quarterly-dividend-9"
+    ],
+    "nasdaq_empty_response_not_zero_dividend": true
+  },
+  "ctlt": {
+    "amendment_sha256": "e2e79cdba0a0ec0c00255365f3aca5372e1fea0c42432637c473b7be5cd0c663",
+    "source": {
+      "accepted_at": "2024-12-18T14:49:29.000Z",
+      "accession": "0001193125-24-280922",
+      "available_at_is_not_effective_at_or_delivery_at": true,
+      "file": "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_security_lifecycle_20261105_v1/legal_filings/0001596783__0001193125-24-280922.html",
+      "research_available_at_with_one_hour_lag": "2024-12-18T15:49:29+00:00",
+      "sha256": "7a51b544d9777479510c2401325cc4bbff05864ff23ac2e46852afbad80d7507",
+      "url": "https://www.sec.gov/Archives/edgar/data/1596783/000119312524280922/d902883d8k.htm"
+    },
+    "cash_availability_unknown": true,
+    "nonspendable_receivable_only": true,
+    "post_first_partial_results": true
+  },
+  "factor_reference": {
+    "commit": "9f053398c4995651d822e90d81526d0644c6f3e5",
+    "url": "https://raw.githubusercontent.com/OpenSourceAP/CrossSection/9f053398c4995651d822e90d81526d0644c6f3e5/Signals/pyCode/Predictors/EarningsSurprise.py",
+    "license": "GPL-2.0 reference only; external code not copied",
+    "local_EQ_is_exact_EarningsSurprise_replication": false
+  },
+  "engine_adaptation": [
+    "isolated old screening-engine copy",
+    "10000 USD capital",
+    "net sell fees from proceeds",
+    "fixed costs standard30bp/10bp/min1 stress60bp/20bp/min2",
+    "scoped read-only new476symbol loading",
+    "new QUAL/MTUM and FMC dividend input",
+    "explicit CTLT amendment only in v2"
+  ],
+  "existing_input_files_modified": false
+}

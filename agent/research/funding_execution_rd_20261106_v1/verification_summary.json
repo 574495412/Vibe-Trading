@@ -1,0 +1,97 @@
+{
+  "status": "PASS_WITH_INCOMPLETE_EQUAL_CONTROLS_AND_NO_NATIVE_PROMOTION",
+  "at_utc": "2026-11-06T01:44:17.785620+00:00",
+  "batches": [
+    {
+      "mode": "baseline",
+      "status": "PASS_INDEPENDENT_FUNDING_ACCOUNT_ARITHMETIC_COMPLETE_AND_PARTIAL_PATHS",
+      "accounts": 40,
+      "daily_states": 36404,
+      "fills": 12461,
+      "target_decisions": 1748,
+      "max_cash_nav_difference_usd": "0",
+      "verification_sha256": "2a19dc18fe223cdbfed25275fbe880f2dc8a2e6b531e0a34863169abe4270a71",
+      "summary_sha256": "5d0e867b205847c75eb9942b843113f135592f34960e1b941aca6e1f6f7f064d"
+    },
+    {
+      "mode": "tracking_rounding",
+      "status": "PASS_INDEPENDENT_FUNDING_ACCOUNT_ARITHMETIC_COMPLETE_AND_PARTIAL_PATHS",
+      "accounts": 40,
+      "daily_states": 35708,
+      "fills": 12205,
+      "target_decisions": 1712,
+      "max_cash_nav_difference_usd": "0",
+      "verification_sha256": "8eae0f23f2b13acf3d4f2b7cdc916fbbe720f9ffad9f66175568819889d0f4ad",
+      "summary_sha256": "1512e9ffc3cb4fd8f614f08b3f11cf73155b4fd7c41710b89e0c4fd77e11fb73"
+    },
+    {
+      "mode": "instant_sales_cf",
+      "status": "PASS_INDEPENDENT_FUNDING_ACCOUNT_ARITHMETIC_COMPLETE_AND_PARTIAL_PATHS",
+      "accounts": 40,
+      "daily_states": 36404,
+      "fills": 12681,
+      "target_decisions": 1748,
+      "max_cash_nav_difference_usd": "0",
+      "verification_sha256": "56051487278af5d4f7c331eaf8ace693f3515cca368d28f340732a0ee89a334b",
+      "summary_sha256": "7ba9fa39ce378eba90e7759c68b5292c18824c19384c8809ba252fd80f1a8103"
+    },
+    {
+      "mode": "reissue_day_cf",
+      "status": "PASS_INDEPENDENT_FUNDING_ACCOUNT_ARITHMETIC_COMPLETE_AND_PARTIAL_PATHS",
+      "accounts": 40,
+      "daily_states": 36404,
+      "fills": 15908,
+      "target_decisions": 1748,
+      "max_cash_nav_difference_usd": "0",
+      "verification_sha256": "6f32a1f7d7d560ccd7f7d6fc8da858c64ed5b7a3e0bf7d6f1ed9bd85fbed4a28",
+      "summary_sha256": "90a74d7b6131e12fab70dbf1f2bcca1d848429494dc700f4f755e80feb9ed40f"
+    },
+    {
+      "mode": "zero_cost_cf",
+      "status": "PASS_INDEPENDENT_FUNDING_ACCOUNT_ARITHMETIC_COMPLETE_AND_PARTIAL_PATHS",
+      "accounts": 40,
+      "daily_states": 36404,
+      "fills": 12808,
+      "target_decisions": 1748,
+      "max_cash_nav_difference_usd": "0",
+      "verification_sha256": "94d80327a9cc71c5fc891c7929f3cbbea2951296a3bed71be5980981be50bf0a",
+      "summary_sha256": "04601a8ce3f596c4ca3e42fbd465d23d2c8e06e714b45183f17399ea1480f682"
+    },
+    {
+      "mode": "instant_distributions_cf",
+      "status": "PASS_INDEPENDENT_FUNDING_ACCOUNT_ARITHMETIC_COMPLETE_AND_PARTIAL_PATHS",
+      "accounts": 40,
+      "daily_states": 36404,
+      "fills": 12503,
+      "target_decisions": 1748,
+      "max_cash_nav_difference_usd": "0",
+      "verification_sha256": "6f30db782676a3a917834b515825be71ff386e9a71609cabb967c4436a3a635f",
+      "summary_sha256": "f6c4d7f661e7a87be19bdf3177629c960e11858df6df1808826f0751a97ab37b"
+    }
+  ],
+  "total_daily_states": 217728,
+  "total_fills": 78566,
+  "total_target_decisions": 10452,
+  "complete_account_metric_checks": 216,
+  "max_metric_difference": 4.440892098500626e-16,
+  "frozen_source_hashes_checked": 98,
+  "baseline_exact_prior_account_matches": 40,
+  "independent_checks": [
+    "Cash/shares/receivables/corporate-action accounting",
+    "Monthly weights from frozen source,integer target rule independently recomputed",
+    "Order intents,split adjustments,monthly cancellation,DAY resubmission",
+    "Historical alias-mapped volume capacity",
+    "Cash availability,fees,proportional integer buy allocation",
+    "Returns,CAGR,calendar blocks,drawdown"
+  ],
+  "behavior_tests_passed": 4,
+  "tests_sockets_disabled": true,
+  "prior_failed_verifier_attempt": {
+    "error": "Historical BRK.B volume alias absent from raw ticker map",
+    "repair": "Use frozen nominal-price package_label mapping",
+    "original_code_preserved": "verify_accounts_attempt1.py",
+    "historical_account_results_changed": false
+  },
+  "native_parity_verified": false,
+  "orders_enabled": false
+}
