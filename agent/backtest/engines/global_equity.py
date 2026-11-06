@@ -30,12 +30,14 @@ from __future__ import annotations
 
 import logging
 import math
+from dataclasses import replace
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Any
 
 import pandas as pd
 
 from backtest.engines.base import BaseEngine
+from backtest.engines.us_cash_account import USCashAccountMixin
 
 logger = logging.getLogger(__name__)
 
@@ -57,11 +59,15 @@ def _hk_lot_key(symbol: Any) -> str:
     return f"{head.lstrip('0').zfill(4)}{sep}{tail}"
 
 
-class GlobalEquityEngine(BaseEngine):
+class GlobalEquityEngine(USCashAccountMixin, BaseEngine):
     """US / HK / Canada / UK equity engine selected by *market*.
 
     Config keys:
       - slippage_us: default 0.0005
+      - us_whole_shares: opt-in integer share sizing, default False
+      - us_commission: configurable US notional commission rate, default 0
+      - us_minimum_fee: minimum per nonzero US fill, default 0
+      - us_complete_buy_allocation: opt-in fee-aware whole-share residual fill
       - slippage_hk: default 0.001
       - hk_stamp_tax: default 0.001 (0.1% bilateral)
       - hk_commission: default 0.00015 (万1.5)
@@ -83,15 +89,49 @@ class GlobalEquityEngine(BaseEngine):
         config = {**config, "leverage": config.get("leverage", 1.0)}
         super().__init__(config)
         self.market = market
+        if (self.hk_cash_account and market != "hk") or (self.us_cash_account and market != "us"):
+            raise ValueError("cash contract does not match execution market")
 
         # US defaults
         self.slippage_us: float = config.get("slippage_us", 0.0005)
+        self.us_whole_shares = config.get("us_whole_shares", False)
+        if not isinstance(self.us_whole_shares, bool):
+            raise ValueError("us_whole_shares must be a boolean")
+        self.us_commission = config.get("us_commission", 0.0)
+        self.us_minimum_fee = config.get("us_minimum_fee", 0.0)
+        self.us_complete_buy_allocation = config.get("us_complete_buy_allocation", False)
+        if not isinstance(self.us_complete_buy_allocation, bool):
+            raise ValueError("us_complete_buy_allocation must be a boolean")
+        if self.us_complete_buy_allocation and (market != "us" or not self.us_whole_shares):
+            raise ValueError("US allocation completion requires US whole shares")
+        for name, value in (("us_commission", self.us_commission),
+                            ("us_minimum_fee", self.us_minimum_fee)):
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+                raise ValueError(f"{name} must be a finite nonnegative number")
         # HK defaults
         self.slippage_hk: float = config.get("slippage_hk", 0.001)
         self.hk_stamp_tax: float = config.get("hk_stamp_tax", 0.001)
         self.hk_commission: float = config.get("hk_commission", 0.00015)
         self.hk_levy: float = config.get("hk_levy", 0.0000565)
         self.hk_settlement: float = config.get("hk_settlement", 0.00002)
+        self.hk_require_explicit_lots = config.get("hk_require_explicit_lots", False)
+        if not isinstance(self.hk_require_explicit_lots, bool):
+            raise ValueError("hk_require_explicit_lots must be boolean")
+        if self.hk_require_explicit_lots:
+            for symbol, value in (config.get("hk_lot_sizes") or {}).items():
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0 or value != int(value):
+                    raise ValueError(f"invalid explicit HK lot: {symbol}")
+        self.hk_all_in_fee_bps = config.get("hk_all_in_fee_bps")
+        self.hk_minimum_fee = config.get("hk_minimum_fee", 0.0)
+        for key, value in (("hk_all_in_fee_bps", self.hk_all_in_fee_bps), ("hk_minimum_fee", self.hk_minimum_fee)):
+            if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0):
+                raise ValueError(f"{key} must be finite and nonnegative")
+        self.equity_max_previous_volume_fraction = config.get("equity_max_previous_volume_fraction")
+        value = self.equity_max_previous_volume_fraction
+        if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 < value <= 1):
+            raise ValueError("equity_max_previous_volume_fraction must be in (0, 1]")
+        self._capacity_frames = {}
+        self._capacity_used = {}
         self.hk_lot_sizes: dict[str, int] = {
             _hk_lot_key(k): int(v)
             for k, v in (config.get("hk_lot_sizes") or {}).items()
@@ -111,7 +151,81 @@ class GlobalEquityEngine(BaseEngine):
 
     def can_execute(self, symbol: str, direction: int, bar: pd.Series) -> bool:
         """Allow same-session trading in both directions for every market."""
+        if self.cash_account_enabled and (direction < 0 or symbol in self._terminated):
+            return False
+        pending = self._pending_child_sales.get(symbol)
+        if self.cash_account_enabled and pending and self._bar_ts <= pending["date"]:
+            return False
         return True
+
+    def before_rebalance_bar(self, timestamp, data_map, codes):
+        self._capacity_frames = data_map
+        return super().before_rebalance_bar(timestamp, data_map, codes)
+
+    def _record_fill(self, **kwargs):
+        """Fail the research run on unavailable volume or a capacity breach.
+
+        This opt-in guard admits only fully supported native fills; it does
+        not simulate partial intraday fills. A breach aborts the backtest,
+        whose partial state must never be promoted as economic evidence.
+        """
+        fraction = self.equity_max_previous_volume_fraction
+        if fraction is not None:
+            symbol, timestamp = kwargs["symbol"], kwargs["timestamp"]
+            frame = self._capacity_frames.get(symbol)
+            if frame is None or timestamp not in frame.index or "volume" not in frame:
+                raise ValueError(f"UNKNOWN_CAPACITY_DATA:{symbol}:{timestamp}")
+            if not frame.index.is_unique or not frame.index.is_monotonic_increasing:
+                raise ValueError(f"UNKNOWN_CAPACITY_INDEX:{symbol}")
+            loc = frame.index.get_loc(timestamp)
+            if loc == 0:
+                raise ValueError(f"UNKNOWN_CAPACITY_PREVIOUS_BAR:{symbol}:{timestamp}")
+            previous, current = float(frame.iloc[loc - 1]["volume"]), float(frame.iloc[loc]["volume"])
+            if not math.isfinite(previous) or not math.isfinite(current) or previous <= 0 or current <= 0:
+                raise ValueError(f"UNKNOWN_CAPACITY_VOLUME:{symbol}:{timestamp}")
+            key = (symbol, timestamp)
+            used = self._capacity_used.get(key, 0.0) + abs(kwargs["signed_quantity"])
+            if used > previous * fraction + 1e-8:
+                raise ValueError(f"UNKNOWN_CAPACITY_LIMIT:{symbol}:{timestamp}:quantity={used}:limit={previous * fraction}")
+            self._capacity_used[key] = used
+        return super()._record_fill(**kwargs)
+
+    def complete_open_allocation(self, wanted, fitted, available):
+        """Spend feasible residual cash on existing long-only integer intents.
+
+        This local extension uses the native order/margin/commission model;
+        it does not delegate account execution to a research simulator.
+        """
+        if not self.us_complete_buy_allocation:
+            return fitted
+        if any(o.direction != 1 or o.leverage != 1 or o.size != int(o.size) for o in wanted):
+            raise ValueError("US residual completion requires unlevered integer long orders")
+        original = {o.symbol:o for o in wanted}
+        current = {o.symbol:o for o in fitted}
+        remaining = available - sum(o.cost for o in fitted)
+        while True:
+            candidates=[]
+            for symbol, intent in original.items():
+                previous=current.get(symbol)
+                size=previous.size if previous else 0.0
+                if size >= intent.size:
+                    continue
+                self._active_symbol=symbol
+                next_order=replace(intent,size=size+1,
+                    margin=self._calc_margin(symbol,size+1,intent.price,intent.leverage),
+                    commission=self.calc_commission(size+1,intent.price,1,True))
+                extra=next_order.cost-(previous.cost if previous else 0.0)
+                if extra <= remaining:
+                    gain=(2*(intent.size-size)-1)*intent.price**2
+                    candidates.append((-gain,symbol,extra,next_order))
+            if not candidates:
+                break
+            _,symbol,extra,next_order=min(candidates,key=lambda x:(x[0],x[1]))
+            current[symbol]=next_order
+            remaining-=extra
+        if sum(o.cost for o in current.values()) > available+1e-9:
+            raise RuntimeError("US residual allocation exceeds cash")
+        return [current[s] for s in sorted(current)]
 
     def _hk_board_lot(self, symbol: str) -> int:
         """Return the board lot for one HK symbol.
@@ -130,6 +244,8 @@ class GlobalEquityEngine(BaseEngine):
         lot = self.hk_lot_sizes.get(key, 0)
         if lot > 0:
             return lot
+        if self.hk_require_explicit_lots:
+            raise ValueError(f"missing explicit HK board lot: {symbol}")
         if key not in self.lot_assumptions:
             self.lot_assumptions[key] = _DEFAULT_HK_BOARD_LOT
             logger.warning(
@@ -166,7 +282,7 @@ class GlobalEquityEngine(BaseEngine):
         if self.market == "hk":
             lot = self._hk_board_lot(self._active_symbol)
             return max(int(raw_size / lot) * lot, 0)
-        if self.market in {"ca", "uk"}:
+        if self.market in {"ca", "uk"} or (self.market == "us" and self.us_whole_shares):
             return float(math.floor(max(raw_size, 0.0)))
         return round(max(raw_size, 0.0), 2)
 
@@ -181,6 +297,8 @@ class GlobalEquityEngine(BaseEngine):
         """
         if self.market == "hk":
             notional = size * price
+            if self.hk_all_in_fee_bps is not None:
+                return max(notional * self.hk_all_in_fee_bps / 10000, self.hk_minimum_fee) if size > 0 else 0.0
             comm = notional * self.hk_commission       # broker commission
             comm += notional * self.hk_stamp_tax       # stamp tax bilateral
             comm += notional * self.hk_levy            # SFC + FRC levies
@@ -204,7 +322,11 @@ class GlobalEquityEngine(BaseEngine):
                 tax = consideration * Decimal(str(self.uk_stamp_tax))
                 return float(tax.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
             return 0.0
-        # US: zero commission (SEC fee negligible)
+        # US defaults remain zero; explicit research/broker fee contracts can
+        # include both a notional rate and a per-fill minimum. Zero quantity
+        # is not a trade and must not incur the minimum charge.
+        if self.market == "us" and size > 0:
+            return max(size * price * self.us_commission, self.us_minimum_fee)
         return 0.0
 
     def apply_slippage(self, price: float, direction: int) -> float:
