@@ -178,7 +178,7 @@ def _record_bench_if_declared(
         result = BenchResult(
             artifact_id=artifact_id,
             bench_type=bench_type,
-            test_start=str(config.get("start_date") or "") or None,
+            test_start=str(config.get("evaluation_start_date") or config.get("start_date") or "") or None,
             test_end=str(config.get("end_date") or "") or None,
             run_dir=str(run_path),
             **metrics,

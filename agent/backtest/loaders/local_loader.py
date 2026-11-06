@@ -42,6 +42,7 @@ import yaml
 
 from backtest.loaders.base import cached_loader_fetch, validate_date_range, validate_ohlc
 from backtest.loaders.registry import register
+from src.config.accessor import get_env_value
 
 logger = logging.getLogger(__name__)
 
@@ -122,6 +123,8 @@ def _resample_to_interval(df: pd.DataFrame, interval: str, symbol: str) -> pd.Da
             if target == source:
                 return df
 
+    if set(df.columns) - set(_OHLCV_AGG):
+        raise ValueError("local feature columns require source bars matching the requested interval")
     resampled = df.resample(rule).agg(_OHLCV_AGG)
     resampled = resampled.dropna(subset=["open", "high", "low", "close"])
     resampled.index.name = df.index.name
@@ -173,9 +176,11 @@ def _source_file_revision(entry: dict[str, Any]) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 def _load_config() -> dict[str, Any] | None:
-    if not _CONFIG_PATH.exists():
+    # Isolated research must not replace the user's configured data bridge.
+    path = Path(get_env_value("VIBE_TRADING_LOCAL_DATA_CONFIG", str(_CONFIG_PATH)))
+    if not path.exists():
         return None
-    with open(_CONFIG_PATH, "r", encoding="utf-8") as f:
+    with open(path, "r", encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
 
 
@@ -226,6 +231,14 @@ def _normalize_columns(
     ohlcv_cols: list[str] = ["open", "high", "low", "close"]
     if "volume" in df.columns:
         ohlcv_cols.append("volume")
+
+    # Only explicitly mapped numeric features are exposed to SignalEngine.
+    # Their point-in-time availability remains the source producer's contract.
+    for name in col_map:
+        if name not in _DEFAULT_COLUMNS:
+            if name not in df.columns:
+                raise ValueError(f"missing declared local feature: {name}")
+            ohlcv_cols.append(name)
 
     df = df[ohlcv_cols]
     for col in ohlcv_cols:

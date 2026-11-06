@@ -352,3 +352,18 @@ def test_parquet_explicit_date_column_wins_over_datetime_index(
     assert result is not None
     assert result.index.tolist() == list(pd.date_range("2026-02-01", periods=2))
     assert columns["date"] == "date"  # the caller's mapping is never mutated
+
+
+def test_isolated_bridge_preserves_only_declared_numeric_features(tmp_path, monkeypatch):
+    data=tmp_path/'features.csv'
+    data.write_text('date,open,high,low,close,volume,w,private\n2024-01-02,10,10,10,10,100,0.4,secret\n2024-01-03,11,11,11,11,100,0.7,secret\n')
+    config=tmp_path/'isolated.yaml'
+    config.write_text(yaml.safe_dump({'sources':[{'symbol':'A.US','type':'csv','path':str(data),'columns':{'target_weight':'w'}}]}))
+    monkeypatch.setenv('VIBE_TRADING_LOCAL_DATA_CONFIG',str(config))
+    monkeypatch.setattr(local_loader,'_CONFIG_PATH',tmp_path/'missing-default.yaml')
+    frames=local_loader.DataLoader().fetch(['A.US'],'2024-01-02','2024-01-03')
+    assert list(frames['A.US'].target_weight)==[.4,.7]
+    assert 'private' not in frames['A.US']
+    with pytest.raises(ValueError,match='feature columns'):
+        hourly = frames['A.US'].set_axis(pd.date_range('2024-01-02', periods=2, freq='h'))
+        local_loader._resample_to_interval(hourly, '4H', 'A.US')

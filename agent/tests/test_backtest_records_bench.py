@@ -476,3 +476,10 @@ def test_real_local_perpetual_backtest_records_one_measurement(run_root, store, 
     assert repeated["status"] == "ok", repeated
     assert repeated["bench_record"]["status"] == "skipped", repeated
     assert len(store.get_bench_history(artifact_id)) == 1
+
+
+def test_bench_window_excludes_declared_warmup(run_dir, store, artifact_id):
+    _write_config(run_dir,artifact_id=artifact_id,evaluation_start_date='2023-01-03')
+    assert _run(run_dir)['bench_record']['status']=='recorded'
+    row,=store.get_bench_history(artifact_id)
+    assert row.test_start=='2023-01-03'
