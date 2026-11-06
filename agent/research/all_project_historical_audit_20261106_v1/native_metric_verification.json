@@ -1,0 +1,1000 @@
+{
+  "runs": 130,
+  "complete": 106,
+  "nav_rows": 107458,
+  "checks": [
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_460671b47a2d",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_55c44bc8910e",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 1.942890293094024e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_87adcd21f80c",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_1f3236dfadec",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_ae6530368d7d",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 1.1102230246251565e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_1cece0de65a5",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 1.3877787807814457e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_b983fd593ac9",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -8.326672684688674e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_12607d86e349",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_5e62f7fda173",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -2.7755575615628914e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_8865447f8d2c",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -1.1102230246251565e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_72e466b952dd",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_b0bb6b8e24e2",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 1.1102230246251565e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_d5356a60e2a6",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_c0e2bd2a055b",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_e006381f0687",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_019bf8b63158",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_296a2cbf8234",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_83b7015c90b2",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_80bf280db1f8",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_2b719feee0fc",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_17d7245ac95e",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_3a3aec654dd7",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_ac7abdcb5c56",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_676d76c0e3ab",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_b50ceeca3f6f",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_5c6050082a1f",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_9a7fbe8b4638",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_eb7ca4de6695",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_57cbdfb62eae",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 2.220446049250313e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_263f3e51d9c8",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 2.220446049250313e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_fd45b9a32600",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 1.1102230246251565e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/runs/autopilot_faa4b58bd80b",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 1.1102230246251565e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_db6f2e044882",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:WBA.US:2025-08-28:CASH_AND_CONTINGENT_RIGHT"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_444a225e1d11",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:WBA.US:2025-08-28:CASH_AND_CONTINGENT_RIGHT"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_1071fae039c9",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:WBA.US:2025-08-28:CASH_AND_CONTINGENT_RIGHT"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_413c97e2cfe1",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:WBA.US:2025-08-28:CASH_AND_CONTINGENT_RIGHT"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_50ce9c9e1d98",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -2.7755575615628914e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_7956d3ca0321",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -2.7755575615628914e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_ce97b004b13b",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 8.326672684688674e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_6dc4714b7bd7",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 8.326672684688674e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_98943a04e71f",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_1016149f6ce3",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_ae9f04e93d6d",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -1.3877787807814457e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_a04b5f09c537",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -1.6653345369377348e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_298db9fbd96c",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_deca2e44cee2",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_7a4d6b5debc6",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_0a79f4ae95ce",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_d1587f2edaed",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_3d4b40903e64",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_f1853d9eb52f",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_f59009076364",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_fc6f572f36f2",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_403ebfad3e91",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_1506bb89a14c",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/runs/autopilot_8e20d75941d2",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_48cdb1d6a86f",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:HOLX.US:2026-04-07:CASH_AND_CONTINGENT_RIGHT"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_3ffe0ffb2991",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:HOLX.US:2026-04-07:CASH_AND_CONTINGENT_RIGHT"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_536a11114052",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:HOLX.US:2026-04-07:CASH_AND_CONTINGENT_RIGHT"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_92a6a8dc0c03",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:HOLX.US:2026-04-07:CASH_AND_CONTINGENT_RIGHT"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_32d3dedceeab",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 2.7755575615628914e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_cb47d6edbf73",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 2.7755575615628914e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_64c259e8764c",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -2.7755575615628914e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_f1d279e71ba5",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -2.7755575615628914e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_b442286347ca",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 2.7755575615628914e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_0024554b4db1",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 2.7755575615628914e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_11db14cf6db9",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_343c995e1440",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": -5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_f01515558516",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_c88da47863fa",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 1.1102230246251565e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_bea076c2e3da",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_a62efaf91980",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 8.326672684688674e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_1fbf21e506d0",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 2.7755575615628914e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_830c09677cf4",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 2.7755575615628914e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_cc1f5b8945ad",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_3fe93bebf45a",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_13c5e00d6312",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_60dd1015bd22",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_f4e8827ffa60",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 1.1102230246251565e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_462bd0645ab4",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 1.1102230246251565e-16,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_0e28df52a3da",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_0dc2bb874e22",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_2fbd0b01f78d",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_a56fd354e388",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNRESOLVED_MATERIAL_ACTION:PARA.US:2025-08-07:CLASS_B_ELECTION_MERGER"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_3988ca254174",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_529b718bd589",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_1ce97e71a818",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_7cab5e81e118",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_cf2b3b092cb0",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_4fd2948325c9",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_ae63216db788",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/runs/autopilot_e08bab68d9c8",
+      "complete": true,
+      "nav_rows": 939,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 5.551115123125783e-17,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_71ddd32b637b",
+      "complete": true,
+      "nav_rows": 2953,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_a45501f10eb7",
+      "complete": true,
+      "nav_rows": 2953,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_467243765797",
+      "complete": true,
+      "nav_rows": 2953,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_3b1f41d7db1e",
+      "complete": true,
+      "nav_rows": 2953,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_a1bacd008d54",
+      "complete": true,
+      "nav_rows": 2953,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_f9948c1e6c05",
+      "complete": true,
+      "nav_rows": 2953,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_51e6561dbdf7",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_9ac3e785e683",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_98a87cf40236",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_b275582671a8",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_9225a56bd309",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_9b647b946cea",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_e87122dd38c5",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_42501f8c4fb9",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_bf66afb2bdbd",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=73.0:limit=25.900000000000002"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_592a9dfbb9a9",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=72.0:limit=25.900000000000002"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_80dfe2c0ed20",
+      "complete": true,
+      "nav_rows": 2953,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_25a203c2aec9",
+      "complete": true,
+      "nav_rows": 2953,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_19d465831c02",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=145.0:limit=25.900000000000002"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_76d5cadf465b",
+      "complete": false,
+      "bench_rows": 0,
+      "reason": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=145.0:limit=25.900000000000002"
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_cef17114c25e",
+      "complete": true,
+      "nav_rows": 2953,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_6130b202a83e",
+      "complete": true,
+      "nav_rows": 2953,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_f27753428b70",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_37ff050f7b75",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_c599945e4fa9",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_f9ee73977e62",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_534321df04a4",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_f6b456e2be36",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_4a149f35e852",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_08d635dd1f89",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_2f79811e74f8",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_5c54fa12ba05",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_9b7537f496fe",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_e16f6b77f610",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_db8f0eb12887",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_a81c5a23f699",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_4f8a161e86a5",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    },
+    {
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_9e0c447ce9e0",
+      "complete": true,
+      "nav_rows": 430,
+      "cagr_difference": 0.0,
+      "drawdown_difference": 0.0,
+      "actual_bench_readback": true
+    }
+  ],
+  "scope": "Fresh saved-NAV return/drawdown calculation, immutable config/signal/bridge hash checks, actual SQLite bench readbacks. Prior independent fill/cash audits retained, not rerun here."
+}

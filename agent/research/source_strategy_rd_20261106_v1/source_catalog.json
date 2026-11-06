@@ -1,0 +1,676 @@
+{
+  "schema": "source-strategy-screen.v1",
+  "at_utc": "2026-11-06T06:39:07.505434+00:00",
+  "stage": "SCREENED_NOT_ECONOMICALLY_TESTED_NOT_FROZEN",
+  "count": 14,
+  "github_schemes": 11,
+  "creator_articles_verified": 4,
+  "video_playback_claimed": false,
+  "external_performance_claims_seen": "Published source results may be visible; not local returns or unseen validation.",
+  "schemes": [
+    {
+      "id": "faber_timing",
+      "title": "A Quantitative Approach to Tactical Asset Allocation: 10-month timing",
+      "author": "Meb Faber",
+      "categories": [
+        "paper",
+        "creator_article"
+      ],
+      "url": "https://mebfaber.com/timing-model/",
+      "universe": "S&P 500 total-return index; separate GTAA extension has five asset-class indices",
+      "entry_rules": "At month end, buy when total-return index exceeds its 10-month mean.",
+      "exit_rules": "At month end, move sleeve to cash when below its 10-month mean; equality not specified.",
+      "position_sizing": "Single-index example: 100% risk or cash. GTAA: five independent 20% sleeves.",
+      "risk_management": "Long/cash trend filter; no price stop; paper also discusses separate leveraged extensions, excluded here.",
+      "data_required": [
+        "monthly total returns",
+        "90-day Treasury bill return",
+        "GFD long history"
+      ],
+      "screen_status": "SOURCE_READY_ACCOUNT_ADAPTATION_REQUIRED",
+      "reason": "Complete monthly strategy. Exact GFD historical replication unavailable; ETF, next-open execution and idle-cash yield differences must be explicit.",
+      "actual_read_scope": "Native reader extracted all 70 pages; method pp15,21-22,29 and FAQ inspected. Figures are not used as numerical evidence.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/faber.pdf",
+          "sha256": "f2dabb6d31b18901cb64a0f57cea86f32f514570dcb5840fbeaa4877f24bdd3f"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/faber.txt",
+          "sha256": "a6200679bd95b611be4ebe2fd357f5ec4db2fba8dda6abce805d3afb45e83700"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/faber_faq.html",
+          "sha256": "33f026930ace58092bb1b67d8ebad56473d7fa6afc9a80c584198ed18a25c8a5"
+        }
+      ],
+      "differences": [
+        "Original uses signal-day closing fills, T-bill cash returns, no taxes/fees/slippage. Tradable cash-account implementation must disclose these differences.",
+        "The author calls this an illustrative model and says client funds do not use these exact parameters."
+      ],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "license": "Copyright public text; no general code-reuse permission assumed"
+    },
+    {
+      "id": "antonacci_gem",
+      "title": "Global Equities Momentum",
+      "author": "Gary Antonacci",
+      "categories": [
+        "author_research"
+      ],
+      "url": "https://www.optimalmomentum.com/global-equities-momentum/",
+      "universe": "S&P 500, MSCI ACWI ex-US, US aggregate bonds; Treasury bills absolute-momentum reference",
+      "entry_rules": "Relative and absolute momentum; monthly reevaluation. Full decision ordering/lookback not disclosed on this captured page.",
+      "exit_rules": "Switch assets monthly according to book rules; complete rule source not yet acquired.",
+      "position_sizing": "Not specified by captured public page; do not infer from third-party implementations.",
+      "risk_management": "Absolute momentum defensive allocation; exact public-page risk contract incomplete.",
+      "data_required": [
+        "original book/rule source",
+        "index total returns",
+        "Treasury bill returns",
+        "investable ETF distributions"
+      ],
+      "screen_status": "BLOCKED_SOURCE_COMPLETENESS",
+      "reason": "Public author page points to book for rules; interview body requires subscription. Do not present search snippets as a complete read.",
+      "actual_read_scope": "Author GEM page and book landing page; no book text or full subscription interview read.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/antonacci.html",
+          "sha256": "e37c4d6bec93a72e43d19d5065f69ad426cffc42d090b0cd2381082654d03cd4"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/antonacci_gem.html",
+          "sha256": "d69a7df25f757d6dbd7b2ddbdd3d10436749210effbf9cbec329269f189a2336"
+        }
+      ],
+      "differences": [],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "license": "Copyright public text; no general code-reuse permission assumed"
+    },
+    {
+      "id": "qc_asset_momentum",
+      "title": "Asset-class rotational momentum",
+      "author": "QuantConnect tutorial authors; Quantpedia source attribution",
+      "categories": [
+        "github",
+        "platform_tutorial"
+      ],
+      "url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c/04%20Strategy%20Library/13%20Asset%20Class%20Momentum",
+      "universe": "SPY,EFA,BND,VNQ,GSG",
+      "entry_rules": "Monthly rank by MOM(close,252), select three.",
+      "exit_rules": "Liquidate assets leaving selection.",
+      "position_sizing": "Method says equal thirds; code only sizes newly added assets to 1 / number newly added.",
+      "risk_management": "Long only; no absolute-momentum filter or explicit stop.",
+      "data_required": [
+        "five ETF OHLCV",
+        "distribution/split records",
+        "MOM semantics"
+      ],
+      "screen_status": "DEFER_SOURCE_CODE_CONFLICT",
+      "reason": "Rebalancing code can allocate a new constituent 100% while retaining old holdings; conflicts with stated unlevered equal-weight method.",
+      "actual_read_scope": "Read pinned introduction/method/source links and all embedded Python files. Embedded snapshot hashed separately: repository commit pins iframe URL, not remote iframe bytes.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/13 Asset Class Momentum/01 Introduction.html",
+          "sha256": "b566e423940cee8421af8efcf877aa63eb3a3d458e5b02ffb1bac2556e151069"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/13 Asset Class Momentum/02 Method.html",
+          "sha256": "3f27f360cd6723f5b95a2d3513095b2c4eace91819d08fbd64a7a8352340a79e"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/13 Asset Class Momentum/03 Algorithm.html",
+          "sha256": "905ce578eaaeb73af19a341940d274a5befbc7df13fdff9d99c997b3a2f9d3d0"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/13 Asset Class Momentum_code0.txt",
+          "sha256": "76c36633967fb3e957711255345d1180960b61860e5a35c08c2d6be0b7899af8"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/13 Asset Class Momentum.html",
+          "sha256": "1d4425645f37df2f3667f05d5ade6558f6fa6dd2095bf826f172088f480e385c"
+        }
+      ],
+      "differences": [
+        "MOM is a price difference, not percentage return. Correcting it or sizing is a separately declared implementation."
+      ],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "repo": "QuantConnect/Tutorials",
+      "commit": "4a341890296f7e79e095508f06170c72ccaa629c",
+      "version_url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c",
+      "license": "Apache-2.0 (repository); remote embedded snapshot licensing not independently asserted"
+    },
+    {
+      "id": "qc_sector_momentum",
+      "title": "Sector ETF momentum",
+      "author": "QuantConnect tutorial authors; Quantpedia source attribution",
+      "categories": [
+        "github",
+        "platform_tutorial"
+      ],
+      "url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c/04%20Strategy%20Library/14%20Sector%20Momentum",
+      "universe": "VNQ,XLK,XLE,XLV,XLF,KBE,VAW,XLY,XLP,VGT",
+      "entry_rules": "Monthly rank MOM; code uses 63 bars, text says 12 months.",
+      "exit_rules": "Sell dropped ETFs monthly.",
+      "position_sizing": "Top three, each 1/3.",
+      "risk_management": "Long only, no absolute filter or stop.",
+      "data_required": [
+        "ten ETF OHLCV and actions"
+      ],
+      "screen_status": "DEFER_SOURCE_CODE_CONFLICT",
+      "reason": "12-month description conflicts with 3*21 code; dollar MOM creates price-scale dependence. Freeze a declared interpretation before any trial.",
+      "actual_read_scope": "Read pinned introduction/method/source links and all embedded Python files. Embedded snapshot hashed separately: repository commit pins iframe URL, not remote iframe bytes.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/14 Sector Momentum/01 Introduction.html",
+          "sha256": "25a6fd16fe6f30ea438cf403335b2c0d8e9a37b391d48405d3ef5b697be49572"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/14 Sector Momentum/02 Method.html",
+          "sha256": "f811699884a61a59535b460056c330c1aff1c7ed2440acccdf7ea0baaba99b60"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/14 Sector Momentum/03 Algorithm.html",
+          "sha256": "c681ceef84cc0cda92eb32347d25ab84cdcb4334d6e258b16bb6f39990c4b0bc"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/14 Sector Momentum.html",
+          "sha256": "54b6a32a963d2fc865f04e7b9c82cc253e79da032049b3bc5c697d85aee48706"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/14 Sector Momentum_code0.txt",
+          "sha256": "6a6f992e06d1acf129698e13aaebfd758a69556498832fec193ebaab39404ecc"
+        }
+      ],
+      "differences": [
+        "Do not silently call repaired 252-day percentage momentum the unchanged source implementation."
+      ],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "repo": "QuantConnect/Tutorials",
+      "commit": "4a341890296f7e79e095508f06170c72ccaa629c",
+      "version_url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c",
+      "license": "Apache-2.0 (repository); remote embedded snapshot licensing not independently asserted"
+    },
+    {
+      "id": "qc_country_reversal",
+      "title": "Country-index long-short reversal",
+      "author": "QuantConnect tutorial authors; Quantpedia source attribution",
+      "categories": [
+        "github",
+        "platform_tutorial"
+      ],
+      "url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c/04%20Strategy%20Library/23%20Mean%20Reversion%20Effect%20in%20Country%20Equity%20Indexes",
+      "universe": "19 named country ETFs including ERUS,AUD,BRAQ",
+      "entry_rules": "Every 36 months long worst four and short best four by 756-bar ROC.",
+      "exit_rules": "Exit constituents that leave selected long/short sets at scheduled rotation.",
+      "position_sizing": "Code targets +0.4/4 and -0.4/4 per new constituent; continuing holdings not fully reweighted.",
+      "risk_management": "Long-short; no stop.",
+      "data_required": "borrow availability/fees and delisted ETF lifecycle",
+      "screen_status": "INCOMPATIBLE_ACCOUNT",
+      "reason": "Shorting unavailable in frozen long-cash mandate; missing borrow and ETF lifecycle evidence. Do not delete shorts and retain original strategy label.",
+      "actual_read_scope": "Read pinned introduction/method/source links and all embedded Python files. Embedded snapshot hashed separately: repository commit pins iframe URL, not remote iframe bytes.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/23 Mean Reversion Effect in Country Equity Indexes/01 Introduction.html",
+          "sha256": "7560b573781bf711b5d74cfefb4a5690ee6a64d308dee42f513bcc23ab2602fa"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/23 Mean Reversion Effect in Country Equity Indexes/02 Method.html",
+          "sha256": "eef477e091b2f8a96dd8822b150a4d5df096f552128c9b6200dd9d348aaf8e5f"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/23 Mean Reversion Effect in Country Equity Indexes/03 Algorithm.html",
+          "sha256": "34c2e508439d1b886712b68ace5ffb2f9487fd0dd8b860ac24d9c54e67a3e17f"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/23 Mean Reversion Effect in Country Equity Indexes.html",
+          "sha256": "5ae13a388ae10c98a94a677d391982a7a777df72a77a70976da54b7d856109df"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/23 Mean Reversion Effect in Country Equity Indexes_code0.txt",
+          "sha256": "308559dc208c07382a98a6c27b6de26d02b078069e55554b5b5c6cb35a03731e"
+        }
+      ],
+      "differences": [],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "repo": "QuantConnect/Tutorials",
+      "commit": "4a341890296f7e79e095508f06170c72ccaa629c",
+      "version_url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c",
+      "license": "Apache-2.0 (repository); remote embedded snapshot licensing not independently asserted"
+    },
+    {
+      "id": "qc_paired_switch",
+      "title": "Quarterly SPY/AGG paired switching",
+      "author": "QuantConnect tutorial authors; Quantpedia source attribution",
+      "categories": [
+        "github",
+        "platform_tutorial"
+      ],
+      "url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c/04%20Strategy%20Library/33%20Paired%20Switching",
+      "universe": "SPY,AGG",
+      "entry_rules": "Quarterly compare (current-first history price)/current using last 90 calendar days; higher wins, tie AGG.",
+      "exit_rules": "Liquidate other ETF when switching.",
+      "position_sizing": "100% selected ETF.",
+      "risk_management": "Unlevered long one asset; no stop or guaranteed negative correlation.",
+      "data_required": [
+        "SPY/AGG minute history for exact source",
+        "daily OHLCV for explicitly daily adaptation",
+        "issuer actions"
+      ],
+      "screen_status": "SOURCE_READY_ACCOUNT_ADAPTATION_REQUIRED",
+      "reason": "Complete source; daily next-open adaptation and quarter anchor must be separately specified. AGG data not present in workspace.",
+      "actual_read_scope": "Read pinned introduction/method/source links and all embedded Python files. Embedded snapshot hashed separately: repository commit pins iframe URL, not remote iframe bytes.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/33 Paired Switching/01 Introduction.html",
+          "sha256": "a77f4145534fed5dfbece1160590c7c5dfe6e8a1dccc81f1965a8867c2476a30"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/33 Paired Switching/02 Method.html",
+          "sha256": "305c96b71bf7a8197864951c7df7e9dea327329933734bdb547c6854e977ebf2"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/33 Paired Switching/03 Algorithm.html",
+          "sha256": "b09284ce24eda62f50f63f419de3fa56d1c44b642167e7e30b313ec34e1376b9"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/33 Paired Switching_code0.txt",
+          "sha256": "eb735ec8a57ec7e22f5dc773cf4d8943a48301c251f2159b7408daa8c9270c0d"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/33 Paired Switching.html",
+          "sha256": "cd497706065e4b89d6f344ce14697f0999ce7491cc2534c5ae997fd04237864a"
+        }
+      ],
+      "differences": [
+        "Original executes first month session one minute after open; quarterly anchor comes from initial start month March, not automatically January.",
+        "Return denominator is current rather than old price; ranking is monotone-equivalent only for positive prices."
+      ],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "repo": "QuantConnect/Tutorials",
+      "commit": "4a341890296f7e79e095508f06170c72ccaa629c",
+      "version_url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c",
+      "license": "Apache-2.0 (repository); remote embedded snapshot licensing not independently asserted"
+    },
+    {
+      "id": "qc_turn_month",
+      "title": "Turn-of-the-month SPY",
+      "author": "QuantConnect tutorial authors; Quantpedia source attribution",
+      "categories": [
+        "github",
+        "platform_tutorial"
+      ],
+      "url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c/04%20Strategy%20Library/35%20Turn%20of%20the%20Month%20in%20Equity%20Indexes",
+      "universe": "SPY",
+      "entry_rules": "Buy last trading day of each month one minute after market open.",
+      "exit_rules": "Daily bar counter includes entry session; liquidation request after counter >3, normally next open after third next-month session.",
+      "position_sizing": "SetHoldings(SPY,1).",
+      "risk_management": "Long/cash; no stop.",
+      "data_required": [
+        "exchange calendar",
+        "minute entry quote for exact source",
+        "daily OHLCV for declared open approximation",
+        "actions"
+      ],
+      "screen_status": "SOURCE_READY_ACCOUNT_ADAPTATION_REQUIRED",
+      "reason": "Complete calendar strategy. Daily-open version and Hong Kong calendar transfer are explicit adaptations, not exact minute-price replication.",
+      "actual_read_scope": "Read pinned introduction/method/source links and all embedded Python files. Embedded snapshot hashed separately: repository commit pins iframe URL, not remote iframe bytes.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/35 Turn of the Month in Equity Indexes/01 Introduction.html",
+          "sha256": "15a6374d5d94e0c72142ee418170ba647b562f4cd4a00ffba72e64b061a21f95"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/35 Turn of the Month in Equity Indexes/02 Method.html",
+          "sha256": "5e54ca1eda88c87af557f952631ff2b0d7a1653641e4fec5bc029b7c81ef8cc1"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/35 Turn of the Month in Equity Indexes/03 Algorithm.html",
+          "sha256": "2d141bf9170fe05470a7a21a666d2fbec3b24aa9111233d0a9cba4185bc2c213"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/35 Turn of the Month in Equity Indexes_code0.txt",
+          "sha256": "feb430548c63abd4296f58d8d14b0bc2153fc03b325533097f54df031dc4c356"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/35 Turn of the Month in Equity Indexes.html",
+          "sha256": "9ab8b983b6c4353094d07a5e0e3d75d7f1bb2c5698629a0862694f8e11404058"
+        }
+      ],
+      "differences": [
+        "Description says wait three days; implementation counter and daily market-order execution define actual held sessions."
+      ],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "repo": "QuantConnect/Tutorials",
+      "commit": "4a341890296f7e79e095508f06170c72ccaa629c",
+      "version_url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c",
+      "license": "Apache-2.0 (repository); remote embedded snapshot licensing not independently asserted"
+    },
+    {
+      "id": "qc_residual",
+      "title": "Fama-French residual momentum long-short",
+      "author": "QuantConnect tutorial authors; Quantpedia source attribution",
+      "categories": [
+        "github",
+        "platform_tutorial"
+      ],
+      "url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c/04%20Strategy%20Library/136%20Residual%20Momentum",
+      "universe": "Fundamental coarse/fine market-cap universe",
+      "entry_rules": "Fit 36 months FF regression; rank sum/std residuals over trailing 12 excluding latest; long top and short bottom deciles.",
+      "exit_rules": "Monthly insight/portfolio refresh.",
+      "position_sizing": "Framework equal-weight long-short.",
+      "risk_management": "Dollar long-short exposure; no explicit stop.",
+      "data_required": [
+        "PIT fundamentals",
+        "36 monthly stock returns",
+        "FF release timestamps",
+        "borrow costs"
+      ],
+      "screen_status": "INCOMPATIBLE_ACCOUNT_AND_DATA",
+      "reason": "Cash mandate cannot short; point-in-time universe and borrow absent. Static cohort cannot prove original reproduction.",
+      "actual_read_scope": "Read pinned introduction/method/source links and all embedded Python files. Embedded snapshot hashed separately: repository commit pins iframe URL, not remote iframe bytes.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/136 Residual Momentum/01 Introduction.html",
+          "sha256": "ea80369a68b53e6b56149379d2d58ecdfa2a47a25f197b6961baf191dcf32b25"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/136 Residual Momentum/02 Method.html",
+          "sha256": "69b2b035473a92e71d0dfa7125681df6287a0c9a8263bc847e3633c5117522da"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/QuantConnect__Tutorials/04 Strategy Library/136 Residual Momentum/03 Algorithm.html",
+          "sha256": "42cc53f146ab272e593838be469885688db0555f2db3366c66d2e91ef79ff2ba"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/136 Residual Momentum_code4.txt",
+          "sha256": "30d268aa26c23c693e87bdb4a1d0359c0bbd442faf9819d40d58083480f0e306"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/136 Residual Momentum_code1.txt",
+          "sha256": "2646ae28b19ecf0f69265091bb4b38a94017854abc51b4ed4420393011c3ad0f"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/136 Residual Momentum_code0.txt",
+          "sha256": "6e31c676151da186e6bf0341b635cf01cde6b959d5322c40334b72b136e4704d"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/136 Residual Momentum_code2.txt",
+          "sha256": "529bda1a2136346facdeb67236583dea55b00e1bff875af64a7f6accb3900ace"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/136 Residual Momentum_code3.txt",
+          "sha256": "59383572fdb000b6f054e56ae56417d4831a9680cc25e3449552ab6066b578d7"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/qc_embedded/136 Residual Momentum.html",
+          "sha256": "1797e08cd42fab3f04be8cca3110aab6ee8e1f257575711abe557c1fc5a654c9"
+        }
+      ],
+      "differences": [
+        "Text says coarse400; main calls100. Monthly live return denominator differs from warmup; residual subtraction has potential numpy broadcasting issue. Review before any reuse."
+      ],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "repo": "QuantConnect/Tutorials",
+      "commit": "4a341890296f7e79e095508f06170c72ccaa629c",
+      "version_url": "https://github.com/QuantConnect/Tutorials/tree/4a341890296f7e79e095508f06170c72ccaa629c",
+      "license": "Apache-2.0 (repository); remote embedded snapshot licensing not independently asserted"
+    },
+    {
+      "id": "koker_clenow",
+      "title": "Stocks on the Move: Koker complete strategy implementation",
+      "author": "Teddy Koker, based on Andreas Clenow",
+      "categories": [
+        "creator_article"
+      ],
+      "url": "https://teddykoker.com/2019/05/momentum-strategy-from-stocks-on-the-move-in-python/",
+      "universe": "Historical S&P 500 cohort with survivorship-free source claimed by article",
+      "entry_rules": "Weekly top20% by 90d log-regression slope/R2; market above SMA200; spend remaining cash.",
+      "exit_rules": "Weekly sell below SMA100 or outside top20%.",
+      "position_sizing": "Shares = NAV*.001/ATR20; resize every other week.",
+      "risk_management": "Market trend gates new exposure; equity trend/rank exits; no universal fixed stop.",
+      "data_required": [
+        "PIT S&P500 membership/delistings",
+        "unadjusted OHLCV with full actions"
+      ],
+      "screen_status": "BLOCKED_DATA_AND_CODE_DIFFERENCES",
+      "reason": "No admitted PIT membership/exit-price dataset matching original universe. Source article code differs from its narrative; prior CLENOW90 factor duplicate is retained, not revived as alpha.",
+      "actual_read_scope": "Full article, formulas and code read; no original book full-text claim.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/koker_clenow.html",
+          "sha256": "c8ce2527bcc5b400fed4ecc90ed7d7de3f40bebd406727d5e121c33bc34c55ff"
+        }
+      ],
+      "differences": [
+        "Code checks self.data position in stock loop rather than d; every5/10 bars instead of Wednesday/fortnight; same-close execution; slope annualization differs from Clenow author slides."
+      ],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "license": "Copyright public text; no general code-reuse permission assumed"
+    },
+    {
+      "id": "chad_rsi",
+      "title": "AlgoTrading For Beginners: RSI testnet example",
+      "author": "Chad Thackray",
+      "categories": [
+        "github",
+        "creator_video_reference"
+      ],
+      "url": "https://github.com/ChadThackray/algotrading-for-beginners-2022",
+      "universe": "BTCUSDT 1-minute",
+      "entry_rules": "Bot: RSI14 crosses below25; tutorial searches a 10x10 threshold grid.",
+      "exit_rules": "Bot: RSI14 crosses above74.",
+      "position_sizing": "Fixed0.01BTC per trade.",
+      "risk_management": "Spot testnet; no stop; execution loop is not robust account reconciliation.",
+      "data_required": [
+        "one-minute crypto history",
+        "fee/lot data",
+        "closed-bar semantics"
+      ],
+      "screen_status": "INCOMPATIBLE_MARKET",
+      "reason": "Crypto/minute tutorial and data-mined thresholds do not establish a complete US/HK cash-equity scheme.",
+      "actual_read_scope": "README names video; read backtest and bot code. No video playback or transcript claimed; exact video URL not verified.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/ChadThackray__algotrading-for-beginners-2022/README.md",
+          "sha256": "31d4aff9500f668a06f5d44bb8733cf6348c5b3cd0ba81b045cf002805503979"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/ChadThackray__algotrading-for-beginners-2022/2-backtesting/tutorial.py",
+          "sha256": "f042a9fac23ff9f2501bf6e827588af87a2d7657a5c270bc1a3000cb44a7bf40"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/ChadThackray__algotrading-for-beginners-2022/3-bot/bot.py",
+          "sha256": "d6f7ef1d72d45b1e575ebe10db605c7bc46751db7ab8c8835d3640b9e644e388"
+        }
+      ],
+      "differences": [
+        "Backtest vectorbt RSI and bot pandas_ta RSI are not assumed identical; polling can include incomplete bars."
+      ],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "repo": "ChadThackray/algotrading-for-beginners-2022",
+      "commit": "ee670ce23db6b87af6299cab301a169645c63d0d",
+      "version_url": "https://github.com/ChadThackray/algotrading-for-beginners-2022/tree/ee670ce23db6b87af6299cab301a169645c63d0d",
+      "license": "MIT"
+    },
+    {
+      "id": "larry_orb",
+      "title": "Opening-range breakout in fullstack trading app",
+      "author": "Part Time Larry / hackingthemarkets",
+      "categories": [
+        "github"
+      ],
+      "url": "https://github.com/hackingthemarkets/fullstack-trading-app",
+      "universe": "Per-stock US regular-session minute bars",
+      "entry_rules": "First15min range; after range, close above high; at most one buy/day.",
+      "exit_rules": "Close above high+range, below high-range, or at/after15:45.",
+      "position_sizing": "95% PercentSizer; each stock tested independently.",
+      "risk_management": "Intraday range exits and end-of-day flat.",
+      "data_required": [
+        "minute OHLCV",
+        "exact session/timezone rules",
+        "PIT stock selection"
+      ],
+      "screen_status": "BLOCKED_INTRADAY_DATA",
+      "reason": "No admitted historical minute data; daily candles cannot reproduce opening ranges and stop chronology.",
+      "actual_read_scope": "Read complete backtest.py and README; exact associated video not established, so no creator-video count credit.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/hackingthemarkets__fullstack-trading-app/backtest.py",
+          "sha256": "47b50d455f620fbb3c743a440dd7b0d0c0cc9c0e94f9c0585223352d99959af7"
+        }
+      ],
+      "differences": [
+        "Multiple close requests can occur in same bar; source lacks complete order-pending guards."
+      ],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "repo": "hackingthemarkets/fullstack-trading-app",
+      "commit": "014257d5ae3e4351f9198a922ccd8fbcff271c35",
+      "version_url": "https://github.com/hackingthemarkets/fullstack-trading-app/tree/014257d5ae3e4351f9198a922ccd8fbcff271c35",
+      "license": "No root license found; no code copied into executable local strategy"
+    },
+    {
+      "id": "mccullum_hqm",
+      "title": "Quantitative momentum course portfolio builder",
+      "author": "Nick McCullum / freeCodeCamp",
+      "categories": [
+        "github",
+        "creator_article",
+        "creator_video_reference"
+      ],
+      "url": "https://www.freecodecamp.org/news/algorithmic-trading-using-python-course/",
+      "universe": "Static supplied S&P500 ticker list and IEX snapshot",
+      "entry_rules": "Average cross-sectional percentile scores of 1/3/6/12-month changes; prose top50.",
+      "exit_rules": "No historical exit/rebalance clock in notebook.",
+      "position_sizing": "Equal capital sleeves, floor shares; notebook slices51 rows.",
+      "risk_management": "No complete stop or lifecycle rules.",
+      "data_required": [
+        "historical PIT quote/stat feed",
+        "specified rebalance/exit contract"
+      ],
+      "screen_status": "INCOMPLETE_STRATEGY_PRIOR_FACTOR_REJECTED",
+      "reason": "Only portfolio construction; cannot invent missing exit/rebalance rules and call a complete original strategy. Prior factor failure preserved.",
+      "actual_read_scope": "Course article and notebook reviewed; linked video https://www.youtube.com/watch?v=xfzGZB4HhEE identified, not watched.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/sources/mccullum_course.html",
+          "sha256": "d0fdf0cfe79d2ded70209104b7b3f9ff47ccc6dbe3469a445c42491e51758bf2"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/sources/nickmccullum__algorithmic-trading-python/finished_files/002_quantitative_momentum_strategy.ipynb",
+          "sha256": "a4954c1dd9821f7ba94266da0a3c80ffbc4aa2135bb57f6c5e897516874a3294"
+        }
+      ],
+      "differences": [
+        "Source sort not assigned/inplace; size loop omits last row; previous local factor fixed arithmetic only and never claimed full strategy."
+      ],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "repo": "nickmccullum/algorithmic-trading-python",
+      "commit": "e1e3c2e586188a9222d3de61849cfeef29d3d28a",
+      "version_url": "https://github.com/nickmccullum/algorithmic-trading-python/tree/e1e3c2e586188a9222d3de61849cfeef29d3d28a",
+      "license": "No root license found; independently implemented factor only in prior campaign"
+    },
+    {
+      "id": "backtrader_sma",
+      "title": "MA_CrossOver default strategy",
+      "author": "Daniel Rodriguez",
+      "categories": [
+        "github"
+      ],
+      "url": "https://github.com/mementum/backtrader/blob/master/backtrader/strategies/sma_crossover.py",
+      "universe": "Generic input data, no investment universe selection",
+      "entry_rules": "Flat and SMA10 crosses above SMA30.",
+      "exit_rules": "Held and SMA10 crosses below SMA30.",
+      "position_sizing": "Default external FixedSize sizer stake1; strategy itself does not specify portfolio allocation.",
+      "risk_management": "Long-only; no stop.",
+      "data_required": [
+        "daily bars",
+        "declared sizer and universe"
+      ],
+      "screen_status": "DEFER_COMPONENT_TEMPLATE",
+      "reason": "Framework demonstration has no self-contained investment universe/portfolio contract. Fork hackingthemarkets/backtrader is not another strategy.",
+      "actual_read_scope": "Read strategy and FixedSize sizing source; README/license checked.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/mementum__backtrader/backtrader/strategies/sma_crossover.py",
+          "sha256": "527c784ced876f55e4b966ed39f73f18c962532b3dddd3795253240e579f0585"
+        },
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/mementum__backtrader/backtrader/sizers/fixedsize.py",
+          "sha256": "f27183c2a70203c345654116c6916c134acb0c310473e86e708507385bde0c7c"
+        }
+      ],
+      "differences": [],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "repo": "mementum/backtrader",
+      "commit": "b853d7c90b6721476eb5a5ea3135224e33db1f14",
+      "version_url": "https://github.com/mementum/backtrader/tree/b853d7c90b6721476eb5a5ea3135224e33db1f14",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "kernc_multitimeframe",
+      "title": "Multiple Time Frames System baseline",
+      "author": "Backtesting.py maintainers",
+      "categories": [
+        "github",
+        "creator_article"
+      ],
+      "url": "https://kernc.github.io/backtesting.py/doc/examples/Multiple%20Time%20Frames.html",
+      "universe": "Example GOOG historical fixture",
+      "entry_rules": "Weekly RSI30 > daily RSI30 >70; close>MA10>MA20>MA50>MA100.",
+      "exit_rules": "Close<.98*MA10 or stop at .92 of entry signal close.",
+      "position_sizing": "Backtest default nearly-all-available-equity order.",
+      "risk_management": "Fixed price stop, no leverage.",
+      "data_required": [
+        "daily OHLCV",
+        "Friday resampling availability",
+        "intrabar gap/stop model"
+      ],
+      "screen_status": "DEFER_EDUCATIONAL_COUNTEREXAMPLE",
+      "reason": "Tutorial explicitly tests and rejects advertised performance; optimized retrospective settings are not a new mature source strategy. Baseline can be a diagnostic, no automatic improvement claim.",
+      "actual_read_scope": "Read complete published page baseline and optimization example; did not execute source optimization.",
+      "source_files": [
+        {
+          "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/kernc_multiple.html",
+          "sha256": "e5a493ab7afa02433bbc005356f25f9ec19876f3bb6f8bcfbf864edd87c2e4e5"
+        }
+      ],
+      "differences": [
+        "Source RSI is ewm(com=n), not Wilder alpha1/n; source stop uses signal close not fill; prose >= weekly/daily differs from code strict>."
+      ],
+      "local_economic_result_viewed": false,
+      "independent_oos": false,
+      "production_eligible": false,
+      "repo": "kernc/backtesting.py",
+      "commit": "ca2e2611621e472542ba90f7243a1fa06a7d7108",
+      "version_url": "https://github.com/kernc/backtesting.py/tree/ca2e2611621e472542ba90f7243a1fa06a7d7108",
+      "license": "AGPL-3.0 license; no external source executed"
+    }
+  ]
+}

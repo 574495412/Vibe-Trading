@@ -1,0 +1,122 @@
+[
+  {
+    "batch": "native_factor_migration_20261106_v1",
+    "factor": "EQ",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/factor_results.json",
+    "ic_mean": 0.008267,
+    "ir": 0.0899,
+    "ic_positive_ratio": 0.5778,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  },
+  {
+    "batch": "native_factor_migration_20261106_v1",
+    "factor": "M12",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/factor_results.json",
+    "ic_mean": 0.030749,
+    "ir": 0.1727,
+    "ic_positive_ratio": 0.6,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  },
+  {
+    "batch": "native_factor_migration_20261106_v1",
+    "factor": "EQ_M12",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/factor_results.json",
+    "ic_mean": 0.022603,
+    "ir": 0.1465,
+    "ic_positive_ratio": 0.6,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  },
+  {
+    "batch": "paper_factor_rd_20261106_v1",
+    "factor": "MAX_LOW",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/factor_results.json",
+    "ic_mean": -0.048266,
+    "ir": -0.2561,
+    "ic_positive_ratio": 0.4667,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  },
+  {
+    "batch": "paper_factor_rd_20261106_v1",
+    "factor": "FIP_CONT",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/factor_results.json",
+    "ic_mean": -0.001358,
+    "ir": -0.0073,
+    "ic_positive_ratio": 0.4667,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  },
+  {
+    "batch": "paper_factor_rd_20261106_v1",
+    "factor": "FIP_PRET",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/factor_results.json",
+    "ic_mean": 0.033722,
+    "ir": 0.1664,
+    "ic_positive_ratio": 0.5778,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  },
+  {
+    "batch": "multisource_factor_rd_20261106_v1",
+    "factor": "HQM",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/factor_results.json",
+    "ic_mean": 0.031115,
+    "ir": 0.1706,
+    "ic_positive_ratio": 0.6222,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  },
+  {
+    "batch": "multisource_factor_rd_20261106_v1",
+    "factor": "CLENOW90",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/factor_results.json",
+    "ic_mean": -0.012627,
+    "ir": -0.0727,
+    "ic_positive_ratio": 0.5333,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  },
+  {
+    "batch": "multisource_factor_rd_20261106_v1",
+    "factor": "DBETA80",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/factor_results.json",
+    "ic_mean": 0.072443,
+    "ir": 0.2706,
+    "ic_positive_ratio": 0.6222,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  },
+  {
+    "batch": "multisource_factor_rd_20261106_v1",
+    "factor": "M12_PRICE",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/factor_results.json",
+    "ic_mean": 0.043765,
+    "ir": 0.2129,
+    "ic_positive_ratio": 0.6222,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  },
+  {
+    "batch": "multisource_factor_rd_20261106_v1",
+    "factor": "SLOPE90",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/factor_results.json",
+    "ic_mean": -0.017146,
+    "ir": -0.098,
+    "ic_positive_ratio": 0.5111,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  },
+  {
+    "batch": "multisource_factor_rd_20261106_v1",
+    "factor": "BETA80",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/factor_results.json",
+    "ic_mean": 0.071563,
+    "ir": 0.2461,
+    "ic_positive_ratio": 0.6,
+    "ic_count": 45,
+    "account_profit_inferred_from_ic": false
+  }
+]

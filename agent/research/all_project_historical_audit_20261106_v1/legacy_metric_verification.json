@@ -1,0 +1,823 @@
+{
+  "accounts": 102,
+  "nav_rows": 228702,
+  "checks": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__standard__lean_ema15_30.json.gz",
+      "sha256": "e42a14c53bd3bcb7a6a64614320ea8b8b988443f4f47e131dc0551bc18590a63",
+      "nav_rows": 2953,
+      "cagr": 0.04742399661594909,
+      "drawdown": 0.1836125351107627,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__standard__MTUM_vol15_63.json.gz",
+      "sha256": "d3d910deadef19f0c570b26d1b45b056c5fdafc75f383cea6d9ec3a227add7e9",
+      "nav_rows": 2953,
+      "cagr": 0.09844402301021948,
+      "drawdown": 0.33889330574231635,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__standard__SPY_monthly.json.gz",
+      "sha256": "e538e69bd4fd4bd2ef732d9e287ec50efed3178e039376ac26f112dab08ddd5d",
+      "nav_rows": 2953,
+      "cagr": 0.1286300810810841,
+      "drawdown": 0.3349292153912934,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__standard__QQQ_monthly.json.gz",
+      "sha256": "08d07312cab469b98b88b57f0760af2bb61d758bc9d0d31c08fc0d3281f856a1",
+      "nav_rows": 2953,
+      "cagr": 0.18632585563203552,
+      "drawdown": 0.3511947419163717,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__standard__QUAL_monthly.json.gz",
+      "sha256": "72bf2a02bbfd54ef44367f3d9afc3523ae4c992cc59823e77a62af2556a05186",
+      "nav_rows": 2953,
+      "cagr": 0.1240654765499245,
+      "drawdown": 0.33928658525737143,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__standard__MTUM_monthly.json.gz",
+      "sha256": "7f109efee4b911e5aa91ac6356d7f3e3e8c266c0809cc0de61a1a244761d4c1d",
+      "nav_rows": 2953,
+      "cagr": 0.14614962472024717,
+      "drawdown": 0.3402660083986382,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__standard__quality_momentum.json.gz",
+      "sha256": "25fc4ecd37e2f2675f46de342354ae20fa6d40c8325e5c3dff330d4674a959ff",
+      "nav_rows": 2953,
+      "cagr": 0.1361908602039461,
+      "drawdown": 0.3377183031435159,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__standard__cash.json.gz",
+      "sha256": "4fa33fc5c3f8b4c39ed4b2905102f8d57e569bdfad25d931892baaf08fa8eb83",
+      "nav_rows": 2953,
+      "cagr": 0.0,
+      "drawdown": -0.0,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__stress__lean_ema15_30.json.gz",
+      "sha256": "2542581e1812660ab0cf407fa73c21951ecf38b9967d8f08cec206c63464dd34",
+      "nav_rows": 2953,
+      "cagr": 0.02421036832681911,
+      "drawdown": 0.23429209327065836,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__stress__MTUM_vol15_63.json.gz",
+      "sha256": "bc9d366d65f6016804ffceee6979a2aaac07f8f68f92ff3e972a6448dd0e3a6e",
+      "nav_rows": 2953,
+      "cagr": 0.09425912413206428,
+      "drawdown": 0.33946887183684904,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__stress__SPY_monthly.json.gz",
+      "sha256": "32da329301b332e7f6ec77295562d7bc3aadc702992dbbf72e2ccb64e8818ef6",
+      "nav_rows": 2953,
+      "cagr": 0.12795442359201892,
+      "drawdown": 0.33703480512740247,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__stress__QQQ_monthly.json.gz",
+      "sha256": "5a0febaf1c23dff3f2c5c9456100db7fdc2212fed9f0450ee7f0f7526ed73731",
+      "nav_rows": 2953,
+      "cagr": 0.18627714268729334,
+      "drawdown": 0.35082973759435987,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__stress__QUAL_monthly.json.gz",
+      "sha256": "885e576b2dc7527c4fd461de622acf7725dcbaf3fb336a8c94d0864113743c20",
+      "nav_rows": 2953,
+      "cagr": 0.12349912253354711,
+      "drawdown": 0.3391083254498394,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__stress__MTUM_monthly.json.gz",
+      "sha256": "cbdecff1f32d562f949d079649784b64c46064c5d75fae4c1c37951ed3c760e2",
+      "nav_rows": 2953,
+      "cagr": 0.14566945047395685,
+      "drawdown": 0.33930311806130997,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__stress__quality_momentum.json.gz",
+      "sha256": "68674bc65f24627957724cb03a6314dbf140d39798abafc80028fc28570f3a7b",
+      "nav_rows": 2953,
+      "cagr": 0.13446609886114436,
+      "drawdown": 0.3378513167846673,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/10000__stress__cash.json.gz",
+      "sha256": "05b71b1773c48a89eb37242dbc2cf190e606489b5b0d5c136085817a927b0dc8",
+      "nav_rows": 2953,
+      "cagr": 0.0,
+      "drawdown": -0.0,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__standard__lean_ema15_30.json.gz",
+      "sha256": "3fd060cd23013bc5e65f8900fc74b2c3ed4a9fb76d2b4d7f6bd44b1893a15ba6",
+      "nav_rows": 2953,
+      "cagr": 0.053056677633840144,
+      "drawdown": 0.1716620726333965,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__standard__MTUM_vol15_63.json.gz",
+      "sha256": "8d167b2242b70e50fcc9b2075c4592c9c14beee630ef29cacbbc93a00db474de",
+      "nav_rows": 2953,
+      "cagr": 0.09996095937994043,
+      "drawdown": 0.34066009353409243,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__standard__SPY_monthly.json.gz",
+      "sha256": "46b4e30987f06c37537712781706aaf6dfbe4bcb4648f08507d1e4f953d18ad7",
+      "nav_rows": 2953,
+      "cagr": 0.12985156410612553,
+      "drawdown": 0.3380548755933289,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__standard__QQQ_monthly.json.gz",
+      "sha256": "53bdaf17b85738e29d1d6922645f548c5da9671fa4067905d0addea727717b97",
+      "nav_rows": 2953,
+      "cagr": 0.18757356161179417,
+      "drawdown": 0.35229803052879505,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__standard__QUAL_monthly.json.gz",
+      "sha256": "18c822e9cbf8a279aa35d5773bf4e358f1046e7df892b2b8de39e97c0da6cf07",
+      "nav_rows": 2953,
+      "cagr": 0.12287739328474312,
+      "drawdown": 0.3405026660337003,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__standard__MTUM_monthly.json.gz",
+      "sha256": "eb3e23cfbd2961503d5d436203367e1472272f44a674343d0b5285bc4fef80e2",
+      "nav_rows": 2953,
+      "cagr": 0.14621461800498747,
+      "drawdown": 0.3407065036367326,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__standard__quality_momentum.json.gz",
+      "sha256": "fd4620fe4557d80ac430f222b00b07b14002cd616b24640d0dbde434ef6cbabd",
+      "nav_rows": 2953,
+      "cagr": 0.13492248670419316,
+      "drawdown": 0.3391487601964992,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__standard__cash.json.gz",
+      "sha256": "6671919f1e1263591d9dd721c9695b066d0931726dc20cb63737954b03728ce6",
+      "nav_rows": 2953,
+      "cagr": 0.0,
+      "drawdown": -0.0,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__stress__lean_ema15_30.json.gz",
+      "sha256": "037007fd6d9ee3a1d98e24bf423b7a7c7a14914f4d77da17c44b1257abb50b0e",
+      "nav_rows": 2953,
+      "cagr": 0.031579711440844704,
+      "drawdown": 0.2160261704060541,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__stress__MTUM_vol15_63.json.gz",
+      "sha256": "18386b39fb10c23486e1b0624534c645cd1b3e0ed9b4f6976985c1f1545ac886",
+      "nav_rows": 2953,
+      "cagr": 0.09836820356440201,
+      "drawdown": 0.3408220261433289,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__stress__SPY_monthly.json.gz",
+      "sha256": "fa584f5da4dc29faf0e99c24c38d8f1fc62f86c8091dcd00c1f987bd5b5e33ea",
+      "nav_rows": 2953,
+      "cagr": 0.12941038032430963,
+      "drawdown": 0.3381384821303055,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__stress__QQQ_monthly.json.gz",
+      "sha256": "54d3aa418c041b66f74e1d499b367c9f2756a56a2c7cfd2a2802a06eaa20cf43",
+      "nav_rows": 2953,
+      "cagr": 0.1871113249610563,
+      "drawdown": 0.35228072413480116,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__stress__QUAL_monthly.json.gz",
+      "sha256": "74f6c4eda53ade48fb59ec430fccfd35c8289866e61d918f850377ee1f23a30a",
+      "nav_rows": 2953,
+      "cagr": 0.12246313140079246,
+      "drawdown": 0.34045095952082494,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__stress__MTUM_monthly.json.gz",
+      "sha256": "cae954af6d1d45df1d757ba1b9d75086f5c4806043271931060d77a047569350",
+      "nav_rows": 2953,
+      "cagr": 0.14581467283068728,
+      "drawdown": 0.3406728317989214,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__stress__quality_momentum.json.gz",
+      "sha256": "e71b631b090b75025efc392208b2fe967c17ab12e49a8eb2797c54b9797ee162",
+      "nav_rows": 2953,
+      "cagr": 0.1340662321457644,
+      "drawdown": 0.3394130602555063,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/results_v1/100000__stress__cash.json.gz",
+      "sha256": "7acfb53390a6ea203e4a66238cde710577980daba5c457c68813c530c1768fb8",
+      "nav_rows": 2953,
+      "cagr": 0.0,
+      "drawdown": -0.0,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__absolute_relative_momentum_two/account.json",
+      "sha256": "3e3bcc217d4dbb9189d2228b8cbd07eba1ebb588fbfd7596e535ea5e127db9e7",
+      "nav_rows": 2953,
+      "cagr": 0.0729129923904861,
+      "drawdown": 0.20476587006973068,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__inverse_vol_four/account.json",
+      "sha256": "70289fa54809748c729a7c38ffe2d405197132d50ef920407d9433e09bdf1645",
+      "nav_rows": 2953,
+      "cagr": 0.11537022141520659,
+      "drawdown": 0.33472204383206017,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__quality_momentum/account.json",
+      "sha256": "cf2c3c817b835dbab562e8e7d8a22253cf1adede0f1c083100d9cc79822dfb28",
+      "nav_rows": 2953,
+      "cagr": 0.13492248670419316,
+      "drawdown": 0.3391487601964992,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__relative_momentum_two/account.json",
+      "sha256": "a36c9861674ebbe868d7b0e46b564bcffe3c4ffb8bad96f1492bcbdff3bd0f7d",
+      "nav_rows": 2953,
+      "cagr": 0.10905272865059268,
+      "drawdown": 0.23096987548668457,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__equal_four/account.json",
+      "sha256": "391d674db9d8fed1ac6375f2fe003688eca13a1963d8b9b3e6e2e1acb766b4da",
+      "nav_rows": 2953,
+      "cagr": 0.12230925613260202,
+      "drawdown": 0.3480173294102924,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__QUAL_buyhold/account.json",
+      "sha256": "21cf8f04eb24e8939a5a06de6552e245f4898e6ccf6844ad33454ccd6b2d2ff3",
+      "nav_rows": 2953,
+      "cagr": 0.004306131502652022,
+      "drawdown": 0.012134237810464743,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__MTUM_buyhold/account.json",
+      "sha256": "591a6b3d300dd77062a6a77a586bc6cc909081c985d359fdbf301ef4d0591624",
+      "nav_rows": 2953,
+      "cagr": 0.005403758064225217,
+      "drawdown": 0.015170275262976762,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__USMV_buyhold/account.json",
+      "sha256": "1c35cbbc53bfda6476c5bd421defde10718e84d049eb24b0d6afc87a7c2ebf2d",
+      "nav_rows": 2953,
+      "cagr": 0.02079271920008452,
+      "drawdown": 0.08379630774640234,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__VLUE_buyhold/account.json",
+      "sha256": "3b7edce97efda6c7809338b84b1c8e9f5ba269bb67280d5d14116b44ffde0b52",
+      "nav_rows": 2953,
+      "cagr": 0.0025428480469862347,
+      "drawdown": 0.007169995016247266,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__SPY_buyhold/account.json",
+      "sha256": "00a9fecb316b053782630fa1bfb97110efb72fd11d4f734146d713e657d48b7b",
+      "nav_rows": 2953,
+      "cagr": 0.12305867751196797,
+      "drawdown": 0.3217371101885719,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__QQQ_buyhold/account.json",
+      "sha256": "0919fe53b75a098254d469d6fd2f5476b13d50063d04d799ac53213e1bb5a258",
+      "nav_rows": 2953,
+      "cagr": 0.1836836507310584,
+      "drawdown": 0.3459584786215987,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__absolute_relative_momentum_two/account.json",
+      "sha256": "a077338b0f03e2514ad88eb84a81c06a6ef8f1f57c134c9c9ada11ffab83893d",
+      "nav_rows": 2953,
+      "cagr": 0.051256910854214244,
+      "drawdown": 0.23973657018503136,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__inverse_vol_four/account.json",
+      "sha256": "a9176ed18c2b7638f7111be4d3598b6b2f4070c438fd6162a5f900e73576c31b",
+      "nav_rows": 2953,
+      "cagr": 0.11297481357112638,
+      "drawdown": 0.33509416899279176,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__quality_momentum/account.json",
+      "sha256": "59e23f0e01688e2f612665282016acc67466c9650bc2e2b4d7257ae869e3930a",
+      "nav_rows": 2953,
+      "cagr": 0.1340662321457644,
+      "drawdown": 0.3394130602555063,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__relative_momentum_two/account.json",
+      "sha256": "e0c8d62d247fc7ea0bd52f06b19071c49ad0ad2ec28e0ab7b54740f964eaad8e",
+      "nav_rows": 2953,
+      "cagr": 0.09499136131550046,
+      "drawdown": 0.25552869510163656,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__equal_four/account.json",
+      "sha256": "5b6e598aaca7de5f50614f2071a0e1c3e13487f1349827d8991bfa3e777fbad3",
+      "nav_rows": 2953,
+      "cagr": 0.12123101189630447,
+      "drawdown": 0.34802396434476157,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__QUAL_buyhold/account.json",
+      "sha256": "ade17b75bb1b4cddfd3821867f2f7d70f073ed6759b98fbc75ac3ff600f214a9",
+      "nav_rows": 2953,
+      "cagr": 0.0043000007956632835,
+      "drawdown": 0.012135128694462205,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__MTUM_buyhold/account.json",
+      "sha256": "c58d35a81bbbd7bb598f4be3941464f03892707aaaefd49005bcfac815b9ea85",
+      "nav_rows": 2953,
+      "cagr": 0.005398250554282669,
+      "drawdown": 0.015171282265745711,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__USMV_buyhold/account.json",
+      "sha256": "09b009bb5d5a154d1adcf32302911a9fc6cd79ffb208a6d4e658b75699ec215f",
+      "nav_rows": 2953,
+      "cagr": 0.0207469195447727,
+      "drawdown": 0.08384592395158064,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__VLUE_buyhold/account.json",
+      "sha256": "cded26b8d778464f3c0e212d207b8a1abf04579febbd1bfd9da3fcc9afae29d6",
+      "nav_rows": 2953,
+      "cagr": 0.0025385043482115677,
+      "drawdown": 0.0071703685597369615,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__SPY_buyhold/account.json",
+      "sha256": "5ad6ca4c167b850117fb5176ec69074f7ba644e5fbe71f6a492b505bace41800",
+      "nav_rows": 2953,
+      "cagr": 0.12266554950558328,
+      "drawdown": 0.3217035670776289,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__QQQ_buyhold/account.json",
+      "sha256": "d00a3a9c30e5a619568f2b751d148b517108ace7b117c02d0a53dc13976c949a",
+      "nav_rows": 2953,
+      "cagr": 0.18335611151318854,
+      "drawdown": 0.34603323614039727,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__QUAL_monthly/account.json",
+      "sha256": "60c9a355b68ce6b241f9fd19d0401ededbd430aafa40e640aafe5a9fe8c78f76",
+      "nav_rows": 2953,
+      "cagr": 0.12287739328474312,
+      "drawdown": 0.3405026660337003,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__MTUM_monthly/account.json",
+      "sha256": "3b379e15bfcabe5ff0aa476b29b97d977ffd160c1964f12019a8049ba7a773eb",
+      "nav_rows": 2953,
+      "cagr": 0.14621461800498747,
+      "drawdown": 0.3407065036367326,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__USMV_monthly/account.json",
+      "sha256": "11fe00c195858b11d5c7ed344fc993977bf345f538b8923a9dece7a23dd12132",
+      "nav_rows": 2953,
+      "cagr": 0.09046939656717634,
+      "drawdown": 0.3309758466744045,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__VLUE_monthly/account.json",
+      "sha256": "36436d57d10ca01886ea1e1c9e2937420150edcad67ef2b348202b204980f335",
+      "nav_rows": 2953,
+      "cagr": 0.11598500946968393,
+      "drawdown": 0.3947044405860366,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__QUAL_monthly/account.json",
+      "sha256": "bec08e12699fbea116561dacb7e40097acea1efbb7acb5e2688572c49518108c",
+      "nav_rows": 2953,
+      "cagr": 0.12246313140079246,
+      "drawdown": 0.34045095952082494,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__MTUM_monthly/account.json",
+      "sha256": "726fcf3aef6cc4e30012945f8e0ad9852babb63bae0d8cc31e3be584fcb6bc40",
+      "nav_rows": 2953,
+      "cagr": 0.14581467283068728,
+      "drawdown": 0.3406728317989214,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__USMV_monthly/account.json",
+      "sha256": "31fc23892e3f1816901f9f63d63abb6c7851ce340a23e921591638d56a8c1558",
+      "nav_rows": 2953,
+      "cagr": 0.09006265886575049,
+      "drawdown": 0.33095299521720156,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__VLUE_monthly/account.json",
+      "sha256": "59e832c5fbc6926ad6b0b048e3d4e064fd3ea1754ac3dd1a2b7cdb05351e5076",
+      "nav_rows": 2953,
+      "cagr": 0.11558733902010898,
+      "drawdown": 0.3945447175704607,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__SPY_monthly/account.json",
+      "sha256": "a98d85f9fac662d4ab9092b724fcba857d75c3168056afae632c5e3860bcac4a",
+      "nav_rows": 2953,
+      "cagr": 0.12985156410612553,
+      "drawdown": 0.3380548755933289,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/base__QQQ_monthly/account.json",
+      "sha256": "ae2c43ca0eafe0e6584b536a2b162ba64ad122b327d2812e708d5de95d8adb7d",
+      "nav_rows": 2953,
+      "cagr": 0.18757356161179417,
+      "drawdown": 0.35229803052879505,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__SPY_monthly/account.json",
+      "sha256": "da02ca8187da6a8b5c8f7c503caa22776e557ef5d144454fd6ca7fc0302b76e9",
+      "nav_rows": 2953,
+      "cagr": 0.12941038032430963,
+      "drawdown": 0.3381384821303055,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/factor_etf_combinations_20261105_v1/execution/double__QQQ_monthly/account.json",
+      "sha256": "0cbe5f7a5b8e9f4269c15fa4e5f0f510838abc63b996d4353ac91c24d8cfe8a3",
+      "nav_rows": 2953,
+      "cagr": 0.1871113249610563,
+      "drawdown": 0.35228072413480116,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__standard__EQ.json.gz",
+      "sha256": "e06fc45d91761a6d75aed670e0c3cf6632a6dd8d0b26fd1b5ef83f2131254144",
+      "nav_rows": 939,
+      "cagr": 0.14044530201243766,
+      "drawdown": 0.17239230302373854,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__standard__EQ_M12.json.gz",
+      "sha256": "3472d6faf82af8a1c84c8500bf4008d2a7f4971aab2bcbc552b83f12175e1d38",
+      "nav_rows": 939,
+      "cagr": 0.12309325115606096,
+      "drawdown": 0.1951956681106627,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__standard__M12_common.json.gz",
+      "sha256": "979e513656c51015d6dbf6a0a42a7c58aba07bac8d4b808040b6f3c74054ed6f",
+      "nav_rows": 939,
+      "cagr": 0.1624447458789342,
+      "drawdown": 0.17184694748086948,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__standard__SPY.json.gz",
+      "sha256": "7a2c96e2a57a5e2f0903d838dfb48ea3f39c6dd832aee94009273ddfcda6a1e4",
+      "nav_rows": 939,
+      "cagr": 0.2068067512302716,
+      "drawdown": 0.18598213350218096,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__standard__QQQ.json.gz",
+      "sha256": "d516c4b4461561124c4db133807876d6b9f76d23406dce0b6b72ac23233b7704",
+      "nav_rows": 939,
+      "cagr": 0.3116341657963053,
+      "drawdown": 0.22609723577994778,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__standard__QUAL.json.gz",
+      "sha256": "8549ad87c93ab6b192de550b1cfcdce289266bacaf6e4ba7e1b201214c6a3ba1",
+      "nav_rows": 939,
+      "cagr": 0.1985747766746373,
+      "drawdown": 0.1806429440049202,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__standard__MTUM.json.gz",
+      "sha256": "fa67091763dea772858771a6d7698c7db705a2b5fc5b68759cfad1548940b975",
+      "nav_rows": 939,
+      "cagr": 0.236367845359297,
+      "drawdown": 0.20903083606826245,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__standard__quality_momentum.json.gz",
+      "sha256": "89980bb292522984f1e52088fd63ac6c2444d1c80b29caa7f1c465b880417870",
+      "nav_rows": 939,
+      "cagr": 0.21585230257245414,
+      "drawdown": 0.19225426668893186,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__standard__cash.json.gz",
+      "sha256": "034ecf39be79668d1654e9d405cfb124f01dcc3b30f589fd3f234c954751b2b2",
+      "nav_rows": 939,
+      "cagr": 0.0,
+      "drawdown": -0.0,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__stress__EQ.json.gz",
+      "sha256": "2abf820ef31679e33079dc0a867bc7970279327ed27a856bcebcee7c7cd0715a",
+      "nav_rows": 939,
+      "cagr": 0.10572026390332634,
+      "drawdown": 0.21565628475932153,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__stress__EQ_M12.json.gz",
+      "sha256": "66a3ade1843400bdd3c00ea4c3b203c8facfa30923b74ae0c5e9efa8108098b7",
+      "nav_rows": 939,
+      "cagr": 0.09352038212187108,
+      "drawdown": 0.1889738505596471,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__stress__M12_common.json.gz",
+      "sha256": "d739dabdd6689fe9a03ee1a5ec498f648a44281fd46e88e967c4a1886c96faf2",
+      "nav_rows": 939,
+      "cagr": 0.12590184062103926,
+      "drawdown": 0.18401616803971066,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__stress__SPY.json.gz",
+      "sha256": "4ab6ee823a50d9287bbcf357b832947fb7ff69e89d6d53db634a04d2e050f43c",
+      "nav_rows": 939,
+      "cagr": 0.20377645301681468,
+      "drawdown": 0.18149681239623006,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__stress__QQQ.json.gz",
+      "sha256": "a6679a6e4a5e8e275253cc296827fc1914196008a2c38630d3989e941d4f54e0",
+      "nav_rows": 939,
+      "cagr": 0.30506435133163534,
+      "drawdown": 0.22345501566134418,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__stress__QUAL.json.gz",
+      "sha256": "790ea938638a21f75b600db1094da02ad2dc512dde45ecf6ca4c975428575c26",
+      "nav_rows": 939,
+      "cagr": 0.19668874452027718,
+      "drawdown": 0.1804890093219691,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__stress__MTUM.json.gz",
+      "sha256": "cf525b4f3dd0de04c5e264edba55a171ac45690179eff438a83131f6ee2d591f",
+      "nav_rows": 939,
+      "cagr": 0.2347844399753083,
+      "drawdown": 0.2091583551171956,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__stress__quality_momentum.json.gz",
+      "sha256": "2aa4cdc921be69f437d9de84ff034b21101bf08f2e09bc23ae7f20e32972a63c",
+      "nav_rows": 939,
+      "cagr": 0.21357057203503582,
+      "drawdown": 0.1934016546784546,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/standard__stress__cash.json.gz",
+      "sha256": "fac10f5d64486cda36c3e631109f3cce664f846ec621f08232ea01f3bd0b7088",
+      "nav_rows": 939,
+      "cagr": 0.0,
+      "drawdown": -0.0,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__standard__EQ.json.gz",
+      "sha256": "41b0c130fc0fdd9cc4e4057415960b39227a1ee2e4029af222a3d7f6b22640f3",
+      "nav_rows": 939,
+      "cagr": 0.111235679816724,
+      "drawdown": 0.2502182811356827,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__standard__EQ_M12.json.gz",
+      "sha256": "dab4b4e35fdeca7a772e8ef83d282ed33d79e04992acc23134f9808828ca9f38",
+      "nav_rows": 939,
+      "cagr": 0.10202606892811805,
+      "drawdown": 0.22414072351050718,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__standard__M12_common.json.gz",
+      "sha256": "5a48527dce6b8a45a5bc3eb3fbc1e3466f64d3dec4be66b5c09b2622555fd297",
+      "nav_rows": 939,
+      "cagr": 0.1377218956867381,
+      "drawdown": 0.17306100629905896,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__standard__SPY.json.gz",
+      "sha256": "dbb00a69794300724242d171a91bbeddd2f459980203213db48353d48fa80628",
+      "nav_rows": 939,
+      "cagr": 0.2068067512302716,
+      "drawdown": 0.18598213350218096,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__standard__QQQ.json.gz",
+      "sha256": "b867bc912b2ad3b95f242e7877e39411aaa618fad1878ffedb99e815ac6a5ea0",
+      "nav_rows": 939,
+      "cagr": 0.3116341657963053,
+      "drawdown": 0.22609723577994778,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__standard__QUAL.json.gz",
+      "sha256": "a9a151b79224a30f653cdefedd9d6ecc36f74450c6eaa49338245f0409d67e8e",
+      "nav_rows": 939,
+      "cagr": 0.1985747766746373,
+      "drawdown": 0.1806429440049202,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__standard__MTUM.json.gz",
+      "sha256": "e182e6fcb3854240f2752aab332ac7b4898a25319a80daefffd320c656d309c3",
+      "nav_rows": 939,
+      "cagr": 0.236367845359297,
+      "drawdown": 0.20903083606826245,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__standard__quality_momentum.json.gz",
+      "sha256": "7055c593f7d6728da29eeea7f769c43f7c78111d208e168c47a5f179e4e2d216",
+      "nav_rows": 939,
+      "cagr": 0.21585230257245414,
+      "drawdown": 0.19225426668893186,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__standard__cash.json.gz",
+      "sha256": "1287379d3da945a6b2469cda01784a2bd5b783a158f3df016c5eb174c4777bfe",
+      "nav_rows": 939,
+      "cagr": 0.0,
+      "drawdown": -0.0,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__stress__EQ.json.gz",
+      "sha256": "0b765df12935c61ac9b399646e81bf9d01ecb9745a40275174c2caf5118259ff",
+      "nav_rows": 939,
+      "cagr": 0.07144610992676648,
+      "drawdown": 0.2907992773718331,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__stress__EQ_M12.json.gz",
+      "sha256": "feaa546917cac0509431766f83097bab59407a4f112881f6c45ba1fc038ab857",
+      "nav_rows": 939,
+      "cagr": 0.06631535862052496,
+      "drawdown": 0.21434394983519933,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__stress__M12_common.json.gz",
+      "sha256": "a41c0a696d13e8858e9740340e57de5ba537c415148521cabff8058ffb5c31cf",
+      "nav_rows": 939,
+      "cagr": 0.11213385742127535,
+      "drawdown": 0.18119534186415653,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__stress__SPY.json.gz",
+      "sha256": "12647ef2a564975f227cd50918e8e801562ee7f81adf56ac4f22bdf04581ac2c",
+      "nav_rows": 939,
+      "cagr": 0.20377645301681468,
+      "drawdown": 0.18149681239623006,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__stress__QQQ.json.gz",
+      "sha256": "270bbd6eebb244350ba911f6bc258288dd741d6d73b1ef3f76fc23297a4b4e5a",
+      "nav_rows": 939,
+      "cagr": 0.30506435133163534,
+      "drawdown": 0.22345501566134418,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__stress__QUAL.json.gz",
+      "sha256": "1edbf0016c4d28b39d4b6b117b5f4f4d0e0b8704cad357cbacafd0d55228c53e",
+      "nav_rows": 939,
+      "cagr": 0.19668874452027718,
+      "drawdown": 0.1804890093219691,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__stress__MTUM.json.gz",
+      "sha256": "eaf1bda1d7e9884835a3625ab416e0ab00e1cf766f6193e568d85e16590a00b0",
+      "nav_rows": 939,
+      "cagr": 0.2347844399753083,
+      "drawdown": 0.2091583551171956,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__stress__quality_momentum.json.gz",
+      "sha256": "16ba143aa2b0efe999ce70c952abab86b3c4c4751d007a84a20c11122d12fe94",
+      "nav_rows": 939,
+      "cagr": 0.21357057203503582,
+      "drawdown": 0.1934016546784546,
+      "passed": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/runs/v2_ctlt/unresolved_cash_zero__stress__cash.json.gz",
+      "sha256": "cec36066c31ffcbfac8090a6e9406ee587e9a4012ef35c37e01be4ce6cb5d0b6",
+      "nav_rows": 939,
+      "cagr": 0.0,
+      "drawdown": -0.0,
+      "passed": true
+    }
+  ],
+  "scope": "Saved full-window NAV arithmetic only; historical execution contracts remain distinct from native backtests."
+}

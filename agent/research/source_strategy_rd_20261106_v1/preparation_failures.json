@@ -1,0 +1,8 @@
+[
+  {
+    "phase": "AGG source admission",
+    "error": "Vendor2018-11-01 dividend0.513 conflicts with sole issuer distribution0.25634",
+    "economic_results_computed": false,
+    "resolution": "Issuer priority already frozen. Retain both bytes and conflict; use issuer exact amount/pay date. No parameter change."
+  }
+]

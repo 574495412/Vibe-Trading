@@ -1,0 +1,17 @@
+/file_inventory.txt
+/metric_csv_inventory.txt
+/reported_metric_nodes.json
+/source_definitions.json
+/report_inventory.json
+/normalized/
+/all_normalized_accounts.csv
+!inventory_summary.json
+!historical_rankings.json
+!crypto_historical_cohorts.json
+!factor_diagnostics.json
+!native_metric_verification.json
+!legacy_metric_verification.json
+!native_registry_readback.json
+!nfi_upstream_inventory.json
+!audit_summary.json
+!completion.json

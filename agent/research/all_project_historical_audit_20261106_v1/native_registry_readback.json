@@ -1,0 +1,1436 @@
+[
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/official_registration_v2/runtime/strategy_store.db",
+    "table_counts": {
+      "artifacts": 2,
+      "bench_history": 0,
+      "sqlite_sequence": 0,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_86174cd4b1d4",
+        "name": "return_risk_20261106_v1_lean_ema15_30",
+        "universe": "US ETF SPY; USD cash account",
+        "status": "created"
+      },
+      {
+        "id": "art_23deca7229b9",
+        "name": "return_risk_20261106_v1_MTUM_vol15_63",
+        "universe": "US ETF MTUM; USD cash account",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/return_risk_rd_20261106_v1/official_registration_v1/runtime/strategy_store.db",
+    "table_counts": {
+      "artifacts": 2,
+      "bench_history": 0,
+      "sqlite_sequence": 0,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_d9acce3eb336",
+        "name": "return_risk_20261106_v1_lean_ema15_30",
+        "universe": "US ETF SPY; USD cash account",
+        "status": "created"
+      },
+      {
+        "id": "art_735f6da76433",
+        "name": "return_risk_20261106_v1_MTUM_vol15_63",
+        "universe": "US ETF MTUM; USD cash account",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v2/strategy_store.db",
+    "table_counts": {
+      "artifacts": 27,
+      "bench_history": 16,
+      "sqlite_sequence": 1,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_5e43e8f08305",
+        "name": "MAX_LOW",
+        "universe": "US frozen 2022 issuer cohort; monthly local adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_d130c09b262d",
+        "name": "FIP_CONT",
+        "universe": "US frozen 2022 issuer cohort; monthly local adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_5ac0415e1380",
+        "name": "FIP_PRET",
+        "universe": "US frozen 2022 issuer cohort; monthly local adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_64055d23e00b",
+        "name": "native_main_v2_MAX_LOW_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_0548a92c9b1f",
+        "name": "native_main_v2_MAX_LOW_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_4e90d19b2e59",
+        "name": "native_main_v2_MAX_LOW_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_799cb49e1d69",
+        "name": "native_main_v2_MAX_LOW_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_1f66d179de71",
+        "name": "native_main_v2_FIP_CONT_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_fc7cbd4c0777",
+        "name": "native_main_v2_FIP_CONT_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_b6381942c194",
+        "name": "native_main_v2_FIP_CONT_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_ced7eca61c03",
+        "name": "native_main_v2_FIP_CONT_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_6d76f2fd3264",
+        "name": "native_main_v2_FIP_PRET_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_c695284f238d",
+        "name": "native_main_v2_FIP_PRET_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_8983494691c8",
+        "name": "native_main_v2_FIP_PRET_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_19c6781dd874",
+        "name": "native_main_v2_FIP_PRET_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_65f5c4fc27dd",
+        "name": "native_main_v2_COMMON_EQ_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_eb4c10bbf437",
+        "name": "native_main_v2_COMMON_EQ_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_f9f9b71a9503",
+        "name": "native_main_v2_COMMON_EQ_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_d7fda83a629a",
+        "name": "native_main_v2_COMMON_EQ_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_5af5154d3a8a",
+        "name": "native_main_v2_SPY_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_abdb722fbba9",
+        "name": "native_main_v2_SPY_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_12c706d84b94",
+        "name": "native_main_v2_SPY_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_ccebb124a0c5",
+        "name": "native_main_v2_SPY_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_f8d7b268bdd6",
+        "name": "native_main_v2_MTUM_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_0cdb961e459f",
+        "name": "native_main_v2_MTUM_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_d977da46a160",
+        "name": "native_main_v2_MTUM_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_2c3da5941a90",
+        "name": "native_main_v2_MTUM_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/paper_factor_rd_20261106_v1/runtime/main_v1/strategy_store.db",
+    "table_counts": {
+      "artifacts": 23,
+      "bench_history": 11,
+      "sqlite_sequence": 1,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_97e34cf10584",
+        "name": "MAX_LOW",
+        "universe": "US frozen 2022 issuer cohort; monthly local adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_8c8840b5fe5a",
+        "name": "FIP_CONT",
+        "universe": "US frozen 2022 issuer cohort; monthly local adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_7d8e51eb6c0f",
+        "name": "FIP_PRET",
+        "universe": "US frozen 2022 issuer cohort; monthly local adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_17ca87d9584b",
+        "name": "native_main_v1_MAX_LOW_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_9721171c97ad",
+        "name": "native_main_v1_MAX_LOW_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_2f00b11e133b",
+        "name": "native_main_v1_MAX_LOW_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_3e0e87f5e7cd",
+        "name": "native_main_v1_MAX_LOW_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_ba6b3cdfab43",
+        "name": "native_main_v1_FIP_CONT_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_d77659c2d203",
+        "name": "native_main_v1_FIP_CONT_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_324969664fec",
+        "name": "native_main_v1_FIP_CONT_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_af46821ce31e",
+        "name": "native_main_v1_FIP_CONT_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_a54026d0bc7d",
+        "name": "native_main_v1_FIP_PRET_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_640534a7773b",
+        "name": "native_main_v1_FIP_PRET_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_14f31513fe70",
+        "name": "native_main_v1_FIP_PRET_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_1265388cce0a",
+        "name": "native_main_v1_FIP_PRET_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_4d7daa6ae2d9",
+        "name": "native_main_v1_COMMON_EQ_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_028cbdf2a70c",
+        "name": "native_main_v1_COMMON_EQ_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_99cdb8163a0e",
+        "name": "native_main_v1_COMMON_EQ_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_0e6098c90d12",
+        "name": "native_main_v1_COMMON_EQ_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_245887765c05",
+        "name": "native_main_v1_SPY_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_7c8e21ccce1d",
+        "name": "native_main_v1_SPY_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_76765210bd69",
+        "name": "native_main_v1_SPY_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_542bdfa56a65",
+        "name": "native_main_v1_SPY_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/funding_execution_rd_20261106_v1/official_registration_v1/runtime/strategy_store.db",
+    "table_counts": {
+      "artifacts": 1,
+      "bench_history": 0,
+      "sqlite_sequence": 0,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_1cd0639cc783",
+        "name": "funding_execution_20261106_v1_tracking_rounding",
+        "universe": "US historical equity common mask",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/screening/strategy_store.db",
+    "table_counts": {
+      "artifacts": 14,
+      "bench_history": 0,
+      "sqlite_sequence": 0,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_ddf800e688ee",
+        "name": "source_screen_faber_timing",
+        "universe": "S&P 500 total-return index; separate GTAA extension has five asset-class indices",
+        "status": "created"
+      },
+      {
+        "id": "art_c8704dd76f7a",
+        "name": "source_screen_antonacci_gem",
+        "universe": "S&P 500, MSCI ACWI ex-US, US aggregate bonds; Treasury bills absolute-momentum reference",
+        "status": "disabled"
+      },
+      {
+        "id": "art_910c3ce78682",
+        "name": "source_screen_qc_asset_momentum",
+        "universe": "SPY,EFA,BND,VNQ,GSG",
+        "status": "disabled"
+      },
+      {
+        "id": "art_b3b11494d8e1",
+        "name": "source_screen_qc_sector_momentum",
+        "universe": "VNQ,XLK,XLE,XLV,XLF,KBE,VAW,XLY,XLP,VGT",
+        "status": "disabled"
+      },
+      {
+        "id": "art_fb7a6320ab4c",
+        "name": "source_screen_qc_country_reversal",
+        "universe": "19 named country ETFs including ERUS,AUD,BRAQ",
+        "status": "disabled"
+      },
+      {
+        "id": "art_b87244e4365a",
+        "name": "source_screen_qc_paired_switch",
+        "universe": "SPY,AGG",
+        "status": "created"
+      },
+      {
+        "id": "art_f29a766d86d4",
+        "name": "source_screen_qc_turn_month",
+        "universe": "SPY",
+        "status": "created"
+      },
+      {
+        "id": "art_da79cc28f7a9",
+        "name": "source_screen_qc_residual",
+        "universe": "Fundamental coarse/fine market-cap universe",
+        "status": "disabled"
+      },
+      {
+        "id": "art_8c11ac06c492",
+        "name": "source_screen_koker_clenow",
+        "universe": "Historical S&P 500 cohort with survivorship-free source claimed by article",
+        "status": "disabled"
+      },
+      {
+        "id": "art_704bb7d0d454",
+        "name": "source_screen_chad_rsi",
+        "universe": "BTCUSDT 1-minute",
+        "status": "disabled"
+      },
+      {
+        "id": "art_fee4ec108ead",
+        "name": "source_screen_larry_orb",
+        "universe": "Per-stock US regular-session minute bars",
+        "status": "disabled"
+      },
+      {
+        "id": "art_7c82b243b2b6",
+        "name": "source_screen_mccullum_hqm",
+        "universe": "Static supplied S&P500 ticker list and IEX snapshot",
+        "status": "disabled"
+      },
+      {
+        "id": "art_676a2941f48a",
+        "name": "source_screen_backtrader_sma",
+        "universe": "Generic input data, no investment universe selection",
+        "status": "disabled"
+      },
+      {
+        "id": "art_06609f7fa3e5",
+        "name": "source_screen_kernc_multitimeframe",
+        "universe": "Example GOOG historical fixture",
+        "status": "disabled"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/strategy_store.db",
+    "table_counts": {
+      "artifacts": 38,
+      "bench_history": 34,
+      "sqlite_sequence": 1,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_eaee2e25c8bb",
+        "name": "native_main_v1_FABER_US_standard_gross",
+        "universe": "US SPY.US",
+        "status": "disabled"
+      },
+      {
+        "id": "art_72e49c5337e0",
+        "name": "native_main_v1_FABER_US_stress_gross",
+        "universe": "US SPY.US",
+        "status": "disabled"
+      },
+      {
+        "id": "art_984997c2c912",
+        "name": "native_main_v1_TURN_US_standard_gross",
+        "universe": "US SPY.US",
+        "status": "disabled"
+      },
+      {
+        "id": "art_8871c32c71b1",
+        "name": "native_main_v1_TURN_US_stress_gross",
+        "universe": "US SPY.US",
+        "status": "disabled"
+      },
+      {
+        "id": "art_555a5b58c038",
+        "name": "native_main_v1_PAIRED_US_standard_gross",
+        "universe": "US AGG.US,SPY.US",
+        "status": "disabled"
+      },
+      {
+        "id": "art_e2d921469ce5",
+        "name": "native_main_v1_PAIRED_US_stress_gross",
+        "universe": "US AGG.US,SPY.US",
+        "status": "disabled"
+      },
+      {
+        "id": "art_2033dd4dc8da",
+        "name": "native_main_v1_FABER_HK_standard_gross",
+        "universe": "HK 2800.HK",
+        "status": "disabled"
+      },
+      {
+        "id": "art_91e544975330",
+        "name": "native_main_v1_FABER_HK_standard_zero",
+        "universe": "HK 2800.HK",
+        "status": "disabled"
+      },
+      {
+        "id": "art_06bfa62c9d93",
+        "name": "native_main_v1_FABER_HK_stress_gross",
+        "universe": "HK 2800.HK",
+        "status": "disabled"
+      },
+      {
+        "id": "art_7a40b6261a85",
+        "name": "native_main_v1_FABER_HK_stress_zero",
+        "universe": "HK 2800.HK",
+        "status": "disabled"
+      },
+      {
+        "id": "art_e02fa00267bb",
+        "name": "native_main_v1_TURN_HK_standard_gross",
+        "universe": "HK 2800.HK",
+        "status": "disabled"
+      },
+      {
+        "id": "art_791c99262570",
+        "name": "native_main_v1_TURN_HK_standard_zero",
+        "universe": "HK 2800.HK",
+        "status": "disabled"
+      },
+      {
+        "id": "art_67e5ed4e604a",
+        "name": "native_main_v1_TURN_HK_stress_gross",
+        "universe": "HK 2800.HK",
+        "status": "disabled"
+      },
+      {
+        "id": "art_e73beaa29b5e",
+        "name": "native_main_v1_TURN_HK_stress_zero",
+        "universe": "HK 2800.HK",
+        "status": "disabled"
+      },
+      {
+        "id": "art_da558a8c452e",
+        "name": "native_main_v1_QUALITY_MOMENTUM_US_standard_gross",
+        "universe": "US MTUM.US,QUAL.US",
+        "status": "disabled"
+      },
+      {
+        "id": "art_5eba3d2e6728",
+        "name": "native_main_v1_QUALITY_MOMENTUM_US_stress_gross",
+        "universe": "US MTUM.US,QUAL.US",
+        "status": "disabled"
+      },
+      {
+        "id": "art_3fd8b22c84f0",
+        "name": "native_main_v1_SPY_US_standard_gross",
+        "universe": "US SPY.US",
+        "status": "created"
+      },
+      {
+        "id": "art_6822bceb3bb0",
+        "name": "native_main_v1_SPY_US_stress_gross",
+        "universe": "US SPY.US",
+        "status": "created"
+      },
+      {
+        "id": "art_9c178693c398",
+        "name": "native_main_v1_MTUM_US_standard_gross",
+        "universe": "US MTUM.US",
+        "status": "disabled"
+      },
+      {
+        "id": "art_0b01d3fce5e3",
+        "name": "native_main_v1_MTUM_US_stress_gross",
+        "universe": "US MTUM.US",
+        "status": "disabled"
+      },
+      {
+        "id": "art_00005e596e4e",
+        "name": "native_main_v1_SPY_AGG_EQ_US_standard_gross",
+        "universe": "US AGG.US,SPY.US",
+        "status": "created"
+      },
+      {
+        "id": "art_f56940ea8153",
+        "name": "native_main_v1_SPY_AGG_EQ_US_stress_gross",
+        "universe": "US AGG.US,SPY.US",
+        "status": "created"
+      },
+      {
+        "id": "art_c9ad4e53fbc5",
+        "name": "native_main_v1_INCUMBENT_RISK_MOMENTUM_80_HK_standard_gross",
+        "universe": "HK 0001.HK,0005.HK,0388.HK,0700.HK,0939.HK,0941.HK,1299.HK,1398.HK,2318.HK,3988.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_8b04945907be",
+        "name": "native_main_v1_INCUMBENT_RISK_MOMENTUM_80_HK_standard_zero",
+        "universe": "HK 0001.HK,0005.HK,0388.HK,0700.HK,0939.HK,0941.HK,1299.HK,1398.HK,2318.HK,3988.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_4fa802c17093",
+        "name": "native_main_v1_INCUMBENT_RISK_MOMENTUM_80_HK_stress_gross",
+        "universe": "HK 0001.HK,0005.HK,0388.HK,0700.HK,0939.HK,0941.HK,1299.HK,1398.HK,2318.HK,3988.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_673eaac990f8",
+        "name": "native_main_v1_INCUMBENT_RISK_MOMENTUM_80_HK_stress_zero",
+        "universe": "HK 0001.HK,0005.HK,0388.HK,0700.HK,0939.HK,0941.HK,1299.HK,1398.HK,2318.HK,3988.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_353ac7c6884c",
+        "name": "native_main_v1_FIXED_TEN_EQUAL_80_HK_standard_gross",
+        "universe": "HK 0001.HK,0005.HK,0388.HK,0700.HK,0939.HK,0941.HK,1299.HK,1398.HK,2318.HK,3988.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_10eaede4e8d9",
+        "name": "native_main_v1_FIXED_TEN_EQUAL_80_HK_standard_zero",
+        "universe": "HK 0001.HK,0005.HK,0388.HK,0700.HK,0939.HK,0941.HK,1299.HK,1398.HK,2318.HK,3988.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_525436cc56bb",
+        "name": "native_main_v1_FIXED_TEN_EQUAL_80_HK_stress_gross",
+        "universe": "HK 0001.HK,0005.HK,0388.HK,0700.HK,0939.HK,0941.HK,1299.HK,1398.HK,2318.HK,3988.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_7bbdec127903",
+        "name": "native_main_v1_FIXED_TEN_EQUAL_80_HK_stress_zero",
+        "universe": "HK 0001.HK,0005.HK,0388.HK,0700.HK,0939.HK,0941.HK,1299.HK,1398.HK,2318.HK,3988.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_018a9f5152b4",
+        "name": "native_main_v1_2800_FULL_HK_standard_gross",
+        "universe": "HK 2800.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_a7a4b0cb26a3",
+        "name": "native_main_v1_2800_FULL_HK_standard_zero",
+        "universe": "HK 2800.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_cf5ea702d80b",
+        "name": "native_main_v1_2800_FULL_HK_stress_gross",
+        "universe": "HK 2800.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_b51d26950443",
+        "name": "native_main_v1_2800_FULL_HK_stress_zero",
+        "universe": "HK 2800.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_1e6b6678a429",
+        "name": "native_main_v1_2800_80_HK_standard_gross",
+        "universe": "HK 2800.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_a932462ec018",
+        "name": "native_main_v1_2800_80_HK_standard_zero",
+        "universe": "HK 2800.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_7c14f6729365",
+        "name": "native_main_v1_2800_80_HK_stress_gross",
+        "universe": "HK 2800.HK",
+        "status": "created"
+      },
+      {
+        "id": "art_011aa179efeb",
+        "name": "native_main_v1_2800_80_HK_stress_zero",
+        "universe": "HK 2800.HK",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v2/strategy_store.db",
+    "table_counts": {
+      "artifacts": 32,
+      "bench_history": 28,
+      "sqlite_sequence": 1,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_4b8ba4f7d075",
+        "name": "native_full_v2_EQ_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_60e2a3ba0a26",
+        "name": "native_full_v2_EQ_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_d77e966ea418",
+        "name": "native_full_v2_EQ_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_dc69fd5eae72",
+        "name": "native_full_v2_EQ_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_b9b41da2e448",
+        "name": "native_full_v2_EQ_M12_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_a6ed8c3e47c2",
+        "name": "native_full_v2_EQ_M12_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_4600993dd17d",
+        "name": "native_full_v2_EQ_M12_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_1410ee72b9d9",
+        "name": "native_full_v2_EQ_M12_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_1a87a559fe83",
+        "name": "native_full_v2_M12_common_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_323194fe923f",
+        "name": "native_full_v2_M12_common_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_767f072eb608",
+        "name": "native_full_v2_M12_common_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_522d983cd609",
+        "name": "native_full_v2_M12_common_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_09e309fbe7d5",
+        "name": "native_full_v2_equal_common_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_de56c1104ee5",
+        "name": "native_full_v2_equal_common_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_4ef2e42a2675",
+        "name": "native_full_v2_equal_common_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_049d3f1dbf36",
+        "name": "native_full_v2_equal_common_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_5435212588e2",
+        "name": "native_full_v2_SPY_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_f213e1167907",
+        "name": "native_full_v2_SPY_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_376e1b0d51ae",
+        "name": "native_full_v2_SPY_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_c268e2eb2973",
+        "name": "native_full_v2_SPY_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_f90c3a509f67",
+        "name": "native_full_v2_QUAL_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_ca19a0c98644",
+        "name": "native_full_v2_QUAL_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_853752b30ef7",
+        "name": "native_full_v2_QUAL_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_e5b822e61e0e",
+        "name": "native_full_v2_QUAL_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_17ab6d878515",
+        "name": "native_full_v2_MTUM_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_b2d59532fd02",
+        "name": "native_full_v2_MTUM_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_f2f627bb678d",
+        "name": "native_full_v2_MTUM_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_fd3cdfabc844",
+        "name": "native_full_v2_MTUM_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_d5763de9a4fc",
+        "name": "native_full_v2_quality_momentum_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_6c82d959687c",
+        "name": "native_full_v2_quality_momentum_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_3e7d765fdca5",
+        "name": "native_full_v2_quality_momentum_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_6bdcf3ca5b5b",
+        "name": "native_full_v2_quality_momentum_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/allocator_control_v2/strategy_store.db",
+    "table_counts": {
+      "artifacts": 3,
+      "bench_history": 3,
+      "sqlite_sequence": 1,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_15e3046cb83b",
+        "name": "native_allocator_control_v2_EQ_standard_gross_no",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_686e3ad85263",
+        "name": "native_allocator_control_v2_EQ_M12_standard_gross_no",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_fd37fb0b71c5",
+        "name": "native_allocator_control_v2_M12_common_standard_gross_no",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/smoke_v1/strategy_store.db",
+    "table_counts": {
+      "artifacts": 1,
+      "bench_history": 1,
+      "sqlite_sequence": 1,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_9673e1c87f2c",
+        "name": "native_smoke_v1_SPY_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/native_factor_migration_20261106_v1/runtime/full_v1/strategy_store.db",
+    "table_counts": {
+      "artifacts": 16,
+      "bench_history": 0,
+      "sqlite_sequence": 0,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_a29f6c7d0c37",
+        "name": "native_full_v1_EQ_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_5872281e14a2",
+        "name": "native_full_v1_EQ_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_025bf1df3a78",
+        "name": "native_full_v1_EQ_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_98aefb446735",
+        "name": "native_full_v1_EQ_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_9d9b0092c567",
+        "name": "native_full_v1_EQ_M12_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_eac4f3b32b14",
+        "name": "native_full_v1_EQ_M12_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_623b3a8ccd7c",
+        "name": "native_full_v1_EQ_M12_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_0c5f8bc06d14",
+        "name": "native_full_v1_EQ_M12_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_013245b32e8c",
+        "name": "native_full_v1_M12_common_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_3793e5c3ba40",
+        "name": "native_full_v1_M12_common_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_a53db01ee012",
+        "name": "native_full_v1_M12_common_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_8fb65cd5714a",
+        "name": "native_full_v1_M12_common_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_e0302a75facd",
+        "name": "native_full_v1_equal_common_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_067b5830dcba",
+        "name": "native_full_v1_equal_common_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_c90d8350baa0",
+        "name": "native_full_v1_equal_common_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_3d3be8fc85ad",
+        "name": "native_full_v1_equal_common_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/earnings_factor_rd_20261106_v1/official_registration_v1/runtime/strategy_store.db",
+    "table_counts": {
+      "artifacts": 2,
+      "bench_history": 0,
+      "sqlite_sequence": 0,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_aab62c5fb347",
+        "name": "earnings_factor_20261106_v1_EQ",
+        "universe": "US historical equity common mask",
+        "status": "created"
+      },
+      {
+        "id": "art_2b1a8d598270",
+        "name": "earnings_factor_20261106_v1_EQ_M12",
+        "universe": "US historical equity common mask",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multisource_factor_rd_20261106_v1/runtime/main_v1/strategy_store.db",
+    "table_counts": {
+      "artifacts": 42,
+      "bench_history": 28,
+      "sqlite_sequence": 1,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_1fae3b42dbce",
+        "name": "HQM",
+        "universe": "US frozen issuer cohort; source-faithful formula with disclosed account adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_e4c39c6d3a83",
+        "name": "CLENOW90",
+        "universe": "US frozen issuer cohort; source-faithful formula with disclosed account adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_5650cb1594ed",
+        "name": "DBETA80",
+        "universe": "US frozen issuer cohort; source-faithful formula with disclosed account adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_2de44806de61",
+        "name": "M12_PRICE",
+        "universe": "US frozen issuer cohort; source-faithful formula with disclosed account adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_922b7eaa10bd",
+        "name": "SLOPE90",
+        "universe": "US frozen issuer cohort; source-faithful formula with disclosed account adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_7a9fa07576ae",
+        "name": "BETA80",
+        "universe": "US frozen issuer cohort; source-faithful formula with disclosed account adaptation",
+        "status": "disabled"
+      },
+      {
+        "id": "art_7f9b86896789",
+        "name": "native_main_v1_HQM_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_a0829b429a76",
+        "name": "native_main_v1_HQM_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_9d109adfe9e5",
+        "name": "native_main_v1_HQM_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_e78ec5799ea3",
+        "name": "native_main_v1_HQM_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_73156c89d1c4",
+        "name": "native_main_v1_CLENOW90_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_aec21cad540d",
+        "name": "native_main_v1_CLENOW90_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_15cfbd53750e",
+        "name": "native_main_v1_CLENOW90_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_6f90ae435321",
+        "name": "native_main_v1_CLENOW90_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_51a571383dd9",
+        "name": "native_main_v1_DBETA80_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_9f0eb16478b5",
+        "name": "native_main_v1_DBETA80_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_4d49720ca543",
+        "name": "native_main_v1_DBETA80_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_3a38673f4349",
+        "name": "native_main_v1_DBETA80_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "disabled"
+      },
+      {
+        "id": "art_1900d48ecdf3",
+        "name": "native_main_v1_M12_PRICE_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_092ec6a14333",
+        "name": "native_main_v1_M12_PRICE_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_399aea338028",
+        "name": "native_main_v1_M12_PRICE_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_e2d69510c671",
+        "name": "native_main_v1_M12_PRICE_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_3957ee82cd1c",
+        "name": "native_main_v1_SLOPE90_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_37279b784036",
+        "name": "native_main_v1_SLOPE90_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_57e4469b3413",
+        "name": "native_main_v1_SLOPE90_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_962e1a03c105",
+        "name": "native_main_v1_SLOPE90_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_ef534097a38d",
+        "name": "native_main_v1_BETA80_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_83f9d1ba9456",
+        "name": "native_main_v1_BETA80_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_04cab8c411fd",
+        "name": "native_main_v1_BETA80_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_8ed6b5f45622",
+        "name": "native_main_v1_BETA80_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_ffbd97726529",
+        "name": "native_main_v1_COMMON_EQ_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_eb6c07a3fb00",
+        "name": "native_main_v1_COMMON_EQ_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_8a8bb680cf5b",
+        "name": "native_main_v1_COMMON_EQ_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_f42ff6a1716b",
+        "name": "native_main_v1_COMMON_EQ_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_853169c23f71",
+        "name": "native_main_v1_SPY_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_8d973678b617",
+        "name": "native_main_v1_SPY_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_28df887a5812",
+        "name": "native_main_v1_SPY_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_0bc51683ba4b",
+        "name": "native_main_v1_SPY_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_70544c16cc6a",
+        "name": "native_main_v1_MTUM_standard_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_33c692535766",
+        "name": "native_main_v1_MTUM_standard_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_15bacbcc51e9",
+        "name": "native_main_v1_MTUM_stress_gross_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      },
+      {
+        "id": "art_7def2f8bd562",
+        "name": "native_main_v1_MTUM_stress_zero_yes",
+        "universe": "US frozen historical common cohort or named ETF control",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/research/official_baseline_20261105_v1/results_v1/runtime/strategy_store.db",
+    "table_counts": {
+      "artifacts": 3,
+      "bench_history": 3,
+      "sqlite_sequence": 1,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_70ce5bd6a0f0",
+        "name": "official_baseline_trend",
+        "universe": "BTCUSDT ETHUSDT",
+        "status": "created"
+      },
+      {
+        "id": "art_1a77b687162f",
+        "name": "official_baseline_matched_gross",
+        "universe": "BTCUSDT ETHUSDT",
+        "status": "created"
+      },
+      {
+        "id": "art_5026a342ecec",
+        "name": "official_baseline_fixed80",
+        "universe": "BTCUSDT ETHUSDT",
+        "status": "created"
+      }
+    ]
+  },
+  {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/research/official_baseline_20261105_v1/results_v2/runtime/strategy_store.db",
+    "table_counts": {
+      "artifacts": 3,
+      "bench_history": 3,
+      "sqlite_sequence": 1,
+      "adaptation_bindings": 0,
+      "decay_snapshots": 0
+    },
+    "artifacts": [
+      {
+        "id": "art_0fa8e4eafd07",
+        "name": "official_baseline_trend",
+        "universe": "BTCUSDT ETHUSDT",
+        "status": "created"
+      },
+      {
+        "id": "art_12f9173f353d",
+        "name": "official_baseline_matched_gross",
+        "universe": "BTCUSDT ETHUSDT",
+        "status": "created"
+      },
+      {
+        "id": "art_b2552269080e",
+        "name": "official_baseline_fixed80",
+        "universe": "BTCUSDT ETHUSDT",
+        "status": "created"
+      }
+    ]
+  }
+]

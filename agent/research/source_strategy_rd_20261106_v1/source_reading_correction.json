@@ -1,0 +1,24 @@
+{
+  "at_utc": "2026-11-06T07:03:44.434592+00:00",
+  "correction": "Frozen source_catalog wording extracted all70 pages was imprecise: native reader attempted70, text succeeded68, failed45/52. Raw error receipts retained. These two pages were visually reviewed only after economic execution; they are tables of published annual strategy results, not entry/exit parameters. No original-author numeric reproduction claimed.",
+  "native_reader_receipt_sha256": "8b6343588a2d86f1bfdc39b4fad6336f71ac461a2742a5d9119384551e9bb405",
+  "visual_pages": [
+    {
+      "page": 45,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/faber_review-45.png",
+      "sha256": "3ed7c5d8d4fe2724f3a7d51c2912bd8717da99aadad063e855819833eae992a5"
+    },
+    {
+      "page": 52,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/sources/faber_review-52.png",
+      "sha256": "7291d7c53c4635ae38e60c37d1506e9eee7f8ca31e03adffc5f1a5d82aac7935"
+    }
+  ],
+  "method_rules_read_before_freeze": [
+    21,
+    22,
+    29
+  ],
+  "rules_unchanged": true,
+  "source_catalog_frozen_bytes_preserved": true
+}

@@ -1,0 +1,479 @@
+{
+  "at_utc": "2026-11-06T07:06:53.973914+00:00",
+  "candidates": [
+    {
+      "id": "FABER_US",
+      "source_id": "faber_timing",
+      "market": "US",
+      "symbols": [
+        "SPY.US"
+      ],
+      "family": "monthly_trend",
+      "evidence_label": "SOURCE_RULES_WITH_DECLARED_CASH_ACCOUNT_ADAPTATION",
+      "status": "REJECTED",
+      "cases": [
+        {
+          "key": "FABER_US_standard_gross",
+          "status": "REJECTED",
+          "net_cagr": 0.05222772921532215,
+          "benchmark_cagr": 0.12787339449126112,
+          "cagr_minus_benchmark": -0.07564566527593897,
+          "incumbent_cagr": null,
+          "cagr_minus_incumbent": null,
+          "incumbent_comparison_status": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=73.0:limit=25.900000000000002",
+          "strongest_complete_control": "SPY_US",
+          "cagr_minus_strongest_complete_control": -0.07564566527593897,
+          "all_controls_complete": false,
+          "max_drawdown": -0.2707917508085447,
+          "sharpe": 0.4737883282881533,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": null,
+            "drawdown_35": true,
+            "native_drawdown_30_diagnostic": true,
+            "sharpe_above_half": false
+          }
+        },
+        {
+          "key": "FABER_US_stress_gross",
+          "status": "REJECTED",
+          "net_cagr": 0.04310124005181537,
+          "benchmark_cagr": 0.12724261899358646,
+          "cagr_minus_benchmark": -0.0841413789417711,
+          "incumbent_cagr": null,
+          "cagr_minus_incumbent": null,
+          "incumbent_comparison_status": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=72.0:limit=25.900000000000002",
+          "strongest_complete_control": "SPY_US",
+          "cagr_minus_strongest_complete_control": -0.0841413789417711,
+          "all_controls_complete": false,
+          "max_drawdown": -0.2862596285543043,
+          "sharpe": 0.401691106722205,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": null,
+            "drawdown_35": true,
+            "native_drawdown_30_diagnostic": true,
+            "sharpe_above_half": false
+          }
+        }
+      ],
+      "deployment_eligible": false
+    },
+    {
+      "id": "TURN_US",
+      "source_id": "qc_turn_month",
+      "market": "US",
+      "symbols": [
+        "SPY.US"
+      ],
+      "family": "calendar",
+      "evidence_label": "SOURCE_RULES_WITH_DECLARED_CASH_ACCOUNT_ADAPTATION",
+      "status": "REJECTED",
+      "cases": [
+        {
+          "key": "TURN_US_standard_gross",
+          "status": "REJECTED",
+          "net_cagr": -0.06036067665666678,
+          "benchmark_cagr": 0.12787339449126112,
+          "cagr_minus_benchmark": -0.1882340711479279,
+          "incumbent_cagr": null,
+          "cagr_minus_incumbent": null,
+          "incumbent_comparison_status": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=73.0:limit=25.900000000000002",
+          "strongest_complete_control": "SPY_US",
+          "cagr_minus_strongest_complete_control": -0.1882340711479279,
+          "all_controls_complete": false,
+          "max_drawdown": -0.5406458015789755,
+          "sharpe": -0.7854222783740569,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": null,
+            "drawdown_35": false,
+            "native_drawdown_30_diagnostic": false,
+            "sharpe_above_half": false
+          }
+        },
+        {
+          "key": "TURN_US_stress_gross",
+          "status": "REJECTED",
+          "net_cagr": -0.13953089248192796,
+          "benchmark_cagr": 0.12724261899358646,
+          "cagr_minus_benchmark": -0.2667735114755144,
+          "incumbent_cagr": null,
+          "cagr_minus_incumbent": null,
+          "incumbent_comparison_status": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=72.0:limit=25.900000000000002",
+          "strongest_complete_control": "SPY_US",
+          "cagr_minus_strongest_complete_control": -0.2667735114755144,
+          "all_controls_complete": false,
+          "max_drawdown": -0.8310356838898814,
+          "sharpe": -1.8457749774305956,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": null,
+            "drawdown_35": false,
+            "native_drawdown_30_diagnostic": false,
+            "sharpe_above_half": false
+          }
+        }
+      ],
+      "deployment_eligible": false
+    },
+    {
+      "id": "PAIRED_US",
+      "source_id": "qc_paired_switch",
+      "market": "US",
+      "symbols": [
+        "SPY.US",
+        "AGG.US"
+      ],
+      "family": "relative_rotation",
+      "evidence_label": "SOURCE_RULES_WITH_DECLARED_CASH_ACCOUNT_ADAPTATION",
+      "status": "REJECTED",
+      "cases": [
+        {
+          "key": "PAIRED_US_standard_gross",
+          "status": "REJECTED",
+          "net_cagr": 0.07060811148605528,
+          "benchmark_cagr": 0.12787339449126112,
+          "cagr_minus_benchmark": -0.057265283005205836,
+          "incumbent_cagr": null,
+          "cagr_minus_incumbent": null,
+          "incumbent_comparison_status": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=73.0:limit=25.900000000000002",
+          "strongest_complete_control": "SPY_US",
+          "cagr_minus_strongest_complete_control": -0.057265283005205836,
+          "all_controls_complete": false,
+          "max_drawdown": -0.20527475865239253,
+          "sharpe": 0.7758709042534665,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": null,
+            "drawdown_35": true,
+            "native_drawdown_30_diagnostic": true,
+            "sharpe_above_half": true
+          }
+        },
+        {
+          "key": "PAIRED_US_stress_gross",
+          "status": "REJECTED",
+          "net_cagr": 0.06028550675141697,
+          "benchmark_cagr": 0.12724261899358646,
+          "cagr_minus_benchmark": -0.06695711224216949,
+          "incumbent_cagr": null,
+          "cagr_minus_incumbent": null,
+          "incumbent_comparison_status": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=72.0:limit=25.900000000000002",
+          "strongest_complete_control": "SPY_US",
+          "cagr_minus_strongest_complete_control": -0.06695711224216949,
+          "all_controls_complete": false,
+          "max_drawdown": -0.22317160402778002,
+          "sharpe": 0.6679715374365036,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": null,
+            "drawdown_35": true,
+            "native_drawdown_30_diagnostic": true,
+            "sharpe_above_half": true
+          }
+        }
+      ],
+      "deployment_eligible": false
+    },
+    {
+      "id": "FABER_HK",
+      "source_id": "faber_timing",
+      "market": "HK",
+      "symbols": [
+        "2800.HK"
+      ],
+      "family": "monthly_trend",
+      "evidence_label": "SOURCE_RULES_WITH_DECLARED_CASH_ACCOUNT_ADAPTATION; UNVALIDATED_HK_MARKET_TRANSFER",
+      "status": "REJECTED",
+      "cases": [
+        {
+          "key": "FABER_HK_standard_gross",
+          "status": "REJECTED",
+          "net_cagr": 0.08690292586328852,
+          "benchmark_cagr": 0.14098219439166626,
+          "cagr_minus_benchmark": -0.054079268528377744,
+          "incumbent_cagr": 0.06296580552809528,
+          "cagr_minus_incumbent": 0.02393712033519324,
+          "incumbent_comparison_status": "COMPLETE",
+          "strongest_complete_control": "2800_FULL_HK",
+          "cagr_minus_strongest_complete_control": -0.054079268528377744,
+          "all_controls_complete": true,
+          "max_drawdown": -0.1867986625989968,
+          "sharpe": 0.546350267540599,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": true,
+            "drawdown_35": true,
+            "native_drawdown_30_diagnostic": true,
+            "sharpe_above_half": true
+          }
+        },
+        {
+          "key": "FABER_HK_standard_zero",
+          "status": "REJECTED",
+          "net_cagr": 0.0681086997644822,
+          "benchmark_cagr": 0.1183603413263159,
+          "cagr_minus_benchmark": -0.050251641561833704,
+          "incumbent_cagr": 0.04384869990287665,
+          "cagr_minus_incumbent": 0.02425999986160554,
+          "incumbent_comparison_status": "COMPLETE",
+          "strongest_complete_control": "2800_FULL_HK",
+          "cagr_minus_strongest_complete_control": -0.050251641561833704,
+          "all_controls_complete": true,
+          "max_drawdown": -0.1867986625989968,
+          "sharpe": 0.44872894000205593,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": true,
+            "drawdown_35": true,
+            "native_drawdown_30_diagnostic": true,
+            "sharpe_above_half": false
+          }
+        },
+        {
+          "key": "FABER_HK_stress_gross",
+          "status": "REJECTED",
+          "net_cagr": 0.06588442934111183,
+          "benchmark_cagr": 0.13459069888263242,
+          "cagr_minus_benchmark": -0.06870626954152059,
+          "incumbent_cagr": 0.03977192867896151,
+          "cagr_minus_incumbent": 0.026112500662150318,
+          "incumbent_comparison_status": "COMPLETE",
+          "strongest_complete_control": "2800_FULL_HK",
+          "cagr_minus_strongest_complete_control": -0.06870626954152059,
+          "all_controls_complete": true,
+          "max_drawdown": -0.19172175527031332,
+          "sharpe": 0.4385136739846223,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": true,
+            "drawdown_35": true,
+            "native_drawdown_30_diagnostic": true,
+            "sharpe_above_half": false
+          }
+        },
+        {
+          "key": "FABER_HK_stress_zero",
+          "status": "REJECTED",
+          "net_cagr": 0.04681082281187621,
+          "benchmark_cagr": 0.1118724154044386,
+          "cagr_minus_benchmark": -0.06506159259256239,
+          "incumbent_cagr": 0.015011879685504992,
+          "cagr_minus_incumbent": 0.031798943126371215,
+          "incumbent_comparison_status": "COMPLETE",
+          "strongest_complete_control": "2800_FULL_HK",
+          "cagr_minus_strongest_complete_control": -0.06506159259256239,
+          "all_controls_complete": true,
+          "max_drawdown": -0.19664927924501596,
+          "sharpe": 0.3399917011653287,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": true,
+            "drawdown_35": true,
+            "native_drawdown_30_diagnostic": true,
+            "sharpe_above_half": false
+          }
+        }
+      ],
+      "deployment_eligible": false
+    },
+    {
+      "id": "TURN_HK",
+      "source_id": "qc_turn_month",
+      "market": "HK",
+      "symbols": [
+        "2800.HK"
+      ],
+      "family": "calendar",
+      "evidence_label": "SOURCE_RULES_WITH_DECLARED_CASH_ACCOUNT_ADAPTATION; UNVALIDATED_HK_MARKET_TRANSFER",
+      "status": "REJECTED",
+      "cases": [
+        {
+          "key": "TURN_HK_standard_gross",
+          "status": "REJECTED",
+          "net_cagr": -0.1039685642500946,
+          "benchmark_cagr": 0.14098219439166626,
+          "cagr_minus_benchmark": -0.24495075864176086,
+          "incumbent_cagr": 0.06296580552809528,
+          "cagr_minus_incumbent": -0.16693436977818987,
+          "incumbent_comparison_status": "COMPLETE",
+          "strongest_complete_control": "2800_FULL_HK",
+          "cagr_minus_strongest_complete_control": -0.24495075864176086,
+          "all_controls_complete": true,
+          "max_drawdown": -0.2107614773442107,
+          "sharpe": -1.0315122736759639,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": false,
+            "drawdown_35": true,
+            "native_drawdown_30_diagnostic": true,
+            "sharpe_above_half": false
+          }
+        },
+        {
+          "key": "TURN_HK_standard_zero",
+          "status": "REJECTED",
+          "net_cagr": -0.1039685642500946,
+          "benchmark_cagr": 0.1183603413263159,
+          "cagr_minus_benchmark": -0.2223289055764105,
+          "incumbent_cagr": 0.04384869990287665,
+          "cagr_minus_incumbent": -0.14781726415297125,
+          "incumbent_comparison_status": "COMPLETE",
+          "strongest_complete_control": "2800_FULL_HK",
+          "cagr_minus_strongest_complete_control": -0.2223289055764105,
+          "all_controls_complete": true,
+          "max_drawdown": -0.2107614773442107,
+          "sharpe": -1.0315122736759639,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": false,
+            "drawdown_35": true,
+            "native_drawdown_30_diagnostic": true,
+            "sharpe_above_half": false
+          }
+        },
+        {
+          "key": "TURN_HK_stress_gross",
+          "status": "REJECTED",
+          "net_cagr": -0.21957797597509765,
+          "benchmark_cagr": 0.13459069888263242,
+          "cagr_minus_benchmark": -0.35416867485773007,
+          "incumbent_cagr": 0.03977192867896151,
+          "cagr_minus_incumbent": -0.25934990465405916,
+          "incumbent_comparison_status": "COMPLETE",
+          "strongest_complete_control": "2800_FULL_HK",
+          "cagr_minus_strongest_complete_control": -0.35416867485773007,
+          "all_controls_complete": true,
+          "max_drawdown": -0.3566243470559637,
+          "sharpe": -2.123833805837248,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": false,
+            "drawdown_35": false,
+            "native_drawdown_30_diagnostic": false,
+            "sharpe_above_half": false
+          }
+        },
+        {
+          "key": "TURN_HK_stress_zero",
+          "status": "REJECTED",
+          "net_cagr": -0.21957797597509765,
+          "benchmark_cagr": 0.1118724154044386,
+          "cagr_minus_benchmark": -0.33145039137953625,
+          "incumbent_cagr": 0.015011879685504992,
+          "cagr_minus_incumbent": -0.23458985566060264,
+          "incumbent_comparison_status": "COMPLETE",
+          "strongest_complete_control": "2800_FULL_HK",
+          "cagr_minus_strongest_complete_control": -0.33145039137953625,
+          "all_controls_complete": true,
+          "max_drawdown": -0.3566243470559637,
+          "sharpe": -2.123833805837248,
+          "gates": {
+            "return_above_benchmark": false,
+            "return_above_incumbent": false,
+            "drawdown_35": false,
+            "native_drawdown_30_diagnostic": false,
+            "sharpe_above_half": false
+          }
+        }
+      ],
+      "deployment_eligible": false
+    }
+  ],
+  "passed": 0,
+  "rejected": 5,
+  "unknown": 0,
+  "native_accounts": 38,
+  "complete_native_accounts": 34,
+  "failed_controls": [
+    {
+      "key": "QUALITY_MOMENTUM_US_standard_gross",
+      "name": "QUALITY_MOMENTUM_US",
+      "market": "US",
+      "mode": "FIXED",
+      "cost": "standard",
+      "claim": "gross",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_bf66afb2bdbd",
+      "status": "error",
+      "bench": {
+        "status": "skipped",
+        "artifact_id": "art_da558a8c452e",
+        "reason": "backtest did not succeed"
+      },
+      "bench_rows": 0,
+      "artifact_id": "art_da558a8c452e",
+      "hypothesis_id": "hyp_eeded3edba67",
+      "complete": false,
+      "reason": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=73.0:limit=25.900000000000002",
+      "economically_eligible": false
+    },
+    {
+      "key": "QUALITY_MOMENTUM_US_stress_gross",
+      "name": "QUALITY_MOMENTUM_US",
+      "market": "US",
+      "mode": "FIXED",
+      "cost": "stress",
+      "claim": "gross",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_592a9dfbb9a9",
+      "status": "error",
+      "bench": {
+        "status": "skipped",
+        "artifact_id": "art_5eba3d2e6728",
+        "reason": "backtest did not succeed"
+      },
+      "bench_rows": 0,
+      "artifact_id": "art_5eba3d2e6728",
+      "hypothesis_id": "hyp_7ded6056d0e2",
+      "complete": false,
+      "reason": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=72.0:limit=25.900000000000002",
+      "economically_eligible": false
+    },
+    {
+      "key": "MTUM_US_standard_gross",
+      "name": "MTUM_US",
+      "market": "US",
+      "mode": "FIXED",
+      "cost": "standard",
+      "claim": "gross",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_19d465831c02",
+      "status": "error",
+      "bench": {
+        "status": "skipped",
+        "artifact_id": "art_9c178693c398",
+        "reason": "backtest did not succeed"
+      },
+      "bench_rows": 0,
+      "artifact_id": "art_9c178693c398",
+      "hypothesis_id": "hyp_93f72ddb4a81",
+      "complete": false,
+      "reason": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=145.0:limit=25.900000000000002",
+      "economically_eligible": false
+    },
+    {
+      "key": "MTUM_US_stress_gross",
+      "name": "MTUM_US",
+      "market": "US",
+      "mode": "FIXED",
+      "cost": "stress",
+      "claim": "gross",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/source_strategy_rd_20261106_v1/runtime/main_v1/runs/autopilot_76d5cadf465b",
+      "status": "error",
+      "bench": {
+        "status": "skipped",
+        "artifact_id": "art_0b01d3fce5e3",
+        "reason": "backtest did not succeed"
+      },
+      "bench_rows": 0,
+      "artifact_id": "art_0b01d3fce5e3",
+      "hypothesis_id": "hyp_98bc7867a1f3",
+      "complete": false,
+      "reason": "ValueError: UNKNOWN_CAPACITY_LIMIT:MTUM.US:2015-01-02 00:00:00:quantity=145.0:limit=25.900000000000002",
+      "economically_eligible": false
+    }
+  ],
+  "independent_oos": false,
+  "new_strategy_deployed": false,
+  "research_batch_finished": true,
+  "better_strategy_found": false
+}

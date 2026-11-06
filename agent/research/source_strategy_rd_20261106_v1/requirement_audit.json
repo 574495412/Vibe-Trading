@@ -1,0 +1,66 @@
+{
+  "at_utc": "2026-11-06T07:11:50.425831+00:00",
+  "completion_scope": "Finite frozen research batch completed; better strategy not found.",
+  "source_screen": {
+    "distinct_schemes": 14,
+    "github_schemes": 11,
+    "verified_creator_articles": 4,
+    "video_playback_claimed": false,
+    "evidence": "source_catalog.json",
+    "reading_correction": "source_reading_correction.json"
+  },
+  "frozen_candidates": {
+    "market_candidates": 5,
+    "rule_families": 3,
+    "us": 3,
+    "hk": 2,
+    "market_transfers_counted_as_independent_discoveries": false,
+    "active_freeze_sha256": "f920f763fee0d617e187997570bc414ac4f769b3a37144f97cbe92fd0261badf",
+    "retuned_after_results": false
+  },
+  "native_workflow": {
+    "accounts": 38,
+    "complete_accounts_with_actual_bench": 34,
+    "failed_capacity_controls": 4,
+    "lifecycle_evidence": "runtime/main_v1/final_lifecycle_receipts.json"
+  },
+  "independent_reconciliation": {
+    "accounts": 38,
+    "complete": 34,
+    "failed_native_runs": 4,
+    "all_successful_accounts_reconciled": true,
+    "equity_rows": 39850,
+    "fills": 1327,
+    "target_cells": 82622,
+    "paper_releases_and_sources_unchanged": true,
+    "independent_oos": false,
+    "deployment_authorized": false
+  },
+  "economic_decision": {
+    "rejected": 5,
+    "passed": 0,
+    "better_strategy_found": false,
+    "evidence": "decisions.json",
+    "us_incumbent_comparison": "UNKNOWN_CAPACITY; rejection uses known failed SPY necessary gate",
+    "hk_historical_lots": "Current-lot scenario with partial dated snapshots; continuous historical lot certification unavailable",
+    "hk_dividend_paydates": "Unknown; nonspendable claims valued at gross and zero",
+    "independent_oos": false
+  },
+  "validation": {
+    "tests_passed": 110,
+    "ruff": "passed",
+    "run_provenance_hashes_rechecked": 38,
+    "formatted_template_ast_equivalent_to_all_run_copies": true,
+    "protected_paper_files_rechecked": true
+  },
+  "forward_protocol": {
+    "path": "FORWARD_PROTOCOL.md",
+    "activated": false
+  },
+  "research_actions": {
+    "orders_submitted": 0,
+    "candidate_deployments": 0,
+    "paper_strategy_changes": 0,
+    "real_trading_enabled": false
+  }
+}

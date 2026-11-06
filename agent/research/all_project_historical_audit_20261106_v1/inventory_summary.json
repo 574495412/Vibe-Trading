@@ -1,0 +1,78 @@
+{
+  "at_utc": "2026-11-06T07:22:56.730546+00:00",
+  "projects": [
+    {
+      "project": "Vibe-Trading",
+      "path": "/Users/chrise/GitHub/Vibe-Trading",
+      "head": "31f0253a2dc32c0f46cae2fbd2408deea7d4db3e",
+      "branch": "codex/high-quality-factor-research",
+      "inventory_paths": 28969
+    },
+    {
+      "project": "TradingAgents",
+      "path": "/Users/chrise/GitHub/TradingAgents",
+      "head": "40c3f5750f4c9e9f06df9dfb5906392743632a40",
+      "branch": "codex/codex-evidence-research",
+      "inventory_paths": 280161
+    },
+    {
+      "project": "freqtrade",
+      "path": "/Users/chrise/GitHub/freqtrade",
+      "head": "e402f18acaf89ea57fa27654e860a4dc08199400",
+      "branch": "work/standalone-paper-20261105",
+      "inventory_paths": 37170
+    },
+    {
+      "project": "CZ-Agent",
+      "path": "/Users/chrise/GitHub/CZ-Agent",
+      "head": "46fb8c267328e11b7f442d207507364e0e66c608",
+      "branch": "work/freqtrade-paper-wecom-20261105",
+      "inventory_paths": 20862
+    },
+    {
+      "project": "NostalgiaForInfinity",
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity",
+      "head": "2884d15885a6996445861ce204068d1908761b5a",
+      "branch": "main",
+      "inventory_paths": 266
+    }
+  ],
+  "report_files_read": 2924,
+  "reports_by_project": {
+    "TradingAgents": 1555,
+    "CZ-Agent": 17,
+    "freqtrade": 1037,
+    "Vibe-Trading": 315
+  },
+  "reported_metric_nodes": 24361,
+  "definition_files": 12947,
+  "unique_definition_content_hashes": 2838,
+  "native_registry_databases": 15,
+  "errors_or_size_exclusions": 2,
+  "raw_nodes_are_not_strategy_or_account_count": true,
+  "forward_proof_required_for_historical_ranking": false,
+  "new_backtests": 0,
+  "orders": 0,
+  "deployments": 0,
+  "excluded_path_components": [
+    "backup",
+    "backups",
+    "data_image",
+    "engine_image",
+    "fixtures",
+    "inputs",
+    "node_modules",
+    "observations",
+    "observations_live",
+    "raw",
+    "raw_inputs",
+    "snapshots",
+    "source",
+    "source_snapshot",
+    "source_snapshots",
+    "sources",
+    "test",
+    "tests",
+    "vendor"
+  ]
+}

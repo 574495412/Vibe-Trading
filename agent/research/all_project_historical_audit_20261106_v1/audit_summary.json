@@ -1,0 +1,246 @@
+{
+  "at_utc": "2026-11-06T07:38:25.446494+00:00",
+  "answer_current_longbridge_strategies_are_historical_best": false,
+  "scope": "Five local projects and their available preserved evidence; not all possible untested strategies or all internet strategies.",
+  "ranking_rule": "Historical net return first within a declared account cohort, with 35% maximum drawdown; both costs shown; no forward/OOS gate imposed.",
+  "forward_proof_required": false,
+  "equity_cohort_leaders": {
+    "native_factor_migration_20261106_v1": [
+      {
+        "cost": "standard",
+        "claim": "gross",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      },
+      {
+        "cost": "standard",
+        "claim": "zero",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      },
+      {
+        "cost": "stress",
+        "claim": "gross",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      },
+      {
+        "cost": "stress",
+        "claim": "zero",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      }
+    ],
+    "paper_factor_rd_20261106_v1": [
+      {
+        "cost": "standard",
+        "claim": "gross",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      },
+      {
+        "cost": "standard",
+        "claim": "zero",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      },
+      {
+        "cost": "stress",
+        "claim": "gross",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      },
+      {
+        "cost": "stress",
+        "claim": "zero",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      }
+    ],
+    "multisource_factor_rd_20261106_v1": [
+      {
+        "cost": "standard",
+        "claim": "gross",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      },
+      {
+        "cost": "standard",
+        "claim": "zero",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      },
+      {
+        "cost": "stress",
+        "claim": "gross",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      },
+      {
+        "cost": "stress",
+        "claim": "zero",
+        "leader_with_dd35": "MTUM",
+        "unconstrained_return_leader": "MTUM"
+      }
+    ],
+    "source_strategy_US": [
+      {
+        "cost": "standard",
+        "claim": "gross",
+        "leader_with_dd35": "SPY_US",
+        "unconstrained_return_leader": "SPY_US"
+      },
+      {
+        "cost": "stress",
+        "claim": "gross",
+        "leader_with_dd35": "SPY_US",
+        "unconstrained_return_leader": "SPY_US"
+      }
+    ],
+    "source_strategy_HK": [
+      {
+        "cost": "standard",
+        "claim": "gross",
+        "leader_with_dd35": "2800_FULL_HK",
+        "unconstrained_return_leader": "2800_FULL_HK"
+      },
+      {
+        "cost": "standard",
+        "claim": "zero",
+        "leader_with_dd35": "2800_FULL_HK",
+        "unconstrained_return_leader": "2800_FULL_HK"
+      },
+      {
+        "cost": "stress",
+        "claim": "gross",
+        "leader_with_dd35": "2800_FULL_HK",
+        "unconstrained_return_leader": "2800_FULL_HK"
+      },
+      {
+        "cost": "stress",
+        "claim": "zero",
+        "leader_with_dd35": "2800_FULL_HK",
+        "unconstrained_return_leader": "2800_FULL_HK"
+      }
+    ],
+    "US_long_10000": [
+      {
+        "cost": "standard",
+        "claim": "default",
+        "leader_with_dd35": "MTUM_monthly",
+        "unconstrained_return_leader": "QQQ_monthly"
+      },
+      {
+        "cost": "stress",
+        "claim": "default",
+        "leader_with_dd35": "MTUM_monthly",
+        "unconstrained_return_leader": "QQQ_monthly"
+      }
+    ],
+    "US_long_100000": [
+      {
+        "cost": "standard",
+        "claim": "default",
+        "leader_with_dd35": "MTUM_monthly",
+        "unconstrained_return_leader": "QQQ_monthly"
+      },
+      {
+        "cost": "stress",
+        "claim": "default",
+        "leader_with_dd35": "MTUM_monthly",
+        "unconstrained_return_leader": "QQQ_monthly"
+      }
+    ],
+    "US_long_100000_all_ETF_variants": [
+      {
+        "cost": "base",
+        "claim": "default",
+        "leader_with_dd35": "QQQ_buyhold",
+        "unconstrained_return_leader": "QQQ_monthly"
+      },
+      {
+        "cost": "double",
+        "claim": "default",
+        "leader_with_dd35": "QQQ_buyhold",
+        "unconstrained_return_leader": "QQQ_monthly"
+      }
+    ],
+    "US_short_10000_including_QQQ": [
+      {
+        "cost": "standard",
+        "claim": "standard",
+        "leader_with_dd35": "QQQ",
+        "unconstrained_return_leader": "QQQ"
+      },
+      {
+        "cost": "standard",
+        "claim": "unresolved_cash_zero",
+        "leader_with_dd35": "QQQ",
+        "unconstrained_return_leader": "QQQ"
+      },
+      {
+        "cost": "stress",
+        "claim": "standard",
+        "leader_with_dd35": "QQQ",
+        "unconstrained_return_leader": "QQQ"
+      },
+      {
+        "cost": "stress",
+        "claim": "unresolved_cash_zero",
+        "leader_with_dd35": "QQQ",
+        "unconstrained_return_leader": "QQQ"
+      }
+    ]
+  },
+  "legacy_cross_project_accounts": 1247,
+  "legacy_unrecognized_account_marker_files": 455,
+  "legacy_normalization_issues": [],
+  "legacy_native_classes": 83,
+  "strict_legacy_comparison_groups": 217,
+  "complete_native_runs_checked": 106,
+  "legacy_vibe_accounts_nav_recomputed": 102,
+  "total_vibe_nav_rows_recomputed": 336160,
+  "source_scan_errors_retained": "inventory_errors.json",
+  "source_scan_python_syntax_resolution": "strategy_wrapper.py uses Python3.12 syntax; parsed successfully with freqtrade project Python3.12; initial 3.11 scan exception retained.",
+  "annualization_correction": "Legacy earnings accounts use the original 2022-12-30 seed /365.25; first attempt used first-session inclusive convention and failed. Corrected only this audit formula to match original screen_engine.py; originals and ranks unchanged.",
+  "normalizer_command_retry": "Initial analyze --output was a directory; retained comparison.log; reran with comparison.json output filename.",
+  "protected_paper_hashes": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_etf_paper.py",
+      "matches_initial_research_protected_hash": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_paper_runtime.py",
+      "matches_initial_research_protected_hash": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_paper_execution.py",
+      "matches_initial_research_protected_hash": true
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_hk_paper.py",
+      "matches_initial_research_protected_hash": true
+    },
+    {
+      "path": "/Users/chrise/Library/LaunchAgents/com.vibetrading.longbridge-paper-10000.plist",
+      "matches_initial_research_protected_hash": true
+    },
+    {
+      "path": "/Users/chrise/Library/LaunchAgents/com.vibetrading.longbridge-paper-hk-100000.plist",
+      "matches_initial_research_protected_hash": true
+    },
+    {
+      "path": "/Users/chrise/.vibe-trading/longbridge-paper-10000/execution_release.json",
+      "matches_initial_research_protected_hash": true
+    },
+    {
+      "path": "/Users/chrise/.vibe-trading/longbridge-paper-hk-100000/execution_release.json",
+      "matches_initial_research_protected_hash": true
+    }
+  ],
+  "financial_backtests_run": 0,
+  "orders_submitted": 0,
+  "deployments": 0,
+  "trading_source_edits": 0,
+  "existing_native_runs_checked": 130
+}

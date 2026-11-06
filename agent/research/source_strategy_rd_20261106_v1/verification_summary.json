@@ -1,0 +1,12 @@
+{
+  "accounts": 38,
+  "complete": 34,
+  "failed_native_runs": 4,
+  "all_successful_accounts_reconciled": true,
+  "equity_rows": 39850,
+  "fills": 1327,
+  "target_cells": 82622,
+  "paper_releases_and_sources_unchanged": true,
+  "independent_oos": false,
+  "deployment_authorized": false
+}

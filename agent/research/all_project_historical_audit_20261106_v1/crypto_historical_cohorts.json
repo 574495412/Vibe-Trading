@@ -1,0 +1,462 @@
+[
+  {
+    "group": "futures_six_pairs",
+    "capital": 1000,
+    "currency": "USDT",
+    "leverage": 1,
+    "trading_mode": "futures",
+    "source": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/matched_strategy_comparison_20261105_analysis_v001/comparison.json",
+    "rows": [
+      {
+        "candidate": "donchian20-half-risk",
+        "cost_bps_per_side": 15,
+        "net_return": 0.042023565473359614,
+        "hourly_mark_drawdown": 0.04566396327282052,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "donchian20-half-risk",
+        "cost_bps_per_side": 5,
+        "net_return": 0.047374918077533135,
+        "hourly_mark_drawdown": 0.0443105608723785,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "donchian20-half-risk",
+        "cost_bps_per_side": 8,
+        "net_return": 0.045837655037981984,
+        "hourly_mark_drawdown": 0.04461461160390745,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x4-compact-1x",
+        "cost_bps_per_side": 15,
+        "net_return": 0.020093765669999986,
+        "hourly_mark_drawdown": 0.019180087486712183,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x4-compact-1x",
+        "cost_bps_per_side": 5,
+        "net_return": 0.02248569669,
+        "hourly_mark_drawdown": 0.005662804135277089,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x4-compact-1x",
+        "cost_bps_per_side": 8,
+        "net_return": 0.020013346020000045,
+        "hourly_mark_drawdown": 0.005665621016595068,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x7-1x",
+        "cost_bps_per_side": 15,
+        "net_return": 0.08186508713999996,
+        "hourly_mark_drawdown": 0.013674836636715315,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x7-1x",
+        "cost_bps_per_side": 5,
+        "net_return": 0.08388821308999983,
+        "hourly_mark_drawdown": 0.01352668706994109,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x7-1x",
+        "cost_bps_per_side": 8,
+        "net_return": 0.08184835676000013,
+        "hourly_mark_drawdown": 0.013565266186748914,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x8-1x",
+        "cost_bps_per_side": 15,
+        "net_return": 0.11144604938000002,
+        "hourly_mark_drawdown": 0.011140129314956004,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x8-1x",
+        "cost_bps_per_side": 5,
+        "net_return": 0.10847612722000011,
+        "hourly_mark_drawdown": 0.011447542566997315,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x8-1x",
+        "cost_bps_per_side": 8,
+        "net_return": 0.10764629921000002,
+        "hourly_mark_drawdown": 0.011616214280679937,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "trend-control",
+        "cost_bps_per_side": 15,
+        "net_return": -0.20662714566999973,
+        "hourly_mark_drawdown": 0.40553625113854364,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "trend-control",
+        "cost_bps_per_side": 5,
+        "net_return": -0.018310433110000024,
+        "hourly_mark_drawdown": 0.304638551199617,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "trend-control",
+        "cost_bps_per_side": 8,
+        "net_return": -0.07480544692999991,
+        "hourly_mark_drawdown": 0.3213662309521713,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      }
+    ],
+    "return_kind": "cumulative net, not CAGR",
+    "drawdown_kind": "hourly full-position mark OPEN"
+  },
+  {
+    "group": "futures_forty_pairs",
+    "capital": 1000,
+    "currency": "USDT",
+    "leverage": 1,
+    "trading_mode": "futures",
+    "source": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/wide_strategy_three_candidate_20261105_analysis_v001/comparison.json",
+    "rows": [
+      {
+        "candidate": "nfi-x4-compact-1x",
+        "cost_bps_per_side": 8,
+        "net_return": 0.24002590317000005,
+        "hourly_mark_drawdown": 0.11840518163484715,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x8-1x",
+        "cost_bps_per_side": 8,
+        "net_return": 1.4120919597300001,
+        "hourly_mark_drawdown": 0.038209224790953566,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x4-compact-1x",
+        "cost_bps_per_side": 15,
+        "net_return": 0.23348308752000002,
+        "hourly_mark_drawdown": 0.1185938527023005,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x8-1x",
+        "cost_bps_per_side": 15,
+        "net_return": 1.356564040788781,
+        "hourly_mark_drawdown": 0.045153827500363786,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x7-1x",
+        "cost_bps_per_side": 15,
+        "net_return": 0.8412986340899997,
+        "hourly_mark_drawdown": 0.0501768744500547,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      },
+      {
+        "candidate": "nfi-x7-1x",
+        "cost_bps_per_side": 8,
+        "net_return": 0.9544959381200002,
+        "hourly_mark_drawdown": 0.027724701183091227,
+        "start": "2025-01-01 00:00:00+00:00",
+        "end": "2026-08-31 23:00:00+00:00"
+      }
+    ],
+    "return_kind": "cumulative net, not CAGR",
+    "drawdown_kind": "hourly full-position mark OPEN"
+  },
+  {
+    "group": "spot_thirty_six_pairs",
+    "capital": 1000,
+    "currency": "USDT",
+    "start": "2025-01-01",
+    "end": "2026-08-31 23:00 UTC",
+    "source": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/spot_baseline_long_analysis_20261105_v001/comparison.json",
+    "rows": [
+      {
+        "candidate": "nfi-x8-spot",
+        "cost_bps_per_side": 13,
+        "continuous_return": 1.2388946228699997,
+        "five_minute_open_drawdown": 0.09252319585917645
+      },
+      {
+        "candidate": "nfi-x8-spot",
+        "cost_bps_per_side": 20,
+        "continuous_return": 1.0718124636799997,
+        "five_minute_open_drawdown": 0.09296681120586725
+      },
+      {
+        "candidate": "nfi-x7-spot",
+        "cost_bps_per_side": 13,
+        "continuous_return": 0.8109985593110001,
+        "five_minute_open_drawdown": 0.06775676572411049
+      },
+      {
+        "candidate": "nfi-x7-spot",
+        "cost_bps_per_side": 20,
+        "continuous_return": 0.7743871807600007,
+        "five_minute_open_drawdown": 0.08532283574840704
+      }
+    ],
+    "return_kind": "cumulative net, not CAGR",
+    "drawdown_kind": "five-minute full-position OPEN",
+    "known_limitation": "X8 official lookahead diagnostic has unresolved exit-time discrepancies; this is a backtest validity issue, not a forward-profit requirement."
+  },
+  {
+    "group": "BTC_ETH_28_day_legacy",
+    "source": "/Users/chrise/GitHub/Vibe-Trading/agent/research/core_factor_evidence_20261104/spot_results.json",
+    "rows": [
+      {
+        "scenario": "2020-01-01_base_weekday0",
+        "initial_usdt": 1000.0,
+        "start": "2020-01-01",
+        "end": "2026-11-03",
+        "total_return": 29.377295878342863,
+        "cagr": 0.6464129968198078,
+        "max_daily_close_drawdown": 0.3387991429142416,
+        "fee": 0.001,
+        "slippage": 0.0003,
+        "extra_delay_days": 0,
+        "decision_weekday": 0,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2020-01-01_base_weekday2",
+        "initial_usdt": 1000.0,
+        "start": "2020-01-01",
+        "end": "2026-11-03",
+        "total_return": 11.859901976146208,
+        "cagr": 0.4521567687382706,
+        "max_daily_close_drawdown": 0.4531853808124694,
+        "fee": 0.001,
+        "slippage": 0.0003,
+        "extra_delay_days": 0,
+        "decision_weekday": 2,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2020-01-01_base_weekday3",
+        "initial_usdt": 1000.0,
+        "start": "2020-01-01",
+        "end": "2026-11-03",
+        "total_return": 9.796273056172803,
+        "cagr": 0.4155276301174411,
+        "max_daily_close_drawdown": 0.47167698427477156,
+        "fee": 0.001,
+        "slippage": 0.0003,
+        "extra_delay_days": 0,
+        "decision_weekday": 3,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2020-01-01_base_fixed_hold",
+        "initial_usdt": 1000.0,
+        "start": "2020-01-01",
+        "end": "2026-11-03",
+        "total_return": 10.549611255626177,
+        "cagr": 0.42954198299697843,
+        "max_daily_close_drawdown": 0.769916103796519,
+        "fee": 0.001,
+        "slippage": 0.0003,
+        "extra_delay_days": 0,
+        "decision_weekday": 0,
+        "fixed_80_hold": true
+      },
+      {
+        "scenario": "2020-01-01_stress_weekday0",
+        "initial_usdt": 1000.0,
+        "start": "2020-01-01",
+        "end": "2026-11-03",
+        "total_return": 24.620624155816643,
+        "cagr": 0.6059661664262714,
+        "max_daily_close_drawdown": 0.33369328000410636,
+        "fee": 0.002,
+        "slippage": 0.0006,
+        "extra_delay_days": 1,
+        "decision_weekday": 0,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2020-01-01_stress_weekday2",
+        "initial_usdt": 1000.0,
+        "start": "2020-01-01",
+        "end": "2026-11-03",
+        "total_return": 6.8760724000360725,
+        "cagr": 0.35180354679121684,
+        "max_daily_close_drawdown": 0.48275884526727597,
+        "fee": 0.002,
+        "slippage": 0.0006,
+        "extra_delay_days": 1,
+        "decision_weekday": 2,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2020-01-01_stress_weekday3",
+        "initial_usdt": 1000.0,
+        "start": "2020-01-01",
+        "end": "2026-11-03",
+        "total_return": 9.635685328721118,
+        "cagr": 0.41243264644336386,
+        "max_daily_close_drawdown": 0.3875833755014081,
+        "fee": 0.002,
+        "slippage": 0.0006,
+        "extra_delay_days": 1,
+        "decision_weekday": 3,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2020-01-01_stress_fixed_hold",
+        "initial_usdt": 1000.0,
+        "start": "2020-01-01",
+        "end": "2026-11-03",
+        "total_return": 10.548570535626176,
+        "cagr": 0.42952316788678546,
+        "max_daily_close_drawdown": 0.7699586297599079,
+        "fee": 0.002,
+        "slippage": 0.0006,
+        "extra_delay_days": 1,
+        "decision_weekday": 0,
+        "fixed_80_hold": true
+      },
+      {
+        "scenario": "2025-01-01_base_weekday0",
+        "initial_usdt": 1000.0,
+        "start": "2025-01-01",
+        "end": "2026-11-03",
+        "total_return": 0.3294137336144958,
+        "cagr": 0.1672573177726957,
+        "max_daily_close_drawdown": 0.33879914291424185,
+        "fee": 0.001,
+        "slippage": 0.0003,
+        "extra_delay_days": 0,
+        "decision_weekday": 0,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2025-01-01_base_weekday2",
+        "initial_usdt": 1000.0,
+        "start": "2025-01-01",
+        "end": "2026-11-03",
+        "total_return": 0.04867404929293717,
+        "cagr": 0.026150349189875133,
+        "max_daily_close_drawdown": 0.3816494257270655,
+        "fee": 0.001,
+        "slippage": 0.0003,
+        "extra_delay_days": 0,
+        "decision_weekday": 2,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2025-01-01_base_weekday3",
+        "initial_usdt": 1000.0,
+        "start": "2025-01-01",
+        "end": "2026-11-03",
+        "total_return": -0.18438896375598524,
+        "cagr": -0.10479681055985335,
+        "max_daily_close_drawdown": 0.47167698427477167,
+        "fee": 0.001,
+        "slippage": 0.0003,
+        "extra_delay_days": 0,
+        "decision_weekday": 3,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2025-01-01_base_fixed_hold",
+        "initial_usdt": 1000.0,
+        "start": "2025-01-01",
+        "end": "2026-11-03",
+        "total_return": -0.1973472049406746,
+        "cagr": -0.1125502369760486,
+        "max_daily_close_drawdown": 0.5074538577367795,
+        "fee": 0.001,
+        "slippage": 0.0003,
+        "extra_delay_days": 0,
+        "decision_weekday": 0,
+        "fixed_80_hold": true
+      },
+      {
+        "scenario": "2025-01-01_stress_weekday0",
+        "initial_usdt": 1000.0,
+        "start": "2025-01-01",
+        "end": "2026-11-03",
+        "total_return": 0.4045838594953186,
+        "cagr": 0.20265544386033296,
+        "max_daily_close_drawdown": 0.33369328000410614,
+        "fee": 0.002,
+        "slippage": 0.0006,
+        "extra_delay_days": 1,
+        "decision_weekday": 0,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2025-01-01_stress_weekday2",
+        "initial_usdt": 1000.0,
+        "start": "2025-01-01",
+        "end": "2026-11-03",
+        "total_return": -0.18339303666222806,
+        "cagr": -0.10420324514747814,
+        "max_daily_close_drawdown": 0.4437912551025297,
+        "fee": 0.002,
+        "slippage": 0.0006,
+        "extra_delay_days": 1,
+        "decision_weekday": 2,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2025-01-01_stress_weekday3",
+        "initial_usdt": 1000.0,
+        "start": "2025-01-01",
+        "end": "2026-11-03",
+        "total_return": -0.18348522611787288,
+        "cagr": -0.10425817550778238,
+        "max_daily_close_drawdown": 0.387583375501408,
+        "fee": 0.002,
+        "slippage": 0.0006,
+        "extra_delay_days": 1,
+        "decision_weekday": 3,
+        "fixed_80_hold": false
+      },
+      {
+        "scenario": "2025-01-01_stress_fixed_hold",
+        "initial_usdt": 1000.0,
+        "start": "2025-01-01",
+        "end": "2026-11-03",
+        "total_return": -0.1983879249406748,
+        "cagr": -0.11317541288718569,
+        "max_daily_close_drawdown": 0.5078619346133084,
+        "fee": 0.002,
+        "slippage": 0.0006,
+        "extra_delay_days": 1,
+        "decision_weekday": 0,
+        "fixed_80_hold": true
+      }
+    ],
+    "evidence": "Legacy independent daily proxy, not native Freqtrade; no historical lot/min-notional/capacity model. Weekday variants retained, not new discoveries."
+  }
+]

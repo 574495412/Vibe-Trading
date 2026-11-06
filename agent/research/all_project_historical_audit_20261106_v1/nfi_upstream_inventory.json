@@ -1,0 +1,471 @@
+{
+  "head": "2884d15885a6996445861ce204068d1908761b5a",
+  "definitions": [
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/NostalgiaForInfinityX.py",
+      "sha256": "f0548cefe30620d873eff8721f68ed8b37e1adb1f4af1d54db25c0b3c4e81e35",
+      "classes": [
+        "NostalgiaForInfinityX",
+        "Cache",
+        "HoldsCache"
+      ]
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/NostalgiaForInfinityX2.py",
+      "sha256": "a72849dd141eb1fa203cd648e57de8ea7baffa1e699011528779d2dad711170f",
+      "classes": [
+        "NostalgiaForInfinityX2",
+        "Cache",
+        "HoldsCache"
+      ]
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/NostalgiaForInfinityX3.py",
+      "sha256": "d94e11c057917d09aaebd831d4a7872493b73b2ca32aa225527be382825ccfba",
+      "classes": [
+        "NostalgiaForInfinityX3",
+        "Cache",
+        "HoldsCache"
+      ]
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/NostalgiaForInfinityX4.py",
+      "sha256": "10bb7a478d2cba68f2fd68f04453e322952b2c11f80fa417972ff9af23ead312",
+      "classes": [
+        "NostalgiaForInfinityX4",
+        "Cache",
+        "HoldsCache"
+      ]
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/NostalgiaForInfinityX5.py",
+      "sha256": "e5ece504fee18776c9f29fae7dcb87d1ccca01635026775a4b824c27f36fb247",
+      "classes": [
+        "NostalgiaForInfinityX5",
+        "Cache",
+        "HoldsCache"
+      ]
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/NostalgiaForInfinityX6.py",
+      "sha256": "fdc68ca5e4a8386874824de68962225ad0c263471b9bf4186b5b2bfd7c25e945",
+      "classes": [
+        "NostalgiaForInfinityX6",
+        "Cache",
+        "HoldsCache"
+      ]
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/NostalgiaForInfinityX7.py",
+      "sha256": "7bd935d53ad99ad74be0ae809f73e6e51bd1fd7d5b9db597adbeccbf47c31f1e",
+      "classes": [
+        "NostalgiaForInfinityX7",
+        "Cache",
+        "HoldsCache"
+      ]
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/NostalgiaForInfinityX8.py",
+      "sha256": "3a39affe50eb4884867f8c4c481dcd8b4170a9a7eb2072f698a0ff1fce9b81c1",
+      "classes": [
+        "NostalgiaForInfinityX8",
+        "Cache",
+        "HoldsCache"
+      ]
+    }
+  ],
+  "author_documents": [
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/april.md",
+      "sha256": "3b9ce72c813b28123a20b0433bfc80eddfd36a83bd530816425bf68627f2a70c",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - April 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/august.md",
+      "sha256": "511b3796fb79c6943f774877e0b20479213ce2e2a47c58a40d04214ceca04f83",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - August 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/december.md",
+      "sha256": "480fa2ef08e2805080d07564d1cbe83dada38bf63463f3551ce41dfdd2cf672e",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - December 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/february.md",
+      "sha256": "7780dd8dc719f9cb666c47564ae6b18379673db61957d1717d3abc7355eab780",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - February 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/january.md",
+      "sha256": "e0ef1449062020d26753744d7578444837d47062842bba2a294427677f15dd78",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - January 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/july.md",
+      "sha256": "f0d8a40c2325d173d6f271333c242a87b4b3333c5c21f9ff4dc69a44ba18aca5",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - July 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/june.md",
+      "sha256": "0ea713833815fdb39d5df140b2f071facfc64d7cb4531f62a41c802ddf1e7686",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - June 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/march.md",
+      "sha256": "b873f25e7eae4ac4165a43166cfd0215788e0bf4c3f78f5ba740f40659b2c71a",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - March 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/may.md",
+      "sha256": "488f00521222d10e5015c50e62e989a4204c6b3d24c86eb777e69fee0aea94c7",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - May 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/november.md",
+      "sha256": "d3f69c5da7ee7e17a52561fc42500cb407090c9994168b944ac0f2f0f7fb46b4",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - November 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/october.md",
+      "sha256": "3965e89c37186efde198eef5f408a6686261b81883ca61a4fef4f10560879582",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - October 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/2024/september.md",
+      "sha256": "32be30e163ec675fa2e45097fdfcfe46e193883a034d70fd743e1fc1f6ab2384",
+      "headings": [
+        "# 📊 BINANCE-FUTURES - September 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-futures/summary.md",
+      "sha256": "b52ce9ba175a1f887d47bcc686fde3fcd21ba43d06a069e32e41b054fa909984",
+      "headings": [
+        "# 🌍 BINANCE-FUTURES Summary",
+        "## 📊 Exchange Overview",
+        "## 🧠 Insight"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/april.md",
+      "sha256": "df70480d973db1afd5a7dea6cbd94f2ca4d680d9854ff45cf90361d6f6548347",
+      "headings": [
+        "# 📊 BINANCE-SPOT - April 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/august.md",
+      "sha256": "c9a275975010c5d1b027fb1b5ab68981b92f6f79e0be765c4ff123d896f24386",
+      "headings": [
+        "# 📊 BINANCE-SPOT - August 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/december.md",
+      "sha256": "cc86f5395e48308c4aca924a3fb53ea41735df00af690b665bc6105ee6562a99",
+      "headings": [
+        "# 📊 BINANCE-SPOT - December 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/february.md",
+      "sha256": "fdc9dbbd7684aa78f53707ccdbd3c25a8b0b3094be56f893a56d1f906f41fe00",
+      "headings": [
+        "# 📊 BINANCE-SPOT - February 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/january.md",
+      "sha256": "3af6dd5eeb2291177d4462e195335c4f8118f4f76cedc746f2c7653f0e0320b5",
+      "headings": [
+        "# 📊 BINANCE-SPOT - January 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/july.md",
+      "sha256": "f393b4e92d5401ee7d67864b99bf8ecf2e51c30618eab07211a017b18cea3d95",
+      "headings": [
+        "# 📊 BINANCE-SPOT - July 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/june.md",
+      "sha256": "5f64b19835a80840d375ca171f3a72984aa09e178ec10edf07ffc6604e4dfdd2",
+      "headings": [
+        "# 📊 BINANCE-SPOT - June 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/march.md",
+      "sha256": "a9c56d60efddac91cdd9a9a181673faa19398c72e0c285df6d20ec7aca4221ff",
+      "headings": [
+        "# 📊 BINANCE-SPOT - March 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/may.md",
+      "sha256": "1db818680acc4b44ae308b5eafae22267c4802fbd5c7558fee3a00da6a9882fe",
+      "headings": [
+        "# 📊 BINANCE-SPOT - May 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/november.md",
+      "sha256": "82c5b2420ccd2dd0e3a2c0ea72de379e7c355426e8b049072f288dbe9be15a97",
+      "headings": [
+        "# 📊 BINANCE-SPOT - November 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/october.md",
+      "sha256": "2470f8e4b0d05673ab236d6a05c53dc0004ca0f6c1680ef8b1a7a010bb0f8b03",
+      "headings": [
+        "# 📊 BINANCE-SPOT - October 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/2024/september.md",
+      "sha256": "ef46e789483a474e2c77d3ed4e167f08c8a782b57b1b69563f49b8a171566416",
+      "headings": [
+        "# 📊 BINANCE-SPOT - September 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/binance-spot/summary.md",
+      "sha256": "4750202507891d0cc9dda4c75fc3758f44a499de9b545c1d9eede6dca17dcec9",
+      "headings": [
+        "# 🌍 BINANCE-SPOT Summary",
+        "## 📊 Exchange Overview",
+        "## 🧠 Insight"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/april.md",
+      "sha256": "30adfd8ba0f80953226265a1fd9210bc1c423277015799f579b3530544c21342",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - April 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/august.md",
+      "sha256": "8ff565831a01bf45abff84f76e6e664e43beeb940616cc9bb43f5c7ab9f12e77",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - August 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/december.md",
+      "sha256": "4fbfe8216efe6d8b54ccf287a8283f69c098c6c8079ac91869772c712961c68e",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - December 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/february.md",
+      "sha256": "b33c0aa376addc6e934306c991d79c511728076118f054acfd54e0545167a743",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - February 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/january.md",
+      "sha256": "c01bf3294b7f3aa408b4b87818e117a2e1e7e31dc581f16afa2ad7e6f09f9770",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - January 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/july.md",
+      "sha256": "4ae1e60d2fff756d4566039583ea8fbabe3efb6119c2d03f59cc6de0b9fabf66",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - July 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/june.md",
+      "sha256": "be253117f857377bb15fcb5ff7c6b51d9855088fd456ff1b513882ed666a01b0",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - June 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/march.md",
+      "sha256": "00da503b937d6f3c7f7f326194c0cf2182cc9b129ed6836a2abf74ffcac2c91e",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - March 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/may.md",
+      "sha256": "2eaad56ba05c713e42b7e25e8eb14853156f0f5fb4ed038522d8216c55f53246",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - May 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/november.md",
+      "sha256": "56aabfff1f6fb5b3d6aed7dbfd5f3e75d1040b4f5f95f8c1d0679d41c4920813",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - November 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/october.md",
+      "sha256": "2b486dcc95d1c1e2b8feb11db2f366df5760d64064244c23d695d651d736f485",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - October 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/2024/september.md",
+      "sha256": "0549f11ef72a18791e5ee9a4e359ea09bf179d6d573cf6a68c81cb9883e77556",
+      "headings": [
+        "# 📊 KUCOIN-SPOT - September 2024",
+        "## KPIs",
+        "## Runs"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    },
+    {
+      "path": "/Users/chrise/GitHub/NostalgiaForInfinity/docs/backtest-results/kucoin-spot/summary.md",
+      "sha256": "7a248c9817e13fa32b5d756126cf2b25bb2ae873e03de90fd6b9efcee2212749",
+      "headings": [
+        "# 🌍 KUCOIN-SPOT Summary",
+        "## 📊 Exchange Overview",
+        "## 🧠 Insight"
+      ],
+      "classification": "Upstream author report; not another local account. Monthly/average drawdown summaries do not establish continuous account max drawdown."
+    }
+  ],
+  "locally_reproduced_versions_ranked_in_freqtrade": true,
+  "current_checkout_performance_inferred_from_older_version": false
+}
