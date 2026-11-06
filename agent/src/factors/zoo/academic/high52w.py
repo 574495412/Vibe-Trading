@@ -21,7 +21,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from src.factors.base import safe_div, ts_max
+from src.factors.base import ts_max
 
 __alpha_meta__ = {
     'id': 'academic_high52w',
@@ -54,6 +54,9 @@ def _cross_sectional_zscore(df: pd.DataFrame) -> pd.DataFrame:
 
 def compute(panel: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """Return close-to-252d-high ratio cross-sectional z-score per stock."""
-    close = panel['close']
-    ratio = safe_div(close, ts_max(close, 252))
+    close = panel['close'].where(np.isfinite(panel['close']) & (panel['close'] > 0))
+    # An epsilon denominator breaks exact ties at new highs: P / (P + eps)
+    # would prefer higher-priced securities and even change under a stock split.
+    # Invalid prices stay unknown; valid trailing highs are strictly positive.
+    ratio = close.div(ts_max(close, 252))
     return _cross_sectional_zscore(ratio)

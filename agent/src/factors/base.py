@@ -84,6 +84,51 @@ def rank(df: pd.DataFrame) -> pd.DataFrame:
     return df.rank(axis=1, method="average", pct=True, na_option="keep")
 
 
+def common_sector_rank(
+    values: pd.DataFrame, companion: pd.DataFrame, sectors: pd.DataFrame, *, min_members: int
+) -> pd.DataFrame:
+    """Rank observed pairs within each sector, scaled by group size plus one."""
+    valid = values.notna() & companion.notna()
+    out = values * np.nan
+    for date in values.index:
+        for sector in sectors.loc[date].dropna().unique():
+            members = values.columns[valid.loc[date] & (sectors.loc[date] == sector)]
+            if len(members) >= min_members:
+                out.loc[date, members] = values.loc[date, members].rank(method="average") / (len(members) + 1)
+    return out
+
+
+def fip_formation(returns: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Compute cumulative return and information discreteness over the prior 12 full months."""
+    returns = returns.astype(float)
+    if (
+        not isinstance(returns.index, pd.DatetimeIndex)
+        or not returns.index.is_unique
+        or not returns.index.is_monotonic_increasing
+    ):
+        raise ValueError("sorted unique trading-session DatetimeIndex required")
+    returns = returns.where(np.isfinite(returns) & (returns >= -1))
+    periods = returns.index.to_period("M")
+    pret = pd.DataFrame(np.nan, index=returns.index, columns=returns.columns)
+    info = pret.copy()
+    for period in periods.unique():
+        start = period - 12
+        if start < periods.min():
+            continue
+        window = returns.loc[(periods >= start) & (periods < period)]
+        if window.empty or len(window.index.to_period("M").unique()) != 12:
+            continue
+        complete = window.notna().all()
+        cumulative = ((1 + window).prod(min_count=len(window)) - 1).where(complete)
+        discrete = np.sign(cumulative) * ((window < 0).sum() - (window > 0).sum()) / len(window)
+        discrete = discrete.where(complete & cumulative.ne(0))
+        observed_month = periods == period
+        shape = (sum(observed_month), len(returns.columns))
+        pret.loc[observed_month] = np.broadcast_to(cumulative.to_numpy(), shape)
+        info.loc[observed_month] = np.broadcast_to(discrete.to_numpy(), shape)
+    return pret, info
+
+
 def zscore(df: pd.DataFrame) -> pd.DataFrame:
     """Cross-sectional z-score per row (axis=1, sample std).
 

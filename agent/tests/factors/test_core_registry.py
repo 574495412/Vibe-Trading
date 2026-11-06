@@ -10,7 +10,7 @@ from src.factors.registry import Registry, RegistryError
 def test_core_registry_inventory_and_research_stages():
     registry = Registry()
     core = registry.list(zoo="core")
-    assert len(core) == 24
+    assert len(core) == 36
     assert registry.health()["failed"] == 0, registry.health()["errors"]
     stages = {stage: {name for name in core if registry.get(name).meta["stage"] == stage}
               for stage in ("upstream", "research", "validated")}
@@ -22,7 +22,11 @@ def test_core_registry_inventory_and_research_stages():
         "core_crypto_neg_second_moment_30", "core_crypto_neg_skew_30",
         "core_crypto_neg_upsemivar_30", "core_crypto_residual_taker_flow_7",
     }
-    assert len(stages["research"]) == 15
+    assert len(stages["research"]) == 27
+    assert {"core_earnings_common_rank", "core_momentum_common_rank",
+            "core_equity_max_month", "core_equity_fip_id", "core_equity_fip_pret",
+            "core_sue_monthly", "core_equity_lowvol36m", "core_equity_mom12m",
+            "core_equity_npy24m"} <= stages["research"]
 
 
 def test_core_registry_computes_spot_trend_and_preserves_gap():
@@ -68,7 +72,9 @@ __alpha_meta__ = {
 def core_panels():
     """Complete synthetic panels exercise each distinct core input contract."""
     rng = np.random.default_rng(842)
-    index = pd.date_range("2023-01-01", periods=400, freq="D", tz="UTC")
+    # A complete twelve-month formation window plus a skipped month must
+    # leave enough post-warmup observations for the native NaN quality gate.
+    index = pd.date_range("2023-01-01", periods=800, freq="D", tz="UTC")
     symbols = ["BTCUSDT"] + [f"S{i}" for i in range(11)]
     shape = (len(index), len(symbols))
 
@@ -81,7 +87,17 @@ def core_panels():
         "fund:cfo", "fund:cash", "fund:total_assets", "fund:previous_cfo",
         "fund:net_income", "fund:roa", "fund:gross_profitability",
         "fund:accruals", "fund:leverage", "fund:operating_income", "fund:revenue",
+        "fund:earnings_quality", "fund:momentum_12_1",
     )})
+    panel["sector"] = pd.DataFrame("synthetic_sector", index=index, columns=symbols)
+    panel["total_return"] = close.pct_change(fill_method=None)
+    panel["price_return"] = close.pct_change(fill_method=None)
+    panel["eligible"] = frame(np.ones(shape))
+    for months in (1, 3, 6, 12):
+        panel[f"return_{months}m"] = frame(rng.normal(.05, .2, shape))
+    market_excess = rng.normal(.0005, .01, (len(index), 1))
+    panel["market_excess"] = frame(np.repeat(market_excess, len(symbols), axis=1))
+    panel["risk_free"] = frame(np.full(shape, .0001))
     panel["cash_dividend"] = frame(np.zeros(shape))
     panel["split_ratio"] = frame(np.ones(shape))
     panel["market_return"] = frame(rng.normal(0, 0.02, shape))
@@ -106,11 +122,25 @@ def core_panels():
     return panel, weekly_panel
 
 
+def _panel_for_factor(alpha_id, daily, weekly):
+    if alpha_id == "core_crypto_residual_taker_flow_7":
+        return weekly
+    if alpha_id in {"core_sue_monthly", "core_equity_lowvol36m", "core_equity_mom12m", "core_equity_npy24m"}:
+        index = pd.date_range("2019-01-31", periods=80, freq="ME")
+        columns = daily["close"].columns
+        values = np.random.default_rng(519).normal(1, .2, (len(index), len(columns)))
+        frame = pd.DataFrame(values, index=index, columns=columns)
+        return {"fund:basic_eps_snapshot": frame, "close": frame.abs() + 10,
+                "fund:reported_shares": frame.abs() * 1000000,
+                "fund:trailing_dividend_yield": frame.abs() / 100}
+    return daily
+
+
 def test_all_core_factors_compute_on_synthetic_contracts(core_panels):
     registry = Registry()
     daily, weekly = core_panels
     for alpha_id in registry.list(zoo="core"):
-        panel = weekly if alpha_id == "core_crypto_residual_taker_flow_7" else daily
+        panel = _panel_for_factor(alpha_id, daily, weekly)
         result = registry.compute(alpha_id, panel)
         reference = panel[registry.get(alpha_id).meta["columns_required"][0]]
         assert result.index.equals(reference.index), alpha_id
@@ -123,10 +153,10 @@ def test_core_missing_dependency_cannot_fabricate_future_values(core_panels):
     registry = Registry()
     daily, weekly = core_panels
     for alpha_id in registry.list(zoo="core"):
-        panel = weekly if alpha_id == "core_crypto_residual_taker_flow_7" else daily
+        panel = _panel_for_factor(alpha_id, daily, weekly)
         meta = registry.get(alpha_id).meta
         deps = meta["columns_required"] + meta["extras_required"]
-        gap = 10 if panel is weekly else 300
+        gap = 40 if "1M" in meta["frequency"] else 10 if panel is weekly else 300
         symbol = "S4"  # BTC remains available as an explicit market benchmark.
         clean = registry.compute(alpha_id, panel)
         for dep in deps:

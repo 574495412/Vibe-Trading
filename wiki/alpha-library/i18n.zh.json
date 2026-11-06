@@ -164,6 +164,14 @@
    "en": "Annual current and preceding CFO and current assets must be supplied by a same-filing, same-currency as-of adapter; this function cannot verify the filing provenance. available_at must be timezone-aware and no later than the decision timestamp. Missing, conflicting or unavailable inputs remain NaN. A previously viewed 100-stock historical sample had train-only random-control evidence; a post-hoc SCCO cash sensitivity account is not the original strategy or prospective proof. This is a research factor, not production approval.",
    "zh": "本期及前期年度经营现金流和本期总资产须由同一申报文件、同一币种的时点适配器提供；本函数无法核验申报来源。available_at 必须带时区且不晚于决策时刻。缺失、冲突或不可用输入保持 NaN。先前查看过的 100 股历史样本只有训练期随机对照证据；事后 SCCO 现金敏感性账户并非原策略或前瞻证明。仅供研究，不构成生产准入。"
   },
+  "core_clenow_momentum90": {
+   "en": "Author-2025 exponential annualization, fraction units. Complete 90 closes and 89 intervening price returns. Missing corporate-action returns invalidate windows.",
+   "zh": "采用作者 2025 年的指数年化方式，以小数表示。需要完整的 90 个收盘价和其间的 89 个价格收益率。公司行动收益缺失时，该窗口无效。"
+  },
+  "core_community_hqm": {
+   "en": "Percentile average with average ties on the same eligible issuer universe. Local calendar-price-return adaptation of educational screener, not source IEX snapshot or profitable account.",
+   "zh": "在同一合格发行人范围内取各项百分位排名的均值，并列采用平均名次。这里用本地日历月价格收益适配教学筛选器。原始 IEX 快照和账户盈利不在验证范围内。"
+  },
   "core_crypto_breakout_recency_20": {
    "en": "Robot Wealth 20-day breakout recency: 9.5 minus days since the highest close in the latest 20 completed UTC daily candles. Tied highs select the earliest occurrence, matching the source's R which.max. The score is a time-series feature, not proof of trading profits. The UTC daily grid must be complete; any missing, nonfinite or nonpositive close makes the 20-day window unknown. Source: https://robotwealth.com/quantifying-and-combining-crypto-alphas/",
    "zh": "Robot Wealth 的 20 日突破时距：9.5 减去最近 20 根已完成 UTC 日线中最高收盘价距今天数。最高价并列时取最早出现的一次，与原始 R 的 which.max 一致。得分是时间序列特征，并非交易盈利证明。UTC 日历网格必须完整；窗口内任何缺失、非有限或非正收盘价均使窗口未知。来源：https://robotwealth.com/quantifying-and-combining-crypto-alphas/"
@@ -208,6 +216,38 @@
    "en": "Seven completed UTC daily candles: twice the sum of taker-buy quote volume divided by the sum of total quote volume, minus one. Both inputs must use the same quote currency and be available at the candle close. This measures aggressive executions only, not full order-book flow or passive orders. All seven candles must have finite positive total quote volume and taker-buy quote volume between zero and total inclusive. The UTC daily grid must be complete; invalid or missing data remain unknown. This is a research hypothesis, not evidence of trading profits.",
    "zh": "使用七根已完成 UTC 日线：主动买入计价成交额之和的两倍除以总计价成交额之和，再减一。两项输入须使用相同计价货币，并在日线收盘时可用。这只衡量主动成交，并非完整订单簿流或被动订单。七根日线的总计价成交额均须有限且为正，主动买入计价成交额须在零与总额之间（含端点）。UTC 日历网格须完整；无效或缺失数据保持未知。这是研究假设，不是交易盈利证据。"
   },
+  "core_downside_beta12": {
+   "en": "Month-end use: trailing 12 complete calendar months including current month. All session inputs required. No future risk estimates. Highest volatility quintile excluded in portfolio/analysis mask.",
+   "zh": "在月末使用，取含当月在内的最近 12 个完整日历月。需要所有交易日输入，计算只使用当时可得的风险数据。组合及分析的筛选条件排除波动率最高的五分之一标的。"
+  },
+  "core_earnings_common_rank": {
+   "en": "Frozen PIT EQ=(same-filing current quarter NI-prior-year quarter NI)/assets. Consumes source-bound EQ/M12 raw scores; both must be present; sector minimum 10. This module reproduces the frozen ranking, not SEC extraction or a new validated alpha.",
+   "zh": "冻结的时点口径 EQ =（同一份申报中当季净利润减上年同期净利润）÷ 资产。使用已绑定来源的 EQ 和 M12 原始分数，两项都须可用，每个行业至少有 10 个标的。模块复现冻结排名，SEC 数据提取和新因子有效性验证属于独立步骤。"
+  },
+  "core_equity_fip_id": {
+   "en": "Twelve full calendar months preceding the observation month; skip the observation month. Zero-return days remain in the denominator. Any missing session return makes the window unknown. PRET=0 is undefined. Lower ID is continuity, not a buy direction absent PRET conditioning. Monthly cash implementation is an explicit adaptation of the paper six-month long-short experiment.",
+   "zh": "使用观察月之前的 12 个完整日历月，跳过观察月。零收益交易日计入分母，任一交易日收益缺失则该窗口未知。PRET 为零时 ID 无定义。较低 ID 表示收益路径更连续，买入方向须结合 PRET 判断。月度现金账户实现对论文的六个月多空实验作了明确适配。"
+  },
+  "core_equity_fip_pret": {
+   "en": "Companion PRET for FIP; observation month skipped. Explicit calendar window, not the existing 252/21-session M12.",
+   "zh": "与 FIP 配套的形成期收益 PRET，跳过观察月。此处按完整日历月划分窗口，已有的 M12 则按 252 和 21 个交易日划分。"
+  },
+  "core_equity_lowvol36m": {
+   "en": "Use consecutive monthly total-return-adjusted prices. Positive monthly returns capped at 500% per source. No gap filling. Higher score means lower risk.",
+   "zh": "使用连续月度总回报复权价格。按原定义将正月度收益上限设为 500%，保留缺失值。得分越高，风险越低。"
+  },
+  "core_equity_max_month": {
+   "en": "Source-defined maximum arithmetic daily total return in a calendar month. Complete session grid required; missing observed returns invalidate that month to date. No rolling-21 substitution, no missing-return zero fill. Source total returns are not guaranteed CRSP-equivalent.",
+   "zh": "按来源定义取一个日历月内最大的日度算术总回报。需要完整的交易日序列，若任一已过交易日收益缺失，则该月截至当日的结果无效。窗口严格使用日历月，保留缺失值。来源总回报与 CRSP 口径的一致性尚未确认。"
+  },
+  "core_equity_mom12m": {
+   "en": "Consecutive calendar-month adjusted prices; all13 prices required. Conservative Formula monthly component; not a claim of CRSP reproduction.",
+   "zh": "使用连续日历月的复权价格，须有全部 13 个价格。对应 Conservative Formula 的月度分项，CRSP 复现需另行验证。"
+  },
+  "core_equity_npy24m": {
+   "en": "Local SEC adaptation of Conservative Formula share-level/24month-average definition. Includes current snapshot. +1 does not alter ranks. Caller must admit availability and consistent units across24 months. Not cash-flow NPY.",
+   "zh": "用本地 SEC 数据适配 Conservative Formula 的股数与 24 个月平均股数定义，包含当前快照。加 1 不改变排名。调用方须核对 24 个月的数据可用时间及股数单位是否一致。本项使用股数口径，现金流口径另计。"
+  },
   "core_low_volatility_63": {
    "en": "Negative 63-observation standard deviation of close-to-close returns. The long leg is lower realized volatility, a risk-adjusted return hypothesis. No volatility targeting or leverage is embedded in the factor; missing bars remain missing and the next portfolio layer must handle turnover and costs.",
    "zh": "取收盘到收盘收益率 63 个观测值的标准差的负数。多头腿选择已实现波动较低者，是风险调整收益假设。因子不包含波动率目标或杠杆；缺失日线保持缺失，下一组合层需处理换手和成本。"
@@ -219,6 +259,10 @@
   "core_momentum_252_21": {
    "en": "Nominal close; dividend in current-share units and split ratio effective that session. Use actual sessions; explicit 0 dividend/1 split only when known. At row t use endpoints t-252 to t-21, matching frozen US momentum. Raw score only; ranking, top quintile and portfolio budgets are strategy policy. Conditional candidate; cohort and historical data vintage limits remain.",
    "zh": "使用名义收盘价；股息按当前股数单位计，拆股比例在该交易日生效。使用实际交易日；只有已知时才显式填入零股息／1 拆股比例。在 t 行使用 t−252 至 t−21 的端点，匹配冻结的美股动量。这里只输出原始得分；排名、最高五分位和组合预算属于策略政策。此为条件候选，股票组和历史数据版本限制仍然存在。"
+  },
+  "core_momentum_common_rank": {
+   "en": "Reproduces frozen source-bound M12 ranks on the EQ/M12 common mask. Not new factor discovery.",
+   "zh": "在 EQ 和 M12 的共同可用范围内，复现与来源绑定的冻结 M12 排名。用途是复核既有研究。"
   },
   "core_momentum_reversal_252_21": {
    "en": "Equal-weight cross-sectional standardized 12–1 momentum and negative latest 21-session return. Input close must be a causally constructed total-return index with dividends and splits, not an unadjusted nominal price. Both components must be defined. Fixed formula for research; no claim of profitability or production readiness.",
@@ -251,6 +295,10 @@
   "core_spot_trend_28d": {
    "en": "Complete UTC daily grid; missing days must remain NaN rows. Score at completed candle t, available after its close. Strategy selects Monday 00:05 UTC using the prior day's score; strictly positive gives 40% per BTC/ETH, otherwise cash. Not the hourly replay variant. Weekday sensitivity and drawdowns remain; Binance/OKX replication is not independent-asset evidence.",
    "zh": "使用完整 UTC 日历网格；缺失日期须保留为 NaN 行。在已完成日线 t 上计算得分，收盘后可用。策略在周一 UTC 00:05 使用前一日得分；严格大于零时 BTC／ETH 各配置 40%，否则持现金。这不是小时回放版本。星期敏感性和回撤仍存在；Binance／OKX 复现不是独立资产证据。"
+  },
+  "core_sue_monthly": {
+   "en": "QC SUE monthly-snapshot arithmetic, ddof=0, current innovation included. Input must have one row per consecutive calendar month. All36 EPS snapshots must be finite. SEC availability, quarter identity and split-basis admission are the caller's contract. Not analyst surprise or drift-adjusted SUE.",
+   "zh": "按 QuantConnect 的 SUE 月度快照公式计算，标准差取 ddof=0，包含当期创新项。输入须为每个连续日历月一行，36 个 EPS 快照均须为有限值。调用方负责核对 SEC 公布时间、财季归属和拆股口径。本项使用历史 EPS 序列计算，分析师预期和漂移调整另计。"
   },
   "fund_accruals": {
    "en": "Balance-sheet accrual proxy: high accruals indicate low earnings quality; sign inverted so high score = low accruals. PIT-safe from the fundamental panel; missing statements remain NaN and are excluded from that date's cross-section.",
@@ -1429,6 +1477,18 @@
   "core_crypto_taker_imbalance_7": {
    "en": "加密七日主动成交不平衡",
    "zh": "加密七日主动成交不平衡（因子）"
+  },
+  "core_equity_fip_id": {
+   "en": "FIP information discreteness",
+   "zh": "FIP 信息离散度"
+  },
+  "core_equity_fip_pret": {
+   "en": "FIP twelve-month PRET control",
+   "zh": "FIP 十二个月形成期收益对照"
+  },
+  "core_equity_max_month": {
+   "en": "Equity calendar-month low MAX",
+   "zh": "股票日历月低 MAX"
   },
   "core_low_volatility_63": {
    "en": "63 日低波动",
