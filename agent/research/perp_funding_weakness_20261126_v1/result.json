@@ -1,0 +1,249 @@
+{
+  "registry": {
+    "loaded": 3,
+    "failed": 0,
+    "errors": []
+  },
+  "causal_prefix_replays": 6,
+  "native_factor_analysis_calls": 9,
+  "predictive": {
+    "core_btc_relative_weakness": {
+      "full": {
+        "status": "ok",
+        "ic_mean": -0.010592,
+        "ic_std": 0.149784,
+        "ir": -0.0707,
+        "ic_positive_ratio": 0.4653,
+        "ic_count": 303,
+        "n_groups": 5,
+        "long_short_spread": 0.1524,
+        "group_final_equity": {
+          "Group_1": 1.3,
+          "Group_2": 1.3209,
+          "Group_3": 1.3252,
+          "Group_4": 1.1112,
+          "Group_5": 1.4524
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_funding_weakness_20261126_v1/diagnostics/core_btc_relative_weakness/full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "first": {
+        "status": "ok",
+        "ic_mean": 0.000165,
+        "ic_std": 0.147434,
+        "ir": 0.0011,
+        "ic_positive_ratio": 0.4971,
+        "ic_count": 171,
+        "n_groups": 5,
+        "long_short_spread": 0.3179,
+        "group_final_equity": {
+          "Group_1": 1.4691,
+          "Group_2": 1.3444,
+          "Group_3": 1.6953,
+          "Group_4": 1.6147,
+          "Group_5": 1.7871
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_funding_weakness_20261126_v1/diagnostics/core_btc_relative_weakness/first",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "second": {
+        "status": "ok",
+        "ic_mean": -0.026285,
+        "ic_std": 0.151439,
+        "ir": -0.1736,
+        "ic_positive_ratio": 0.4198,
+        "ic_count": 131,
+        "n_groups": 5,
+        "long_short_spread": -0.0963,
+        "group_final_equity": {
+          "Group_1": 0.8731,
+          "Group_2": 0.9506,
+          "Group_3": 0.7513,
+          "Group_4": 0.674,
+          "Group_5": 0.7768
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_funding_weakness_20261126_v1/diagnostics/core_btc_relative_weakness/second",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    },
+    "core_perp_funding_pressure": {
+      "full": {
+        "status": "ok",
+        "ic_mean": -0.011944,
+        "ic_std": 0.124764,
+        "ir": -0.0957,
+        "ic_positive_ratio": 0.4752,
+        "ic_count": 303,
+        "n_groups": 5,
+        "long_short_spread": -0.3602,
+        "group_final_equity": {
+          "Group_1": 1.425,
+          "Group_2": 1.414,
+          "Group_3": 1.3712,
+          "Group_4": 1.2496,
+          "Group_5": 1.0648
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_funding_weakness_20261126_v1/diagnostics/core_perp_funding_pressure/full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "first": {
+        "status": "ok",
+        "ic_mean": -0.00419,
+        "ic_std": 0.127933,
+        "ir": -0.0328,
+        "ic_positive_ratio": 0.538,
+        "ic_count": 171,
+        "n_groups": 5,
+        "long_short_spread": 0.0912,
+        "group_final_equity": {
+          "Group_1": 1.4728,
+          "Group_2": 1.4742,
+          "Group_3": 1.7375,
+          "Group_4": 1.6371,
+          "Group_5": 1.564
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_funding_weakness_20261126_v1/diagnostics/core_perp_funding_pressure/first",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "second": {
+        "status": "ok",
+        "ic_mean": -0.022433,
+        "ic_std": 0.120627,
+        "ir": -0.186,
+        "ic_positive_ratio": 0.3893,
+        "ic_count": 131,
+        "n_groups": 5,
+        "long_short_spread": -0.2741,
+        "group_final_equity": {
+          "Group_1": 0.9368,
+          "Group_2": 0.9358,
+          "Group_3": 0.7639,
+          "Group_4": 0.7369,
+          "Group_5": 0.6626
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_funding_weakness_20261126_v1/diagnostics/core_perp_funding_pressure/second",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    },
+    "core_funding_price_weakness": {
+      "full": {
+        "status": "ok",
+        "ic_mean": -0.012544,
+        "ic_std": 0.123064,
+        "ir": -0.1019,
+        "ic_positive_ratio": 0.4636,
+        "ic_count": 302,
+        "n_groups": 5,
+        "long_short_spread": -0.1369,
+        "group_final_equity": {
+          "Group_1": 1.5271,
+          "Group_2": 0.9386,
+          "Group_3": 1.5329,
+          "Group_4": 1.2151,
+          "Group_5": 1.3901
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_funding_weakness_20261126_v1/diagnostics/core_funding_price_weakness/full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "first": {
+        "status": "ok",
+        "ic_mean": 0.003656,
+        "ic_std": 0.123331,
+        "ir": 0.0296,
+        "ic_positive_ratio": 0.5235,
+        "ic_count": 170,
+        "n_groups": 5,
+        "long_short_spread": 0.2806,
+        "group_final_equity": {
+          "Group_1": 1.5748,
+          "Group_2": 1.3366,
+          "Group_3": 1.509,
+          "Group_4": 1.6321,
+          "Group_5": 1.8554
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_funding_weakness_20261126_v1/diagnostics/core_funding_price_weakness/first",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "second": {
+        "status": "ok",
+        "ic_mean": -0.035304,
+        "ic_std": 0.118442,
+        "ir": -0.2981,
+        "ic_positive_ratio": 0.3817,
+        "ic_count": 131,
+        "n_groups": 5,
+        "long_short_spread": -0.223,
+        "group_final_equity": {
+          "Group_1": 0.9469,
+          "Group_2": 0.6821,
+          "Group_3": 0.9798,
+          "Group_4": 0.7235,
+          "Group_5": 0.7239
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_funding_weakness_20261126_v1/diagnostics/core_funding_price_weakness/second",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    }
+  },
+  "matched_short_tails": {
+    "paired_dates": 231,
+    "core_btc_relative_weakness": {
+      "labels": 1848,
+      "up_5pct": 0.1461038961038961,
+      "down_5pct": 0.14123376623376624,
+      "p10": -0.06510487010057195,
+      "median": 0.003955696662084227,
+      "p90": 0.06415370051307562,
+      "top_five_fraction_of_positive_labels": 0.029382051124429372
+    },
+    "core_funding_price_weakness": {
+      "labels": 1848,
+      "up_5pct": 0.09740259740259741,
+      "down_5pct": 0.11363636363636363,
+      "p10": -0.05529106053609651,
+      "median": 0.0003454987485761731,
+      "p90": 0.049470930500917956,
+      "top_five_fraction_of_positive_labels": 0.03280647747998235
+    }
+  },
+  "advance": false,
+  "funded_accounts": 0,
+  "bench_records": 0,
+  "orders_enabled": false
+}

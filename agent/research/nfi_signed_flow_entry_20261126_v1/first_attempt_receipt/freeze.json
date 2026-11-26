@@ -1,0 +1,1814 @@
+{
+  "files": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/study.py",
+      "sha256": "189a96ea135afd48e92dc6b8c7b27d1552975328357e45c19641ea4063f2acdb"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/protocol.json",
+      "sha256": "10203b14614db646174c8eb0d57c799219bcf56c00734956aaa7e3e2336eaa50"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi40_account_admission_20261117_v1/account_audit.py",
+      "sha256": "f688a54bf80a275233e6e1aab1c0c20abffffa274cd2641306a25e1aa0340e78"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_entry_payoff_20261126_v1/study.py",
+      "sha256": "7f923e3755fd238bda75aaf2ed621f9ead1ee30f1a890f6b8d80163fe429c782"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_liquidity_conditioned_entry_20261126_v1/study.py",
+      "sha256": "80d53c7344be8c6c69077379688876c9d5ea53f82c84e59abcc0cdabed1f0660"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_signed_semivariance_20261126_v1/study.py",
+      "sha256": "d0d441cf5785a7a77bc6aa86992ad4bb9db4a2c398e9bfdd12f23c4af2ebe8c8"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/study.py",
+      "sha256": "3590dbff1ae9d1c9d26465d3384f857e9bddee52910783d3adc7df1a003dd949"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/registry.py",
+      "sha256": "a60f7489b8a8ab2439bfcc29157ef3147a0a599e1d6d5484895a9ca91f19c11d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/factor_analysis_core.py",
+      "sha256": "4a611040f39e09d043ad2a7116c9a7bf7633d0f1054bed63a6f538c61591c86b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/factor_analysis_tool.py",
+      "sha256": "bdba14f96992593589e1bf31ed6a11d7fd8092edc9ba4ca39fe34054bc05745b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/skills/factor-research/SKILL.md",
+      "sha256": "378fbaaeca799415913a41a2d42e5e6b05f23afd5714e4022e521243581c9ff5"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/zoo/core/absolute_flow.py",
+      "sha256": "08a4d8eccfd5bb3324a3272fb238abd19add4981f6fcd582aaa919b7da91d37b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/zoo/core/normalized_flow.py",
+      "sha256": "cf205d51b7a41e5dfc71e6e88e201e43c514202d3a2cd00648b7843856a822b4"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/zoo/core/price.py",
+      "sha256": "726b3876eabd2c74c45fe244a7099b2e61e661ab839397213a078f28c6555976"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/zoo/core/tag.py",
+      "sha256": "8d8b365528fe1a8dff6e49b3a80c570d7d249c9ec4d883a8bda7365f85ee9dc4"
+    }
+  ],
+  "train": {
+    "comparison": {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/annual_2024_fixed12_15bp_verified.json",
+      "sha256": "4c584d6cef117f6c471ef9e211ac8d04b0a41ce75b8895e1e20ac975bb9bc48a"
+    },
+    "reconciliation": {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_2024_fixed_boost_12_15bp/account_reconciled.json",
+      "sha256": "a6eb9c4d4a81e48000e975dce0a536b4eec42e4bdeafda157d7b349bfe1f2bc7"
+    },
+    "native": {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_2024_fixed_boost_12_15bp/account/native_results/backtest-result-2026-11-26_05-52-56.zip",
+      "sha256": "d68d164e9dbd9d23a17510c05517770151d07d222c626dca277167888ba5601d"
+    },
+    "nav": {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_2024_fixed_boost_12_15bp/account/five_minute_equity.parquet",
+      "sha256": "c0e5ebcf81d2f0f5fa1dfb0263a17878b7d1483cfd4718527db13d53f8731dab"
+    },
+    "plan": {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_2024_fixed_boost_12_15bp/account/registered_plan.json",
+      "sha256": "4586aa41ea5426eb820027b80c5e555d05b5bb397c71ec19e4a4f1306b8436d8"
+    },
+    "approvals": {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_2024_fixed_boost_12_15bp/account/initial_entry_checks.json",
+      "sha256": "db3c48a27e8047057adf971ba55a4134794d76cd3d8e4dc4f0671925803aaf19"
+    },
+    "cost": 15
+  },
+  "holdout": {
+    "15": {
+      "comparison": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/recent_two_year_15bp_12_verified.json",
+        "sha256": "0513832bce22a2125e51adc6a3c5931fd8793f02f38415920e097e1638410cfc"
+      },
+      "reconciliation": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/recent_two_year_native_20261126/full_12_15bp/account_reconciled.json",
+        "sha256": "afb8aea9ff662a85f6f6b4357a906dbedf31de69ee2d77faa0ad98a992366e72"
+      },
+      "native": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/recent_two_year_native_20261126/full_12_15bp/account/native_results/backtest-result-2026-11-26_08-31-54.zip",
+        "sha256": "27b08c91bd06ee0617d712899c6d635218e4c6f861a8912c9355dd05f97c3660"
+      },
+      "nav": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/recent_two_year_native_20261126/full_12_15bp/account/five_minute_equity.parquet",
+        "sha256": "48fc0e2fdd1f1906de1bc46a5e853bc07834dd35ce907a381fb4e901bade412e"
+      },
+      "plan": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/recent_two_year_native_20261126/full_12_15bp/registration/plan.json",
+        "sha256": "990d0dc2cff0743fdefb52ad13ed2c013ea0cfe22a10dc0fca1e9b73eee08cbe"
+      },
+      "approvals": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/recent_two_year_native_20261126/full_12_15bp/account/initial_entry_checks.json",
+        "sha256": "3a959e35bd0019137a969a9584af8c56d3b42c6caf5ad0fe70113defd28efdcf"
+      },
+      "cost": 15
+    },
+    "8": {
+      "comparison": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/recent_two_year_8bp_12_verified.json",
+        "sha256": "ff8bbdd7d765e24f926c2a7b97f15368ef2a38fa6b7c040ddc3ae994c5fef9d7"
+      },
+      "reconciliation": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/recent_two_year_native_20261126/full_12_8bp/account_reconciled.json",
+        "sha256": "d22c004740fa2a309013421cca0529d56d903e37f6f52d4e94f7bf59b22bf478"
+      },
+      "native": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/recent_two_year_native_20261126/full_12_8bp/account/native_results/backtest-result-2026-11-26_10-21-52.zip",
+        "sha256": "cd05ed9d72edef6f383029e38b5efcf222f49ae7b0c7297ef9426b13a01e7b04"
+      },
+      "nav": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/recent_two_year_native_20261126/full_12_8bp/account/five_minute_equity.parquet",
+        "sha256": "c609f441e9c7bd8f87f924d81d350fd05a447ffbddc3c3c6a47ea94164c5c031"
+      },
+      "plan": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/recent_two_year_native_20261126/full_12_8bp/registration/plan.json",
+        "sha256": "1d4d84fc6747cb6c1012353a37379f0f29c2e779efb708500924e11bbfe73181"
+      },
+      "approvals": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/recent_two_year_native_20261126/full_12_8bp/account/initial_entry_checks.json",
+        "sha256": "b6ab1032884f3513dc6a1d182c956af50465329bd9db170abd93f5f4cdee01ca"
+      },
+      "cost": 8
+    }
+  },
+  "quotes_source_account": {
+    "comparison": {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/recent_window_15bp_controls.json",
+      "sha256": "dff0a4289ff0718ce6f33eb05617a79fbfb7475aaa8d593a4af7097fc8521fe1"
+    },
+    "reconciliation": {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/recent_window_15bp_controls.json",
+      "sha256": "dff0a4289ff0718ce6f33eb05617a79fbfb7475aaa8d593a4af7097fc8521fe1"
+    },
+    "native": {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_15bp/native_results/backtest-result-2026-11-26_02-06-52.zip",
+      "sha256": "aa105183c0086c579da5dfe042830dffdb5722a959c89dcff0b17a915184e1ec"
+    },
+    "nav": {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_15bp/five_minute_equity.parquet",
+      "sha256": "27ce74f3bb53103e1b3ffdf2ea2365f1e77162653ffd5636992188f011e19864"
+    },
+    "plan": {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_15bp/registered_plan.json",
+      "sha256": "42881cf4e776750f67f849b59c31b6778f758ceb23423be63de75cece31cba07"
+    },
+    "approvals": {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_15bp/initial_entry_checks.json",
+      "sha256": "39640d62e3336b05ef4ffeb47d18ebbf99bd919262152b3167d71e3dae8e4e42"
+    },
+    "cost": 15
+  },
+  "daily_inputs": {
+    "train": {
+      "1000BONK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/1000BONKUSDT.json",
+        "sha256": "fd31401a58abbd35058935ca977316f456687e929339d5db4cbc9bffd2810c28"
+      },
+      "1000CAT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/1000CATUSDT.json",
+        "sha256": "18103e0155483cb9fd558d257ad0dbf2db39ba6cc385bf2cc910b7881aac0424"
+      },
+      "1000FLOKI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/1000FLOKIUSDT.json",
+        "sha256": "3ee79d771b8a54c2514c381c2d5f9ef01570c3358cdc5c0df05aa6c67f0c4adb"
+      },
+      "1000LUNC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/1000LUNCUSDT.json",
+        "sha256": "292bfbd3639cc34120b86629d8cbe7a470f6582a1c996f21bb30fc011510eda2"
+      },
+      "1000PEPE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/1000PEPEUSDT.json",
+        "sha256": "4e58f38efe4ac66f720547987804b487478e998e73f9586aae177e19e4da4ed4"
+      },
+      "1000RATS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/1000RATSUSDT.json",
+        "sha256": "a2f78b0008ea8c8b36a0727ea402a9792ff061f06b97bdb25941e52ab7813dd9"
+      },
+      "1000SATS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/1000SATSUSDT.json",
+        "sha256": "078d566674bb511f040394dd6d5f28e3f4851b2cc37b38354fe2b118f9f26ccd"
+      },
+      "1000SHIB/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/1000SHIBUSDT.json",
+        "sha256": "2400d20be53baf9cb881fd3442fe7dd293933bee2688804e638cfc9adff70ba3"
+      },
+      "1000XEC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/1000XECUSDT.json",
+        "sha256": "13a0d2efd5999b0907f771ac6be6b6a2c3b5d2c411a9a02a319ba5be368f8a8a"
+      },
+      "1INCH/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/1INCHUSDT.json",
+        "sha256": "6fa02347bdea7675f01c6e163082f974bf9251bb0e50c8e152380a4bdff6512b"
+      },
+      "1MBABYDOGE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/1MBABYDOGEUSDT.json",
+        "sha256": "6b7e54e17a4feb9fdd0c83866ebeb2f214d64a5a254122068a310668078dd541"
+      },
+      "AAVE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/AAVEUSDT.json",
+        "sha256": "624d4841ce3f3704dcdf5811ab97beaacdd123a3d40277c2a1028c0c18e2b9e8"
+      },
+      "ADA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ADAUSDT.json",
+        "sha256": "04801679d44d1bbe24c24ead31557bfd89e1560e74b3036caf1671b3d2ed783b"
+      },
+      "AEVO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/AEVOUSDT.json",
+        "sha256": "b4dcc7bdf475ae9c46affd901fa191ab3e6c26f0cd19657abbd85da865adc11a"
+      },
+      "ALGO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ALGOUSDT.json",
+        "sha256": "6c53c1e6bba19070e605177c8785fdc74b098fb41615cab7c79135093e59becc"
+      },
+      "ALT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ALTUSDT.json",
+        "sha256": "a9b073001a25030e2c9c2c146d9e90c2cae4e346fc7f7cbabd7e7ae936a8f036"
+      },
+      "ANKR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ANKRUSDT.json",
+        "sha256": "7bc7ceb86c97018fcf60c3cac7af6b19e00a49a905ecbd55f93bc2d6b9d055db"
+      },
+      "APE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/APEUSDT.json",
+        "sha256": "a631349e3589941b6c2991aae6d75530364862cfa188d6768c262a488d02ba07"
+      },
+      "API3/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/API3USDT.json",
+        "sha256": "7386bb51c238d2fbd5413ed12e05085cfb99fbb93db75f2f0d81ae12734cb5b6"
+      },
+      "APT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/APTUSDT.json",
+        "sha256": "8445b9496b630435584f909c31f44d71bf8de1913e902913d740d850d7f9a1fb"
+      },
+      "AR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ARUSDT.json",
+        "sha256": "68a5296e085a50a5d47ea19d25c8c26f8aa7e14503fd8a1019156bedc2996bd1"
+      },
+      "ARB/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ARBUSDT.json",
+        "sha256": "4a45563180299bdb09166b626a0a91171b765acbcf69a0c5fc9b2666cdb23aac"
+      },
+      "ARKM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ARKMUSDT.json",
+        "sha256": "487d68267b562591f3d1fa801ce4d3be45bb7cb0c64a8f772ecc446d07e9590d"
+      },
+      "ARPA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ARPAUSDT.json",
+        "sha256": "8b97721971670e18d70fbe14fcafd1eb4b874f47f553a220d3890d4cc0514997"
+      },
+      "ASTR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ASTRUSDT.json",
+        "sha256": "f98d8323f7c9a80411d1797e8a1c6bcd32aacf71349eaf177a71983933316f49"
+      },
+      "ATOM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ATOMUSDT.json",
+        "sha256": "957e8cef6510ff915aba57bc3c8cc88ffd521352e2cae4387741305a2b0b0aab"
+      },
+      "AUCTION/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/AUCTIONUSDT.json",
+        "sha256": "85d04fa19be4e406b7fc0bd6d38b0e95825558db0d9fefcc410f065abb7b0a96"
+      },
+      "AVAX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/AVAXUSDT.json",
+        "sha256": "3c49572a92333c4e6762b9b3c3faaeb2b25ebfc919f97092ffce6ccc99112a69"
+      },
+      "AXL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/AXLUSDT.json",
+        "sha256": "4611833b902f349b02e58de49703e41c25f20ea1ed8c0ef18dd0d1b249ca422a"
+      },
+      "AXS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/AXSUSDT.json",
+        "sha256": "1f3004d56976cd0ab4ad5a2d25c54c4bd812d6fe72bfdb1e16f504071cd4ac29"
+      },
+      "BANANA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/BANANAUSDT.json",
+        "sha256": "78fe7c3feb4beca408b56e3c086c43006309ed40a8439ba3e5a602a1b0b65917"
+      },
+      "BAND/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/BANDUSDT.json",
+        "sha256": "341c6d763bb5a606f68d58cd1c6d6c619d07e59e6ef6c8482976931f1c954487"
+      },
+      "BAT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/BATUSDT.json",
+        "sha256": "13e4e08e38762b686d98d8f11746c6d8ba6a7b4ebdf22bf9df3e9f468a88d881"
+      },
+      "BCH/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/BCHUSDT.json",
+        "sha256": "962ee26201a9bf51727d5977c782e015244b741f642ca5fa4e750aa2b5d9174b"
+      },
+      "BEAMX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/BEAMXUSDT.json",
+        "sha256": "7d24c0320a595904a61e9bfd5434575851dca62c2a82f9289e49d44633b55ffc"
+      },
+      "BICO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/BICOUSDT.json",
+        "sha256": "0049b18db8d3fce6f757ee23520d23d9c5e1b78c467a1fd3980e9fde0cc515df"
+      },
+      "BIGTIME/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/BIGTIMEUSDT.json",
+        "sha256": "2cccae1a2b6777748d7cc3f4c5bd08103a7d6363b4ce9fce41caaa41bcedec97"
+      },
+      "BNT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/BNTUSDT.json",
+        "sha256": "af95cea880a7fc5be10084f1de737a78d43173e27bd8a449f9ab547fcbb16f4a"
+      },
+      "BOME/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/BOMEUSDT.json",
+        "sha256": "41585bcbf27332428855c962ab362a63e13edf2419a3925a07c0a85f84f27d31"
+      },
+      "BSV/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/BSVUSDT.json",
+        "sha256": "5fecec4c586056e87e66b76d0c6d6263962fb1b03d5ad371313237212c40f931"
+      },
+      "BTC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/BTCUSDT.json",
+        "sha256": "aaf9b2783e637381667ff7f93f92d00dacfb5539712d78e213c9ed35a36598eb"
+      },
+      "C98/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/C98USDT.json",
+        "sha256": "75dfe22566a55c501d29139bf11bfb606d13910a60c66ebe2561d8e043d99065"
+      },
+      "CAKE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/CAKEUSDT.json",
+        "sha256": "ca480761e9727b295d05febfa1f8d898b4caf058ce85cffa53a6dc69f4b3d36d"
+      },
+      "CATI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/CATIUSDT.json",
+        "sha256": "82b1dee0c37f509e5884cb518d9ae5cdc8cbfeb1b690157748407a1c7cdf557d"
+      },
+      "CELO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/CELOUSDT.json",
+        "sha256": "7cda50e1606dc5527a43b3ada063d6bf1a91268bcb59cfc51c853957f6481674"
+      },
+      "CELR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/CELRUSDT.json",
+        "sha256": "fe7b03f72c5425f8b3d75ded9541c7807e95d3cec04df5c9e373e4c1bf5f67a5"
+      },
+      "CFX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/CFXUSDT.json",
+        "sha256": "ddeda935b491fd0bad567a234680be879ee8126c395b6239b15ba28be8e64286"
+      },
+      "CHR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/CHRUSDT.json",
+        "sha256": "ab0bbf5f7a5e3e10d0bd3fbc973e61a082a2f9d19f58cfc02e6d992282511af3"
+      },
+      "CKB/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/CKBUSDT.json",
+        "sha256": "233903170054a5dbdca3e83b68be64a05933b7522afedcb8f785cf2f758916d3"
+      },
+      "COMP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/COMPUSDT.json",
+        "sha256": "9fdc3762f3bc31f74e3c6f6a14541da696239e0fa6ee7e17e484f90a496f165f"
+      },
+      "COTI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/COTIUSDT.json",
+        "sha256": "924e9b284617fce59aec58efe30e9ef4b89766a8edb749b2aabe582f5334bfa4"
+      },
+      "CRV/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/CRVUSDT.json",
+        "sha256": "69ffac8518e8ff094fe6e4c1132285a4b2d72df6b916f80f57810a72c98a9781"
+      },
+      "CTSI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/CTSIUSDT.json",
+        "sha256": "7b8588eec2aca815aa367455fe3d0e3f6da8cf7fb049c1e8c9d753275df06d20"
+      },
+      "CYBER/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/CYBERUSDT.json",
+        "sha256": "1dd896c523781576bbd267bd915f5574f4c6aa1452032e634af7bdab0bc6f7fb"
+      },
+      "DASH/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/DASHUSDT.json",
+        "sha256": "aefb259969c27bd5a9e1a0a6b88b2f15950b753c7a80e21ca0609bf102857d9c"
+      },
+      "DOGE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/DOGEUSDT.json",
+        "sha256": "4efe63d29173f729a7c07183da9504812860d465cba87c2245eb5eb3a427eefe"
+      },
+      "DOGS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/DOGSUSDT.json",
+        "sha256": "ab006fc8873a54651ef400f344922c29e5d9bd00906af24ffe3228c3cd9be2e0"
+      },
+      "DOT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/DOTUSDT.json",
+        "sha256": "b0ed7b2a5e1b61867d28de821bfdf76fd816f9cdd5996e8ea89184299a8e90f2"
+      },
+      "DUSK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/DUSKUSDT.json",
+        "sha256": "29e4470ae4dc299ee53afc7741b86aa3672667661db11c3e11a18db616d3ef85"
+      },
+      "DYDX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/DYDXUSDT.json",
+        "sha256": "308bce6b769129e5f7e0e9769278a2e63b4ed0c2f214ddf3e572d0b1b1b2d8b7"
+      },
+      "EDU/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/EDUUSDT.json",
+        "sha256": "da16fca4a646fb3cd41dd1a1f12b7e59c4cb7ee85d34df4d39e34575b0588d1e"
+      },
+      "EGLD/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/EGLDUSDT.json",
+        "sha256": "56ffd5f73364be2b977191e4a0cc27769868eecadd79785b37d9ea6d28f54d59"
+      },
+      "EIGEN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/EIGENUSDT.json",
+        "sha256": "d5e2692eb08e45967a4510807ede7097c892f36755d6b79b82dcc292ebc68e51"
+      },
+      "ENA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ENAUSDT.json",
+        "sha256": "173dfa7695a5a31f7dd8c323cfbcbea9a05410c0921a342b81195237367e8dc1"
+      },
+      "ENJ/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ENJUSDT.json",
+        "sha256": "c1179be5520cadeec41ef30f12e658bfeacd96c98521767fcc1a84f9bee6895d"
+      },
+      "ENS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ENSUSDT.json",
+        "sha256": "eb8f3fd044199ac20211e44968ecae2f41c8584bf25f29fd0a2da23a8e8ad52e"
+      },
+      "ETC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ETCUSDT.json",
+        "sha256": "ffc16a4b105a52837959362212af3d87c8db269a8fc4db4257cba6a5785ba3ae"
+      },
+      "ETH/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ETHUSDT.json",
+        "sha256": "07b13ebb7172e1f94b378062aa70b60dfa3cca0ade4dab5e4362495b28a073b5"
+      },
+      "ETHFI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ETHFIUSDT.json",
+        "sha256": "1e2a18a7f8b450b07984407b9eeb90f6f0be674fa3a2f440ee55db53985b92dc"
+      },
+      "ETHW/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ETHWUSDT.json",
+        "sha256": "ae133760f5359ccc2a057f22826e7653fc3774c6af5d059b0c346fe502b5b8df"
+      },
+      "FET/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/FETUSDT.json",
+        "sha256": "75825713bdd6586ef2f2704ca175980d5e8f302fb51c7fc6f3e8d3ab0122e165"
+      },
+      "FIDA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/FIDAUSDT.json",
+        "sha256": "2effa9b6ab2ed3eb77a4ce58e20391d9df9f95b1990f5ffafac5e654effdd9a7"
+      },
+      "FIL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/FILUSDT.json",
+        "sha256": "d59d6843458b87abeab108dd02291c539914829bff70c10890be89264f9eedaf"
+      },
+      "GALA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/GALAUSDT.json",
+        "sha256": "a163f6fac79272404422cf1b26a1a8d45cdda254addbbbb6aae1e0155b0fd557"
+      },
+      "GAS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/GASUSDT.json",
+        "sha256": "34eac418ed1d992e9f5f95525938c51c541fd400e8849ce3f490006f31d417e7"
+      },
+      "GLM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/GLMUSDT.json",
+        "sha256": "8d34cf16e3ae221773a8d7f9693309e2267ce515db2c95a92f1d711044f410d8"
+      },
+      "GMT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/GMTUSDT.json",
+        "sha256": "a868d74315932073b199200496e0b44d55f0a5ffb0510548c46c926541677f3d"
+      },
+      "GMX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/GMXUSDT.json",
+        "sha256": "03b0ec7d932a43f1e711986003c10277d9b9dd8d797c645a48ee8dc0b1ff9a3a"
+      },
+      "GOAT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/GOATUSDT.json",
+        "sha256": "bd0e1d497bab3cef8474b88bd7209ab0f027e5b311b5309db0b4a0f04b24efd8"
+      },
+      "GRT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/GRTUSDT.json",
+        "sha256": "0bfcbb9ca38764bcf76c48d58de9c04fcd39bbcfc31ae4d3ed24765a28e81ec6"
+      },
+      "GTC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/GTCUSDT.json",
+        "sha256": "6a8ac01d1e5e662347898d21de0d993ab91792ca8487df5be3bc2e15e2432a9e"
+      },
+      "HBAR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/HBARUSDT.json",
+        "sha256": "78a60a74b772049b9c80aab3c0ca5942ff8e6a180892e5183175a4a791a62854"
+      },
+      "HOT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/HOTUSDT.json",
+        "sha256": "358640994a4c52aed18e873935914111da01a0d2b333eff42ef9e2c897b3d6d7"
+      },
+      "ICP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ICPUSDT.json",
+        "sha256": "0193dba174dd0317a1b540c796d80c48c092aa46feafbead26794255685fa6f8"
+      },
+      "ID/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/IDUSDT.json",
+        "sha256": "c1042f49344c6c029dc5a5c7c28b50f9445cd839909c43fb2d00ba1820560ed7"
+      },
+      "ILV/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ILVUSDT.json",
+        "sha256": "f6ea484db25d70f243d9a3a7304b2b99d3aab7a38029736e21710b662fa9e65d"
+      },
+      "IMX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/IMXUSDT.json",
+        "sha256": "006a3171a7de8e4f2a34d57aa70425d5826c11cacde8b0d04e4fe01d36d21f42"
+      },
+      "INJ/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/INJUSDT.json",
+        "sha256": "067f0895d46c0f9b5b8a61abda411b3d5111203552e4dc13309e819df4c12cb9"
+      },
+      "IO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/IOUSDT.json",
+        "sha256": "885ae2af2b407447a9a07f53b37550b003ff3a774f449ca6fae85e06a9154ccc"
+      },
+      "IOST/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/IOSTUSDT.json",
+        "sha256": "c42881e9941ddd578b74dbb4cd81f1513cf6e0037662b4608b0475b186bde598"
+      },
+      "IOTA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/IOTAUSDT.json",
+        "sha256": "f834d9fee6e2e83493e5438a7a3a44aa1a8e07c8ab1e145d1dc56aa42fb4cd8d"
+      },
+      "IOTX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/IOTXUSDT.json",
+        "sha256": "2ebab6171086b0919a02729e20820b4eb8afa8e91f9eee45ee38229f5e0404e3"
+      },
+      "JASMY/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/JASMYUSDT.json",
+        "sha256": "0ccc94157b995a1e84b32f409836c4e0cd021c358f8b28467159e5d17962f3d7"
+      },
+      "JOE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/JOEUSDT.json",
+        "sha256": "16ff262a85b2e929d1e90e4d23d44dbe50a194b184c5b4178e2b4de402a77d3a"
+      },
+      "JTO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/JTOUSDT.json",
+        "sha256": "3e8ef4dada8a36d5ba17b57039dfc986c17d636b2ae54a60a858b4aa47f29369"
+      },
+      "JUP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/JUPUSDT.json",
+        "sha256": "438cadc9caaeabdf72f6d2d97a7e41384ebc1d8cf5a8e201857673c50cbcb752"
+      },
+      "KAS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/KASUSDT.json",
+        "sha256": "7f1fb2015389a1f8dd934f5d79dd7acb2acfed1e3a1a1f58da8d2d2a9ebf2962"
+      },
+      "KAVA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/KAVAUSDT.json",
+        "sha256": "b76c2519c0b4d3cf49b0b04c853096fac4edda61a21fc7ad468a2bcbaf41d16b"
+      },
+      "KNC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/KNCUSDT.json",
+        "sha256": "242db87b45cc6f39696c66e9fa32d186af170951768fb5538d5fad38891e6b05"
+      },
+      "KSM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/KSMUSDT.json",
+        "sha256": "04ae8e34f8b71d5f8651e6ebb58583f57b2b170f88598b2511f1b70a3952a28c"
+      },
+      "LDO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/LDOUSDT.json",
+        "sha256": "f12fc25d3760316abbfbcbe2d4f23fbc869abaa2a797c857989779684afb21e9"
+      },
+      "LINK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/LINKUSDT.json",
+        "sha256": "ba19e2ffd558f922886e4f58d7a4661ccc0718382e8ee0d873983df68ebeca6e"
+      },
+      "LPT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/LPTUSDT.json",
+        "sha256": "85912698a2cc494927db99c1e98ab92c174e5bb84d72fccabbcc945a5b6a50de"
+      },
+      "LQTY/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/LQTYUSDT.json",
+        "sha256": "e15b1bc54951a23e4fd1cffb46b985f0960956743df3c255a974bf12cbad73e4"
+      },
+      "LTC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/LTCUSDT.json",
+        "sha256": "e64f0636d2b08e41cbf6dc5bae407a7cf0c445b611f6609936a98f4f69f3bf52"
+      },
+      "LUNA2/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/LUNA2USDT.json",
+        "sha256": "9c5a4936a9848a2dcb06957c58393a6b20071741a456b380853d3f64babfe1e5"
+      },
+      "MANA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/MANAUSDT.json",
+        "sha256": "2b987cf38cce37a6c5e36c450615268baf39f885563d894d4677f20b1b26f563"
+      },
+      "MANTA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/MANTAUSDT.json",
+        "sha256": "6015db56353b8a2c46a1041838de64cbf7408774bf283bd54cb1bd7abbe12bf2"
+      },
+      "MASK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/MASKUSDT.json",
+        "sha256": "e1bea104a0f94967157c76aa4b0accd478c92e9ab9ddb2955dcc4921a7e1a8db"
+      },
+      "MAV/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/MAVUSDT.json",
+        "sha256": "21905775a91bcb5f9890ed6931d59460eebdcd1fa3d46934d68c2371c3a960d8"
+      },
+      "METIS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/METISUSDT.json",
+        "sha256": "0fd46cc878fff0b68686449d080e53e129e540870d346ccc5207b0cba690bdfd"
+      },
+      "MEW/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/MEWUSDT.json",
+        "sha256": "aff72e553182bb2ef8bd232214a33c8db8d79857b514728520867d550f1c66b5"
+      },
+      "MINA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/MINAUSDT.json",
+        "sha256": "2e6e2d6ce689c1ad1cfda04eb6686e7143d1d09ad4ce81034561727a74b009e6"
+      },
+      "MOODENG/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/MOODENGUSDT.json",
+        "sha256": "cb36e6c8c8aca05485c82b892ede11df8ce7b239fb20d4262b5fa887c11c8b79"
+      },
+      "MTL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/MTLUSDT.json",
+        "sha256": "4f36a807582ace0a0c483d786d0301224a226868693c78bd2ef6c59d110401d2"
+      },
+      "NEAR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/NEARUSDT.json",
+        "sha256": "7713aebf8db6249a6f302104a090ac8835b07bd9dfefdf5ea0d308c977533406"
+      },
+      "NEO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/NEOUSDT.json",
+        "sha256": "51f1eb2bc8106120a20a238d7d76af9142ef73c1f3e5aab56e6bf23a8c353f03"
+      },
+      "NOT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/NOTUSDT.json",
+        "sha256": "d3da11b3be521d0f93f32bc05964cbe8b5cacbc340f89df5db1be06c46c93aeb"
+      },
+      "OGN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/OGNUSDT.json",
+        "sha256": "73073f53cd1674541826c113ee491552fa473b923cc1cfa3d19642e429231306"
+      },
+      "ONDO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ONDOUSDT.json",
+        "sha256": "b5f59dde6bd24ebdfced2489cde301a85546b549c8186f14bdf0df5b9a70474b"
+      },
+      "ONG/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ONGUSDT.json",
+        "sha256": "8dd2d9882e07bd2b99d564dc2d082cd91ed620152c4958bc7547b910f98a2931"
+      },
+      "ONT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ONTUSDT.json",
+        "sha256": "a4851c4f8acb57c3253e617a635cba1c00462cf90b752afcd2ba7a5a752423c1"
+      },
+      "OP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/OPUSDT.json",
+        "sha256": "88d6e0bf8a28a8c15cabab98e52f3e613179b1ea21c424233441986d1fcf1000"
+      },
+      "ORDI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ORDIUSDT.json",
+        "sha256": "eb5caab8b1a512e0f4cbcddfa3bbdb737aea0a95d8a39a83fea8f186cd798302"
+      },
+      "PENDLE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/PENDLEUSDT.json",
+        "sha256": "0381800537fec5393bfa336e1f0d35c08ef30f0f000d123af5039d1c491c3725"
+      },
+      "PEOPLE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/PEOPLEUSDT.json",
+        "sha256": "96106e631f28068c59609fcb398429bbca79f86011b76e16e1a44ab90e893229"
+      },
+      "POL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/POLUSDT.json",
+        "sha256": "e7017b90bee734b349cb071feebc175337f0c92d8c8d67698eb94d544d9d4d4c"
+      },
+      "POLYX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/POLYXUSDT.json",
+        "sha256": "594c08ab32670c1b962ea583343c5b42966acc62aa4234f84b6c2e948d1a773c"
+      },
+      "POPCAT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/POPCATUSDT.json",
+        "sha256": "20467af41c139d03b2d1c74e84505fe13ef697ad809f831ec34805e6e8e5e770"
+      },
+      "POWR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/POWRUSDT.json",
+        "sha256": "7aec5c4696fc465b00553280a9615671b90ed548bfee2d795db7d3b10931a615"
+      },
+      "PYTH/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/PYTHUSDT.json",
+        "sha256": "409130b8c9078f0961d36382c1a113ebf57c99036128107368c26000710b67c7"
+      },
+      "QNT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/QNTUSDT.json",
+        "sha256": "1735521df2052d1930d2d78f48b7138eef6755715b645a28eb4d40b05e43c374"
+      },
+      "QTUM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/QTUMUSDT.json",
+        "sha256": "abf021f4384bda5b76d5f72f5ea4b8900a48c45df4bd027f6cc74d42065e488b"
+      },
+      "RENDER/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/RENDERUSDT.json",
+        "sha256": "93126bcebe2f3497e7f38a6b06e9a409c625d13f422b58d2c351e10ebc3768b4"
+      },
+      "REZ/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/REZUSDT.json",
+        "sha256": "13d074f4f242ee43648be7a71f9b8f13f7e44f406c2943a9c10ac141c752d3b3"
+      },
+      "RLC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/RLCUSDT.json",
+        "sha256": "fb5b7b3cd5837693895b23f720e297e84ba3a79894625359422fc93fdcf6d22c"
+      },
+      "RONIN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/RONINUSDT.json",
+        "sha256": "9c3346dcd1fee6ace2914db53bf24a91919f883d93ee22f63c9915321419f20a"
+      },
+      "ROSE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ROSEUSDT.json",
+        "sha256": "1073ecec5a6320edf2fc2d60c4ecc80f0a04749694bf0331588785590c88bbd3"
+      },
+      "RSR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/RSRUSDT.json",
+        "sha256": "7917e7ca2f5839145fa118ad9bf220d0fb22539d1fe4e31b4b7089b4fefb7ee0"
+      },
+      "RUNE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/RUNEUSDT.json",
+        "sha256": "48224a50a887b05c40a616e6b0e324064eec808c11b41f0e6d5ab5ffe9d018fc"
+      },
+      "RVN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/RVNUSDT.json",
+        "sha256": "7c2051516ca2f1e85d2f513aea8b79e1c43dbe8f1a3cddb819b8d8e6085043d2"
+      },
+      "SAND/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SANDUSDT.json",
+        "sha256": "792432924fd4b957dab27efd8b44f5be73b7ba58a1785f51895af668fbe60c56"
+      },
+      "SCR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SCRUSDT.json",
+        "sha256": "81967fc505bec47367704a2fabfa0b552e4cc154c8c9c4fb55c344241d23c21c"
+      },
+      "SEI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SEIUSDT.json",
+        "sha256": "42cf72a86282dc95d444c0f0425e97e91bdd2db3443f2d299c3fe0b6f202a27e"
+      },
+      "SFP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SFPUSDT.json",
+        "sha256": "6fb4c1a6130d4661cbba3f7dffe93b9716004c78e995d5167a122d27ed409487"
+      },
+      "SKL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SKLUSDT.json",
+        "sha256": "ec8bce56be1e782fdb18c44c60c55fa23a1c31019e9fd062525d5bb021ccf10c"
+      },
+      "SNX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SNXUSDT.json",
+        "sha256": "5125f1a14be5a59bdef5ef1683d73b4f875dac4fe28f4aea255054655cb4e373"
+      },
+      "SOL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SOLUSDT.json",
+        "sha256": "0d12586c0b33c2093bdd791a94af6cf5f53d593e4c16ba288cb5daba7e2483f9"
+      },
+      "SPELL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SPELLUSDT.json",
+        "sha256": "45767555850523a3081ac51fadbc9711c7d321f8d848eb20a384e3ebfcf7ad50"
+      },
+      "SSV/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SSVUSDT.json",
+        "sha256": "706a78e8cb69b7af6f324fc7e5fb36eb7daaf756b1f670798ce128c7d76905b0"
+      },
+      "STEEM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/STEEMUSDT.json",
+        "sha256": "0d74e1862723678c337a06e9a8c024f01024f890d03551337e1c0c937cb8315d"
+      },
+      "STRK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/STRKUSDT.json",
+        "sha256": "abfd2e822c11123e96683c347b7eb132e03125a3615ec1fbe9c8cd881bfe0b18"
+      },
+      "SUI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SUIUSDT.json",
+        "sha256": "77e82e83cd6744a61e6bc7716fbcf06fd3989c1542990fb9b03d81b7deda8548"
+      },
+      "SUN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SUNUSDT.json",
+        "sha256": "7ecf66f2cec6b29732cda6be3dd1328d5896c71fa7c2f9d84a91863c146ea424"
+      },
+      "SUPER/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SUPERUSDT.json",
+        "sha256": "ea47ce604107eecc68ecd1da06d1b90155481cf131534638dd0f244dd89be8b5"
+      },
+      "SUSHI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/SUSHIUSDT.json",
+        "sha256": "d95eb0bf6adc5292b39668b9c5ef383ea03a8396823f04fb2e67596fc8bf44a4"
+      },
+      "T/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/TUSDT.json",
+        "sha256": "677a3fff1294c3905638d4a957d6b7b76c480b6730042180d5ceb2f5e0fe278e"
+      },
+      "TAO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/TAOUSDT.json",
+        "sha256": "08a60464689503fcc850ef6ffea51197cde946e49057516e6ff22b86546671fa"
+      },
+      "THETA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/THETAUSDT.json",
+        "sha256": "779334ba470b24c33d51d4243912366a97e977e5c83e074b50a59936f98c182f"
+      },
+      "TIA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/TIAUSDT.json",
+        "sha256": "bf651aba2cfc96d8dabf09d3f6e56101dca1bcab54cc78192b4b3b9c3205245b"
+      },
+      "TRB/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/TRBUSDT.json",
+        "sha256": "80bced09eaef2a82f5897defba372668d7352fcabf23d8feb01ebb76d5434a8b"
+      },
+      "TRX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/TRXUSDT.json",
+        "sha256": "0bcc8bc393bfbfd1227c06be1a3ce39c37b5ed285abfcd41ba367a09bfb7f3e0"
+      },
+      "TURBO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/TURBOUSDT.json",
+        "sha256": "408f2c4c17fe055209b9aec416d37d473c854f1e00f02f00b578bd9cbe227616"
+      },
+      "TWT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/TWTUSDT.json",
+        "sha256": "7ab60fa4cb4b98fb4134315154fa1d302837553f51c16aa788c5db8ef5f99a2e"
+      },
+      "UMA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/UMAUSDT.json",
+        "sha256": "42a5d904e33a8df21eb1c730318ec1db1e7edfdf32dade055f756ba87f1fc6a2"
+      },
+      "UNI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/UNIUSDT.json",
+        "sha256": "8bf5d592198fdf239ce6802088e3a99116928241eba82b1304596e90335ed955"
+      },
+      "VET/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/VETUSDT.json",
+        "sha256": "6b68eafdc88ad86b3232738b910a13086267b1163d9946724b84f84f5a793abb"
+      },
+      "W/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/WUSDT.json",
+        "sha256": "89dbb4a321e2efc8d1891df946d2dc7bdaddc724979fee262cb3a4b317a46197"
+      },
+      "WAXP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/WAXPUSDT.json",
+        "sha256": "d1d11ab4bb06aa59aa8f2077a69706fc4636d498921fbde39487e8036dc57916"
+      },
+      "WIF/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/WIFUSDT.json",
+        "sha256": "d933e6735f478030b176238fbef0eb218002b9017c1cf57394a4c26ffc577ed3"
+      },
+      "WLD/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/WLDUSDT.json",
+        "sha256": "0a8a7d9fb1f1119036266b755f97106df93a6b818df944cf8ed37eecee597295"
+      },
+      "WOO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/WOOUSDT.json",
+        "sha256": "4a5dbb132a7f0b6aa6891aedec41690a3effb514707ebed9fbd6dfc0199512ad"
+      },
+      "XLM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/XLMUSDT.json",
+        "sha256": "49beb044f3c4c8c410ad6e18b655a2b555481a8eada296acb9e718dfbcc5ad8a"
+      },
+      "XMR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/XMRUSDT.json",
+        "sha256": "7e9ecae871fc6e61a90a87811d259615dc8fbe020434afe2d9ab95d7d2b1517b"
+      },
+      "XRP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/XRPUSDT.json",
+        "sha256": "b151906d98b452a7aa2eb2c8ea902bdcffa2ad7d519e5ccebd9e8d0c78df9605"
+      },
+      "XTZ/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/XTZUSDT.json",
+        "sha256": "8da1ee66349108a31d4aa2406d5c4951d61464e01f8a3dd82f880c7a77e0f7a7"
+      },
+      "XVG/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/XVGUSDT.json",
+        "sha256": "16fbf99e542cdc3152493e3b8a1223e2b89fe343801f560b179b7503c70edd61"
+      },
+      "XVS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/XVSUSDT.json",
+        "sha256": "193bb0a6b5701fd663c762b47540a880b80fd1e98809488857272f9ac84049f1"
+      },
+      "YFI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/YFIUSDT.json",
+        "sha256": "db4e60dfcde68726f697d5bac57552ef667aaf84ccd19a9e495d138955097e54"
+      },
+      "ZEC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ZECUSDT.json",
+        "sha256": "3a7b270fa9a2558d975da366db85ebedd280cfa0a623411b0727c33caa3e6b3e"
+      },
+      "ZEN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ZENUSDT.json",
+        "sha256": "683a1f3da588e8f75d87f8e5eeb63e52278aebbf8162d8bca153da76341703c5"
+      },
+      "ZETA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ZETAUSDT.json",
+        "sha256": "e4c400fdcaf90d5290560bd201ee9392f0ad520921b92a2b954cc2136dadac56"
+      },
+      "ZIL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ZILUSDT.json",
+        "sha256": "8d49f7d1794642a4df557ba869d5d1b33f9873f5a93c31bcf8dcb9590d81d44f"
+      },
+      "ZK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ZKUSDT.json",
+        "sha256": "877cccccbb55e26a221bf13fcdd06bdb331f8a826ce8bbdd32caf34e1e6cffed"
+      },
+      "ZRO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ZROUSDT.json",
+        "sha256": "7a9d2194fedad92819a39fdc691626bf23732140ab806215cbb0fbb96e87d931"
+      },
+      "ZRX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/daily/ZRXUSDT.json",
+        "sha256": "b2d49bbe950f9a79c67138ca7bd845224738ea767cf390030e2cc4ebdd9bdab3"
+      }
+    },
+    "holdout": {
+      "1000CHEEMS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1000CHEEMSUSDT.json",
+        "sha256": "91f958aeca310b662af28a38395e1be327251c74edb35966d7f5b9a04214df22"
+      },
+      "1000BONK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1000BONKUSDT.json",
+        "sha256": "8ed67edc187a077fdc22c0a9726413d48dfb56a125a5f7efc6aec52f6c345d5a"
+      },
+      "1000000MOG/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1000000MOGUSDT.json",
+        "sha256": "4d1f278ed56cbf6b9365fa5d00470555b56e6fb02b8ec0529abe61bea8e4f229"
+      },
+      "1000CAT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1000CATUSDT.json",
+        "sha256": "9a4179787a8a63f2342b518fe8cdc4b04441cc34228eb82f4ef7b1c443a7ca4f"
+      },
+      "1000FLOKI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1000FLOKIUSDT.json",
+        "sha256": "75bb072372bef4b8270905687b934e159f6c27e5c3241bb998c9ed95e79f4d9e"
+      },
+      "1000LUNC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1000LUNCUSDT.json",
+        "sha256": "207c48b63b9509266e7f23b5030a9079546b59de8414c55535821a5533aca9d5"
+      },
+      "1000PEPE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1000PEPEUSDT.json",
+        "sha256": "7747fdd9cce5aed81d1825009dc21384d74744df08c857045f6c4e25d88f5e68"
+      },
+      "1000RATS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1000RATSUSDT.json",
+        "sha256": "9468e4d32e370315ea9e8f9c0a965649fc2625ec783c37c4dde564624a9a50d7"
+      },
+      "1000SATS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1000SATSUSDT.json",
+        "sha256": "e0cc93ff9637299f14ffab3188e29181713bcd70c5c7a268db444b2c932e7221"
+      },
+      "1000SHIB/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1000SHIBUSDT.json",
+        "sha256": "a3e12363dcf742348bcaedaa14ae96c0f7a25b228bc65fe347be6b95c3f59176"
+      },
+      "1000XEC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1000XECUSDT.json",
+        "sha256": "afc4cf668df991d7d980b3bf83663b2390f7c261826af9be98b64b7331908216"
+      },
+      "1INCH/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1INCHUSDT.json",
+        "sha256": "8c520896d6fa321a7a522c86c93ab91fd206622cb7107d47228112a1867f8024"
+      },
+      "1MBABYDOGE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/1MBABYDOGEUSDT.json",
+        "sha256": "a7cc0cbd74803199032a724b0dedc7c500e0318df2295321610a8dfedce0c188"
+      },
+      "AAVE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/AAVEUSDT.json",
+        "sha256": "5a0b38f67bbffb5503ba4d371c70028317fc17164be33f8ea3065c98eb0f32c5"
+      },
+      "ADA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ADAUSDT.json",
+        "sha256": "9c723cff4b907605f80c422274a865e58d6d9fa19e3d9987e09086e02af807d8"
+      },
+      "AERO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/AEROUSDT.json",
+        "sha256": "4afa50ab95445cefbc36bf76a53ee34cf9c73cb833b4d96bd899ca7a1c3207c5"
+      },
+      "AEVO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/AEVOUSDT.json",
+        "sha256": "8e7a42416c703c7bb55c0d266a941ac23c14d594c7e293b2abadab91b52a3101"
+      },
+      "AKT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/AKTUSDT.json",
+        "sha256": "4c7cad6a5886041660096ddc0aa15e28c23c5f8834515a7866a23128dd0c7a42"
+      },
+      "ALGO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ALGOUSDT.json",
+        "sha256": "36c0940cfcf83dc222a9c021d8a21f89661792a67ac6cb70fddf3be5f87156ec"
+      },
+      "ALT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ALTUSDT.json",
+        "sha256": "922653c58cfaab08171f8e3e816af64c3914510639caf84d30031c809a1e8d02"
+      },
+      "ANKR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ANKRUSDT.json",
+        "sha256": "033cefacd8ba2ec190f81fcd36caa05b34102cddb0c99d8e98a9e821a29f7699"
+      },
+      "APE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/APEUSDT.json",
+        "sha256": "b8d962e0a3f9a0278c508b2e68522b9bbb1c2d653b98793a61a90c18ad95edad"
+      },
+      "API3/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/API3USDT.json",
+        "sha256": "5aa1965feb3575f882f4269eead19bf38dfcc37e82ab5d906a8ef8ac2cf9e12c"
+      },
+      "APT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/APTUSDT.json",
+        "sha256": "49a5e682f2681293180e756e0b7b8ac4b071c1ba4f677fedc92d76ee6c5bd16a"
+      },
+      "AR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ARUSDT.json",
+        "sha256": "5dd5982af940e0ab18fb4f34e680491b9773b8245f8611755b7a8c708393003e"
+      },
+      "ARB/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ARBUSDT.json",
+        "sha256": "ddeb3c6989be563d978bccb4f541b53d0becf05dda52fad8210c46dd4c0eff19"
+      },
+      "ARKM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ARKMUSDT.json",
+        "sha256": "e0a9f7f0e53c99df2f4757d917bd1addecbdd1f60761672a40889a9250bdaa4c"
+      },
+      "ARPA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ARPAUSDT.json",
+        "sha256": "acc2e7ffbac324acffe54d2e22ddf9b0f4e3d7448954f9b986d6dff65a601764"
+      },
+      "ASTR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ASTRUSDT.json",
+        "sha256": "1468a9afa134afc40315121feeeab6d417b439f6f012f089b88b2b950ac9d498"
+      },
+      "ATOM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ATOMUSDT.json",
+        "sha256": "2863e03e252688db7168983db32d9e651ef5c518b9f3ac166380c3b2fed55a4b"
+      },
+      "AUCTION/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/AUCTIONUSDT.json",
+        "sha256": "d08329937429a868c3d41c19cfdeb2e3f38e2abdd6ce496d58fb48e355528c0f"
+      },
+      "AVA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/AVAUSDT.json",
+        "sha256": "372c534bc212c4a8d94f6d0a531b14e119d4ef4bd95458ccb116088d04b1ef63"
+      },
+      "AVAX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/AVAXUSDT.json",
+        "sha256": "27f5675c244b546a0aed091f5d1e6d03fe68589919a571a3e58ec59aacc005e7"
+      },
+      "AXL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/AXLUSDT.json",
+        "sha256": "9f122171e34f749b55e731ee00e49257e6d551c10e93f0d49b1ac1e492634c56"
+      },
+      "AXS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/AXSUSDT.json",
+        "sha256": "a4e96bcef30dc8167393d76cfa4c78be7919e995c6ec84c84aa5e6e89864505e"
+      },
+      "BANANA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BANANAUSDT.json",
+        "sha256": "599ffb9f3ded352de1bf5cea91af818255f5ab49ac33f66449f77cfd2b7083d6"
+      },
+      "BAND/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BANDUSDT.json",
+        "sha256": "83d45202bae37c917ce012bc8da7737c847b36e7c51a300ab142abe03ae78842"
+      },
+      "BAT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BATUSDT.json",
+        "sha256": "34d543a81f8229ff06edabc61157d07c9f5af72581a1fc531e7a6bf1ba27ceed"
+      },
+      "BCH/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BCHUSDT.json",
+        "sha256": "e3a4617ab639dacb40345d3a5dd731ad6ef6034c0dc63ae479d1cae997638c05"
+      },
+      "BEAMX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BEAMXUSDT.json",
+        "sha256": "f16fb30f8f6adf5d00cd89c4bac2a2bbf2228fe6fe17ecc6bcb9f37ccb0c1256"
+      },
+      "BICO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BICOUSDT.json",
+        "sha256": "74c704c4d0f2aa15333bdd4af13e6dbd9c955dae987f550f234d015ecd99b034"
+      },
+      "BIGTIME/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BIGTIMEUSDT.json",
+        "sha256": "50a114162fc84620f4c243534a9bbef2fcb3569c58aafae84f464eced42de720"
+      },
+      "BIO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BIOUSDT.json",
+        "sha256": "6bd66a7db3cb3f1509134db92e7c68e99a88e83d49e920cb24b3ad50fc4ef5b8"
+      },
+      "BNT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BNTUSDT.json",
+        "sha256": "4e49740932276864f30bada20937c80bfe18633baa5e51e5232c3334ae0f2cee"
+      },
+      "BOME/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BOMEUSDT.json",
+        "sha256": "c70b004b48eee6694a6de0b71ed5c053aa48d7d6da8607bd4b02e506afd4d3a5"
+      },
+      "BSV/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BSVUSDT.json",
+        "sha256": "4e3e5705ba3a12ebf2b034cfb1ce72c8f4011bcfa091da9d3a2bda2929337e32"
+      },
+      "BTC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/BTCUSDT.json",
+        "sha256": "e730e743295df9f7edc833999c02e1afedcc266d87496a3d09e82c9e1ca6a8d0"
+      },
+      "C98/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/C98USDT.json",
+        "sha256": "6a83b34ab48b060455646829624e419a0603dec22977f83c72c613f85c6b65e3"
+      },
+      "CAKE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CAKEUSDT.json",
+        "sha256": "400d598f3207a79ad87f127d7a9f44597e5322c62020fda0de0c7057ff1d75d7"
+      },
+      "CATI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CATIUSDT.json",
+        "sha256": "f861a596aeb9a6a8d5c171454861cc3a26bf024f8d641a1d06142da0098ecb2e"
+      },
+      "CELO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CELOUSDT.json",
+        "sha256": "0f796197f7eecadf7927d85def430b1cea164e8278886986c87b0bb07fefe9df"
+      },
+      "CELR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CELRUSDT.json",
+        "sha256": "042135c0962dd208170a8281aeaca44882c7ffba7c7c7b555aafcdc694f7d9e0"
+      },
+      "CETUS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CETUSUSDT.json",
+        "sha256": "c3f9a07a0e1d51b114aa5c4f8ffd9a1bb70b09362960076097a3e0ab2edcf561"
+      },
+      "CFX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CFXUSDT.json",
+        "sha256": "3c9c6f156ddf61c195f614886ae3f2b3d72434538b2f59c0bdee766836ed3257"
+      },
+      "CGPT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CGPTUSDT.json",
+        "sha256": "3fed90af08bcf9292313ea6e0fa6fa20d97bc6cc22087145df7f0baab8b66752"
+      },
+      "CHR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CHRUSDT.json",
+        "sha256": "381f47966cc27bae56496950e186970f307c7ed77d3483c24567437acf8f9c08"
+      },
+      "CKB/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CKBUSDT.json",
+        "sha256": "b45c04df1d35ec5e10596f54f55d1c4d40c0d14d9fccb026727bf2072ee57b9f"
+      },
+      "COMP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/COMPUSDT.json",
+        "sha256": "0e364909ec3d5c9474daecba78b130d47e6ad05d6343b26564d54f643bdf433e"
+      },
+      "COTI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/COTIUSDT.json",
+        "sha256": "3a61010858d70cd336eb4429d9302d292e1d48aeb9cb90ab7501fe8d0ca44cc5"
+      },
+      "COW/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/COWUSDT.json",
+        "sha256": "74defc2c46acd2684522fb67a10ce213c46ad453d5bc3beb5b5d5d15b1480ba9"
+      },
+      "CRV/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CRVUSDT.json",
+        "sha256": "914066dd8b393408b6380b30e0c857c5888c93fc28ffd013c05019a18105c06c"
+      },
+      "CTSI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CTSIUSDT.json",
+        "sha256": "99db59e900e8390b04493747f1c8b054add88557a2932ec1a44710d2a3b46033"
+      },
+      "CYBER/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/CYBERUSDT.json",
+        "sha256": "a0b4a6f72df8a61e9ba006b7a95942c446bc60124bc37a3dad4e5465be4388e9"
+      },
+      "DASH/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/DASHUSDT.json",
+        "sha256": "67b47282fd2df828ce95973e9031c6ceabaa3397a3eec9cf19278bab1205712d"
+      },
+      "DIA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/DIAUSDT.json",
+        "sha256": "841a878c6acdf43598937ec5226ed6713379ba5211309ccfac2ed60fa93d631b"
+      },
+      "DOGE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/DOGEUSDT.json",
+        "sha256": "50d266cdcc7362340ef292f694a344adbdb5e64dd77442f382973f9276e1217c"
+      },
+      "DOGS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/DOGSUSDT.json",
+        "sha256": "e8907d0d280e14233b05e04f559849a15bebb20f125db04723ca1e389b1739dc"
+      },
+      "DOT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/DOTUSDT.json",
+        "sha256": "5d7cf794154eb344749c6cb49d43451da8e8f7259a4b2e58bdf606a67fc2c2a6"
+      },
+      "DUSK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/DUSKUSDT.json",
+        "sha256": "44fe3f5d688d953ffd4fb226e7042040a9615e30dd04d3eb8afa9a985f6abf56"
+      },
+      "DYDX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/DYDXUSDT.json",
+        "sha256": "193fcad15225e471807f62c434967319f12873216f7f2ae09ec9862ddaeba1b8"
+      },
+      "EDU/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/EDUUSDT.json",
+        "sha256": "073cbf89b3fded2dd3d156dae542ac5cb873d9a2343927e99bbe9dd380989a04"
+      },
+      "EGLD/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/EGLDUSDT.json",
+        "sha256": "ebde55a1e47b4f8b375a5e5abb2e9f208e2e9c9aae0b5d961736d15ae06bf051"
+      },
+      "EIGEN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/EIGENUSDT.json",
+        "sha256": "641326bcd7b05fc1e6fefe166d6deb54cd0dc49c024f240df187db5e4e67f0a5"
+      },
+      "ENA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ENAUSDT.json",
+        "sha256": "3b2d6ee9e7bed318e6ff5eb9a37d997ac5effc0ebecd4aa77d7bac145446dd4f"
+      },
+      "ENJ/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ENJUSDT.json",
+        "sha256": "b2ddc71460f7e6fded0c1b8f54e1804e49fdd43d3dead79df5ff013b47211e9a"
+      },
+      "ENS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ENSUSDT.json",
+        "sha256": "2ef6c16ec32fa92e2eb76ba6721502e94d4de9b978ad36c7d455af4db072aba6"
+      },
+      "ETC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ETCUSDT.json",
+        "sha256": "0a3c615477b9b81ec6ddbdd682ce7a326cf8ed1ff5a36a5f3947be7fab12b200"
+      },
+      "ETH/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ETHUSDT.json",
+        "sha256": "04532196448713e0e0d58c95073687b2fcdf606401759d98feb7c7f9ac5aacab"
+      },
+      "ETHFI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ETHFIUSDT.json",
+        "sha256": "e1da4c76d602a3691f97008a490a07ad20de4335e6020bfc0720ac2c26fd7534"
+      },
+      "ETHW/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ETHWUSDT.json",
+        "sha256": "d9e91bcfb468f0b782fb2c47c9ee5c9bd03c23f3dc80ce67bf705ca81427c024"
+      },
+      "FARTCOIN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/FARTCOINUSDT.json",
+        "sha256": "2f2792a296360b84545a93669ebd2f864f6fe565054d31c20bdf8b8f030d06ba"
+      },
+      "FET/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/FETUSDT.json",
+        "sha256": "ef1398dde27d5d2ccd860b70a95911ffb0211861d561960ba04cfe80b0b1e05f"
+      },
+      "FIDA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/FIDAUSDT.json",
+        "sha256": "6835fca4e80284f8c60cfb94d7f1f43d9470d2c9315f2d9176f88ac09cb5b207"
+      },
+      "FIL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/FILUSDT.json",
+        "sha256": "2b05289134ce4a474cb867a192416f4ea39d7bf3a4fb10da874ba4da70154ce7"
+      },
+      "FLUX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/FLUXUSDT.json",
+        "sha256": "13f0d35419639b9a4c8aae7194cdbd1702add279f816483eecbf2a5912a5fec6"
+      },
+      "G/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/GUSDT.json",
+        "sha256": "72955898fd59b3b0aeb26d3d84c5e3a15a94fe84c866f5dc5db6ead61b7a5848"
+      },
+      "GALA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/GALAUSDT.json",
+        "sha256": "7335b47a6deb06f4eed506388080944ec64e8adad6d698db21218ce7b2b87ace"
+      },
+      "GAS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/GASUSDT.json",
+        "sha256": "6d53fd7b18b94f71f6301272309ce3274bfc379f12e46ac6b8f37aec279270af"
+      },
+      "GLM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/GLMUSDT.json",
+        "sha256": "a237ef5af34b1a331dd79f5626972f690c108bea64ddfcb314981eba2094300f"
+      },
+      "GMT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/GMTUSDT.json",
+        "sha256": "cd7fea4c705f60957e0ac7ec95c2ab4108ef88315608c9ac5c1ed99192752505"
+      },
+      "GMX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/GMXUSDT.json",
+        "sha256": "c39faa180d758311d949a431c112b058d25fd8b15b3567e953b5148ef7cd8da8"
+      },
+      "GOAT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/GOATUSDT.json",
+        "sha256": "2dd1388ee32b49c55d12fbfe6f850be9bb2812feaff0254bddfc8d2b216a1aec"
+      },
+      "GRASS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/GRASSUSDT.json",
+        "sha256": "9bd8394048789a312fc8586274ebec41033ac789d165a4618e16b2bc2217ad47"
+      },
+      "GRT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/GRTUSDT.json",
+        "sha256": "59603b2b66a718d974c36e795bead1365e8d68254a047f9334b16551ef65d6ad"
+      },
+      "GTC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/GTCUSDT.json",
+        "sha256": "ccb493c2cb377352b2a9a75d5bfa58190b2da55b44eb9fc2508990bdf8c5dbdd"
+      },
+      "HBAR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/HBARUSDT.json",
+        "sha256": "0da808bce2426ab4773861e2001a06744fc5b17efd62b1d4b0208f97a5bf173f"
+      },
+      "HIVE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/HIVEUSDT.json",
+        "sha256": "ff95bca523be7a3ab5f852f3b8e2c9db0b5b2c62935c61c3a88d1c2e0894821a"
+      },
+      "HOT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/HOTUSDT.json",
+        "sha256": "12bca32cd0e003f270704c13e1db46ccfd9d50392557a224603d80024474a915"
+      },
+      "ICP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ICPUSDT.json",
+        "sha256": "64f6aac89c5f97a0f2dce39d6e9cc1deaa61b90028e6e81a403d4e00232a0ac7"
+      },
+      "ID/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/IDUSDT.json",
+        "sha256": "32ef974e98928e4d212af2689dde6515522a7dc377eef447f282cef25f9a8ca7"
+      },
+      "ILV/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ILVUSDT.json",
+        "sha256": "0e0194895ab33584dc020df72308ea5f8b19ec5d824347e61bd4930500d2ea5a"
+      },
+      "IMX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/IMXUSDT.json",
+        "sha256": "f0923d94038495e9b18a8acdf500938280cf570242a54baa75ece0ebe441b317"
+      },
+      "INJ/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/INJUSDT.json",
+        "sha256": "8ee8a5c0ef4eda63c0b539884c5b9f3dd2077cf1bf727b9c3124c88f790499a8"
+      },
+      "IO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/IOUSDT.json",
+        "sha256": "edc4e9c20654a8d7e266d51cbae6808ab73cb6ad2a3a86473006ebcfcd398b95"
+      },
+      "IOST/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/IOSTUSDT.json",
+        "sha256": "6ff49865c51f86652db271c96950006f4a05f6f065e7115fa8f72c3bd264fd5b"
+      },
+      "IOTA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/IOTAUSDT.json",
+        "sha256": "9f24fa62565d0d1b54799c8ba1998ab0f935557963815f9aa205760dbb465826"
+      },
+      "IOTX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/IOTXUSDT.json",
+        "sha256": "16a6fed1a33b6f061a70bc177eb0ca75c281f9075c8b78bc3df5d95790054271"
+      },
+      "JASMY/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/JASMYUSDT.json",
+        "sha256": "334cdcc3c0ba0107c8ec178de914bdeb699c6075d7cbcad7d69b971f4e98a26c"
+      },
+      "JOE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/JOEUSDT.json",
+        "sha256": "de19819f65f6d4a9450697a07414d92e621c2af306020eb94f1cf95bd1abda73"
+      },
+      "JTO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/JTOUSDT.json",
+        "sha256": "1f57be76a7b815eb609bbd4fea60b9ba8187421a91578b7aaed23b690fc66572"
+      },
+      "JUP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/JUPUSDT.json",
+        "sha256": "a88eb38a61e61053807561f984c6f9cc749b4c2c705791d6bf30e175d687a07d"
+      },
+      "KAIA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/KAIAUSDT.json",
+        "sha256": "0677b3c4ddbd8099b90954f7b61f9f4aea9da84766f5d0fe5d41d159ccec5c8c"
+      },
+      "KAS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/KASUSDT.json",
+        "sha256": "860c0d7ecdf9f50f08540ee7c4983ce665366899059bfaac5ce84fa8965a8a7d"
+      },
+      "KAVA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/KAVAUSDT.json",
+        "sha256": "66e4605cab1bfbd35a263b31c4530eed4cc30182fae69131ccd11b2eb7e84848"
+      },
+      "KMNO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/KMNOUSDT.json",
+        "sha256": "6faa378e6d263af4ccc8b5261ee94ad2f1b792890dfaac31aa9a999da62b8ff4"
+      },
+      "KNC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/KNCUSDT.json",
+        "sha256": "c7de38ec4eac6e24ea6ffbf5ab8b0634ed2cdbcf804e2c9e2f13c21d5d951649"
+      },
+      "KOMA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/KOMAUSDT.json",
+        "sha256": "25da4395e2250fe135e5dfd34d638f529632ab3d5a066eff55365c18c4b580f0"
+      },
+      "KSM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/KSMUSDT.json",
+        "sha256": "33b6b7c9370ac23014b22de3096ae77e31026c2f4728fd6f276ae225869374f4"
+      },
+      "LDO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/LDOUSDT.json",
+        "sha256": "49a14fbd8671d99cdcc253e45c8fa200bd802c659a7d7d456ecb0ff8d80e20f7"
+      },
+      "LINK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/LINKUSDT.json",
+        "sha256": "34df2ee4716be14de48389958802309f341a7e643704a2a951fbb85aba172166"
+      },
+      "LPT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/LPTUSDT.json",
+        "sha256": "f86d22db7e15f5934aa1a29118e0c2526c6b2b4295d978b836f1cb65f2756942"
+      },
+      "LQTY/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/LQTYUSDT.json",
+        "sha256": "e38d769d7297260aec8b57ac761c42d1307ccdd6ae145e1239587433a325a419"
+      },
+      "LTC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/LTCUSDT.json",
+        "sha256": "08dcd0ff8bde15a0f59695a1df76b9424df61e99275a759e28c7fbdc15b99c06"
+      },
+      "LUMIA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/LUMIAUSDT.json",
+        "sha256": "40a0e1691db525234dba5d44a59a3b9a702bb1f79be897582238fddef4cae167"
+      },
+      "LUNA2/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/LUNA2USDT.json",
+        "sha256": "04db4c24fabbd974ceb2c5a127d2cc86c2df4713ac1aa78ba495613c6fd8a78b"
+      },
+      "MANA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MANAUSDT.json",
+        "sha256": "7dc1f0a23890a28576586f34ecba74789ebb98bb77b00c715c0d8a87ff7cd047"
+      },
+      "MANTA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MANTAUSDT.json",
+        "sha256": "4291854df9f5d4d6c20de4a4efe8ccf0eab9c06e8f7d97db11aa6aa0e72fff30"
+      },
+      "MASK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MASKUSDT.json",
+        "sha256": "36aa61c72d70c204aa4b0e9fb56ca0d145f7ccbde0abe28204a81cec62a5b785"
+      },
+      "MAV/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MAVUSDT.json",
+        "sha256": "3d82608bc2d2ffacb0f725afe390babd827f89c879cf49301dd03d9174e2ff77"
+      },
+      "ME/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MEUSDT.json",
+        "sha256": "cf057074bd76e270db54179ee3b94aa86b779eb8c67efd6cba0ffce2385bd7b0"
+      },
+      "METIS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/METISUSDT.json",
+        "sha256": "838d4c5aa6a04ad545ade4492462e8e766577488769f65ef85c8e76632ad6c61"
+      },
+      "MEW/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MEWUSDT.json",
+        "sha256": "b10836b0428b9872728e75627b909fecaea00b6e444f7cd432c77fe8f5728f09"
+      },
+      "MINA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MINAUSDT.json",
+        "sha256": "b778e9a2a6303973b648e6b8ab711e28bc987bef604879be7fb70ee7daa91c0e"
+      },
+      "MOCA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MOCAUSDT.json",
+        "sha256": "4f7199b7b05de3d99dadb93e20a152088fd69f9ae12fa1bba4206900da29e58e"
+      },
+      "MOODENG/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MOODENGUSDT.json",
+        "sha256": "8adc75374477b9f1c640822573bd198b0fa448e07fe88f82809e0d571cf766ae"
+      },
+      "MORPHO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MORPHOUSDT.json",
+        "sha256": "37ec563617ca957866aa6a6ed44b91b56f1212b5511b275f8634d7d24b4deb71"
+      },
+      "MOVE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MOVEUSDT.json",
+        "sha256": "bd06d3c135e0140bc858d3a0015cbe5ca9e84e3f77674b6d96785a5489bd58f0"
+      },
+      "MTL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/MTLUSDT.json",
+        "sha256": "bc5d9c8feadca30652982ce9b168480249c82bdd1a08623fd2d5067b68b92be4"
+      },
+      "NEAR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/NEARUSDT.json",
+        "sha256": "22765272c64795a28426bc7c3ef1bc040b71a938f2b5f99ba10da86a330146da"
+      },
+      "NEO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/NEOUSDT.json",
+        "sha256": "91149675ab8501cad6740ad2b0c75e935c68221f2f86dbde705c4cad6a6338b1"
+      },
+      "NOT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/NOTUSDT.json",
+        "sha256": "32ae863b1680762f14d84a43330f69a28ec7c93d46f7994e5d280f1f6eed852a"
+      },
+      "OGN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/OGNUSDT.json",
+        "sha256": "842812a2082ad12c4f124120ada18c8206cfc666dda8224d2fd5ea72b906ab8f"
+      },
+      "ONDO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ONDOUSDT.json",
+        "sha256": "36f82458a60cf2f40a02853c6f89e6a464d2e17ca300a2406f79bcf60674ff57"
+      },
+      "ONG/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ONGUSDT.json",
+        "sha256": "fe97fd9758450ff00ddba9bb29f7e2b16310d8dbd54ff7860b43de306059e21e"
+      },
+      "ONT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ONTUSDT.json",
+        "sha256": "7a5c2c5000acecdd35122e303eb787fbe107722ae1adbdb09bd28af062b64730"
+      },
+      "OP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/OPUSDT.json",
+        "sha256": "323dda9716f272d2ef37306fd78334196b53e749edf28a52096215101538a446"
+      },
+      "ORCA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ORCAUSDT.json",
+        "sha256": "ed08bba3ba2bb9b982aed2817d2a1c4dd0dc9f36a499f44181c68b85073c0f12"
+      },
+      "ORDI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ORDIUSDT.json",
+        "sha256": "3ab61d3e00edee844cfb0927685bd41e306c6c6f63cfa652e7cf955a9fd6ccee"
+      },
+      "PENDLE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/PENDLEUSDT.json",
+        "sha256": "3f2b356d118235e7ad3fd271a1f7019bff5a1ea68a355d74144aa4f6778cb384"
+      },
+      "PENGU/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/PENGUUSDT.json",
+        "sha256": "edad289cf78efc5ab9959da721027ea34a94875f0ef28506cde866ac9fb353de"
+      },
+      "PEOPLE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/PEOPLEUSDT.json",
+        "sha256": "3012f70113a8fd8fb9936542ccdd8643dbda39a56424eabcce1a7f20ca2fe24d"
+      },
+      "PHA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/PHAUSDT.json",
+        "sha256": "ade31bb2d5877303e39ec252da457235a6d3bef28062e9d7ed547d1fd9791604"
+      },
+      "PNUT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/PNUTUSDT.json",
+        "sha256": "e0d2c02e167d6a6a506d3eea51d6bbc8e4ca68e2208ab3b325cf200a842df162"
+      },
+      "POL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/POLUSDT.json",
+        "sha256": "2c9bb7d398e55249dac4bb7cb4ac5660363a9d6e27e0fe69cb8b0804fceeb5ed"
+      },
+      "POLYX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/POLYXUSDT.json",
+        "sha256": "fe7c9d569346d3777d2b5d1f35b0fa7afce5747732d26ce36bdd2e3f01742391"
+      },
+      "POPCAT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/POPCATUSDT.json",
+        "sha256": "989511ec23071af0162a8f39bcee5f0073569de513ed25e40378729854be85d0"
+      },
+      "POWR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/POWRUSDT.json",
+        "sha256": "993156b3a25e60a0de1abe253065d8db388bb0b6665492eb5f1a16b97f06eb21"
+      },
+      "PYTH/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/PYTHUSDT.json",
+        "sha256": "2676ade3afd4f5dcf3afdbb9fe0385e0d099f0623ab96d3021614aab235f3e7c"
+      },
+      "QNT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/QNTUSDT.json",
+        "sha256": "39061aa017d30f12c60e244c47afb73697ea3e4859212303e7f56e88c138e624"
+      },
+      "QTUM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/QTUMUSDT.json",
+        "sha256": "64a0cb4ec43a8fb1e2d5a4a7fdbce2dea903748bc825fd004cd6ca1fdbbea64d"
+      },
+      "RAYSOL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/RAYSOLUSDT.json",
+        "sha256": "2c9158a8377fe2492639a802084e0747b4f77e89b0b1544d0d197454a28e04a3"
+      },
+      "RENDER/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/RENDERUSDT.json",
+        "sha256": "e659ae09b44afcd1137127070f92d42ae77fc7b69f6e573cc76148424e5ab1e1"
+      },
+      "REZ/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/REZUSDT.json",
+        "sha256": "50396293261869b1f92deea943f2664892d75a4ad4a1f938432f22a2abc76238"
+      },
+      "RLC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/RLCUSDT.json",
+        "sha256": "bc715ba75429ea13a74f61b1625d7bf6f35fe54e7b45cb42c83668e953b0b343"
+      },
+      "RONIN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/RONINUSDT.json",
+        "sha256": "d909914b1898c5a742a4ebbcbff6bf18d2b0c54be6384cf842d43c4bae2e5ab1"
+      },
+      "ROSE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ROSEUSDT.json",
+        "sha256": "a52b1765609d3dbd9fbfdafa49ba55f0f214d585990d7335721445e541dbe536"
+      },
+      "RPL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/RPLUSDT.json",
+        "sha256": "aba9f675be07fb00ad26e4abdc1b9bdc435d430140aa89a66178d15868e9a0c2"
+      },
+      "RSR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/RSRUSDT.json",
+        "sha256": "8fea5c70243de9b30526e104aec90a739244dffd7e9a94d5dfedfcf16ffd1ebe"
+      },
+      "RUNE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/RUNEUSDT.json",
+        "sha256": "c0f7917ba163ed16898bc758ca1cde7995811cf66a9df4a8938f8bd969b69647"
+      },
+      "RVN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/RVNUSDT.json",
+        "sha256": "1ba0d7dbd774aa1cf32152814dd12a4bccd418fd14b6ce4dc01ab3d7e31ec187"
+      },
+      "SAFE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SAFEUSDT.json",
+        "sha256": "9507d7e4b931e03b535c3c2eeee426b841e1f2391ca9e4a6a7d140d1fe67e84c"
+      },
+      "SAND/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SANDUSDT.json",
+        "sha256": "d00b3f8846f8af38743d00e1174e323fdc2fb3ac8c625b58004f127bd27f8132"
+      },
+      "SANTOS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SANTOSUSDT.json",
+        "sha256": "7120afc75b17166cfc2589ea2fbee2b09a5f50ca6259a64690004784d25f6779"
+      },
+      "SCR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SCRUSDT.json",
+        "sha256": "b78404433ad5c1379f878e0518f08ad97f951c8af1fcb204aaeb003c4276151f"
+      },
+      "SEI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SEIUSDT.json",
+        "sha256": "3efbab8203b16b4f72e14f95c6913db78719904ede6acc84c96eceb2208380ca"
+      },
+      "SFP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SFPUSDT.json",
+        "sha256": "0d0200e8f7c44aed9d7bcebefa88db34719affe2c8782e33221558ae360b2117"
+      },
+      "SKL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SKLUSDT.json",
+        "sha256": "4df14d58216b2c19d76b7939e422095da957345ccccb6ea9e52e945343eeadb6"
+      },
+      "SNX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SNXUSDT.json",
+        "sha256": "dd6b8372eb6df3e8edb240f0373a92a8a15c0d9e92211231283e49c1c181769c"
+      },
+      "SOL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SOLUSDT.json",
+        "sha256": "2d872e2a41cf5721284126edba2a1bb57feca9a1ed38c556d8ab6e35108613e5"
+      },
+      "SPELL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SPELLUSDT.json",
+        "sha256": "a57dd73ee86f4054192bc79f1b28d7964d2ee06d25a0c7c14485fc1c25b4673d"
+      },
+      "SPX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SPXUSDT.json",
+        "sha256": "6e8766485810e3e3be95f362675b38130a1e170030746ab20c7d8aee3b8f2d31"
+      },
+      "SSV/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SSVUSDT.json",
+        "sha256": "5cff8553240ffd81b96cc46a48948137f8867a0ffdfbd0f63d87c8587c2e11ab"
+      },
+      "STEEM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/STEEMUSDT.json",
+        "sha256": "88c6f181a1a96d0a530128a49e0cfe58e9b7d46a9e0b919666d937f74ad50c62"
+      },
+      "STRK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/STRKUSDT.json",
+        "sha256": "a6e2485127ce9e403a249628241ad06d5bc45fe7e9a02e7c9fbcdb6dcb22c5b1"
+      },
+      "SUI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SUIUSDT.json",
+        "sha256": "3ec9090d68aa3485abed92cefedb1c48a52e2c7711a491aea94acdf081f89180"
+      },
+      "SUN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SUNUSDT.json",
+        "sha256": "803c62da85e55aff158ea23b1406456ec3ef2373c6ad9158bd53cb9fe2ee8f84"
+      },
+      "SUPER/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SUPERUSDT.json",
+        "sha256": "3f306ace7b5b05ce0b516c08606f44ad11fe52da7c2dc8de38dcb9149b65ab53"
+      },
+      "SUSHI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/SUSHIUSDT.json",
+        "sha256": "e30bca533bee332b72b5a62fea9e1f89cb7ace91283de3dcbf4f7e6be0732818"
+      },
+      "T/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/TUSDT.json",
+        "sha256": "5f5c185bc42414eb5ae582eaa22882ec50ee1796f75c8449dd5b7f920bf5d112"
+      },
+      "TAO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/TAOUSDT.json",
+        "sha256": "c459a1d05935308617b61d350cc730c37f396346dc7225820d81b13a154402c2"
+      },
+      "THE/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/THEUSDT.json",
+        "sha256": "9135a5ee1a90b07f6d60e7c6f0addd0a3bd00acbc8e294cf1aaa75a67300be5a"
+      },
+      "THETA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/THETAUSDT.json",
+        "sha256": "a36d83e14451bc97cb32fb88c3107ac6c5136083bf42e1a097db52ce5aae184e"
+      },
+      "TIA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/TIAUSDT.json",
+        "sha256": "b882f271a243154351871bc41327219e16610cf352d0b6f60473b82cf81d287d"
+      },
+      "TRB/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/TRBUSDT.json",
+        "sha256": "5af2ce8b20d17375d79ed4f0bca2f4b9b079e688431d9b9a18475c10b1b9e425"
+      },
+      "TRX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/TRXUSDT.json",
+        "sha256": "c9b9dd594dc418c4714d0f4a07ab953f016ed9b10bb820dfaa24703866ed2c25"
+      },
+      "TURBO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/TURBOUSDT.json",
+        "sha256": "23395999de57047919cd4fc67334c3d4ab3705e94d9581f4df3ee2962dfbb79b"
+      },
+      "TWT/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/TWTUSDT.json",
+        "sha256": "a7f44d32162bb9058700d6988b661bef1899d35b07993b30e1752b682568af17"
+      },
+      "UMA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/UMAUSDT.json",
+        "sha256": "a67171e5fbf7c801179cfcef272f90620e1381cd6ddd4e32e52db4fc722e2855"
+      },
+      "UNI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/UNIUSDT.json",
+        "sha256": "7cbe137e2930272259626de244928fdf2108d97a710bb5d075e05dbe42d88ba2"
+      },
+      "USUAL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/USUALUSDT.json",
+        "sha256": "5fb94a729aa175cc84c2261e010d0bc25b575532778a49436e536ae524f54251"
+      },
+      "VANA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/VANAUSDT.json",
+        "sha256": "fad75f404e9d2d509b505556d89929a879632fbbfdf57d9f5a9f46dc02a24f63"
+      },
+      "VET/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/VETUSDT.json",
+        "sha256": "94aae50ac8cb7edd05a7d7f6d89654d28ca78f3a716079ad22c287c470bc8f96"
+      },
+      "VIRTUAL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/VIRTUALUSDT.json",
+        "sha256": "2364fad5cfadb64a10c6abb04e0813b9ea77f0caff66e2106b466e5459d8335b"
+      },
+      "W/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/WUSDT.json",
+        "sha256": "c384c72584d9653030b29eaeb3179bcab51bfff0bcd5e84d939018a6fce97ae2"
+      },
+      "WAXP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/WAXPUSDT.json",
+        "sha256": "9689ca5f1b34773c92586c6b16710d70b6063467d7640fb0066911d8bd154929"
+      },
+      "WIF/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/WIFUSDT.json",
+        "sha256": "5f3595a18759772e751c5278703f5e77054f8ec813aba7a9dd19e1fccd524055"
+      },
+      "WLD/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/WLDUSDT.json",
+        "sha256": "b9eb3434c6cf6978f8b1a61f6fe835470c4cae94edadc8ade3a18ec2bd931e8b"
+      },
+      "WOO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/WOOUSDT.json",
+        "sha256": "2986e1f02848ff41f06a697721ae305ca52bff6ae33718d8dd8fdabae91790e8"
+      },
+      "XLM/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/XLMUSDT.json",
+        "sha256": "fa32631ae2862edcd0c9b7c819e139669ea7e14abe4ade69af91851d15c5f9db"
+      },
+      "XMR/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/XMRUSDT.json",
+        "sha256": "52c09f12586843ce9de68745d8a23c4de2c9db857effcd951b9e721302fd73d4"
+      },
+      "XRP/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/XRPUSDT.json",
+        "sha256": "29e95c6d71d9287b2325c46e165fed2ee533d5b44854cb6d47a2e63558d228aa"
+      },
+      "XTZ/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/XTZUSDT.json",
+        "sha256": "3706abc4cabb8d7505de92c6a84fefc90647444808f0a5ad75813b1192a5cf1b"
+      },
+      "XVG/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/XVGUSDT.json",
+        "sha256": "6309a12d984cc2c3aa3eacfc80da794c277b7d884431068141a8c38780ebae87"
+      },
+      "XVS/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/XVSUSDT.json",
+        "sha256": "6e647bb839ac4602a183ca2add9d659758d30871f265182c9516cdf56c294ea6"
+      },
+      "YFI/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/YFIUSDT.json",
+        "sha256": "6299afe74ccd0a7621e78d4ff7f426d57439e0a8788c1d7aa072b346c3d63547"
+      },
+      "ZEC/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ZECUSDT.json",
+        "sha256": "9fe60778d06100714f0cf93405ad50fa61e3d68557ae6f521e648e2e7396038c"
+      },
+      "ZEN/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ZENUSDT.json",
+        "sha256": "eef30afc9e972a3443b0ee89d873feb5e73d0426d406269d5457697aa03a521c"
+      },
+      "ZETA/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ZETAUSDT.json",
+        "sha256": "2feaa4018afd198a74af0fbc8a68aeb8f2bebf3c921c7e29190e2e1d041ad59a"
+      },
+      "ZIL/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ZILUSDT.json",
+        "sha256": "54b2289a550fd5181cce7782a1b61f35303bba9b9a336bbf964d48d597ceb190"
+      },
+      "ZK/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ZKUSDT.json",
+        "sha256": "3a3cf392974c863e75de0fbcdec6eb0e55b539cd0fc49d8c2d07a7e89b6188ca"
+      },
+      "ZRO/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ZROUSDT.json",
+        "sha256": "104f942faa4c65496350d697e526a83460d0e0d94e43dfb30163d3c8cf2bb037"
+      },
+      "ZRX/USDT:USDT": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/daily/ZRXUSDT.json",
+        "sha256": "b75b3b392ec75048cd8fb2977daf97e260286e4b86644313b567a8637585a908"
+      }
+    }
+  },
+  "outcomes_seen_at_freeze": false,
+  "vibe_head": "915f2713e2d5476a26663c69f32c5a9a1d4bea64"
+}

@@ -1,0 +1,22 @@
+{
+  "hypothesis": "Nominal dollar-pegged stablecoin supply growth that has not yet been matched by the network's native token price growth predicts stronger subsequent token returns.",
+  "sources": [
+    "https://api-docs.defillama.com/",
+    "https://github.com/DefiLlama/api-docs/blob/main/llms-free.txt",
+    "https://www.nber.org/papers/w27136"
+  ],
+  "mapping": {
+    "Ethereum": "ETH", "Solana": "SOL", "BSC": "BNB", "Tron": "TRX", "Avalanche": "AVAX",
+    "Sui": "SUI", "Aptos": "APT", "Near": "NEAR", "Injective": "INJ", "Sei": "SEI", "TON": "TON",
+    "Starknet": "STRK", "Cardano": "ADA", "Algorand": "ALGO", "Hedera": "HBAR", "Kava": "KAVA",
+    "MultiversX": "EGLD", "Tezos": "XTZ"
+  },
+  "scope": "Named native network tokens intersect their exact archived dynamic top-80 Binance perpetual membership. Never change the mapping on economic results.",
+  "supply": "Public stablecoincharts chain history. Use totalCirculating.peggedUSD, the nominal amount under the USD peg category. Require t-2 and t-9 UTC dated points and both amounts at least ten million. Leave coverage unknown when absent.",
+  "clock": "At each Monday 00:00 UTC, compare t-2 and t-9 supply snapshots. Compare completed perpetual CLOSE prices on those same clocks.",
+  "candidate": "Daily cross-sectional percentile rank of seven-day log supply growth minus the rank of the same seven-day token return. Controls use supply growth alone and price reversal alone. Require at least eight common supported names per Monday.",
+  "labels": "Unlevered perpetual OPEN return from the actual Monday t+5m open to the next Monday t+5m. Each label remains inside its archived year/window. Compare top two longs for each rule on matched complete clocks, deduct 15 and 8 bp per side.",
+  "advance": "Require 30 matched weeks each year, pooled Rank IC >0.03 and above both controls, IR >0.50, positive share >55 percent and positive IC in each year. Require a positive and higher mean and +5 percent frequency than both controls without higher -5 percent frequency at both costs. A predictive pass would still require point-in-time publication verification before wallet research.",
+  "release_boundary": "Downloaded chain histories are a current vintage. Announcement latency and historical revision history are unavailable. Two-date observation delay is a diagnostic assumption.",
+  "orders_enabled": false
+}

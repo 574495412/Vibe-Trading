@@ -1,0 +1,200 @@
+{
+  "registry": {
+    "loaded": 2,
+    "failed": 0,
+    "errors": []
+  },
+  "native_factor_analysis_calls": 6,
+  "predictive": {
+    "core_apex_breakout": {
+      "full": {
+        "status": "ok",
+        "ic_mean": -0.01387,
+        "ic_std": 0.159085,
+        "ir": -0.0872,
+        "ic_positive_ratio": 0.4564,
+        "ic_count": 241,
+        "n_groups": 2,
+        "long_short_spread": -0.9821,
+        "group_final_equity": {
+          "Group_1": 1.1426,
+          "Group_2": 0.1605
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/diagnostics/core_apex_breakout/full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ],
+        "grouping": "declared_values",
+        "group_values": [
+          0,
+          1
+        ],
+        "group_date_count": 241,
+        "signal_cells_with_labels": 361,
+        "signal_times_with_labels": 241
+      },
+      "h1": {
+        "status": "ok",
+        "ic_mean": -0.04595,
+        "ic_std": 0.146175,
+        "ir": -0.3143,
+        "ic_positive_ratio": 0.371,
+        "ic_count": 62,
+        "n_groups": 2,
+        "long_short_spread": -0.6869,
+        "group_final_equity": {
+          "Group_1": 1.0496,
+          "Group_2": 0.3627
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/diagnostics/core_apex_breakout/h1",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ],
+        "grouping": "declared_values",
+        "group_values": [
+          0,
+          1
+        ],
+        "group_date_count": 62,
+        "signal_cells_with_labels": 67,
+        "signal_times_with_labels": 62
+      },
+      "h2": {
+        "status": "ok",
+        "ic_mean": -0.002759,
+        "ic_std": 0.162229,
+        "ir": -0.017,
+        "ic_positive_ratio": 0.486,
+        "ic_count": 179,
+        "n_groups": 2,
+        "long_short_spread": -0.6461,
+        "group_final_equity": {
+          "Group_1": 1.0886,
+          "Group_2": 0.4424
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/diagnostics/core_apex_breakout/h2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ],
+        "grouping": "declared_values",
+        "group_values": [
+          0,
+          1
+        ],
+        "group_date_count": 179,
+        "signal_cells_with_labels": 294,
+        "signal_times_with_labels": 179
+      }
+    },
+    "core_apex_volume_breakout": {
+      "full": {
+        "status": "ok",
+        "ic_mean": -0.014401,
+        "ic_std": 0.162154,
+        "ir": -0.0888,
+        "ic_positive_ratio": 0.4541,
+        "ic_count": 196,
+        "n_groups": 2,
+        "long_short_spread": -0.8616,
+        "group_final_equity": {
+          "Group_1": 1.1412,
+          "Group_2": 0.2796
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/diagnostics/core_apex_volume_breakout/full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ],
+        "grouping": "declared_values",
+        "group_values": [
+          0,
+          1
+        ],
+        "group_date_count": 196,
+        "signal_cells_with_labels": 267,
+        "signal_times_with_labels": 196
+      },
+      "h1": {
+        "status": "ok",
+        "ic_mean": -0.055004,
+        "ic_std": 0.152893,
+        "ir": -0.3598,
+        "ic_positive_ratio": 0.3846,
+        "ic_count": 39,
+        "n_groups": 2,
+        "long_short_spread": -0.5993,
+        "group_final_equity": {
+          "Group_1": 1.0212,
+          "Group_2": 0.4218
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/diagnostics/core_apex_volume_breakout/h1",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ],
+        "grouping": "declared_values",
+        "group_values": [
+          0,
+          1
+        ],
+        "group_date_count": 39,
+        "signal_cells_with_labels": 41,
+        "signal_times_with_labels": 39
+      },
+      "h2": {
+        "status": "ok",
+        "ic_mean": -0.004315,
+        "ic_std": 0.163275,
+        "ir": -0.0264,
+        "ic_positive_ratio": 0.4713,
+        "ic_count": 157,
+        "n_groups": 2,
+        "long_short_spread": -0.4547,
+        "group_final_equity": {
+          "Group_1": 1.1176,
+          "Group_2": 0.6628
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/diagnostics/core_apex_volume_breakout/h2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ],
+        "grouping": "declared_values",
+        "group_values": [
+          0,
+          1
+        ],
+        "group_date_count": 157,
+        "signal_cells_with_labels": 226,
+        "signal_times_with_labels": 157
+      }
+    }
+  },
+  "next_24h_labels": {
+    "confirmed": {
+      "cells": 267,
+      "median": -0.021265068400379228,
+      "p90": 0.0973981266251605,
+      "positive_fraction": 0.3895131086142322
+    },
+    "unconfirmed": {
+      "cells": 94,
+      "median": -0.008813134392806676,
+      "p90": 0.050718145387949075,
+      "positive_fraction": 0.3191489361702128
+    }
+  },
+  "advance": false,
+  "funded_accounts": 0,
+  "bench_records": 0,
+  "orders_enabled": false
+}

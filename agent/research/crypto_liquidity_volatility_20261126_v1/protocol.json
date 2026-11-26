@@ -1,0 +1,19 @@
+{
+  "source": {
+    "author": "Manisha Yadav",
+    "title": "Volatility of liquidity and cross-section of cryptocurrency returns",
+    "doi": "10.1016/j.frl.2026.110859",
+    "published_online": "2026-09-29",
+    "reviewed_public_source": "https://www.sciencedirect.com/science/article/abs/pii/S1544612326013875",
+    "amihud_definition_source": "https://www.sciencedirect.com/science/article/pii/S1386418101000246"
+  },
+  "hypothesis": "Higher coefficient of variation of daily Amihud price impact predicts higher next-week returns. Compare to the mean price impact level and realized price volatility on the same completed daily samples.",
+  "adaptation": "The publicly accessible paper defines the coefficient of variation and weekly evaluation. Use a local 28-day complete sample and venue-specific Binance USD-M actual USDT quote turnover. The exact authors' portfolio formation settings were unavailable in the public preview.",
+  "clock": "At 00:00 UTC every seven days from 2025-01-01. Observe 28 completed daily close-to-close returns and matching quote volumes known by the clock. Use the archived top 80 based on previous completed UTC turnover. Require at least 40 with all three features.",
+  "signals": "Daily impact is abs(daily return) divided by daily actual USDT turnover. Candidate population std of impact divided by positive mean impact. Controls are mean impact and population std of daily return. Higher scores are the long side for all three.",
+  "labels": "Positive-volume 5m opens at t+5m and t+7d+5m. With-funding label subtracts settled long cash per entry notional reconstructed from hourly funding and mark prices. Weekly windows do not overlap. Costs are 8 and 15 bp per side, on executed notional.",
+  "selection": "Use shared feature eligibility before any label availability. Evaluate all ranks with Vibe Registry and factor_analysis. Require all selected top or bottom eight labels for every matched strategy, side and clock when comparing tails.",
+  "advance": "Candidate pooled with-funding Rank IC must exceed 0.03 and both controls. Candidate IC must be positive in both years. Need 30 matched weeks per year. Each advancing side needs positive mean net opportunity above both controls in each year and at both costs, and higher pooled +5% frequency with no increase in -5% frequency.",
+  "scope": "Prediction only. Advancing sides need separately registered Freqtrade accounts with matched execution and shared-capital baseline comparisons.",
+  "orders_enabled": false
+}

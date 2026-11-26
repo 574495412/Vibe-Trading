@@ -1,0 +1,8 @@
+{
+  "purpose": "Extend the same two fixed dual-sort rules to an earlier disjoint calendar. This is historical validation, specified after observing 2024–2026 results.",
+  "decision_grid": "The parent January 1, 2024 grid extended backward at 14-day intervals. Include June 5 to December 4, 2023 UTC, with every +14 days +5 minutes exit before 2024-01-01 00:00 UTC.",
+  "universe": "Use the frozen historical top-80 schedule starting June 2023. It covers the pre-existing monitored futures universe. Retain the 26-week observable age rule, 14 consecutive completed return/quote-volume observations, and 40 feature-ready symbols at each eligible date. Admit older daily warmup from checksummed official USD-M perpetual monthly archives only.",
+  "economics": "Use the parent 5-minute endpoints, two sequential seven-day cash settlement checks using historical hourly opening marks, costs, equal-clock weighting, four same-clock selections and minimum three selections per group. Missing archives or inadmissible funding coverage do not receive synthetic returns. Use the four original Registry definitions and the parent factor_analysis implementation.",
+  "earlier_slice_confirmation": "A candidate must have at least ten of the fourteen scheduled windows, native funding-adjusted Rank IC greater than 0.03 and its named control, and higher positive average net return with higher pooled +5% frequency and no worse -5% frequency at both fixed costs. This confirmation cannot change the original 2024–2026 admission result.",
+  "scope": "Export price and actual funding opportunity labels. No funded returns, deployment or orders."
+}

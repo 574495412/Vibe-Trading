@@ -1,0 +1,24 @@
+{
+  "primary": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_drag_20261126_v1/result.json",
+    "sha256": "2bdccc67e1329eaf49d984e16b95d9f4a3725aab60c3a23cd56c38984d4487ad"
+  },
+  "implementation": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_drag_20261126_v1/earlier_window.py",
+    "sha256": "805cd8db3a62fb7062f5eca7299a64bfc5fd232e047ddf23fc25fc4cefdadb58"
+  },
+  "settlement_adapter": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_drag_20261126_v1/settlement_diagnostic.py",
+    "sha256": "0c3173ace60b08a57c401e0fbae66f3c75ecdd16e4aa6986e53b8d17fb6ce299"
+  },
+  "validated_input": {
+    "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2024/input_verification.json",
+    "sha256": "18063bad1bbb3c8a59dd80e2068b607bc0ebca5731db6dc25a2f08bb067325b3"
+  },
+  "account_plan": {
+    "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2024/registrations/original-plan.json",
+    "sha256": "b2050a6cb86c42582791dd5334ad851fc2a93141cbfae57e49de1f013dfe829b"
+  },
+  "scope": "Unchanged source and factor gates. Retrospective 2024 corroboration after the primary screen.",
+  "earlier_metrics_computed_before_freeze": false
+}

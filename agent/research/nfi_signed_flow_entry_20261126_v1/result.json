@@ -1,0 +1,953 @@
+{
+  "freeze": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/freeze.json",
+    "sha256": "7802e42d832df624ec70a2576482c73bfdd137b465086e758953829f1ee6474f"
+  },
+  "model": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/model.json",
+    "sha256": "a38dfd25437b88df14dad62424228f0970311b813dbb1197ec9c8b3607181080"
+  },
+  "training_coverage": {
+    "matches": 526,
+    "original_trades": 526,
+    "omissions": {
+      "force_exit": 0,
+      "approval_clock": 0,
+      "prior_equity": 0,
+      "missing_daily_inputs": 0
+    },
+    "source_sha256": {
+      "NostalgiaForInfinityX8.py": "fc5cb221f29ebca5f336429d97920eb93917cdd87f9769381b23b467ca6d5bf3",
+      "StrengthAllocation.py": "eb9708702b628fbd5e1bd7a818b77162650590b27bd48d3d82c9a14a4c2290ef"
+    },
+    "window": [
+      "2024-01-01T00:00:00+00:00",
+      "2024-12-31T23:55:00+00:00"
+    ]
+  },
+  "holdout_coverage": {
+    "15": {
+      "matches": 878,
+      "original_trades": 883,
+      "omissions": {
+        "force_exit": 5,
+        "approval_clock": 0,
+        "prior_equity": 0,
+        "missing_daily_inputs": 0
+      },
+      "source_sha256": {
+        "NostalgiaForInfinityX8.py": "fc5cb221f29ebca5f336429d97920eb93917cdd87f9769381b23b467ca6d5bf3",
+        "StrengthAllocation.py": "eb9708702b628fbd5e1bd7a818b77162650590b27bd48d3d82c9a14a4c2290ef"
+      },
+      "window": [
+        "2025-01-01T00:00:00+00:00",
+        "2026-11-25T23:55:00+00:00"
+      ]
+    },
+    "8": {
+      "matches": 896,
+      "original_trades": 901,
+      "omissions": {
+        "force_exit": 5,
+        "approval_clock": 0,
+        "prior_equity": 0,
+        "missing_daily_inputs": 0
+      },
+      "source_sha256": {
+        "NostalgiaForInfinityX8.py": "fc5cb221f29ebca5f336429d97920eb93917cdd87f9769381b23b467ca6d5bf3",
+        "StrengthAllocation.py": "eb9708702b628fbd5e1bd7a818b77162650590b27bd48d3d82c9a14a4c2290ef"
+      },
+      "window": [
+        "2025-01-01T00:00:00+00:00",
+        "2026-11-25T23:55:00+00:00"
+      ]
+    }
+  },
+  "source_checks": {
+    "train": {
+      "daily_sources": 186,
+      "portfolio_independent_formula_checks": 558
+    },
+    "holdout": {
+      "daily_sources": 222,
+      "portfolio_independent_formula_checks": 666
+    }
+  },
+  "held_out": {
+    "2025_15bp": {
+      "models": {
+        "core_nfi_flow_tag": {
+          "average_precision": 0.3558896332835277,
+          "matched_quarter": {
+            "selected": 141,
+            "wins_at_least_1pct": 50,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.009385444298862212
+          },
+          "fixed_training_cutoff": {
+            "selected": 174,
+            "wins_at_least_1pct": 60,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.00899682912007288
+          }
+        },
+        "core_nfi_flow_price": {
+          "average_precision": 0.35628483747518935,
+          "matched_quarter": {
+            "selected": 141,
+            "wins_at_least_1pct": 50,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.00937261930443584
+          },
+          "fixed_training_cutoff": {
+            "selected": 127,
+            "wins_at_least_1pct": 45,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.009500626575231383
+          }
+        },
+        "core_nfi_flow_absolute_flow": {
+          "average_precision": 0.3697996203073251,
+          "matched_quarter": {
+            "selected": 141,
+            "wins_at_least_1pct": 49,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.00921453776865286
+          },
+          "fixed_training_cutoff": {
+            "selected": 123,
+            "wins_at_least_1pct": 43,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.009462884942041238
+          }
+        },
+        "core_nfi_flow_normalized_flow": {
+          "average_precision": 0.3500449104730157,
+          "matched_quarter": {
+            "selected": 141,
+            "wins_at_least_1pct": 48,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.009184618191807683
+          },
+          "fixed_training_cutoff": {
+            "selected": 129,
+            "wins_at_least_1pct": 46,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.009568477088005865
+          }
+        }
+      },
+      "all_events": {
+        "selected": 564,
+        "wins_at_least_1pct": 96,
+        "losses_at_least_1pct": 3,
+        "mean_payoff": 0.005006004465965567
+      },
+      "native": {
+        "core_nfi_flow_tag": {
+          "status": "ok",
+          "ic_mean": 0.354014,
+          "ic_std": 0.331942,
+          "ir": 1.0665,
+          "ic_positive_ratio": 0.8378,
+          "ic_count": 37,
+          "n_groups": 5,
+          "long_short_spread": 0.2675,
+          "group_final_equity": {
+            "Group_1": 1.0825,
+            "Group_2": 1.1715,
+            "Group_3": 0.9526,
+            "Group_4": 1.2146,
+            "Group_5": 1.35
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2025_15bp/core_nfi_flow_tag",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_price": {
+          "status": "ok",
+          "ic_mean": 0.369946,
+          "ic_std": 0.322466,
+          "ir": 1.1472,
+          "ic_positive_ratio": 0.8919,
+          "ic_count": 37,
+          "n_groups": 5,
+          "long_short_spread": 0.2545,
+          "group_final_equity": {
+            "Group_1": 1.0747,
+            "Group_2": 1.1656,
+            "Group_3": 0.9625,
+            "Group_4": 1.2581,
+            "Group_5": 1.3292
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2025_15bp/core_nfi_flow_price",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_absolute_flow": {
+          "status": "ok",
+          "ic_mean": 0.377679,
+          "ic_std": 0.325334,
+          "ir": 1.1609,
+          "ic_positive_ratio": 0.8649,
+          "ic_count": 37,
+          "n_groups": 5,
+          "long_short_spread": 0.2522,
+          "group_final_equity": {
+            "Group_1": 1.0784,
+            "Group_2": 1.1612,
+            "Group_3": 0.9546,
+            "Group_4": 1.2617,
+            "Group_5": 1.3306
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2025_15bp/core_nfi_flow_absolute_flow",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_normalized_flow": {
+          "status": "ok",
+          "ic_mean": 0.362608,
+          "ic_std": 0.32247,
+          "ir": 1.1245,
+          "ic_positive_ratio": 0.8649,
+          "ic_count": 37,
+          "n_groups": 5,
+          "long_short_spread": 0.2652,
+          "group_final_equity": {
+            "Group_1": 1.0766,
+            "Group_2": 1.1743,
+            "Group_3": 0.9516,
+            "Group_4": 1.2385,
+            "Group_5": 1.3418
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2025_15bp/core_nfi_flow_normalized_flow",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        }
+      },
+      "common_weeks": 37,
+      "common_week_ic": {
+        "core_nfi_flow_tag": 0.35401409387972216,
+        "core_nfi_flow_price": 0.3699462956218359,
+        "core_nfi_flow_absolute_flow": 0.37767913201814896,
+        "core_nfi_flow_normalized_flow": 0.3626080497382562
+      },
+      "rank_ic_reconciliation_rows": 148
+    },
+    "2026_15bp": {
+      "models": {
+        "core_nfi_flow_tag": {
+          "average_precision": 0.30824581622050823,
+          "matched_quarter": {
+            "selected": 75,
+            "wins_at_least_1pct": 22,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.006850579402510773
+          },
+          "fixed_training_cutoff": {
+            "selected": 66,
+            "wins_at_least_1pct": 18,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.006734217473205584
+          }
+        },
+        "core_nfi_flow_price": {
+          "average_precision": 0.32087681891030717,
+          "matched_quarter": {
+            "selected": 75,
+            "wins_at_least_1pct": 22,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.006850579402510775
+          },
+          "fixed_training_cutoff": {
+            "selected": 48,
+            "wins_at_least_1pct": 12,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.006182267624727217
+          }
+        },
+        "core_nfi_flow_absolute_flow": {
+          "average_precision": 0.32963817243554777,
+          "matched_quarter": {
+            "selected": 75,
+            "wins_at_least_1pct": 23,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.00697268662458378
+          },
+          "fixed_training_cutoff": {
+            "selected": 47,
+            "wins_at_least_1pct": 12,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.0062934681748340405
+          }
+        },
+        "core_nfi_flow_normalized_flow": {
+          "average_precision": 0.2998606578764758,
+          "matched_quarter": {
+            "selected": 75,
+            "wins_at_least_1pct": 21,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.006707934106432301
+          },
+          "fixed_training_cutoff": {
+            "selected": 51,
+            "wins_at_least_1pct": 13,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.006091681469433526
+          }
+        }
+      },
+      "all_events": {
+        "selected": 303,
+        "wins_at_least_1pct": 43,
+        "losses_at_least_1pct": 2,
+        "mean_payoff": 0.0036494468602716254
+      },
+      "native": {
+        "core_nfi_flow_tag": {
+          "status": "ok",
+          "ic_mean": 0.337234,
+          "ic_std": 0.384801,
+          "ir": 0.8764,
+          "ic_positive_ratio": 0.8214,
+          "ic_count": 28,
+          "n_groups": 5,
+          "long_short_spread": 0.1582,
+          "group_final_equity": {
+            "Group_1": 1.0563,
+            "Group_2": 0.9194,
+            "Group_3": 1.1545,
+            "Group_4": 1.1003,
+            "Group_5": 1.2145
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2026_15bp/core_nfi_flow_tag",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_price": {
+          "status": "ok",
+          "ic_mean": 0.255693,
+          "ic_std": 0.41171,
+          "ir": 0.6211,
+          "ic_positive_ratio": 0.7586,
+          "ic_count": 29,
+          "n_groups": 5,
+          "long_short_spread": 0.141,
+          "group_final_equity": {
+            "Group_1": 1.0553,
+            "Group_2": 0.9235,
+            "Group_3": 1.1494,
+            "Group_4": 1.1144,
+            "Group_5": 1.1962
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2026_15bp/core_nfi_flow_price",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_absolute_flow": {
+          "status": "ok",
+          "ic_mean": 0.280401,
+          "ic_std": 0.398428,
+          "ir": 0.7038,
+          "ic_positive_ratio": 0.7931,
+          "ic_count": 29,
+          "n_groups": 5,
+          "long_short_spread": 0.2092,
+          "group_final_equity": {
+            "Group_1": 0.9737,
+            "Group_2": 1.1183,
+            "Group_3": 1.1181,
+            "Group_4": 1.1374,
+            "Group_5": 1.1829
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2026_15bp/core_nfi_flow_absolute_flow",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_normalized_flow": {
+          "status": "ok",
+          "ic_mean": 0.284939,
+          "ic_std": 0.371212,
+          "ir": 0.7676,
+          "ic_positive_ratio": 0.8276,
+          "ic_count": 29,
+          "n_groups": 5,
+          "long_short_spread": 0.2093,
+          "group_final_equity": {
+            "Group_1": 0.9751,
+            "Group_2": 1.0981,
+            "Group_3": 1.1371,
+            "Group_4": 1.1336,
+            "Group_5": 1.1844
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2026_15bp/core_nfi_flow_normalized_flow",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        }
+      },
+      "common_weeks": 28,
+      "common_week_ic": {
+        "core_nfi_flow_tag": 0.3372335651964135,
+        "core_nfi_flow_price": 0.2612534488722433,
+        "core_nfi_flow_absolute_flow": 0.2725586621619639,
+        "core_nfi_flow_normalized_flow": 0.2772582947165638
+      },
+      "rank_ic_reconciliation_rows": 115
+    },
+    "late_15bp": {
+      "models": {
+        "core_nfi_flow_tag": {
+          "average_precision": 0.3666666666666667,
+          "matched_quarter": {
+            "selected": 2,
+            "wins_at_least_1pct": 1,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.0067851588059691
+          },
+          "fixed_training_cutoff": {
+            "selected": 0,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": null
+          }
+        },
+        "core_nfi_flow_price": {
+          "average_precision": 0.3666666666666667,
+          "matched_quarter": {
+            "selected": 2,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.002514823672145632
+          },
+          "fixed_training_cutoff": {
+            "selected": 0,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": null
+          }
+        },
+        "core_nfi_flow_absolute_flow": {
+          "average_precision": 0.7,
+          "matched_quarter": {
+            "selected": 2,
+            "wins_at_least_1pct": 1,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.0067851588059691
+          },
+          "fixed_training_cutoff": {
+            "selected": 0,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": null
+          }
+        },
+        "core_nfi_flow_normalized_flow": {
+          "average_precision": 0.325,
+          "matched_quarter": {
+            "selected": 2,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.002514823672145632
+          },
+          "fixed_training_cutoff": {
+            "selected": 0,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": null
+          }
+        }
+      },
+      "all_events": {
+        "selected": 11,
+        "wins_at_least_1pct": 2,
+        "losses_at_least_1pct": 0,
+        "mean_payoff": 0.0032401522115520806
+      }
+    },
+    "2025_8bp": {
+      "models": {
+        "core_nfi_flow_tag": {
+          "average_precision": 0.3505766231127827,
+          "matched_quarter": {
+            "selected": 145,
+            "wins_at_least_1pct": 50,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.009250937222111726
+          },
+          "fixed_training_cutoff": {
+            "selected": 180,
+            "wins_at_least_1pct": 62,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.008946128020152934
+          }
+        },
+        "core_nfi_flow_price": {
+          "average_precision": 0.35670231228392074,
+          "matched_quarter": {
+            "selected": 145,
+            "wins_at_least_1pct": 52,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.009378372778598557
+          },
+          "fixed_training_cutoff": {
+            "selected": 133,
+            "wins_at_least_1pct": 47,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.009398816463408325
+          }
+        },
+        "core_nfi_flow_absolute_flow": {
+          "average_precision": 0.367349687980382,
+          "matched_quarter": {
+            "selected": 145,
+            "wins_at_least_1pct": 50,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.00912135336986359
+          },
+          "fixed_training_cutoff": {
+            "selected": 129,
+            "wins_at_least_1pct": 45,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.009336160627192796
+          }
+        },
+        "core_nfi_flow_normalized_flow": {
+          "average_precision": 0.35310015268241235,
+          "matched_quarter": {
+            "selected": 145,
+            "wins_at_least_1pct": 50,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.009202516280907637
+          },
+          "fixed_training_cutoff": {
+            "selected": 135,
+            "wins_at_least_1pct": 48,
+            "losses_at_least_1pct": 1,
+            "mean_payoff": 0.009474176672140925
+          }
+        }
+      },
+      "all_events": {
+        "selected": 580,
+        "wins_at_least_1pct": 98,
+        "losses_at_least_1pct": 3,
+        "mean_payoff": 0.005018819217038793
+      },
+      "native": {
+        "core_nfi_flow_tag": {
+          "status": "ok",
+          "ic_mean": 0.341546,
+          "ic_std": 0.322773,
+          "ir": 1.0582,
+          "ic_positive_ratio": 0.8108,
+          "ic_count": 37,
+          "n_groups": 5,
+          "long_short_spread": 0.2349,
+          "group_final_equity": {
+            "Group_1": 1.0843,
+            "Group_2": 1.1513,
+            "Group_3": 0.9664,
+            "Group_4": 1.2408,
+            "Group_5": 1.3192
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2025_8bp/core_nfi_flow_tag",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_price": {
+          "status": "ok",
+          "ic_mean": 0.347953,
+          "ic_std": 0.303816,
+          "ir": 1.1453,
+          "ic_positive_ratio": 0.8649,
+          "ic_count": 37,
+          "n_groups": 5,
+          "long_short_spread": 0.2393,
+          "group_final_equity": {
+            "Group_1": 1.077,
+            "Group_2": 1.1502,
+            "Group_3": 0.967,
+            "Group_4": 1.2625,
+            "Group_5": 1.3163
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2025_8bp/core_nfi_flow_price",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_absolute_flow": {
+          "status": "ok",
+          "ic_mean": 0.346146,
+          "ic_std": 0.311514,
+          "ir": 1.1112,
+          "ic_positive_ratio": 0.8378,
+          "ic_count": 37,
+          "n_groups": 5,
+          "long_short_spread": 0.2331,
+          "group_final_equity": {
+            "Group_1": 1.0808,
+            "Group_2": 1.1458,
+            "Group_3": 0.9626,
+            "Group_4": 1.2709,
+            "Group_5": 1.3139
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2025_8bp/core_nfi_flow_absolute_flow",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_normalized_flow": {
+          "status": "ok",
+          "ic_mean": 0.343239,
+          "ic_std": 0.318967,
+          "ir": 1.0761,
+          "ic_positive_ratio": 0.8378,
+          "ic_count": 37,
+          "n_groups": 5,
+          "long_short_spread": 0.2505,
+          "group_final_equity": {
+            "Group_1": 1.0738,
+            "Group_2": 1.1613,
+            "Group_3": 0.9564,
+            "Group_4": 1.2527,
+            "Group_5": 1.3243
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2025_8bp/core_nfi_flow_normalized_flow",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        }
+      },
+      "common_weeks": 37,
+      "common_week_ic": {
+        "core_nfi_flow_tag": 0.34154627091460427,
+        "core_nfi_flow_price": 0.3479527408238943,
+        "core_nfi_flow_absolute_flow": 0.3461463838303459,
+        "core_nfi_flow_normalized_flow": 0.3432387030747509
+      },
+      "rank_ic_reconciliation_rows": 148
+    },
+    "2026_8bp": {
+      "models": {
+        "core_nfi_flow_tag": {
+          "average_precision": 0.29979082164578086,
+          "matched_quarter": {
+            "selected": 76,
+            "wins_at_least_1pct": 22,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.007094849310540013
+          },
+          "fixed_training_cutoff": {
+            "selected": 66,
+            "wins_at_least_1pct": 18,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.006932443769178514
+          }
+        },
+        "core_nfi_flow_price": {
+          "average_precision": 0.3137983157931246,
+          "matched_quarter": {
+            "selected": 76,
+            "wins_at_least_1pct": 22,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.007094849310540013
+          },
+          "fixed_training_cutoff": {
+            "selected": 48,
+            "wins_at_least_1pct": 12,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.006363056422022568
+          }
+        },
+        "core_nfi_flow_absolute_flow": {
+          "average_precision": 0.32249741755669004,
+          "matched_quarter": {
+            "selected": 76,
+            "wins_at_least_1pct": 22,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.00713365513759075
+          },
+          "fixed_training_cutoff": {
+            "selected": 47,
+            "wins_at_least_1pct": 12,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.006468905388032771
+          }
+        },
+        "core_nfi_flow_normalized_flow": {
+          "average_precision": 0.2926909284570459,
+          "matched_quarter": {
+            "selected": 76,
+            "wins_at_least_1pct": 21,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.0069542665944602846
+          },
+          "fixed_training_cutoff": {
+            "selected": 51,
+            "wins_at_least_1pct": 13,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.006281992852047488
+          }
+        }
+      },
+      "all_events": {
+        "selected": 305,
+        "wins_at_least_1pct": 42,
+        "losses_at_least_1pct": 1,
+        "mean_payoff": 0.0042290301230862234
+      },
+      "native": {
+        "core_nfi_flow_tag": {
+          "status": "ok",
+          "ic_mean": 0.33486,
+          "ic_std": 0.394561,
+          "ir": 0.8487,
+          "ic_positive_ratio": 0.8214,
+          "ic_count": 28,
+          "n_groups": 5,
+          "long_short_spread": 0.1478,
+          "group_final_equity": {
+            "Group_1": 1.0602,
+            "Group_2": 1.094,
+            "Group_3": 1.1578,
+            "Group_4": 1.1003,
+            "Group_5": 1.2079
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2026_8bp/core_nfi_flow_tag",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_price": {
+          "status": "ok",
+          "ic_mean": 0.265659,
+          "ic_std": 0.38093,
+          "ir": 0.6974,
+          "ic_positive_ratio": 0.7931,
+          "ic_count": 29,
+          "n_groups": 5,
+          "long_short_spread": 0.133,
+          "group_final_equity": {
+            "Group_1": 1.057,
+            "Group_2": 1.1095,
+            "Group_3": 1.1495,
+            "Group_4": 1.1126,
+            "Group_5": 1.19
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2026_8bp/core_nfi_flow_price",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_absolute_flow": {
+          "status": "ok",
+          "ic_mean": 0.25778,
+          "ic_std": 0.413012,
+          "ir": 0.6241,
+          "ic_positive_ratio": 0.7931,
+          "ic_count": 29,
+          "n_groups": 5,
+          "long_short_spread": 0.1087,
+          "group_final_equity": {
+            "Group_1": 1.0675,
+            "Group_2": 1.113,
+            "Group_3": 1.1163,
+            "Group_4": 1.136,
+            "Group_5": 1.1763
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2026_8bp/core_nfi_flow_absolute_flow",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_flow_normalized_flow": {
+          "status": "ok",
+          "ic_mean": 0.228146,
+          "ic_std": 0.40268,
+          "ir": 0.5666,
+          "ic_positive_ratio": 0.8276,
+          "ic_count": 29,
+          "n_groups": 5,
+          "long_short_spread": 0.1081,
+          "group_final_equity": {
+            "Group_1": 1.0692,
+            "Group_2": 1.0933,
+            "Group_3": 1.1387,
+            "Group_4": 1.1288,
+            "Group_5": 1.1774
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_signed_flow_entry_20261126_v1/diagnostics/2026_8bp/core_nfi_flow_normalized_flow",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        }
+      },
+      "common_weeks": 28,
+      "common_week_ic": {
+        "core_nfi_flow_tag": 0.33485990787757236,
+        "core_nfi_flow_price": 0.2572899394090796,
+        "core_nfi_flow_absolute_flow": 0.23841478647793407,
+        "core_nfi_flow_normalized_flow": 0.2434367505094084
+      },
+      "rank_ic_reconciliation_rows": 115
+    },
+    "late_8bp": {
+      "models": {
+        "core_nfi_flow_tag": {
+          "average_precision": 0.3666666666666667,
+          "matched_quarter": {
+            "selected": 2,
+            "wins_at_least_1pct": 1,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.007156123555091108
+          },
+          "fixed_training_cutoff": {
+            "selected": 0,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": null
+          }
+        },
+        "core_nfi_flow_price": {
+          "average_precision": 0.3666666666666667,
+          "matched_quarter": {
+            "selected": 2,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.002885652218190969
+          },
+          "fixed_training_cutoff": {
+            "selected": 0,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": null
+          }
+        },
+        "core_nfi_flow_absolute_flow": {
+          "average_precision": 0.7,
+          "matched_quarter": {
+            "selected": 2,
+            "wins_at_least_1pct": 1,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.007156123555091108
+          },
+          "fixed_training_cutoff": {
+            "selected": 0,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": null
+          }
+        },
+        "core_nfi_flow_normalized_flow": {
+          "average_precision": 0.325,
+          "matched_quarter": {
+            "selected": 2,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": 0.002885652218190969
+          },
+          "fixed_training_cutoff": {
+            "selected": 0,
+            "wins_at_least_1pct": 0,
+            "losses_at_least_1pct": 0,
+            "mean_payoff": null
+          }
+        }
+      },
+      "all_events": {
+        "selected": 11,
+        "wins_at_least_1pct": 2,
+        "losses_at_least_1pct": 0,
+        "mean_payoff": 0.0034750174644215936
+      }
+    }
+  },
+  "checks": {
+    "positive_training_flow_coefficient": false,
+    "2025_15bp": {
+      "support": true,
+      "rank_ic": false,
+      "precision": false,
+      "equal_count_net": false,
+      "equal_count_winners": false,
+      "equal_count_losses": true,
+      "fixed_cutoff_support": true
+    },
+    "2026_15bp": {
+      "support": true,
+      "rank_ic": false,
+      "precision": false,
+      "equal_count_net": false,
+      "equal_count_winners": false,
+      "equal_count_losses": true,
+      "fixed_cutoff_support": true
+    },
+    "15bp_matched_quarter_pooled": false,
+    "15bp_fixed_training_cutoff_pooled": false,
+    "2025_8bp": {
+      "support": true,
+      "rank_ic": false,
+      "precision": false,
+      "equal_count_net": false,
+      "equal_count_winners": false,
+      "equal_count_losses": true,
+      "fixed_cutoff_support": true
+    },
+    "2026_8bp": {
+      "support": true,
+      "rank_ic": false,
+      "precision": false,
+      "equal_count_net": false,
+      "equal_count_winners": false,
+      "equal_count_losses": true,
+      "fixed_cutoff_support": true
+    },
+    "8bp_matched_quarter_pooled": false,
+    "8bp_fixed_training_cutoff_pooled": false
+  },
+  "advance": false,
+  "native_factor_analysis_runs": 16,
+  "new_native_accounts": 0,
+  "orders_enabled": false
+}

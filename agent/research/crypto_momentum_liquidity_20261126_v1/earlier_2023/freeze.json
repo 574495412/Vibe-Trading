@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/earlier_2023/protocol.json",
+      "sha256": "68b70f9210a2cb8b85ea3e11ec16db4d674a3d237f1b0836353b9ed16a50e566"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/earlier_2023/study.py",
+      "sha256": "65bc73ade45b491d2ada3fd66d052e6e306a590fa9ec9f6692a156c39339031b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/annual_archives.py",
+      "sha256": "ccec2660870cbc17c3f9f9d41c9f95bf80a8d44b420f620c83981fb958bd8c04"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/result.json",
+      "sha256": "1242c4b807f302594facc25d501fd7d620e6601e71a488016b25df1b0d734da4"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/study.py",
+      "sha256": "d928b5c6e542cb7838b0f92c360ba9702f93d11e3124b5eaff8f96ff00d8677d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/input.json",
+      "sha256": "04add887f7edc4a8c547683464550848774f8690e71f74fb0df6d893110c247e"
+    }
+  ],
+  "parent_freeze": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/freeze.json",
+    "sha256": "59aebde724f261ea0bbc6977b9898ad28c41f6e0af2eedad2cc848f1fcb7711e"
+  },
+  "decision_clocks": [
+    "2023-06-05T00:00:00+00:00",
+    "2023-06-19T00:00:00+00:00",
+    "2023-07-03T00:00:00+00:00",
+    "2023-07-17T00:00:00+00:00",
+    "2023-07-31T00:00:00+00:00",
+    "2023-08-14T00:00:00+00:00",
+    "2023-08-28T00:00:00+00:00",
+    "2023-09-11T00:00:00+00:00",
+    "2023-09-25T00:00:00+00:00",
+    "2023-10-09T00:00:00+00:00",
+    "2023-10-23T00:00:00+00:00",
+    "2023-11-06T00:00:00+00:00",
+    "2023-11-20T00:00:00+00:00",
+    "2023-12-04T00:00:00+00:00"
+  ],
+  "early_slice_economics_observed": false
+}

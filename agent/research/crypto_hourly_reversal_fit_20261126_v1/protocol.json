@@ -1,0 +1,17 @@
+{
+  "source": {
+    "author": "Weijia Xue and Chunyang Zhou",
+    "title": "Diagnostic expectations and cryptocurrency returns",
+    "doi": "10.1016/j.jedc.2026.105416",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0165188926001612",
+    "supported_mechanism": "The public paper preview reports coin-level predictive regression on the preceding one-hour return, for future horizons of one to four hours."
+  },
+  "hypothesis": "Preserving the estimated coin-specific reversal strength improves the four-hour ranking and cost-adjusted tail opportunities against a uniform prior-hour reversal.",
+  "calibration": "Use each eligible USD-M contract's archived 2024 four-hour snapshots and no 2025 labels. For each coin use OLS with intercept of the future four-hour log return on the last fully completed hourly log return. Require 360 matched 2024 labels. Retain all slope signs and do not use the fitted intercept in the ranking. Model stays frozen through the entire test.",
+  "signal": "The candidate is the fitted coin slope times its last hourly log return. The matched control is the negative same-hour log return. This is a local portfolio adaptation because the public preview does not specify the complete execution protocol.",
+  "scoring_window": "2025-01-01 through 2026-11-25 UTC on four-hour clocks. Use the prior-turnover daily top 80 of the Binance USD-M native replay. At least 40 contracts need the formation inputs for both scores.",
+  "label": "Use five-minute positive-volume opens at formation +5 minutes and formation +4 hours +5 minutes, with both 8 and 15 bp charged on each executed notional. Reconstruct realized funding on observed hourly mark prices. Accept zero funding only when verified events bracket the interval without a gap greater than 9 hours.",
+  "adequacy": "Require pooled funded Rank IC above 0.03 and the uniform-reversal Rank IC, and positive candidate Rank IC in both years. Each advancing side must show at least 500 common dates per year, positive and higher mean net opportunity in both years and fee cases, and better +5% hit rate with no increase in the -5% loss rate pooled under both fees.",
+  "scope": "Native factor_analysis and opportunity labels; each advancing candidate requires standalone and shared-capital Freqtrade wallet tests.",
+  "orders_enabled": false
+}

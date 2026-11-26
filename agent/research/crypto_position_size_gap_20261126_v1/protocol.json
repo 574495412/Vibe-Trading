@@ -1,0 +1,31 @@
+{
+  "hypothesis": "Among Binance perpetuals with growing base-unit open interest, top traders' short exposure distributed less broadly across accounts may identify crowded shorts vulnerable to covering. Weight the short-size-versus-breadth gap by base-unit OI growth and compare with unweighted gap and raw short-position share.",
+  "sources": [
+    "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#top-trader-long-short-position-ratio-market_data",
+    "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#top-trader-long-short-account-ratio-market_data",
+    "https://doi.org/10.1016/j.jbef.2023.100812",
+    "https://github.com/binance/binance-public-data/tree/d571690eb66760763b0bd6e27e8cd35603c7e244"
+  ],
+  "separation_from_prior_research": "The prior three-coin Freqtrade study tested low outright account and position ratios against each instrument's own trailing calendar. This is a cross-sectional short-size-minus-count comparison within the same exchange-defined top trader group, combined with OI expansion.",
+  "years": [
+    2024,
+    2025,
+    2026
+  ],
+  "days": [
+    3,
+    17
+  ],
+  "checks": [
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "universe": "First 32 non-BTC perpetuals in each day's pinned prior turnover ordering. Include sampled times with at least 12 assets in a common mask after positive OI growth and complete observations. Last evaluation time comes from each registered source plan, so exclude any incomplete forward horizon.",
+  "timing": "At UTC decision t, use archive observations t-10m and t-2h-10m exactly. The 10-minute lag models source availability; the files contain exchange measurement times without verified first-seen timestamps. Fit no parameters. Deduct costs when measuring top-four realized forward price labels.",
+  "formula": "Transform positive exchange L/S ratios into net shares (R-1)/(R+1). Let short concentration equal top-account-share minus top-position-share. Candidate = short concentration times log(base OI recent / base OI old). Both controls use the same positive OI-growth mask, and respectively rank short concentration and negative top-position share. Exchange top traders are ranked by margin balance, with no evidence of their aggregate profits or identities.",
+  "labels": "Primary OPEN to OPEN after a five-minute delay and 4h holding. Secondary 24h noon only, one date per clock. All uses positive-volume trade opens. Accounting uses price outcomes at 15 and 8 bps per side without leverage, funding or wallet.",
+  "gate": "Primary sample sizes 50 paired clocks per window. Pooled rank IC > .02, above both controls, IR > .15. Both 2024 and 2025 and the proximate 2026 cohort have positive IC, net mean greater than zero and both controls at both costs, +5% rate higher than both controls and -5% rate no higher than the worse. Secondary does not admit a factor."
+}

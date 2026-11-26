@@ -1,0 +1,86 @@
+{
+  "sources": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_highlow_spread_20261126_v1/study.py",
+      "sha256": "351501ef19929895f1140581c06fa2c0cceea1f3616ca69cdd407025196da9b6"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_highlow_spread_20261126_v1/protocol.json",
+      "sha256": "959246deda3bcd7c6c20e110f0f48ab26ef3905ca90745670cc0bac60208f37f"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_highlow_spread_20261126_v1/zoo/core/highlow_spread.py",
+      "sha256": "058d7cf0f3a6568e561f06ab455dd40e741baf3b73043cd5840aaad1d3edd95e"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/result.json",
+      "sha256": "041d9b5e4b6547a0ab79d489166fc47ae40767e9874c2aa4b9b2a5ae8b314f65"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/study.py",
+      "sha256": "8d3d063658c95e45fe6fd614f4dfd5817f6dcdd2674dec42b46b0da068a6501e"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/freeze.json",
+      "sha256": "b424a4a580d8cf6675b01b300d56e396074e28556a588fc20141c1a8ec9a3191"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_weekly_high_anchor_20261126_v1/study.py",
+      "sha256": "ca6436deede0ad64c39ba7d602acfe658e1d695eaac6347047e122198b3b0728"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_signed_semivariance_20261126_v1/study.py",
+      "sha256": "d0d441cf5785a7a77bc6aa86992ad4bb9db4a2c398e9bfdd12f23c4af2ebe8c8"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/study.py",
+      "sha256": "3590dbff1ae9d1c9d26465d3384f857e9bddee52910783d3adc7df1a003dd949"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/continuous_native_inputs.py",
+      "sha256": "8753f33fcb567288c8bc7abb14593aa1d791f5f3f3b8cec6db18ee797b03d957"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/registry.py",
+      "sha256": "a60f7489b8a8ab2439bfcc29157ef3147a0a599e1d6d5484895a9ca91f19c11d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/factor_analysis_core.py",
+      "sha256": "4a611040f39e09d043ad2a7116c9a7bf7633d0f1054bed63a6f538c61591c86b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/factor_analysis_tool.py",
+      "sha256": "bdba14f96992593589e1bf31ed6a11d7fd8092edc9ba4ca39fe34054bc05745b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/skills/factor-research/SKILL.md",
+      "sha256": "378fbaaeca799415913a41a2d42e5e6b05f23afd5714e4022e521243581c9ff5"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/pooled/gross/core_crypto_price_impact_mean_control/factor.csv.gz",
+      "sha256": "d7c3bc4d01273dc21b1e4c436a783ebc871323006ac2b4b439e199ab797ee216"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/pooled/gross/core_crypto_impact_sample_price_volatility/factor.csv.gz",
+      "sha256": "dcae88472f1039e639eef03c4b9b8b1fb34047d3065bb7bf80f372fe16a86450"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/pooled/gross/labels.csv.gz",
+      "sha256": "78ae856acbac659cc503908af4ade3d6797d10e2600767d79f0f76b6307565f7"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/pooled/funding_to_open.csv.gz",
+      "sha256": "bd4bce10d9585973483ff7c0c3dff18087a1e827f077c6e8e5ad81a16bb549ab"
+    }
+  ],
+  "native_input_gate": {
+    "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/recent_two_year_native_preflight.json",
+    "sha256": "db528013092edf7606eb9d414c4f597a5d30f4820e621036fb07cb1b899d5462"
+  },
+  "manifest": {
+    "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/recent_two_year_inputs_20261126/shards.json",
+    "sha256": "e3a837dc8ab9f11834069fac31b3c91c8baf7e8ead2589fb7e9aefa3043ba255"
+  },
+  "observed_candidate_outcomes_at_freeze": false,
+  "orders_enabled": false
+}

@@ -1,0 +1,14 @@
+{
+  "hypothesis": "A larger estimated spread earns an illiquidity premium on this futures universe. Rank high for long and low for short. Report both leg tails with their initially specified orientations.",
+  "estimator": "Corwin–Schultz 2012 adjacent high-low ranges, negatives floored to zero per pair of candles. Arithmetic mean of 28 estimates from 29 contiguous fully closed UTC daily candles. Use the continuous-market treatment in Brauneis et al. 2021 without an overnight closure correction. The 28-day window and premium hypothesis are local research choices.",
+  "sources": [
+    "https://doi.org/10.1111/j.1540-6261.2012.01729.x",
+    "https://doi.org/10.1016/j.jbankfin.2020.106041"
+  ],
+  "universe_and_labels": "Use the frozen near-two-year daily Binance USD-M pool and the archived weekly Amihud and price volatility comparators. Preserve the same nonoverlapping native 5m entry/exit opportunities and mark-based funding cash. Restrict all diagnostics to common feature coverage. Require 40 names per date, with no changes to scheduled dates or delayed labels.",
+  "costs_per_side_bp": [8, 15],
+  "measurement": "Registry factor and deployed factor_analysis implementation with five groups, gross and funding-adjusted labels. Net opportunity tail ranks use eight contracts per side, fees on entry and exit traded amount, plus exact historical funding available in the archived labels. Exclude a date from all tail comparisons if any selected outcome is missing. Report the Spearman correlation of factor ranks with each frozen control by week.",
+  "admission": "Funding-adjusted pooled Rank IC must exceed 0.03 and both controls, with positive Rank IC in each calendar year and at least 30 matched economic weeks each year. Each leg must beat both controls on pooled +5% hit rate, with no increase in -5% loss rate, and exceed zero and both control means each year at both costs.",
+  "scope": "Predictive and trade opportunity screening. Native Freqtrade account comparison is required following admission.",
+  "orders_enabled": false
+}

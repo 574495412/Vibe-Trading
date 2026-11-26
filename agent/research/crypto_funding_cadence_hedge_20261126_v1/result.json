@@ -1,0 +1,1588 @@
+{
+  "freeze": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_cadence_hedge_20261126_v1/freeze.json",
+    "sha256": "df4c9b96cb75d827986f262b703d8252008f754659c7dfe63a7154034eb0d486"
+  },
+  "coverage": {
+    "excluded": [
+      {
+        "clock": "2026-10-13T00:05:00+00:00",
+        "pair": "GTC/USDT:USDT",
+        "reason": "beta_history"
+      }
+    ],
+    "original_opportunities": 56,
+    "original_active_days": 53,
+    "funding_sum_checks": 53,
+    "source_reads": {
+      "1h-funding_rate": 1,
+      "1h-mark": 1,
+      "5m-futures": 1,
+      "4h-futures": 44
+    }
+  },
+  "observations": [
+    {
+      "clock": "2025-05-31T00:05:00+00:00",
+      "pair": "LPT/USDT:USDT",
+      "beta": 2.0801186326869505,
+      "alt_price_return": -0.20006724949562882,
+      "alt_funding_paid": -0.09336423904211977,
+      "btc_price_return": 0.004603062747974729,
+      "btc_funding_paid": 0.00011652794310735553
+    },
+    {
+      "clock": "2025-06-06T00:05:00+00:00",
+      "pair": "RVN/USDT:USDT",
+      "beta": 1.2188940257807916,
+      "alt_price_return": -0.06939625260235938,
+      "alt_funding_paid": -0.032295567212477505,
+      "btc_price_return": 0.027832199841764993,
+      "btc_funding_paid": -9.156960975536834e-05
+    },
+    {
+      "clock": "2025-06-08T00:05:00+00:00",
+      "pair": "MASK/USDT:USDT",
+      "beta": 1.7583144816436818,
+      "alt_price_return": -0.08137265531822624,
+      "alt_funding_paid": -0.027709146378516205,
+      "btc_price_return": 0.002022761519925531,
+      "btc_funding_paid": -1.7757133143426411e-06
+    },
+    {
+      "clock": "2025-06-11T00:05:00+00:00",
+      "pair": "AXL/USDT:USDT",
+      "beta": 1.198486910541443,
+      "alt_price_return": -0.06194339996041953,
+      "alt_funding_paid": -0.06978202657225549,
+      "btc_price_return": -0.01320896308867503,
+      "btc_funding_paid": 0.00015192033738633677
+    },
+    {
+      "clock": "2025-07-21T00:05:00+00:00",
+      "pair": "XTZ/USDT:USDT",
+      "beta": 1.1428318592586573,
+      "alt_price_return": -0.06805293005671087,
+      "alt_funding_paid": -0.0024011957695169363,
+      "btc_price_return": 0.001353896616966832,
+      "btc_funding_paid": 0.0003032279072272885
+    },
+    {
+      "clock": "2025-08-20T00:05:00+00:00",
+      "pair": "API3/USDT:USDT",
+      "beta": 1.7007914589834419,
+      "alt_price_return": 0.10600361119470358,
+      "alt_funding_paid": -0.08299033213544958,
+      "btc_price_return": 0.008598939520114257,
+      "btc_funding_paid": 7.465591804722122e-05
+    },
+    {
+      "clock": "2025-09-30T00:05:00+00:00",
+      "pair": "SUPER/USDT:USDT",
+      "beta": 1.1611256625872683,
+      "alt_price_return": -0.05894995394534852,
+      "alt_funding_paid": -0.008149975426750517,
+      "btc_price_return": -0.0011511596884171693,
+      "btc_funding_paid": 0.00011759843547251962
+    },
+    {
+      "clock": "2025-10-21T00:05:00+00:00",
+      "pair": "BIO/USDT:USDT",
+      "beta": 2.7938013823648555,
+      "alt_price_return": -0.11108860759493677,
+      "alt_funding_paid": -0.02574281994276359,
+      "btc_price_return": -0.017914900369505604,
+      "btc_funding_paid": -4.533561046304926e-05
+    },
+    {
+      "clock": "2025-10-28T00:05:00+00:00",
+      "pair": "ME/USDT:USDT",
+      "beta": 2.0288638371090117,
+      "alt_price_return": 0.010473313192346456,
+      "alt_funding_paid": -0.007861430435140556,
+      "btc_price_return": -0.012033594112350388,
+      "btc_funding_paid": 0.00010785379286228406
+    },
+    {
+      "clock": "2025-11-10T00:05:00+00:00",
+      "pair": "KAVA/USDT:USDT",
+      "beta": 1.705734089583483,
+      "alt_price_return": 0.05573350416399747,
+      "alt_funding_paid": -0.04161094536461484,
+      "btc_price_return": 0.013606417183834818,
+      "btc_funding_paid": 0.00015328517284605018
+    },
+    {
+      "clock": "2025-11-28T00:05:00+00:00",
+      "pair": "ORCA/USDT:USDT",
+      "beta": 1.4259318216958041,
+      "alt_price_return": -0.047244094488189003,
+      "alt_funding_paid": -0.018962994502712188,
+      "btc_price_return": -0.003445431430320167,
+      "btc_funding_paid": 2.2885771010980147e-05
+    },
+    {
+      "clock": "2025-11-28T00:05:00+00:00",
+      "pair": "SUPER/USDT:USDT",
+      "beta": 1.7384334089406697,
+      "alt_price_return": -0.042328042328042326,
+      "alt_funding_paid": -0.025849642653075686,
+      "btc_price_return": -0.003445431430320167,
+      "btc_funding_paid": 2.2885771010980147e-05
+    },
+    {
+      "clock": "2025-11-30T00:05:00+00:00",
+      "pair": "SKL/USDT:USDT",
+      "beta": 1.4931789283242674,
+      "alt_price_return": -0.07616361071932298,
+      "alt_funding_paid": -0.007844502967383633,
+      "btc_price_return": -0.01946955049020538,
+      "btc_funding_paid": 0.00011032778423129702
+    },
+    {
+      "clock": "2025-12-06T00:05:00+00:00",
+      "pair": "LUNA2/USDT:USDT",
+      "beta": 1.2398200207432808,
+      "alt_price_return": 0.3573730862207898,
+      "alt_funding_paid": -0.06229732053413338,
+      "btc_price_return": 0.0017713569671318208,
+      "btc_funding_paid": 4.288424771178623e-05
+    },
+    {
+      "clock": "2025-12-26T00:05:00+00:00",
+      "pair": "BANANA/USDT:USDT",
+      "beta": 1.525927396058939,
+      "alt_price_return": 0.03256078487132075,
+      "alt_funding_paid": -0.004596701216698397,
+      "btc_price_return": 0.0032438805222383404,
+      "btc_funding_paid": 0.00017338684817022886
+    },
+    {
+      "clock": "2025-12-28T00:05:00+00:00",
+      "pair": "ONT/USDT:USDT",
+      "beta": 1.1488294909455448,
+      "alt_price_return": -0.0676100628930818,
+      "alt_funding_paid": -0.01413087542111005,
+      "btc_price_return": 0.0010490490216847892,
+      "btc_funding_paid": 0.00027425146438956515
+    },
+    {
+      "clock": "2026-01-01T00:05:00+00:00",
+      "pair": "POLYX/USDT:USDT",
+      "beta": 1.1868248453100734,
+      "alt_price_return": -0.02271535907740696,
+      "alt_funding_paid": -0.02421409072999641,
+      "btc_price_return": 0.009581179581578558,
+      "btc_funding_paid": 0.00017377124659288457
+    },
+    {
+      "clock": "2026-01-10T00:05:00+00:00",
+      "pair": "GMT/USDT:USDT",
+      "beta": 1.1160527994033231,
+      "alt_price_return": 0.1261491317671093,
+      "alt_funding_paid": -0.02315709236423431,
+      "btc_price_return": -0.0023150293737282945,
+      "btc_funding_paid": 0.00022620985068169853
+    },
+    {
+      "clock": "2026-01-18T00:05:00+00:00",
+      "pair": "AXS/USDT:USDT",
+      "beta": 1.516846867201909,
+      "alt_price_return": -0.06065400843881852,
+      "alt_funding_paid": -0.054572301998065016,
+      "btc_price_return": -0.024606752198720216,
+      "btc_funding_paid": 0.00019578527030308633
+    },
+    {
+      "clock": "2026-01-20T00:05:00+00:00",
+      "pair": "DUSK/USDT:USDT",
+      "beta": 0.7965580153406334,
+      "alt_price_return": 0.0386367951395481,
+      "alt_funding_paid": -0.009710680261515503,
+      "btc_price_return": -0.045361772269879364,
+      "btc_funding_paid": 0.0002157670618385737
+    },
+    {
+      "clock": "2026-01-26T00:05:00+00:00",
+      "pair": "AUCTION/USDT:USDT",
+      "beta": 0.9828539320370778,
+      "alt_price_return": -0.11372549019607836,
+      "alt_funding_paid": -0.03847418164919694,
+      "btc_price_return": 0.013696189026493277,
+      "btc_funding_paid": 0.00012857707403633858
+    },
+    {
+      "clock": "2026-02-02T00:05:00+00:00",
+      "pair": "ZK/USDT:USDT",
+      "beta": 1.4154948496944912,
+      "alt_price_return": -0.05923994038748126,
+      "alt_funding_paid": -0.0319920391403054,
+      "btc_price_return": 0.013143972621675992,
+      "btc_funding_paid": -0.00011067664600207073
+    },
+    {
+      "clock": "2026-02-03T00:05:00+00:00",
+      "pair": "ZIL/USDT:USDT",
+      "beta": 1.6388871136876535,
+      "alt_price_return": 0.040076335877862634,
+      "alt_funding_paid": -0.11718835595001885,
+      "btc_price_return": -0.0361685604877221,
+      "btc_funding_paid": 1.9061018822751784e-05
+    },
+    {
+      "clock": "2026-02-13T00:05:00+00:00",
+      "pair": "ME/USDT:USDT",
+      "beta": 1.1955519985750023,
+      "alt_price_return": -0.09080393290919597,
+      "alt_funding_paid": -0.01856948516162024,
+      "btc_price_return": 0.03590969263507948,
+      "btc_funding_paid": 7.351675383607011e-06
+    },
+    {
+      "clock": "2026-02-13T00:05:00+00:00",
+      "pair": "MOVE/USDT:USDT",
+      "beta": 1.2059706553670877,
+      "alt_price_return": 0.01623237932507471,
+      "alt_funding_paid": -0.010104006235856538,
+      "btc_price_return": 0.03590969263507948,
+      "btc_funding_paid": 7.351675383607011e-06
+    },
+    {
+      "clock": "2026-02-17T00:05:00+00:00",
+      "pair": "RPL/USDT:USDT",
+      "beta": 1.066811113268351,
+      "alt_price_return": -0.162932016710976,
+      "alt_funding_paid": -0.033192586068813146,
+      "btc_price_return": -0.018012427775904727,
+      "btc_funding_paid": 0.000107766457909494
+    },
+    {
+      "clock": "2026-02-18T00:05:00+00:00",
+      "pair": "ORCA/USDT:USDT",
+      "beta": 0.9905069635150379,
+      "alt_price_return": 0.16828193832599125,
+      "alt_funding_paid": -0.12011127438223092,
+      "btc_price_return": -0.015622849582902498,
+      "btc_funding_paid": -4.7883185270534354e-06
+    },
+    {
+      "clock": "2026-02-25T00:05:00+00:00",
+      "pair": "STEEM/USDT:USDT",
+      "beta": 0.6938031042289948,
+      "alt_price_return": 0.13939507796355444,
+      "alt_funding_paid": -0.06026758925188689,
+      "btc_price_return": 0.06409831503709773,
+      "btc_funding_paid": -3.108648690324195e-05
+    },
+    {
+      "clock": "2026-03-13T00:05:00+00:00",
+      "pair": "OGN/USDT:USDT",
+      "beta": 1.0985520214939695,
+      "alt_price_return": -0.04166666666666663,
+      "alt_funding_paid": -0.007267228442117585,
+      "btc_price_return": 0.0030512594590459408,
+      "btc_funding_paid": 3.293333118477617e-05
+    },
+    {
+      "clock": "2026-03-17T00:05:00+00:00",
+      "pair": "G/USDT:USDT",
+      "beta": 0.8921296086410422,
+      "alt_price_return": -0.17701279157261096,
+      "alt_funding_paid": -0.016506025344243752,
+      "btc_price_return": -0.013783299750764533,
+      "btc_funding_paid": -0.00010191623419000214
+    },
+    {
+      "clock": "2026-03-19T00:05:00+00:00",
+      "pair": "ANKR/USDT:USDT",
+      "beta": 1.018888230057181,
+      "alt_price_return": -0.023069001029866087,
+      "alt_funding_paid": -0.005264847428753733,
+      "btc_price_return": -0.016824410148039037,
+      "btc_funding_paid": -1.1803492527244382e-05
+    },
+    {
+      "clock": "2026-03-19T00:05:00+00:00",
+      "pair": "ENJ/USDT:USDT",
+      "beta": 0.7148956745109708,
+      "alt_price_return": 0.06784660766961648,
+      "alt_funding_paid": -0.06126047226458092,
+      "btc_price_return": -0.016824410148039037,
+      "btc_funding_paid": -1.1803492527244382e-05
+    },
+    {
+      "clock": "2026-03-21T00:05:00+00:00",
+      "pair": "WAXP/USDT:USDT",
+      "beta": 0.7822684652627462,
+      "alt_price_return": -0.10884184308841849,
+      "alt_funding_paid": -0.01914670844381048,
+      "btc_price_return": -0.02382188628709403,
+      "btc_funding_paid": 1.142300274969705e-05
+    },
+    {
+      "clock": "2026-03-25T00:05:00+00:00",
+      "pair": "ONT/USDT:USDT",
+      "beta": 0.8244371866746798,
+      "alt_price_return": 0.038590604026845554,
+      "alt_funding_paid": -0.06075037008066105,
+      "btc_price_return": 0.007258138695686034,
+      "btc_funding_paid": 8.277672585406783e-05
+    },
+    {
+      "clock": "2026-04-09T00:05:00+00:00",
+      "pair": "ENJ/USDT:USDT",
+      "beta": 0.3975152580316412,
+      "alt_price_return": 0.0980966325036603,
+      "alt_funding_paid": -0.07205696172093325,
+      "btc_price_return": 0.0110668886241172,
+      "btc_funding_paid": 3.633087123714069e-05
+    },
+    {
+      "clock": "2026-04-27T00:05:00+00:00",
+      "pair": "ORCA/USDT:USDT",
+      "beta": 0.6511833320326654,
+      "alt_price_return": 0.21816770186335388,
+      "alt_funding_paid": -0.06316082258458705,
+      "btc_price_return": -0.017240239766944,
+      "btc_funding_paid": -0.0001795925287490389
+    },
+    {
+      "clock": "2026-05-30T00:05:00+00:00",
+      "pair": "ID/USDT:USDT",
+      "beta": 1.554837787071933,
+      "alt_price_return": 0.07643142476697729,
+      "alt_funding_paid": -0.07887897470907601,
+      "btc_price_return": 0.0050802524748028155,
+      "btc_funding_paid": 0.00015437829636468149
+    },
+    {
+      "clock": "2026-06-01T00:05:00+00:00",
+      "pair": "HIVE/USDT:USDT",
+      "beta": 0.9220113685862223,
+      "alt_price_return": -0.08713503649635035,
+      "alt_funding_paid": -0.0125502206126786,
+      "btc_price_return": -0.0333884970157351,
+      "btc_funding_paid": 0.0002371056762513282
+    },
+    {
+      "clock": "2026-06-08T00:05:00+00:00",
+      "pair": "FIDA/USDT:USDT",
+      "beta": 1.0706994600087714,
+      "alt_price_return": -0.12533640907343324,
+      "alt_funding_paid": -0.012892019134840485,
+      "btc_price_return": -0.003645398415951795,
+      "btc_funding_paid": 2.0178719603223447e-05
+    },
+    {
+      "clock": "2026-07-12T00:05:00+00:00",
+      "pair": "T/USDT:USDT",
+      "beta": 1.0799227361415795,
+      "alt_price_return": 0.156075568913697,
+      "alt_funding_paid": -0.10259267157569832,
+      "btc_price_return": 0.0037824495594984686,
+      "btc_funding_paid": 0.00015467715900397124
+    },
+    {
+      "clock": "2026-07-14T00:05:00+00:00",
+      "pair": "1000XEC/USDT:USDT",
+      "beta": 0.9105129925299681,
+      "alt_price_return": -0.13762301286903866,
+      "alt_funding_paid": -0.011359600222437583,
+      "btc_price_return": 0.042898867028276166,
+      "btc_funding_paid": 0.00019741459502367283
+    },
+    {
+      "clock": "2026-07-29T00:05:00+00:00",
+      "pair": "COTI/USDT:USDT",
+      "beta": 0.6487985175130729,
+      "alt_price_return": 0.6474852741277755,
+      "alt_funding_paid": -0.013970302192650805,
+      "btc_price_return": 1.4058128800620295e-05,
+      "btc_funding_paid": 0.0002219531884090826
+    },
+    {
+      "clock": "2026-08-22T00:05:00+00:00",
+      "pair": "ONG/USDT:USDT",
+      "beta": 0.38383689209050476,
+      "alt_price_return": -0.24028856825749167,
+      "alt_funding_paid": -0.023836778032012763,
+      "btc_price_return": -0.009722216870935996,
+      "btc_funding_paid": 0.00029714576711983994
+    },
+    {
+      "clock": "2026-08-27T00:05:00+00:00",
+      "pair": "ONG/USDT:USDT",
+      "beta": 0.4665737912763069,
+      "alt_price_return": -0.39956814301496435,
+      "alt_funding_paid": -0.053364315079758806,
+      "btc_price_return": 0.01524036835324205,
+      "btc_funding_paid": 0.0002313834545840521
+    },
+    {
+      "clock": "2026-09-03T00:05:00+00:00",
+      "pair": "T/USDT:USDT",
+      "beta": 0.57418462046284,
+      "alt_price_return": -0.12129109863672827,
+      "alt_funding_paid": -0.041467763460445096,
+      "btc_price_return": 0.052126922005300225,
+      "btc_funding_paid": 0.00024281336886243358
+    },
+    {
+      "clock": "2026-09-11T00:05:00+00:00",
+      "pair": "IOST/USDT:USDT",
+      "beta": 0.631770188327298,
+      "alt_price_return": -0.0683464566929134,
+      "alt_funding_paid": -0.017730947169973903,
+      "btc_price_return": 0.006426063791677317,
+      "btc_funding_paid": 0.0001591923250301217
+    },
+    {
+      "clock": "2026-09-14T00:05:00+00:00",
+      "pair": "MTL/USDT:USDT",
+      "beta": 0.8648101827230057,
+      "alt_price_return": 0.10750360750360755,
+      "alt_funding_paid": -0.07453822054753316,
+      "btc_price_return": 0.01659087748664989,
+      "btc_funding_paid": 0.00016059514059878612
+    },
+    {
+      "clock": "2026-09-15T00:05:00+00:00",
+      "pair": "T/USDT:USDT",
+      "beta": 0.5068814200766925,
+      "alt_price_return": -0.10439004653044703,
+      "alt_funding_paid": -0.03983691832611771,
+      "btc_price_return": -0.032779571095273186,
+      "btc_funding_paid": 0.00019495619642251205
+    },
+    {
+      "clock": "2026-09-21T00:05:00+00:00",
+      "pair": "G/USDT:USDT",
+      "beta": 0.8211243391314014,
+      "alt_price_return": -0.03259694114012046,
+      "alt_funding_paid": -0.04079998415720693,
+      "btc_price_return": 0.059413136001551514,
+      "btc_funding_paid": 0.00023956987042192155
+    },
+    {
+      "clock": "2026-10-06T00:05:00+00:00",
+      "pair": "RLC/USDT:USDT",
+      "beta": 0.9876553439489543,
+      "alt_price_return": -0.0044253721335658636,
+      "alt_funding_paid": -0.009868702023099077,
+      "btc_price_return": -0.003466341867092382,
+      "btc_funding_paid": -8.529437716124972e-07
+    },
+    {
+      "clock": "2026-10-10T00:05:00+00:00",
+      "pair": "KAIA/USDT:USDT",
+      "beta": 1.7221035219731606,
+      "alt_price_return": -0.07289936898040528,
+      "alt_funding_paid": -0.030016962946245423,
+      "btc_price_return": 0.004785048268311609,
+      "btc_funding_paid": -2.7027850649738468e-05
+    },
+    {
+      "clock": "2026-10-22T00:05:00+00:00",
+      "pair": "IOST/USDT:USDT",
+      "beta": 2.365331379594914,
+      "alt_price_return": -0.13721982531832044,
+      "alt_funding_paid": -0.019924526621593164,
+      "btc_price_return": -0.035725136482316566,
+      "btc_funding_paid": 5.04481332333624e-05
+    },
+    {
+      "clock": "2026-10-26T00:05:00+00:00",
+      "pair": "T/USDT:USDT",
+      "beta": 1.6566853999633562,
+      "alt_price_return": -0.0665068903535051,
+      "alt_funding_paid": -0.03237131317637215,
+      "btc_price_return": 0.0015128479737573919,
+      "btc_funding_paid": 0.0002796971171009159
+    },
+    {
+      "clock": "2026-11-04T00:05:00+00:00",
+      "pair": "HOT/USDT:USDT",
+      "beta": 1.6615637797319123,
+      "alt_price_return": -0.1502847694286238,
+      "alt_funding_paid": -0.008379765335660401,
+      "btc_price_return": 0.039872223103827764,
+      "btc_funding_paid": 0.00022932108076693163
+    },
+    {
+      "clock": "2026-11-09T00:05:00+00:00",
+      "pair": "HOT/USDT:USDT",
+      "beta": 1.715378584156863,
+      "alt_price_return": 0.09438146870379494,
+      "alt_funding_paid": -0.05988075708132066,
+      "btc_price_return": 0.007866655969191338,
+      "btc_funding_paid": 0.00030042769849627035
+    }
+  ],
+  "by_cost_bp": {
+    "15": {
+      "daily_endpoints": {
+        "2025-05-31T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.0405188770164449,
+          "matched_alt_cash": -0.03546585830931663,
+          "full_alt": -0.10923905100276146,
+          "short_leg_net": -0.005053018707128269,
+          "short_budget_fraction": 0.6753371803969619
+        },
+        "2025-06-06T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.034983121745143515,
+          "matched_alt_cash": -0.017998464783802497,
+          "full_alt": -0.039936685982005324,
+          "short_leg_net": -0.016984656961341018,
+          "short_budget_fraction": 0.5493250293248606
+        },
+        "2025-06-08T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.02366792350329808,
+          "matched_alt_cash": -0.02046784918298213,
+          "full_alt": -0.05645676480951841,
+          "short_leg_net": -0.0032000743203159506,
+          "short_budget_fraction": 0.6374597578865993
+        },
+        "2025-06-11T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.007890268062930911,
+          "matched_alt_cash": 0.002239792948026254,
+          "full_alt": 0.004924155478558749,
+          "short_leg_net": 0.005650475114904657,
+          "short_budget_fraction": 0.5451417085063653
+        },
+        "2025-07-21T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.034100483125156865,
+          "matched_alt_cash": -0.03194230294819578,
+          "full_alt": -0.06844698441548565,
+          "short_leg_net": -0.002158180176961089,
+          "short_budget_fraction": 0.5333278270624724
+        },
+        "2025-08-20T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.0614500061668874,
+          "matched_alt_cash": 0.06870452821955012,
+          "full_alt": 0.18555660300884783,
+          "short_leg_net": -0.007254522052662712,
+          "short_budget_fraction": 0.6297381655759557
+        },
+        "2025-09-30T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.025744122396209785,
+          "matched_alt_cash": -0.024816283409953434,
+          "full_alt": -0.05363110692728905,
+          "short_leg_net": -0.00092783898625635,
+          "short_budget_fraction": 0.5372781799264674
+        },
+        "2025-10-21T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.01225465591634737,
+          "matched_alt_cash": -0.023208142767802187,
+          "full_alt": -0.08804708411460886,
+          "short_leg_net": 0.010953486851454818,
+          "short_budget_fraction": 0.7364121367427378
+        },
+        "2025-10-28T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.011176346277418852,
+          "matched_alt_cash": 0.005050108009481594,
+          "full_alt": 0.015296089523413374,
+          "short_leg_net": 0.006126238267937258,
+          "short_budget_fraction": 0.6698431973903194
+        },
+        "2025-11-10T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.02441565657512982,
+          "matched_alt_cash": 0.03478526220668026,
+          "full_alt": 0.09411966976771474,
+          "short_leg_net": -0.010369605631550443,
+          "short_budget_fraction": 0.6304145319195285
+        },
+        "2025-11-28T00:05:00+00:00": {
+          "opportunities": 2,
+          "paired": -0.009673565637089149,
+          "matched_alt_cash": -0.00996257725744944,
+          "full_alt": -0.025274658739500303,
+          "short_leg_net": 0.0002890116203602902,
+          "short_budget_fraction": 0.6113074854841438
+        },
+        "2025-11-30T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.018584718132594588,
+          "matched_alt_cash": -0.028517092859086275,
+          "full_alt": -0.07109821501334035,
+          "short_leg_net": 0.009932374726491685,
+          "short_budget_fraction": 0.5989056426559297
+        },
+        "2025-12-06T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.18289599734178016,
+          "matched_alt_cash": 0.18551092349239204,
+          "full_alt": 0.4155110805048347,
+          "short_leg_net": -0.0026149261506118694,
+          "short_budget_fraction": 0.5535355560987656
+        },
+        "2025-12-26T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.009818526900723951,
+          "matched_alt_cash": 0.013483189828017607,
+          "full_alt": 0.034057558572852885,
+          "short_leg_net": -0.0036646629272936554,
+          "short_budget_fraction": 0.604105802264846
+        },
+        "2025-12-28T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.02821314641081445,
+          "matched_alt_cash": -0.02619720765014859,
+          "full_alt": -0.056293332379063525,
+          "short_leg_net": -0.002015938760665858,
+          "short_budget_fraction": 0.5346303630820088
+        },
+        "2026-01-01T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.0074013218308886,
+          "matched_alt_cash": -0.0006699200510814574,
+          "full_alt": -0.0014649978120763244,
+          "short_leg_net": -0.006731401779807142,
+          "short_budget_fraction": 0.5427160057447543
+        },
+        "2026-01-10T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.06870848808051369,
+          "matched_alt_cash": 0.06894825745606488,
+          "full_alt": 0.1458981532038871,
+          "short_leg_net": -0.00023976937555118528,
+          "short_budget_fraction": 0.5274219999226973
+        },
+        "2026-01-18T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.00957556147833997,
+          "matched_alt_cash": -0.003566867597617297,
+          "full_alt": -0.008977259538787093,
+          "short_leg_net": 0.013142429075957267,
+          "short_budget_fraction": 0.6026774560536754
+        },
+        "2026-01-20T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.044051173939967034,
+          "matched_alt_cash": 0.025171292711226385,
+          "full_alt": 0.04522168767683902,
+          "short_leg_net": 0.018879881228740646,
+          "short_budget_fraction": 0.44338006818533116
+        },
+        "2026-01-26T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.04752901297231447,
+          "matched_alt_cash": -0.039318970192381786,
+          "full_alt": -0.07796377464961288,
+          "short_leg_net": -0.00821004277993268,
+          "short_budget_fraction": 0.4956764167834321
+        },
+        "2026-02-02T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.02198955134662768,
+          "matched_alt_cash": -0.012466957043856749,
+          "full_alt": -0.03011387053079844,
+          "short_leg_net": -0.00952259430277093,
+          "short_budget_fraction": 0.5860061551667235
+        },
+        "2026-02-03T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.07896196021304575,
+          "matched_alt_cash": 0.058347936181153894,
+          "full_alt": 0.1539736168987166,
+          "short_leg_net": 0.02061402403189185,
+          "short_budget_fraction": 0.6210523766579115
+        },
+        "2026-02-13T00:05:00+00:00": {
+          "opportunities": 2,
+          "paired": -0.03302383998240521,
+          "matched_alt_cash": -0.01180080869552873,
+          "full_alt": -0.025854320946714082,
+          "short_leg_net": -0.021223031286876484,
+          "short_budget_fraction": 0.5456092440662423
+        },
+        "2026-02-17T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.05620328557260725,
+          "matched_alt_cash": -0.06401000405222614,
+          "full_alt": -0.13229658773549316,
+          "short_leg_net": 0.007806718479618886,
+          "short_budget_fraction": 0.5161628493381525
+        },
+        "2026-02-18T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.1493169629281453,
+          "matched_alt_cash": 0.14303578155744007,
+          "full_alt": 0.2847137192219003,
+          "short_leg_net": 0.006281181370705247,
+          "short_budget_fraction": 0.49761542243786017
+        },
+        "2026-02-25T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.08831480931900694,
+          "matched_alt_cash": 0.11580999887492438,
+          "full_alt": 0.19615933559510332,
+          "short_leg_net": -0.027495189555917437,
+          "short_budget_fraction": 0.409612606386625
+        },
+        "2026-03-13T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.020913267191364,
+          "matched_alt_cash": -0.017765114382515643,
+          "full_alt": -0.03728101669949979,
+          "short_leg_net": -0.003148152808848359,
+          "short_budget_fraction": 0.5234809574612809
+        },
+        "2026-03-17T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.08110619270797345,
+          "matched_alt_cash": -0.08614460191773303,
+          "full_alt": -0.16299675191313856,
+          "short_leg_net": 0.005038409209759574,
+          "short_budget_fraction": 0.4714949782334329
+        },
+        "2026-03-19T00:05:00+00:00": {
+          "opportunities": 2,
+          "paired": 0.03791394337993485,
+          "matched_alt_cash": 0.03154734701095999,
+          "full_alt": 0.0525390713545309,
+          "short_leg_net": 0.00636659636897486,
+          "short_budget_fraction": 0.4607760139192689
+        },
+        "2026-03-21T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.0426942074124217,
+          "matched_alt_cash": -0.05184027196678194,
+          "full_alt": -0.09239328195703982,
+          "short_leg_net": 0.009146064554360239,
+          "short_budget_fraction": 0.4389173014669383
+        },
+        "2026-03-25T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.04809896220297422,
+          "matched_alt_cash": 0.05269508897528663,
+          "full_alt": 0.09613887988164388,
+          "short_leg_net": -0.004596126772312408,
+          "short_budget_fraction": 0.4518857610972865
+        },
+        "2026-04-09T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.11533378086617198,
+          "matched_alt_cash": 0.11932343052805298,
+          "full_alt": 0.1667563148036326,
+          "short_leg_net": -0.003989649661881,
+          "short_budget_fraction": 0.28444430624072736
+        },
+        "2026-04-27T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.17365973251000152,
+          "matched_alt_cash": 0.16811270448697016,
+          "full_alt": 0.2775848955518182,
+          "short_leg_net": 0.005547028023031359,
+          "short_budget_fraction": 0.3943737314929382
+        },
+        "2026-05-30T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.054661387684359984,
+          "matched_alt_cash": 0.05948236768961925,
+          "full_alt": 0.1519678006379459,
+          "short_leg_net": -0.004820980005259269,
+          "short_budget_fraction": 0.6085857172380063
+        },
+        "2026-06-01T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.025544665194730934,
+          "matched_alt_cash": -0.04023811067598442,
+          "full_alt": -0.07733810616967271,
+          "short_leg_net": 0.014693445481253488,
+          "short_budget_fraction": 0.4797117143299876
+        },
+        "2026-06-08T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.0552307808269003,
+          "matched_alt_cash": -0.05557723943433439,
+          "full_alt": -0.11508375968545441,
+          "short_leg_net": 0.0003464586074340913,
+          "short_budget_fraction": 0.5170713957708937
+        },
+        "2026-07-12T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.11918648014582996,
+          "matched_alt_cash": 0.12262549246634445,
+          "full_alt": 0.2550515498113078,
+          "short_leg_net": -0.0034390123205144964,
+          "short_budget_fraction": 0.5192129098722779
+        },
+        "2026-07-14T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.08922819553449246,
+          "matched_alt_cash": -0.06744978082182347,
+          "full_alt": -0.12886368260339243,
+          "short_leg_net": -0.02177841471266899,
+          "short_budget_fraction": 0.4765803719158356
+        },
+        "2026-07-29T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.3970714299232929,
+          "matched_alt_cash": 0.39816847967630054,
+          "full_alt": 0.6564995990107185,
+          "short_leg_net": -0.001097049753007621,
+          "short_budget_fraction": 0.3934977564703741
+        },
+        "2026-08-22T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.1561364418001857,
+          "matched_alt_cash": -0.15808453568815098,
+          "full_alt": -0.2187632125542613,
+          "short_leg_net": 0.0019480938879652783,
+          "short_budget_fraction": 0.2773714837957949
+        },
+        "2026-08-27T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.24307194082583672,
+          "matched_alt_cash": -0.2373439060911288,
+          "full_alt": -0.3480823521923945,
+          "short_leg_net": -0.00572803473470793,
+          "short_budget_fraction": 0.31813863990455216
+        },
+        "2026-09-03T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.07243677809785154,
+          "matched_alt_cash": -0.05241927854111773,
+          "full_alt": -0.0825176220951853,
+          "short_leg_net": -0.020017499556733806,
+          "short_budget_fraction": 0.36475049558927775
+        },
+        "2026-09-11T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.03633151656925821,
+          "matched_alt_cash": -0.032745322202391576,
+          "full_alt": -0.05343284057703456,
+          "short_leg_net": -0.003586194366866638,
+          "short_budget_fraction": 0.3871686055098946
+        },
+        "2026-09-14T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.08677174059598772,
+          "matched_alt_cash": 0.09578060829686433,
+          "full_alt": 0.1786126536593962,
+          "short_leg_net": -0.009008867700876609,
+          "short_budget_fraction": 0.46375239192452566
+        },
+        "2026-09-15T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.034574677568173465,
+          "matched_alt_cash": -0.04465885559296779,
+          "full_alt": -0.06729559973493125,
+          "short_leg_net": 0.010084178024794322,
+          "short_budget_fraction": 0.33637777553252657
+        },
+        "2026-09-21T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.025151913136357573,
+          "matched_alt_cash": 0.0028795795035156013,
+          "full_alt": 0.005244072320316178,
+          "short_leg_net": -0.028031492639873173,
+          "short_budget_fraction": 0.450888674368628
+        },
+        "2026-10-06T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.0014642780930804486,
+          "matched_alt_cash": 0.0012307458168896762,
+          "full_alt": 0.002446298499983586,
+          "short_leg_net": 0.0002335322761907724,
+          "short_budget_fraction": 0.49689466886484457
+        },
+        "2026-10-10T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.021729480888451697,
+          "matched_alt_cash": -0.016790140368068765,
+          "full_alt": -0.045704500230343725,
+          "short_leg_net": -0.0049393405203829325,
+          "short_budget_fraction": 0.6326370426664987
+        },
+        "2026-10-22T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.01259134143690352,
+          "matched_alt_cash": -0.035630846126765515,
+          "full_alt": -0.1199096045519219,
+          "short_leg_net": 0.023039504689861996,
+          "short_budget_fraction": 0.7028524423884907
+        },
+        "2026-10-26T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.01655694559790308,
+          "matched_alt_cash": -0.013919731076411826,
+          "full_alt": -0.03698034632211951,
+          "short_leg_net": -0.002637214521491254,
+          "short_budget_fraction": 0.623591110933273
+        },
+        "2026-11-04T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.0808960095458896,
+          "matched_alt_cash": -0.05427744535562068,
+          "full_alt": -0.1444628826148981,
+          "short_leg_net": -0.026618564190268926,
+          "short_budget_fraction": 0.6242810307176911
+        },
+        "2026-11-09T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.04889784686998017,
+          "matched_alt_cash": 0.05557026670030338,
+          "full_alt": 0.15089431211388904,
+          "short_leg_net": -0.006672419830323204,
+          "short_budget_fraction": 0.6317272273433265
+        }
+      },
+      "yearly": {
+        "2025": {
+          "clocks": 15,
+          "metrics": {
+            "paired": {
+              "mean": 0.00466041249611816,
+              "labels": 15,
+              "up_5pct": 0.13333333333333333,
+              "down_5pct": 0.0,
+              "p10": -0.034630066297148855,
+              "median": -0.01225465591634737,
+              "p90": 0.046636266330184355,
+              "top_five_fraction_of_positive_labels": 0.9734911713218145
+            },
+            "matched_alt_cash": {
+              "mean": 0.006079868369027393,
+              "labels": 15,
+              "up_5pct": 0.13333333333333333,
+              "down_5pct": 0.0,
+              "p10": -0.030572218912551977,
+              "median": -0.017998464783802497,
+              "p90": 0.05513682181440216,
+              "top_five_fraction_of_positive_labels": 0.9927695856976501
+            },
+            "full_alt": {
+              "mean": 0.012069418231509955,
+              "labels": 15,
+              "up_5pct": 0.2,
+              "down_5pct": 0.4666666666666667,
+              "p10": -0.08126753647410145,
+              "median": -0.039936685982005324,
+              "p90": 0.14898182971239457,
+              "top_five_fraction_of_positive_labels": 0.993429773974798
+            }
+          }
+        },
+        "2026": {
+          "clocks": 37,
+          "metrics": {
+            "paired": {
+              "mean": 0.00923370735651609,
+              "labels": 37,
+              "up_5pct": 0.2702702702702703,
+              "down_5pct": 0.21621621621621623,
+              "p10": -0.08098008281072314,
+              "median": -0.01655694559790308,
+              "p90": 0.11687486057803516,
+              "top_five_fraction_of_positive_labels": 0.6271850033004601
+            },
+            "matched_alt_cash": {
+              "mean": 0.011405693785335888,
+              "labels": 37,
+              "up_5pct": 0.32432432432432434,
+              "down_5pct": 0.24324324324324326,
+              "p10": -0.06538591476006507,
+              "median": -0.01180080869552873,
+              "p90": 0.12064425530336957,
+              "top_five_fraction_of_positive_labels": 0.6263564151306966
+            },
+            "full_alt": {
+              "mean": 0.021943934841266468,
+              "labels": 37,
+              "up_5pct": 0.35135135135135137,
+              "down_5pct": 0.3783783783783784,
+              "p10": -0.13716310568725512,
+              "median": -0.025854320946714082,
+              "p90": 0.21971622128158502,
+              "top_five_fraction_of_positive_labels": 0.592264403379618
+            }
+          }
+        }
+      },
+      "pooled": {
+        "paired": {
+          "mean": 0.007914487685247456,
+          "labels": 52,
+          "up_5pct": 0.23076923076923078,
+          "down_5pct": 0.15384615384615385,
+          "p10": -0.0708134288453271,
+          "median": -0.0145741435174033,
+          "p90": 0.11263188371145544,
+          "top_five_fraction_of_positive_labels": 0.5617227697384322
+        },
+        "matched_alt_cash": {
+          "mean": 0.009869397992169977,
+          "labels": 52,
+          "up_5pct": 0.2692307692307692,
+          "down_5pct": 0.17307692307692307,
+          "p10": -0.05544726002646302,
+          "median": -0.01213388286969274,
+          "p90": 0.11897208736274012,
+          "top_five_fraction_of_positive_labels": 0.5564405855792026
+        },
+        "full_alt": {
+          "mean": 0.019095516588452092,
+          "labels": 52,
+          "up_5pct": 0.3076923076923077,
+          "down_5pct": 0.40384615384615385,
+          "p10": -0.12796827479824538,
+          "median": -0.02798409573875626,
+          "p90": 0.19509906233647775,
+          "top_five_fraction_of_positive_labels": 0.5293562285301031
+        }
+      }
+    },
+    "8": {
+      "daily_endpoints": {
+        "2025-05-31T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.03919159410122844,
+          "matched_alt_cash": -0.03508193168212269,
+          "full_alt": -0.10805651144475675,
+          "short_leg_net": -0.004109662419105747,
+          "short_budget_fraction": 0.6753371803969619
+        },
+        "2025-06-06T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.033619890876138925,
+          "matched_alt_cash": -0.01740248813939607,
+          "full_alt": -0.03861427696622701,
+          "short_leg_net": -0.016217402736742857,
+          "short_budget_fraction": 0.5493250293248606
+        },
+        "2025-06-08T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.022305329128414507,
+          "matched_alt_cash": -0.019995648702348302,
+          "full_alt": -0.055154287385547014,
+          "short_leg_net": -0.0023096804260662046,
+          "short_budget_fraction": 0.6374597578865993
+        },
+        "2025-06-11T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.00926992416764445,
+          "matched_alt_cash": 0.002857945061137759,
+          "full_alt": 0.006283154807957928,
+          "short_leg_net": 0.0064119791065066906,
+          "short_budget_fraction": 0.5451417085063653
+        },
+        "2025-07-21T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.03274716155720132,
+          "matched_alt_cash": -0.03133403901541423,
+          "full_alt": -0.06714357708148339,
+          "short_leg_net": -0.0014131225417870841,
+          "short_budget_fraction": 0.5333278270624724
+        },
+        "2025-08-20T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.06292310761040451,
+          "matched_alt_cash": 0.0692979875541054,
+          "full_alt": 0.18715941291086874,
+          "short_leg_net": -0.006374879943700901,
+          "short_budget_fraction": 0.6297381655759557
+        },
+        "2025-09-30T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.024382759518265018,
+          "matched_alt_cash": -0.024205427146236424,
+          "full_alt": -0.05231096977961804,
+          "short_leg_net": -0.0001773323720285955,
+          "short_budget_fraction": 0.5372781799264674
+        },
+        "2025-10-21T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.010894054707593985,
+          "matched_alt_cash": -0.022876128196931904,
+          "full_alt": -0.0867874867766759,
+          "short_leg_net": 0.011982073489337918,
+          "short_budget_fraction": 0.7364121367427378
+        },
+        "2025-10-28T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.012579824986953418,
+          "matched_alt_cash": 0.005517908852984402,
+          "full_alt": 0.016712994581268122,
+          "short_leg_net": 0.007061916133969017,
+          "short_budget_fraction": 0.6698431973903194
+        },
+        "2025-11-10T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.025852021626132596,
+          "matched_alt_cash": 0.035341005755955134,
+          "full_alt": 0.09562336403405389,
+          "short_leg_net": -0.009488984129822537,
+          "short_budget_fraction": 0.6304145319195285
+        },
+        "2025-11-28T00:05:00+00:00": {
+          "opportunities": 2,
+          "paired": -0.008295140301928508,
+          "matched_alt_cash": -0.009438027257216056,
+          "full_alt": -0.023924781150574777,
+          "short_leg_net": 0.0011428869552875484,
+          "short_budget_fraction": 0.6113074854841438
+        },
+        "2025-11-30T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.017228358975313357,
+          "matched_alt_cash": -0.027997322696082474,
+          "full_alt": -0.0698023349953676,
+          "short_leg_net": 0.010768963720769117,
+          "short_budget_fraction": 0.5989056426559297
+        },
+        "2025-12-06T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.1845350876873311,
+          "matched_alt_cash": 0.18637682670107492,
+          "full_alt": 0.41745054784766844,
+          "short_leg_net": -0.001841739013743825,
+          "short_budget_fraction": 0.5535355560987656
+        },
+        "2025-12-26T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.011234662152347877,
+          "matched_alt_cash": 0.014055445571194874,
+          "full_alt": 0.03550303503209641,
+          "short_leg_net": -0.002820783418846998,
+          "short_budget_fraction": 0.604105802264846
+        },
+        "2025-12-28T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.02685561361141439,
+          "matched_alt_cash": -0.025586541306188072,
+          "full_alt": -0.054981114530033265,
+          "short_leg_net": -0.0012690723052263156,
+          "short_budget_fraction": 0.5346303630820088
+        },
+        "2026-01-01T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.006011246074207483,
+          "matched_alt_cash": -3.7968123792602694e-05,
+          "full_alt": -8.30296364394721e-05,
+          "short_leg_net": -0.0059732779504148795,
+          "short_budget_fraction": 0.5427160057447543
+        },
+        "2026-01-10T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.070196269811671,
+          "matched_alt_cash": 0.06969926034716087,
+          "full_alt": 0.14748731497395076,
+          "short_leg_net": 0.0004970094645101362,
+          "short_budget_fraction": 0.5274219999226973
+        },
+        "2026-01-18T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.010953911293697298,
+          "matched_alt_cash": -0.0030304114517808616,
+          "full_alt": -0.00762708156874745,
+          "short_leg_net": 0.013984322745478159,
+          "short_budget_fraction": 0.6026774560536754
+        },
+        "2026-01-20T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.045481840681547606,
+          "matched_alt_cash": 0.025982585693472265,
+          "full_alt": 0.04667922258688246,
+          "short_leg_net": 0.019499254988075344,
+          "short_budget_fraction": 0.44338006818533116
+        },
+        "2026-01-26T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.04619874339522971,
+          "matched_alt_cash": -0.03868109886477847,
+          "full_alt": -0.07669896897954093,
+          "short_leg_net": -0.007517644530451244,
+          "short_budget_fraction": 0.4956764167834321
+        },
+        "2026-02-02T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.020617817185179823,
+          "matched_alt_cash": -0.011913702614046806,
+          "full_alt": -0.028777487305021863,
+          "short_leg_net": -0.008704114571133017,
+          "short_budget_fraction": 0.5860061551667235
+        },
+        "2026-02-03T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.08041098135153149,
+          "matched_alt_cash": 0.05892947196309731,
+          "full_alt": 0.15550822417983537,
+          "short_leg_net": 0.02148150938843418,
+          "short_budget_fraction": 0.6210523766579115
+        },
+        "2026-02-13T00:05:00+00:00": {
+          "opportunities": 2,
+          "paired": -0.03164624379750391,
+          "matched_alt_cash": -0.011185314510996346,
+          "full_alt": -0.02449960278965687,
+          "short_leg_net": -0.020460929286507563,
+          "short_budget_fraction": 0.5456092440662423
+        },
+        "2026-02-17T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.054905357151377995,
+          "matched_alt_cash": -0.06343308337458015,
+          "full_alt": -0.13110420166746012,
+          "short_leg_net": 0.00852772622320215,
+          "short_budget_fraction": 0.5161628493381525
+        },
+        "2026-02-18T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.1508739768467818,
+          "matched_alt_cash": 0.14389773502569078,
+          "full_alt": 0.28642944360267925,
+          "short_leg_net": 0.006976241821091022,
+          "short_budget_fraction": 0.49761542243786017
+        },
+        "2026-02-25T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.08985138722545923,
+          "matched_alt_cash": 0.11677444463631945,
+          "full_alt": 0.19779291681961478,
+          "short_leg_net": -0.02692305741086022,
+          "short_budget_fraction": 0.409612606386625
+        },
+        "2026-03-13T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.019541784043634026,
+          "matched_alt_cash": -0.017124833999409728,
+          "full_alt": -0.035937355007209945,
+          "short_leg_net": -0.0024169500442243,
+          "short_budget_fraction": 0.5234809574612809
+        },
+        "2026-03-17T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.0798340204148189,
+          "matched_alt_cash": -0.08553097351580795,
+          "full_alt": -0.16183568744515303,
+          "short_leg_net": 0.005696953100989049,
+          "short_budget_fraction": 0.4714949782334329
+        },
+        "2026-03-19T00:05:00+00:00": {
+          "opportunities": 2,
+          "paired": 0.03934376047089381,
+          "matched_alt_cash": 0.03233356254547004,
+          "full_alt": 0.05399035983601781,
+          "short_leg_net": 0.007010197925423772,
+          "short_budget_fraction": 0.4607760139192689
+        },
+        "2026-03-21T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.04137521612979136,
+          "matched_alt_cash": -0.05113435760322661,
+          "full_alt": -0.09113515304769913,
+          "short_leg_net": 0.009759141473435257,
+          "short_budget_fraction": 0.4389173014669383
+        },
+        "2026-03-25T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.049548574123338546,
+          "matched_alt_cash": 0.053513487195145724,
+          "full_alt": 0.09763199602746317,
+          "short_leg_net": -0.003964913071807176,
+          "short_budget_fraction": 0.4518857610972865
+        },
+        "2026-04-09T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.11686462889652251,
+          "matched_alt_cash": 0.12045696359697909,
+          "full_alt": 0.16834044456294026,
+          "short_leg_net": -0.003592334700456588,
+          "short_budget_fraction": 0.28444430624072736
+        },
+        "2026-04-27T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.17526773821364527,
+          "matched_alt_cash": 0.1691699040601941,
+          "full_alt": 0.27933052586575763,
+          "short_leg_net": 0.006097834153451153,
+          "short_budget_fraction": 0.3943737314929382
+        },
+        "2026-05-30T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.05612158817962407,
+          "matched_alt_cash": 0.060092438731948875,
+          "full_alt": 0.15352643318968798,
+          "short_leg_net": -0.003970850552324799,
+          "short_budget_fraction": 0.6085857172380063
+        },
+        "2026-06-01T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.024206563476074132,
+          "matched_alt_cash": -0.0395701428649008,
+          "full_alt": -0.07605426444292034,
+          "short_leg_net": 0.01536357938882667,
+          "short_budget_fraction": 0.4797117143299876
+        },
+        "2026-06-08T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.05391418507791633,
+          "matched_alt_cash": -0.05498288891240028,
+          "full_alt": -0.11385303838062952,
+          "short_leg_net": 0.0010687038344839523,
+          "short_budget_fraction": 0.5170713957708937
+        },
+        "2026-07-12T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.1207225839096032,
+          "matched_alt_cash": 0.12343631096548302,
+          "full_alt": 0.2567379896425503,
+          "short_leg_net": -0.002713727055879813,
+          "short_budget_fraction": 0.5192129098722779
+        },
+        "2026-07-14T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.08792780846077164,
+          "matched_alt_cash": -0.066815140111997,
+          "full_alt": -0.1276511932816805,
+          "short_leg_net": -0.021112668348774635,
+          "short_budget_fraction": 0.4765803719158356
+        },
+        "2026-07-29T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.3990227136595274,
+          "matched_alt_cash": 0.3995700703704478,
+          "full_alt": 0.6588105396693886,
+          "short_leg_net": -0.0005473567109203723,
+          "short_budget_fraction": 0.3934977564703741
+        },
+        "2026-08-22T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.15497010560448443,
+          "matched_alt_cash": -0.15730568558061137,
+          "full_alt": -0.2176854110420393,
+          "short_leg_net": 0.0023355799761269453,
+          "short_budget_fraction": 0.2773714837957949
+        },
+        "2026-08-27T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.24203024560975894,
+          "matched_alt_cash": -0.23674663379331015,
+          "full_alt": -0.3472064082941583,
+          "short_leg_net": -0.005283611816448779,
+          "short_budget_fraction": 0.31813863990455216
+        },
+        "2026-09-03T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.07112915569320816,
+          "matched_alt_cash": -0.05162119627294493,
+          "full_alt": -0.08126129326276359,
+          "short_leg_net": -0.019507959420263225,
+          "short_budget_fraction": 0.36475049558927775
+        },
+        "2026-09-11T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.0349856031805122,
+          "matched_alt_cash": -0.03194024343671415,
+          "full_alt": -0.0521191370479468,
+          "short_leg_net": -0.0030453597437980493,
+          "short_budget_fraction": 0.3871686055098946
+        },
+        "2026-09-14T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.08827701642179558,
+          "matched_alt_cash": 0.0966380693917702,
+          "full_alt": 0.1802116558404655,
+          "short_leg_net": -0.008361052969974617,
+          "short_budget_fraction": 0.46375239192452566
+        },
+        "2026-09-15T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.033256145979611164,
+          "matched_alt_cash": -0.043810217476545114,
+          "full_alt": -0.06601680272492504,
+          "short_leg_net": 0.010554071496933949,
+          "short_budget_fraction": 0.33637777553252657
+        },
+        "2026-09-21T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.023764406928120024,
+          "matched_alt_cash": 0.0036372154116328043,
+          "full_alt": 0.006623821512788338,
+          "short_leg_net": -0.027401622339752827,
+          "short_budget_fraction": 0.450888674368628
+        },
+        "2026-10-06T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.0028614211886943018,
+          "matched_alt_cash": 0.0019338338323195152,
+          "full_alt": 0.0038437951511191707,
+          "short_leg_net": 0.0009275873563747864,
+          "short_budget_fraction": 0.49689466886484457
+        },
+        "2026-10-10T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.020362412510069962,
+          "matched_alt_cash": -0.016306718433051003,
+          "full_alt": -0.04438857567843279,
+          "short_leg_net": -0.0040556940770189575,
+          "short_budget_fraction": 0.6326370426664987
+        },
+        "2026-10-22T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.011247349394309759,
+          "matched_alt_cash": -0.03526861309998402,
+          "full_alt": -0.11869057038016849,
+          "short_leg_net": 0.02402126370567426,
+          "short_budget_fraction": 0.7028524423884907
+        },
+        "2026-10-26T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.015186495090542734,
+          "matched_alt_cash": -0.013420425537202537,
+          "full_alt": -0.03565384858598136,
+          "short_leg_net": -0.001766069553340197,
+          "short_budget_fraction": 0.623591110933273
+        },
+        "2026-11-04T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": -0.0795757942810762,
+          "matched_alt_cash": -0.05382931690020672,
+          "full_alt": -0.14327016014930108,
+          "short_leg_net": -0.025746477380869482,
+          "short_budget_fraction": 0.6242810307176911
+        },
+        "2026-11-09T00:05:00+00:00": {
+          "opportunities": 1,
+          "paired": 0.05035871606158747,
+          "matched_alt_cash": 0.0561486157770684,
+          "full_alt": 0.15246474881110367,
+          "short_leg_net": -0.00578989971548093,
+          "short_budget_fraction": 0.6317272273433265
+        }
+      },
+      "yearly": {
+        "2025": {
+          "clocks": 15,
+          "metrics": {
+            "paired": {
+              "mean": 0.006058315030221033,
+              "labels": 15,
+              "up_5pct": 0.13333333333333333,
+              "down_5pct": 0.0,
+              "p10": -0.03327079914856388,
+              "median": -0.010894054707593985,
+              "p90": 0.04809467321669573,
+              "top_five_fraction_of_positive_labels": 0.9697451478794817
+            },
+            "matched_alt_cash": {
+              "mean": 0.006635304356967751,
+              "labels": 15,
+              "up_5pct": 0.13333333333333333,
+              "down_5pct": 0.0,
+              "p10": -0.02999935248768153,
+              "median": -0.01740248813939607,
+              "p90": 0.055715194834845286,
+              "top_five_fraction_of_positive_labels": 0.9908822098421929
+            },
+            "full_alt": {
+              "mean": 0.013463811273575318,
+              "labels": 15,
+              "up_5pct": 0.2,
+              "down_5pct": 0.4666666666666667,
+              "p10": -0.07999342606415258,
+              "median": -0.03861427696622701,
+              "p90": 0.15054499336014276,
+              "top_five_fraction_of_positive_labels": 0.9917188801960422
+            }
+          }
+        },
+        "2026": {
+          "clocks": 37,
+          "metrics": {
+            "paired": {
+              "mean": 0.01063433537453302,
+              "labels": 37,
+              "up_5pct": 0.2972972972972973,
+              "down_5pct": 0.21621621621621623,
+              "p10": -0.07967908473457327,
+              "median": -0.015186495090542734,
+              "p90": 0.11840781090175478,
+              "top_five_fraction_of_positive_labels": 0.6226738772764554
+            },
+            "matched_alt_cash": {
+              "mean": 0.012122297380159802,
+              "labels": 37,
+              "up_5pct": 0.32432432432432434,
+              "down_5pct": 0.24324324324324326,
+              "p10": -0.06478590606954689,
+              "median": -0.011185314510996346,
+              "p90": 0.12164870254438066,
+              "top_five_fraction_of_positive_labels": 0.6242802918076394
+            },
+            "full_alt": {
+              "mean": 0.02334757193390187,
+              "labels": 37,
+              "up_5pct": 0.35135135135135137,
+              "down_5pct": 0.3783783783783784,
+              "p10": -0.1359705850601965,
+              "median": -0.02449960278965687,
+              "p90": 0.2213709459487889,
+              "top_five_fraction_of_positive_labels": 0.5901088948942995
+            }
+          }
+        }
+      },
+      "pooled": {
+        "paired": {
+          "mean": 0.009314329505981486,
+          "labels": 52,
+          "up_5pct": 0.25,
+          "down_5pct": 0.15384615384615385,
+          "p10": -0.06950677583902513,
+          "median": -0.013216922242426246,
+          "p90": 0.11416330472941615,
+          "top_five_fraction_of_positive_labels": 0.5562177185002843
+        },
+        "matched_alt_cash": {
+          "mean": 0.010539510931162094,
+          "labels": 52,
+          "up_5pct": 0.2692307692307692,
+          "down_5pct": 0.17307692307692307,
+          "p10": -0.054867531711180924,
+          "median": -0.011549508562521576,
+          "p90": 0.12008871170091312,
+          "top_five_fraction_of_positive_labels": 0.5539754038236485
+        },
+        "full_alt": {
+          "mean": 0.02049648712803844,
+          "labels": 52,
+          "up_5pct": 0.3076923076923077,
+          "down_5pct": 0.40384615384615385,
+          "p10": -0.1267551309915293,
+          "median": -0.026638545047339368,
+          "p90": 0.19672956642874015,
+          "top_five_fraction_of_positive_labels": 0.5268269334156956
+        }
+      }
+    }
+  },
+  "admission": {
+    "advance": false,
+    "checks": {
+      "2025_15bp_support": true,
+      "2025_15bp_mean": false,
+      "2026_15bp_support": true,
+      "2026_15bp_mean": false,
+      "pooled_15bp_tails": false,
+      "2025_8bp_support": true,
+      "2025_8bp_mean": false,
+      "2026_8bp_support": true,
+      "2026_8bp_mean": false,
+      "pooled_8bp_tails": false
+    }
+  },
+  "new_native_accounts": 0,
+  "orders_enabled": false
+}

@@ -1,0 +1,277 @@
+{
+  "sources": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_liquidity_conditioned_entry_20261126_v1/study.py",
+      "sha256": "80d53c7344be8c6c69077379688876c9d5ea53f82c84e59abcc0cdabed1f0660"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_liquidity_conditioned_entry_20261126_v1/protocol.json",
+      "sha256": "e029cdc420b31cd6854fd2dfa3cd95b0dec09ad97a5761e1d294021c17b00d04"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_liquidity_conditioned_entry_20261126_v1/source_notes.md",
+      "sha256": "fd6b5bf9cd9e5ce6572854418a927bca0f70cfa536a560d19e8685a8289e1960"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_liquidity_conditioned_entry_20261126_v1/source_review.json",
+      "sha256": "a06b860d01126c90a5f3096d227e4ef1a2278040d74057ea6639de8f4f349bd8"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_liquidity_conditioned_entry_20261126_v1/repository_download_challenge.html",
+      "sha256": "e658d45fa373fdcd89bc5f2612b6ff0b8651777f75047c7d28ed956dca9565be"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi40_account_admission_20261117_v1/account_audit.py",
+      "sha256": "f688a54bf80a275233e6e1aab1c0c20abffffa274cd2641306a25e1aa0340e78"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/pyproject.toml",
+      "sha256": "c3388720d186ad51ddd5826494e3afefc36f78789366dd94d9a1812909c82ab5"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_panic_rebound_20261126_v1/study.py",
+      "sha256": "f4b8bef66cc96c9e8fb9b00577e22bf6c3c9822ea280b946251f26f3aabba2aa"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/study.py",
+      "sha256": "3590dbff1ae9d1c9d26465d3384f857e9bddee52910783d3adc7df1a003dd949"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_entry_payoff_20261126_v1/study.py",
+      "sha256": "7f923e3755fd238bda75aaf2ed621f9ead1ee30f1a890f6b8d80163fe429c782"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_signed_semivariance_20261126_v1/study.py",
+      "sha256": "d0d441cf5785a7a77bc6aa86992ad4bb9db4a2c398e9bfdd12f23c4af2ebe8c8"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/registry.py",
+      "sha256": "a60f7489b8a8ab2439bfcc29157ef3147a0a599e1d6d5484895a9ca91f19c11d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/factor_analysis_core.py",
+      "sha256": "4a611040f39e09d043ad2a7116c9a7bf7633d0f1054bed63a6f538c61591c86b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/factor_analysis_tool.py",
+      "sha256": "bdba14f96992593589e1bf31ed6a11d7fd8092edc9ba4ca39fe34054bc05745b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/doc_reader_tool.py",
+      "sha256": "621ac9b086836c6d0f78cb3f1918c793d50b8f13c9a7feb3151bfa562b5a6a9f"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/skills/factor-research/SKILL.md",
+      "sha256": "378fbaaeca799415913a41a2d42e5e6b05f23afd5714e4022e521243581c9ff5"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/skills/strategy-dev-manager/SKILL.md",
+      "sha256": "800c6364af32edab85252593e6c5c4fc4d7f8271e4cb35b92fb7540d0f64716b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_liquidity_conditioned_entry_20261126_v1/zoo/core/nfi_liquidity_additive.py",
+      "sha256": "f266252b0a3c89d3a7db55ff35d6a7df381f566fb2d848e1ab08ceed275117e7"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_liquidity_conditioned_entry_20261126_v1/zoo/core/nfi_liquidity_interaction.py",
+      "sha256": "7ebc06fcd300c15236ea26c7c1eb581d2d4b27f9df8017bad23a7c3ffa8bb177"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_liquidity_conditioned_entry_20261126_v1/zoo/core/nfi_liquidity_tags.py",
+      "sha256": "e5d1f605c8a3cda82f1856a7365f2760127f8e64d22c6e7b939d037ea3a5e31b"
+    }
+  ],
+  "accounts": {
+    "train_2024_15bp": {
+      "comparison": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/annual_2024_fixed12_15bp_verified.json",
+        "sha256": "4c584d6cef117f6c471ef9e211ac8d04b0a41ce75b8895e1e20ac975bb9bc48a"
+      },
+      "reconciliation": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_2024_fixed_boost_12_15bp/account_reconciled.json",
+        "sha256": "a6eb9c4d4a81e48000e975dce0a536b4eec42e4bdeafda157d7b349bfe1f2bc7"
+      },
+      "native": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_2024_fixed_boost_12_15bp/account/native_results/backtest-result-2026-11-26_05-52-56.zip",
+        "sha256": "d68d164e9dbd9d23a17510c05517770151d07d222c626dca277167888ba5601d"
+      },
+      "nav": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_2024_fixed_boost_12_15bp/account/five_minute_equity.parquet",
+        "sha256": "c0e5ebcf81d2f0f5fa1dfb0263a17878b7d1483cfd4718527db13d53f8731dab"
+      },
+      "plan": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_2024_fixed_boost_12_15bp/account/registered_plan.json",
+        "sha256": "4586aa41ea5426eb820027b80c5e555d05b5bb397c71ec19e4a4f1306b8436d8"
+      },
+      "approvals": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_2024_fixed_boost_12_15bp/account/initial_entry_checks.json",
+        "sha256": "db3c48a27e8047057adf971ba55a4134794d76cd3d8e4dc4f0671925803aaf19"
+      },
+      "cost": 15
+    },
+    "2025_15bp": {
+      "comparison": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/boost14_2025_15bp_frozen_basis.json",
+        "sha256": "227215bbd5372e898e5e17f99b1d5f2e9d2519d03f0cdc6df2d49211bc6fc15e"
+      },
+      "reconciliation": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_fixed_boost_12_15bp/account_reconciled.json",
+        "sha256": "c0e94e2f2922058de14cde9c088364834d6201bbb21839288ed98cf1620db6af"
+      },
+      "native": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_fixed_boost_12_15bp/account/native_results/backtest-result-2026-11-26_03-43-40.zip",
+        "sha256": "e5198abfa84ab2b9f04c56aa764abfb8fb153dd50c9218856494609097a508b9"
+      },
+      "nav": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_fixed_boost_12_15bp/account/five_minute_equity.parquet",
+        "sha256": "306593cbb7350d4ea6a629a6c4a7a2d8206aa5952ddaa2744e9564aa6a600b93"
+      },
+      "plan": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_fixed_boost_12_15bp/account/registered_plan.json",
+        "sha256": "ab0693bf193725cba720a247a963e6ad7c11fa5d4db4142f3cda7c8f9c355d32"
+      },
+      "approvals": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_fixed_boost_12_15bp/account/initial_entry_checks.json",
+        "sha256": "917820268301caf432a1fbc64b799b6219b5400ae3b12d2451bbf5b2616a40e7"
+      },
+      "cost": 15
+    },
+    "2025_8bp": {
+      "comparison": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/annual_2025_fixed12_8bp_verified.json",
+        "sha256": "e8dcf618938d1639b6a75ea6aff42eb270f9796aa6d706917b0e072f6ea9f22d"
+      },
+      "reconciliation": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_fixed_boost_12_8bp/account_reconciled.json",
+        "sha256": "b31ff7b98f9428eef3135302ec149f4ad4a2c38354121a4cf7d793e2d1a51da7"
+      },
+      "native": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_fixed_boost_12_8bp/account/native_results/backtest-result-2026-11-26_06-18-38.zip",
+        "sha256": "1f31af687addc90c0a9c647bff4d1b9875d52e26801a5b6d4cab0074c0b8b602"
+      },
+      "nav": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_fixed_boost_12_8bp/account/five_minute_equity.parquet",
+        "sha256": "53092eecf9423a1633ae4a53d4c092434012978504bdb90baa047c07f7ff663e"
+      },
+      "plan": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_fixed_boost_12_8bp/account/registered_plan.json",
+        "sha256": "ea5818422f960b2776faefa135f87f4f0b5c54ae370c5ac280ba9c4d0fb65d92"
+      },
+      "approvals": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/bounded_native_blocks/annual_fixed_boost_12_8bp/account/initial_entry_checks.json",
+        "sha256": "4e2f8b669a4f4c54d40781ef1247534dd77e66dbb9b26a9c94b500e30afe29f3"
+      },
+      "cost": 8
+    },
+    "2026_15bp": {
+      "comparison": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_online_baseline_20261125_v1/comparison_15bp.json",
+        "sha256": "f800f33c85aa3f36da1c9169c74da48d75d3bc941b66e33c34c0074088c153a8"
+      },
+      "reconciliation": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_online_baseline_20261125_v1/comparison_15bp.json",
+        "sha256": "f800f33c85aa3f36da1c9169c74da48d75d3bc941b66e33c34c0074088c153a8"
+      },
+      "native": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/accounts-v003/flatboost_15bps/native_results/backtest-result-2026-11-09_11-36-59.zip",
+        "sha256": "48381f6843d81002e70cdb18cd8a5e4105c11ad9716e8f2a11334b1e857ccf1e"
+      },
+      "nav": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/accounts-v003/flatboost_15bps/five_minute_equity.parquet",
+        "sha256": "ccfa92f02e0bf5109869bf1a17462bb523db061464ccea2a762ca05fdf28d068"
+      },
+      "plan": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/accounts-v003/flatboost_15bps/registered_plan.json",
+        "sha256": "9d785803d8b888b07251233d140e8a43f4ee3e67cb5e98849bbe52e996955a7e"
+      },
+      "approvals": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/accounts-v003/flatboost_15bps/initial_entry_checks.json",
+        "sha256": "874fd4a41a3983e036caf0f50780aaf46147e7f4f0489fa740501d78b2a32fff"
+      },
+      "cost": 15
+    },
+    "2026_8bp": {
+      "comparison": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_online_baseline_20261125_v1/comparison_8bp.json",
+        "sha256": "7ec32cc862787da7cb4b99ebf0850828790fd0df30959799849aaf4bf674943c"
+      },
+      "reconciliation": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_online_baseline_20261125_v1/comparison_8bp.json",
+        "sha256": "7ec32cc862787da7cb4b99ebf0850828790fd0df30959799849aaf4bf674943c"
+      },
+      "native": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/accounts-v003/flatboost_8bps/native_results/backtest-result-2026-11-09_12-01-25.zip",
+        "sha256": "9e0554593bc987ad467ad6462a437af89d333ea5b5b07ed54fbbb48e1f6c57b0"
+      },
+      "nav": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/accounts-v003/flatboost_8bps/five_minute_equity.parquet",
+        "sha256": "ea4c30a4a757fcd5d1eeb51286c9b3451fa4dade4781353fc319dd9b8c973de1"
+      },
+      "plan": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/accounts-v003/flatboost_8bps/registered_plan.json",
+        "sha256": "9d785803d8b888b07251233d140e8a43f4ee3e67cb5e98849bbe52e996955a7e"
+      },
+      "approvals": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/accounts-v003/flatboost_8bps/initial_entry_checks.json",
+        "sha256": "170d027f55c8b32b51be6336159044875b5bd6646b7b0802132d59018ec155ff"
+      },
+      "cost": 8
+    },
+    "later_15bp": {
+      "comparison": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/recent_window_15bp_controls.json",
+        "sha256": "dff0a4289ff0718ce6f33eb05617a79fbfb7475aaa8d593a4af7097fc8521fe1"
+      },
+      "reconciliation": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/recent_window_15bp_controls.json",
+        "sha256": "dff0a4289ff0718ce6f33eb05617a79fbfb7475aaa8d593a4af7097fc8521fe1"
+      },
+      "native": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_15bp/native_results/backtest-result-2026-11-26_02-06-52.zip",
+        "sha256": "aa105183c0086c579da5dfe042830dffdb5722a959c89dcff0b17a915184e1ec"
+      },
+      "nav": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_15bp/five_minute_equity.parquet",
+        "sha256": "27ce74f3bb53103e1b3ffdf2ea2365f1e77162653ffd5636992188f011e19864"
+      },
+      "plan": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_15bp/registered_plan.json",
+        "sha256": "42881cf4e776750f67f849b59c31b6778f758ceb23423be63de75cece31cba07"
+      },
+      "approvals": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_15bp/initial_entry_checks.json",
+        "sha256": "39640d62e3336b05ef4ffeb47d18ebbf99bd919262152b3167d71e3dae8e4e42"
+      },
+      "cost": 15
+    },
+    "later_8bp": {
+      "comparison": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/recent_window_8bp_controls.json",
+        "sha256": "3032e339448f48c1c3c081e0c8c2e5af020577b2ba937741785906d8c77c5216"
+      },
+      "reconciliation": {
+        "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/recent_window_8bp_controls.json",
+        "sha256": "3032e339448f48c1c3c081e0c8c2e5af020577b2ba937741785906d8c77c5216"
+      },
+      "native": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_8bp/native_results/backtest-result-2026-11-26_02-08-53.zip",
+        "sha256": "77d8540e8f62e11f8ae85a59b90df2a10a8665a19f9873398330d982bd25d274"
+      },
+      "nav": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_8bp/five_minute_equity.parquet",
+        "sha256": "f2663175f9e995827b86cef382a407689642a35b6a6504cb158fc48db04a06db"
+      },
+      "plan": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_8bp/registered_plan.json",
+        "sha256": "42881cf4e776750f67f849b59c31b6778f758ceb23423be63de75cece31cba07"
+      },
+      "approvals": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/accounts/fixed_boost_12_8bp/initial_entry_checks.json",
+        "sha256": "39640d62e3336b05ef4ffeb47d18ebbf99bd919262152b3167d71e3dae8e4e42"
+      },
+      "cost": 8
+    }
+  },
+  "code_version": "915f2713e2d5476a26663c69f32c5a9a1d4bea64",
+  "holdout_results_seen_at_freeze": false
+}

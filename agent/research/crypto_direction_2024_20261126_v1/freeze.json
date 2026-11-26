@@ -1,0 +1,33 @@
+{
+  "protocol": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_direction_2024_20261126_v1/protocol.json",
+    "sha256": "41c3751f1ea3b3d4a9eef99224744cbdbf131a4e968f36fedeb1bce84e85c0f7"
+  },
+  "input": {
+    "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/input.json",
+    "sha256": "04add887f7edc4a8c547683464550848774f8690e71f74fb0df6d893110c247e"
+  },
+  "earlier_method": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/freeze.json",
+    "sha256": "8d3e60fa668f3004eb5d2e39eb00a11eb77564c68723e67a0fa84146ab45b031"
+  },
+  "self": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_direction_2024_20261126_v1/study.py",
+    "sha256": "c760213f68719078cf91fcf513bad373cf7b6c8a629eaae09e7a0c6b9485bbf8"
+  },
+  "native_definitions": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_direction_2024_20261126_v1/diagnostics/zoo/core/crypto_day_reversal_control.py",
+      "sha256": "0ba43b0bdaf56f73585b479e1bba4f15cead7d995907eefd2c16bee494f8bc98"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_direction_2024_20261126_v1/diagnostics/zoo/core/crypto_forecast_direction.py",
+      "sha256": "2372da2239b97569a7c7b6be26bdc0c36e932a94b39bbea1afbdbc573e9d80f8"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_direction_2024_20261126_v1/diagnostics/zoo/core/crypto_forecast_mean.py",
+      "sha256": "95d204dda02468c090482487a75fd7de4ca64958e191c5466bea3c262f9fd270"
+    }
+  ],
+  "economics_observed_at_freeze": false
+}

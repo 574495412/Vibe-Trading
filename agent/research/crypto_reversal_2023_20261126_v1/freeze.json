@@ -1,0 +1,41 @@
+{
+  "sources": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_reversal_2023_20261126_v1/protocol.json",
+      "sha256": "dc75922a22f500b42819082adecb0442303c32a24f883b99917e691bd40e9b43"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_reversal_2023_20261126_v1/study.py",
+      "sha256": "9946d9fdad3e074a52e606c80093e920f20a68760e16cb21a2d049cbaf34c064"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/input.json",
+      "sha256": "04add887f7edc4a8c547683464550848774f8690e71f74fb0df6d893110c247e"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_comomentum_20261126_v1/zoo/core/crypto_comom_reversal.py",
+      "sha256": "24dc1ebcdcc29a790cd0406c3ee6b79b04c76c964e4be670153caf866be6473a"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_direction_2024_20261126_v1/crypto_day_reversal_control.py",
+      "sha256": "0ba43b0bdaf56f73585b479e1bba4f15cead7d995907eefd2c16bee494f8bc98"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_direction_2024_20261126_v1/study.py",
+      "sha256": "c760213f68719078cf91fcf513bad373cf7b6c8a629eaae09e7a0c6b9485bbf8"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/registry.py",
+      "sha256": "a60f7489b8a8ab2439bfcc29157ef3147a0a599e1d6d5484895a9ca91f19c11d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/factor_analysis_core.py",
+      "sha256": "4a611040f39e09d043ad2a7116c9a7bf7633d0f1054bed63a6f538c61591c86b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/factor_analysis_tool.py",
+      "sha256": "bdba14f96992593589e1bf31ed6a11d7fd8092edc9ba4ca39fe34054bc05745b"
+    }
+  ],
+  "economics_observed_at_freeze": false
+}

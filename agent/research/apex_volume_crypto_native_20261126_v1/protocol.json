@@ -1,0 +1,14 @@
+{
+  "hypothesis": "Among long-term upside breakouts confirmed by the published trend filter, high relative volume can improve follow-through and the positive-return tail.",
+  "source": "https://github.com/EstebanSP23/crypto_systematic_research/blob/4fe0d2934b3bff5e3ad329897de3b51382446684/2_strategies/02_apex_no_pyramid/walkforward.py",
+  "source_license": "MIT",
+  "scope": "Local predictive adaptation from the source eight-asset 4h entry condition to the archived daily top-80 Binance USD-M perpetual pool. The source exits, stop and sizing are outside this predictive test. Existing venue coverage and retrospective eligibility remain.",
+  "control": "At a completed 4h bar close: close > previous 1080 bars' highest high and close > SMA50 > SMA200. Uses the source's observation eligibility for valid ATR/volume inputs.",
+  "candidate": "Same price and trend condition plus current 4h base volume > 1.5 times rolling 20-bar mean (including the current completed volume, exactly as the pinned source).",
+  "clocks": "Label price return from the 5m open five minutes after decision through the open 4h later. At the decision use only the archived UTC day's known top-80 membership. Price labels do not overlap. No label may cross a time segment or the final account mark.",
+  "segments": ["2026-01-01T00:00:00Z", "2026-07-01T00:00:00Z", "2026-11-09T05:00:00Z"],
+  "predictive_gate": "Actual native Registry and factor_analysis with declared groups 0 and 1. Require candidate full IC > .03, IR > .5, fraction positive > .55, strictly positive IC in both halves and at least 40 valid full IC decisions to advance. Record whether the gate improves on the unconfirmed control. Sparse or absent groups remain explicit.",
+  "tail_diagnostic": "List next-24h simple price-label distribution for volume-confirmed versus other qualifying price breakouts, including median, 90th percentile and positive share. These labels can overlap and their distributions are descriptive, with no compounding or expense claims.",
+  "account_gate": "A predictive pass is required before any funded research path. Actual native wallet, funding, orders, costs, mark equity and a later unused window are needed for an economic conclusion.",
+  "orders_enabled": false
+}

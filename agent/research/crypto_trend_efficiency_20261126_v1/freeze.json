@@ -1,0 +1,53 @@
+{
+  "sources": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_trend_efficiency_20261126_v1/protocol.json",
+      "sha256": "88265b76e135bdd06d1696664a0e3299884cd8d55332b50bd68c6479d6437419"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_trend_efficiency_20261126_v1/study.py",
+      "sha256": "f5ddf7faf71126a6ea752bdc3b2978938e4eb45e66be5da20e7c3e672603e7b4"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/factor_2024/input.json",
+      "sha256": "04add887f7edc4a8c547683464550848774f8690e71f74fb0df6d893110c247e"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_online_baseline_20261125_v1/plan.json",
+      "sha256": "d12d43c421d1172ae177bd27e10d16f70be0cb6b22fe69a5b591429288793e16"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/2025_availability.json",
+      "sha256": "4a30ca0383cd42d064ba40c35664083cbc194d6259a7bd134dd29864afaf4fc5"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_direction_2024_20261126_v1/study.py",
+      "sha256": "c760213f68719078cf91fcf513bad373cf7b6c8a629eaae09e7a0c6b9485bbf8"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_peer_spillover_20261126_v1/study.py",
+      "sha256": "bceb832aee1daa3d80fa7290b5efa84ada45a40d97a671582cf8bfba7e1f3743"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/registry.py",
+      "sha256": "a60f7489b8a8ab2439bfcc29157ef3147a0a599e1d6d5484895a9ca91f19c11d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/factor_analysis_core.py",
+      "sha256": "4a611040f39e09d043ad2a7116c9a7bf7633d0f1054bed63a6f538c61591c86b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/factor_analysis_tool.py",
+      "sha256": "bdba14f96992593589e1bf31ed6a11d7fd8092edc9ba4ca39fe34054bc05745b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_trend_efficiency_20261126_v1/zoo/core/crypto_directional_return_20.py",
+      "sha256": "ec3b32e743b49a1b6cb209ecbfe4a3fc19b291551374b9ad91ad248793dfa7ae"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_trend_efficiency_20261126_v1/zoo/core/crypto_signed_efficiency_20.py",
+      "sha256": "6e4da2880c3e388e99abf5b614dd91df5dcfba509085642196d23452c7716eab"
+    }
+  ],
+  "economics_observed_at_freeze": false
+}

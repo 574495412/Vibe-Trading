@@ -1,0 +1,22 @@
+{
+  "hypothesis": "Decisive continuation after a high-volume range breakout is better distinguished by distance above true event-anchored traded VWAP than by simple post-breakout price momentum or an ordinary time-window VWAP.",
+  "sources": {
+    "creator_lesson": "https://www.youtube.com/watch?v=ZKM61HfY5fY",
+    "creator_primary_explanation": "https://alphatrends.net/archives/cmt-associations-fill-the-gap-featuring-brian-shannon/",
+    "binance_data": "https://github.com/binance/binance-public-data/tree/d571690eb66760763b0bd6e27e8cd35603c7e244#futures"
+  },
+  "source_boundary": "Brian Shannon discusses anchoring to important events including breakouts. The clock, rule, quote/base factor, costs and comparison are a new crypto translation. This is not an inference about the author's orders or backtest returns.",
+  "windows": [
+    "2024 UTC full calendar",
+    "2025 UTC full calendar"
+  ],
+  "universe": "Same as the pinned native Freqtrade annual snapshots: Binance USD-M prior completed UTC day top 80; BTC excluded as a trade; require at least 16 symbols at each scoring clock.",
+  "anchor": "On each complete 4-hour candle, close strictly exceeds the maximum high of the prior 24 complete 4-hour candles, and quote turnover is at least 1.5 times their median. Choose the most recent such confirmed candle. Use candles from its open through t inclusive, require continuous data and event age 1–18 complete later candles.",
+  "candidate": "Rank log(current close / event cumulative quote/base volume) divided by previous 24 four-hour close-to-close log-return sample standard deviation.",
+  "controls": [
+    "Same support and scaling, with confirmed event candle close as the reference.",
+    "Same support and scaling, with trailing six complete four-hour candles quote/base VWAP as the reference."
+  ],
+  "labels": "24h from 00:05 UTC after each UTC midnight decision; 72h from 00:05 UTC on each third day from year start. For each horizon require entry and exit before the calendar endpoint, observed positive-volume opens, no future-dependent ranking. Report top four observed opportunities and unlevered cost-adjusted price outcomes at 8 and 15 bp per side, with +5% and -5% rates. Annual cohorts are separate; no funding or wallet in this screen.",
+  "admission": "Evaluate each horizon independently at frozen rules. Require at least 40 paired decisions per year, pooled native rank IC > .02 and above both controls, pooled IR > .15, annual IC positive in both years. At both round-trip cost settings and each year require candidate net mean positive and above both controls, +5% frequency above both controls and -5% frequency no higher than the worst control. A passing horizon is eligible for planned native account verification."
+}

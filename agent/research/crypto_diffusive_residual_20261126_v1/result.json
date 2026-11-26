@@ -1,0 +1,1151 @@
+{
+  "freeze": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/freeze.json",
+    "sha256": "2547db6f64bd9575fd27903c8d769813a0624782db44580d4a283dbde43daa21"
+  },
+  "coverage": {
+    "matched_weeks": 99,
+    "matched_rows": 7809,
+    "loaded_daily_contracts": 219,
+    "checked_regressions": 15
+  },
+  "periods": {
+    "2025": {
+      "native": {
+        "gross": {
+          "core_crypto_low_diffusive_residual": {
+            "status": "ok",
+            "ic_mean": 0.157648,
+            "ic_std": 0.264845,
+            "ir": 0.5952,
+            "ic_positive_ratio": 0.6792,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 0.2773,
+            "group_final_equity": {
+              "Group_1": 0.2444,
+              "Group_2": 0.2019,
+              "Group_3": 0.3123,
+              "Group_4": 0.422,
+              "Group_5": 0.5217
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2025/gross/core_crypto_low_diffusive_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_total_residual": {
+            "status": "ok",
+            "ic_mean": 0.173487,
+            "ic_std": 0.232257,
+            "ir": 0.747,
+            "ic_positive_ratio": 0.7358,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 0.3109,
+            "group_final_equity": {
+              "Group_1": 0.1726,
+              "Group_2": 0.2592,
+              "Group_3": 0.3577,
+              "Group_4": 0.4439,
+              "Group_5": 0.4834
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2025/gross/core_crypto_low_total_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "status": "ok",
+            "ic_mean": 0.156887,
+            "ic_std": 0.263438,
+            "ir": 0.5955,
+            "ic_positive_ratio": 0.6792,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 0.2909,
+            "group_final_equity": {
+              "Group_1": 0.2134,
+              "Group_2": 0.2946,
+              "Group_3": 0.3282,
+              "Group_4": 0.3242,
+              "Group_5": 0.5042
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2025/gross/core_crypto_low_raw_60d_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "with_funding": {
+          "core_crypto_low_diffusive_residual": {
+            "status": "ok",
+            "ic_mean": 0.147002,
+            "ic_std": 0.263273,
+            "ir": 0.5584,
+            "ic_positive_ratio": 0.6604,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 0.2371,
+            "group_final_equity": {
+              "Group_1": 0.2877,
+              "Group_2": 0.226,
+              "Group_3": 0.3395,
+              "Group_4": 0.4524,
+              "Group_5": 0.5248
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2025/with_funding/core_crypto_low_diffusive_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_total_residual": {
+            "status": "ok",
+            "ic_mean": 0.153875,
+            "ic_std": 0.229655,
+            "ir": 0.67,
+            "ic_positive_ratio": 0.717,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 0.2475,
+            "group_final_equity": {
+              "Group_1": 0.2255,
+              "Group_2": 0.2993,
+              "Group_3": 0.3684,
+              "Group_4": 0.4501,
+              "Group_5": 0.473
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2025/with_funding/core_crypto_low_total_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "status": "ok",
+            "ic_mean": 0.14065,
+            "ic_std": 0.260881,
+            "ir": 0.5391,
+            "ic_positive_ratio": 0.6792,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 0.2266,
+            "group_final_equity": {
+              "Group_1": 0.2747,
+              "Group_2": 0.3252,
+              "Group_3": 0.3452,
+              "Group_4": 0.3359,
+              "Group_5": 0.5014
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2025/with_funding/core_crypto_low_raw_60d_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "rank_ic_reconciliation_rows": {
+        "gross": 159,
+        "with_funding": 159
+      },
+      "matched_economic_dates": [
+        "2025-01-01T00:00:00+00:00",
+        "2025-01-08T00:00:00+00:00",
+        "2025-01-15T00:00:00+00:00",
+        "2025-01-22T00:00:00+00:00",
+        "2025-01-29T00:00:00+00:00",
+        "2025-02-05T00:00:00+00:00",
+        "2025-02-12T00:00:00+00:00",
+        "2025-02-19T00:00:00+00:00",
+        "2025-02-26T00:00:00+00:00",
+        "2025-03-05T00:00:00+00:00",
+        "2025-03-12T00:00:00+00:00",
+        "2025-03-19T00:00:00+00:00",
+        "2025-03-26T00:00:00+00:00",
+        "2025-04-02T00:00:00+00:00",
+        "2025-04-09T00:00:00+00:00",
+        "2025-04-16T00:00:00+00:00",
+        "2025-04-23T00:00:00+00:00",
+        "2025-04-30T00:00:00+00:00",
+        "2025-05-07T00:00:00+00:00",
+        "2025-05-14T00:00:00+00:00",
+        "2025-05-21T00:00:00+00:00",
+        "2025-05-28T00:00:00+00:00",
+        "2025-06-04T00:00:00+00:00",
+        "2025-06-11T00:00:00+00:00",
+        "2025-06-18T00:00:00+00:00",
+        "2025-06-25T00:00:00+00:00",
+        "2025-07-02T00:00:00+00:00",
+        "2025-07-09T00:00:00+00:00",
+        "2025-07-16T00:00:00+00:00",
+        "2025-07-23T00:00:00+00:00",
+        "2025-07-30T00:00:00+00:00",
+        "2025-08-06T00:00:00+00:00",
+        "2025-08-13T00:00:00+00:00",
+        "2025-08-20T00:00:00+00:00",
+        "2025-08-27T00:00:00+00:00",
+        "2025-09-03T00:00:00+00:00",
+        "2025-09-10T00:00:00+00:00",
+        "2025-09-17T00:00:00+00:00",
+        "2025-09-24T00:00:00+00:00",
+        "2025-10-01T00:00:00+00:00",
+        "2025-10-08T00:00:00+00:00",
+        "2025-10-15T00:00:00+00:00",
+        "2025-10-22T00:00:00+00:00",
+        "2025-10-29T00:00:00+00:00",
+        "2025-11-05T00:00:00+00:00",
+        "2025-11-12T00:00:00+00:00",
+        "2025-11-19T00:00:00+00:00",
+        "2025-11-26T00:00:00+00:00",
+        "2025-12-03T00:00:00+00:00",
+        "2025-12-10T00:00:00+00:00",
+        "2025-12-17T00:00:00+00:00",
+        "2025-12-24T00:00:00+00:00",
+        "2025-12-31T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_crypto_low_diffusive_residual": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.2169811320754717,
+              "down_5pct": 0.3561320754716981,
+              "p10": -0.12832591022816464,
+              "median": -0.01079945322047517,
+              "p90": 0.10737412837928148,
+              "top_five_fraction_of_positive_labels": 0.12668942052696563,
+              "mean": -0.010337865900006966,
+              "mean_funding_contribution": -4.2221048798441844e-05
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.49764150943396224,
+              "down_5pct": 0.29245283018867924,
+              "p10": -0.22934303303434336,
+              "median": 0.048148420726130736,
+              "p90": 0.24125870698294785,
+              "top_five_fraction_of_positive_labels": 0.05583938089133617,
+              "mean": 0.020917637404837673,
+              "mean_funding_contribution": -0.0031730836899935603
+            }
+          },
+          "core_crypto_low_total_residual": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.22877358490566038,
+              "down_5pct": 0.35377358490566035,
+              "p10": -0.13292180315903326,
+              "median": -0.00942175428296993,
+              "p90": 0.10542959549450583,
+              "top_five_fraction_of_positive_labels": 0.15118804222533683,
+              "mean": -0.00837216155041833,
+              "mean_funding_contribution": -0.0006071965553940265
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.4834905660377358,
+              "down_5pct": 0.28773584905660377,
+              "p10": -0.20451803769294868,
+              "median": 0.03876872304137953,
+              "p90": 0.22749717432785724,
+              "top_five_fraction_of_positive_labels": 0.05478206308342521,
+              "mean": 0.016247363020584826,
+              "mean_funding_contribution": -0.006742021195442042
+            }
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.21226415094339623,
+              "down_5pct": 0.330188679245283,
+              "p10": -0.11667484088221793,
+              "median": -0.008832187727334656,
+              "p90": 0.0984797010455454,
+              "top_five_fraction_of_positive_labels": 0.14179560212481784,
+              "mean": -0.007651593906359923,
+              "mean_funding_contribution": -0.0005029266771530731
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.47641509433962265,
+              "down_5pct": 0.2971698113207547,
+              "p10": -0.20382932003446955,
+              "median": 0.033507562882443644,
+              "p90": 0.2253239424930214,
+              "top_five_fraction_of_positive_labels": 0.05612289886966186,
+              "mean": 0.017062129179853745,
+              "mean_funding_contribution": -0.005455592880774282
+            }
+          }
+        },
+        "8": {
+          "core_crypto_low_diffusive_residual": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.2240566037735849,
+              "down_5pct": 0.3466981132075472,
+              "p10": -0.1271056499679473,
+              "median": -0.00941346375609282,
+              "p90": 0.10892705094191765,
+              "top_five_fraction_of_positive_labels": 0.12498237351906968,
+              "mean": -0.008951337079191558,
+              "mean_funding_contribution": -4.225057990771327e-05
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.5,
+              "down_5pct": 0.28773584905660377,
+              "p10": -0.22794473665264967,
+              "median": 0.049543399995897006,
+              "p90": 0.24265561574328262,
+              "top_five_fraction_of_positive_labels": 0.05550173260401569,
+              "mean": 0.022312203738469857,
+              "mean_funding_contribution": -0.003175303073070095
+            }
+          },
+          "core_crypto_low_total_residual": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.23820754716981132,
+              "down_5pct": 0.3443396226415094,
+              "p10": -0.13170644645993024,
+              "median": -0.008034446035148158,
+              "p90": 0.1069790818031256,
+              "top_five_fraction_of_positive_labels": 0.14911158790398452,
+              "mean": -0.006982482458464479,
+              "mean_funding_contribution": -0.000607621253224538
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.4858490566037736,
+              "down_5pct": 0.2830188679245283,
+              "p10": -0.2031204520628204,
+              "median": 0.040166314954976974,
+              "p90": 0.22889248462358364,
+              "top_five_fraction_of_positive_labels": 0.05442802457362237,
+              "mean": 0.01763943309497059,
+              "mean_funding_contribution": -0.006746736837764993
+            }
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.21933962264150944,
+              "down_5pct": 0.32075471698113206,
+              "p10": -0.11543662737622502,
+              "median": -0.007443841649842864,
+              "p90": 0.1000183412369626,
+              "top_five_fraction_of_positive_labels": 0.1396905002558302,
+              "mean": -0.006260978461531895,
+              "mean_funding_contribution": -0.0005032784444132721
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.47877358490566035,
+              "down_5pct": 0.29245283018867924,
+              "p10": -0.20242848716522713,
+              "median": 0.0349031223760039,
+              "p90": 0.22671995827306768,
+              "top_five_fraction_of_positive_labels": 0.05576435090494176,
+              "mean": 0.018455099034235783,
+              "mean_funding_contribution": -0.005459408743100965
+            }
+          }
+        }
+      }
+    },
+    "2026": {
+      "native": {
+        "gross": {
+          "core_crypto_low_diffusive_residual": {
+            "status": "ok",
+            "ic_mean": 0.099435,
+            "ic_std": 0.173238,
+            "ir": 0.574,
+            "ic_positive_ratio": 0.7174,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": 0.1789,
+            "group_final_equity": {
+              "Group_1": 0.3218,
+              "Group_2": 0.5778,
+              "Group_3": 0.4199,
+              "Group_4": 0.5059,
+              "Group_5": 0.5007
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2026/gross/core_crypto_low_diffusive_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_total_residual": {
+            "status": "ok",
+            "ic_mean": 0.125487,
+            "ic_std": 0.156778,
+            "ir": 0.8004,
+            "ic_positive_ratio": 0.7609,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": 0.2769,
+            "group_final_equity": {
+              "Group_1": 0.3382,
+              "Group_2": 0.3867,
+              "Group_3": 0.4522,
+              "Group_4": 0.5422,
+              "Group_5": 0.6151
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2026/gross/core_crypto_low_total_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "status": "ok",
+            "ic_mean": 0.127461,
+            "ic_std": 0.182058,
+            "ir": 0.7001,
+            "ic_positive_ratio": 0.7391,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": 0.4127,
+            "group_final_equity": {
+              "Group_1": 0.3405,
+              "Group_2": 0.3644,
+              "Group_3": 0.5036,
+              "Group_4": 0.42,
+              "Group_5": 0.7532
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2026/gross/core_crypto_low_raw_60d_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "with_funding": {
+          "core_crypto_low_diffusive_residual": {
+            "status": "ok",
+            "ic_mean": 0.088831,
+            "ic_std": 0.172364,
+            "ir": 0.5154,
+            "ic_positive_ratio": 0.6957,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": 0.1207,
+            "group_final_equity": {
+              "Group_1": 0.4036,
+              "Group_2": 0.7124,
+              "Group_3": 0.4945,
+              "Group_4": 0.5877,
+              "Group_5": 0.5242
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2026/with_funding/core_crypto_low_diffusive_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_total_residual": {
+            "status": "ok",
+            "ic_mean": 0.096563,
+            "ic_std": 0.158776,
+            "ir": 0.6082,
+            "ic_positive_ratio": 0.7391,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": 0.0728,
+            "group_final_equity": {
+              "Group_1": 0.5507,
+              "Group_2": 0.431,
+              "Group_3": 0.5101,
+              "Group_4": 0.577,
+              "Group_5": 0.6235
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2026/with_funding/core_crypto_low_total_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "status": "ok",
+            "ic_mean": 0.104358,
+            "ic_std": 0.182422,
+            "ir": 0.5721,
+            "ic_positive_ratio": 0.6957,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": 0.2983,
+            "group_final_equity": {
+              "Group_1": 0.5316,
+              "Group_2": 0.4094,
+              "Group_3": 0.5463,
+              "Group_4": 0.4406,
+              "Group_5": 0.8299
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/2026/with_funding/core_crypto_low_raw_60d_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "rank_ic_reconciliation_rows": {
+        "gross": 138,
+        "with_funding": 138
+      },
+      "matched_economic_dates": [
+        "2026-01-07T00:00:00+00:00",
+        "2026-01-14T00:00:00+00:00",
+        "2026-01-21T00:00:00+00:00",
+        "2026-01-28T00:00:00+00:00",
+        "2026-02-04T00:00:00+00:00",
+        "2026-02-11T00:00:00+00:00",
+        "2026-02-18T00:00:00+00:00",
+        "2026-02-25T00:00:00+00:00",
+        "2026-03-04T00:00:00+00:00",
+        "2026-03-11T00:00:00+00:00",
+        "2026-03-18T00:00:00+00:00",
+        "2026-03-25T00:00:00+00:00",
+        "2026-04-01T00:00:00+00:00",
+        "2026-04-08T00:00:00+00:00",
+        "2026-04-15T00:00:00+00:00",
+        "2026-04-22T00:00:00+00:00",
+        "2026-04-29T00:00:00+00:00",
+        "2026-05-06T00:00:00+00:00",
+        "2026-05-13T00:00:00+00:00",
+        "2026-05-20T00:00:00+00:00",
+        "2026-05-27T00:00:00+00:00",
+        "2026-06-03T00:00:00+00:00",
+        "2026-06-10T00:00:00+00:00",
+        "2026-06-17T00:00:00+00:00",
+        "2026-06-24T00:00:00+00:00",
+        "2026-07-01T00:00:00+00:00",
+        "2026-07-08T00:00:00+00:00",
+        "2026-07-15T00:00:00+00:00",
+        "2026-07-22T00:00:00+00:00",
+        "2026-07-29T00:00:00+00:00",
+        "2026-08-05T00:00:00+00:00",
+        "2026-08-12T00:00:00+00:00",
+        "2026-08-19T00:00:00+00:00",
+        "2026-08-26T00:00:00+00:00",
+        "2026-09-02T00:00:00+00:00",
+        "2026-09-09T00:00:00+00:00",
+        "2026-09-16T00:00:00+00:00",
+        "2026-09-23T00:00:00+00:00",
+        "2026-09-30T00:00:00+00:00",
+        "2026-10-07T00:00:00+00:00",
+        "2026-10-14T00:00:00+00:00",
+        "2026-10-21T00:00:00+00:00",
+        "2026-10-28T00:00:00+00:00",
+        "2026-11-04T00:00:00+00:00",
+        "2026-11-11T00:00:00+00:00",
+        "2026-11-18T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_crypto_low_diffusive_residual": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.14673913043478262,
+              "down_5pct": 0.32065217391304346,
+              "p10": -0.10902966688255931,
+              "median": -0.017655479489368936,
+              "p90": 0.06797090333292162,
+              "top_five_fraction_of_positive_labels": 0.18243587742177775,
+              "mean": -0.015454293785915065,
+              "mean_funding_contribution": 2.145285079493892e-06
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.4429347826086957,
+              "down_5pct": 0.2717391304347826,
+              "p10": -0.1551287477102417,
+              "median": 0.03411348638303237,
+              "p90": 0.1866909495757136,
+              "top_five_fraction_of_positive_labels": 0.07076526832177168,
+              "mean": 0.012567762843994006,
+              "mean_funding_contribution": -0.006849688761072599
+            }
+          },
+          "core_crypto_low_total_residual": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.16304347826086957,
+              "down_5pct": 0.3233695652173913,
+              "p10": -0.10358716922869356,
+              "median": -0.018241424850472816,
+              "p90": 0.07051464375952682,
+              "top_five_fraction_of_positive_labels": 0.2242079712842246,
+              "mean": -0.012284882596992114,
+              "mean_funding_contribution": 9.776139597869596e-05
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.42934782608695654,
+              "down_5pct": 0.28804347826086957,
+              "p10": -0.2153549917329704,
+              "median": 0.026215328384481734,
+              "p90": 0.18639173947929977,
+              "top_five_fraction_of_positive_labels": 0.07548780643923061,
+              "mean": -0.003093497126383977,
+              "mean_funding_contribution": -0.01708348948152911
+            }
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.16304347826086957,
+              "down_5pct": 0.28532608695652173,
+              "p10": -0.10854200686482222,
+              "median": -0.013691440254585924,
+              "p90": 0.07710480110127732,
+              "top_five_fraction_of_positive_labels": 0.21311123543804641,
+              "mean": -0.009334507399603873,
+              "mean_funding_contribution": 0.0007881955026476276
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.4266304347826087,
+              "down_5pct": 0.2826086956521739,
+              "p10": -0.20346758935213302,
+              "median": 0.026215328384481734,
+              "p90": 0.18653052479393692,
+              "top_five_fraction_of_positive_labels": 0.07543170499600522,
+              "mean": -0.0013484419752752338,
+              "mean_funding_contribution": -0.015450764774957573
+            }
+          }
+        },
+        "8": {
+          "core_crypto_low_diffusive_residual": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.14945652173913043,
+              "down_5pct": 0.31521739130434784,
+              "p10": -0.10778127423873764,
+              "median": -0.016279087337170074,
+              "p90": 0.06946696104878242,
+              "top_five_fraction_of_positive_labels": 0.17888057696967913,
+              "mean": -0.014074964115202346,
+              "mean_funding_contribution": 2.1467855786501477e-06
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.4483695652173913,
+              "down_5pct": 0.26902173913043476,
+              "p10": -0.15376952137312783,
+              "median": 0.03551055214103523,
+              "p90": 0.18808824039587002,
+              "top_five_fraction_of_positive_labels": 0.0701642432329051,
+              "mean": 0.013959757611329471,
+              "mean_funding_contribution": -0.0068544797104458524
+            }
+          },
+          "core_crypto_low_total_residual": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.16847826086956522,
+              "down_5pct": 0.3125,
+              "p10": -0.10233140054940715,
+              "median": -0.01686521571012873,
+              "p90": 0.07201512359208534,
+              "top_five_fraction_of_positive_labels": 0.2201141209856025,
+              "mean": -0.01090117971579426,
+              "mean_funding_contribution": 9.782977425326139e-05
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.43478260869565216,
+              "down_5pct": 0.28804347826086957,
+              "p10": -0.21396915028080515,
+              "median": 0.027609003363202374,
+              "p90": 0.1877805096954634,
+              "top_five_fraction_of_positive_labels": 0.0748124466093361,
+              "mean": -0.0017086602932055144,
+              "mean_funding_contribution": -0.017095438365059355
+            }
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.16576086956521738,
+              "down_5pct": 0.27717391304347827,
+              "p10": -0.10729261652362532,
+              "median": -0.012309651059392626,
+              "p90": 0.0786144702552028,
+              "top_five_fraction_of_positive_labels": 0.20902823210483687,
+              "mean": -0.007947155463242674,
+              "mean_funding_contribution": 0.0007887467984628288
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.42934782608695654,
+              "down_5pct": 0.2826086956521739,
+              "p10": -0.2020889826662196,
+              "median": 0.027609003363202374,
+              "p90": 0.1879193528036019,
+              "top_five_fraction_of_positive_labels": 0.07476557879402819,
+              "mean": 3.75368516028702e-05,
+              "mean_funding_contribution": -0.015461571664788178
+            }
+          }
+        }
+      }
+    },
+    "pooled": {
+      "native": {
+        "gross": {
+          "core_crypto_low_diffusive_residual": {
+            "status": "ok",
+            "ic_mean": 0.130599,
+            "ic_std": 0.227708,
+            "ir": 0.5735,
+            "ic_positive_ratio": 0.697,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": 0.1826,
+            "group_final_equity": {
+              "Group_1": 0.0787,
+              "Group_2": 0.1166,
+              "Group_3": 0.1311,
+              "Group_4": 0.2135,
+              "Group_5": 0.2612
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/pooled/gross/core_crypto_low_diffusive_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_total_residual": {
+            "status": "ok",
+            "ic_mean": 0.151184,
+            "ic_std": 0.201217,
+            "ir": 0.7513,
+            "ic_positive_ratio": 0.7475,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": 0.239,
+            "group_final_equity": {
+              "Group_1": 0.0584,
+              "Group_2": 0.1002,
+              "Group_3": 0.1618,
+              "Group_4": 0.2407,
+              "Group_5": 0.2973
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/pooled/gross/core_crypto_low_total_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "status": "ok",
+            "ic_mean": 0.143214,
+            "ic_std": 0.228608,
+            "ir": 0.6265,
+            "ic_positive_ratio": 0.7071,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": 0.3071,
+            "group_final_equity": {
+              "Group_1": 0.0726,
+              "Group_2": 0.1073,
+              "Group_3": 0.1653,
+              "Group_4": 0.1362,
+              "Group_5": 0.3798
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/pooled/gross/core_crypto_low_raw_60d_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "with_funding": {
+          "core_crypto_low_diffusive_residual": {
+            "status": "ok",
+            "ic_mean": 0.119973,
+            "ic_std": 0.22643,
+            "ir": 0.5298,
+            "ic_positive_ratio": 0.6768,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": 0.159,
+            "group_final_equity": {
+              "Group_1": 0.1161,
+              "Group_2": 0.161,
+              "Group_3": 0.1679,
+              "Group_4": 0.2659,
+              "Group_5": 0.2751
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/pooled/with_funding/core_crypto_low_diffusive_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_total_residual": {
+            "status": "ok",
+            "ic_mean": 0.127245,
+            "ic_std": 0.200964,
+            "ir": 0.6332,
+            "ic_positive_ratio": 0.7273,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": 0.1707,
+            "group_final_equity": {
+              "Group_1": 0.1242,
+              "Group_2": 0.129,
+              "Group_3": 0.1879,
+              "Group_4": 0.2597,
+              "Group_5": 0.2949
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/pooled/with_funding/core_crypto_low_total_residual",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "status": "ok",
+            "ic_mean": 0.123787,
+            "ic_std": 0.22743,
+            "ir": 0.5443,
+            "ic_positive_ratio": 0.6869,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": 0.27,
+            "group_final_equity": {
+              "Group_1": 0.146,
+              "Group_2": 0.1331,
+              "Group_3": 0.1886,
+              "Group_4": 0.148,
+              "Group_5": 0.4161
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_diffusive_residual_20261126_v1/diagnostics/pooled/with_funding/core_crypto_low_raw_60d_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "rank_ic_reconciliation_rows": {
+        "gross": 297,
+        "with_funding": 297
+      },
+      "matched_economic_dates": [
+        "2025-01-01T00:00:00+00:00",
+        "2025-01-08T00:00:00+00:00",
+        "2025-01-15T00:00:00+00:00",
+        "2025-01-22T00:00:00+00:00",
+        "2025-01-29T00:00:00+00:00",
+        "2025-02-05T00:00:00+00:00",
+        "2025-02-12T00:00:00+00:00",
+        "2025-02-19T00:00:00+00:00",
+        "2025-02-26T00:00:00+00:00",
+        "2025-03-05T00:00:00+00:00",
+        "2025-03-12T00:00:00+00:00",
+        "2025-03-19T00:00:00+00:00",
+        "2025-03-26T00:00:00+00:00",
+        "2025-04-02T00:00:00+00:00",
+        "2025-04-09T00:00:00+00:00",
+        "2025-04-16T00:00:00+00:00",
+        "2025-04-23T00:00:00+00:00",
+        "2025-04-30T00:00:00+00:00",
+        "2025-05-07T00:00:00+00:00",
+        "2025-05-14T00:00:00+00:00",
+        "2025-05-21T00:00:00+00:00",
+        "2025-05-28T00:00:00+00:00",
+        "2025-06-04T00:00:00+00:00",
+        "2025-06-11T00:00:00+00:00",
+        "2025-06-18T00:00:00+00:00",
+        "2025-06-25T00:00:00+00:00",
+        "2025-07-02T00:00:00+00:00",
+        "2025-07-09T00:00:00+00:00",
+        "2025-07-16T00:00:00+00:00",
+        "2025-07-23T00:00:00+00:00",
+        "2025-07-30T00:00:00+00:00",
+        "2025-08-06T00:00:00+00:00",
+        "2025-08-13T00:00:00+00:00",
+        "2025-08-20T00:00:00+00:00",
+        "2025-08-27T00:00:00+00:00",
+        "2025-09-03T00:00:00+00:00",
+        "2025-09-10T00:00:00+00:00",
+        "2025-09-17T00:00:00+00:00",
+        "2025-09-24T00:00:00+00:00",
+        "2025-10-01T00:00:00+00:00",
+        "2025-10-08T00:00:00+00:00",
+        "2025-10-15T00:00:00+00:00",
+        "2025-10-22T00:00:00+00:00",
+        "2025-10-29T00:00:00+00:00",
+        "2025-11-05T00:00:00+00:00",
+        "2025-11-12T00:00:00+00:00",
+        "2025-11-19T00:00:00+00:00",
+        "2025-11-26T00:00:00+00:00",
+        "2025-12-03T00:00:00+00:00",
+        "2025-12-10T00:00:00+00:00",
+        "2025-12-17T00:00:00+00:00",
+        "2025-12-24T00:00:00+00:00",
+        "2025-12-31T00:00:00+00:00",
+        "2026-01-07T00:00:00+00:00",
+        "2026-01-14T00:00:00+00:00",
+        "2026-01-21T00:00:00+00:00",
+        "2026-01-28T00:00:00+00:00",
+        "2026-02-04T00:00:00+00:00",
+        "2026-02-11T00:00:00+00:00",
+        "2026-02-18T00:00:00+00:00",
+        "2026-02-25T00:00:00+00:00",
+        "2026-03-04T00:00:00+00:00",
+        "2026-03-11T00:00:00+00:00",
+        "2026-03-18T00:00:00+00:00",
+        "2026-03-25T00:00:00+00:00",
+        "2026-04-01T00:00:00+00:00",
+        "2026-04-08T00:00:00+00:00",
+        "2026-04-15T00:00:00+00:00",
+        "2026-04-22T00:00:00+00:00",
+        "2026-04-29T00:00:00+00:00",
+        "2026-05-06T00:00:00+00:00",
+        "2026-05-13T00:00:00+00:00",
+        "2026-05-20T00:00:00+00:00",
+        "2026-05-27T00:00:00+00:00",
+        "2026-06-03T00:00:00+00:00",
+        "2026-06-10T00:00:00+00:00",
+        "2026-06-17T00:00:00+00:00",
+        "2026-06-24T00:00:00+00:00",
+        "2026-07-01T00:00:00+00:00",
+        "2026-07-08T00:00:00+00:00",
+        "2026-07-15T00:00:00+00:00",
+        "2026-07-22T00:00:00+00:00",
+        "2026-07-29T00:00:00+00:00",
+        "2026-08-05T00:00:00+00:00",
+        "2026-08-12T00:00:00+00:00",
+        "2026-08-19T00:00:00+00:00",
+        "2026-08-26T00:00:00+00:00",
+        "2026-09-02T00:00:00+00:00",
+        "2026-09-09T00:00:00+00:00",
+        "2026-09-16T00:00:00+00:00",
+        "2026-09-23T00:00:00+00:00",
+        "2026-09-30T00:00:00+00:00",
+        "2026-10-07T00:00:00+00:00",
+        "2026-10-14T00:00:00+00:00",
+        "2026-10-21T00:00:00+00:00",
+        "2026-10-28T00:00:00+00:00",
+        "2026-11-04T00:00:00+00:00",
+        "2026-11-11T00:00:00+00:00",
+        "2026-11-18T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_crypto_low_diffusive_residual": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.18434343434343434,
+              "down_5pct": 0.33964646464646464,
+              "p10": -0.11880199814454648,
+              "median": -0.015552778049448815,
+              "p90": 0.091430221163582,
+              "top_five_fraction_of_positive_labels": 0.08739502071975565,
+              "mean": -0.012715196028812747,
+              "mean_funding_contribution": -2.1606388612734392e-05
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.4722222222222222,
+              "down_5pct": 0.2828282828282828,
+              "p10": -0.18701123544551,
+              "median": 0.039341396470005015,
+              "p90": 0.22690297959833133,
+              "top_five_fraction_of_positive_labels": 0.03449577999606784,
+              "mean": 0.017037897709900215,
+              "mean_funding_contribution": -0.0048814052381716995
+            }
+          },
+          "core_crypto_low_total_residual": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.19823232323232323,
+              "down_5pct": 0.33964646464646464,
+              "p10": -0.11637093118618738,
+              "median": -0.014651292583432365,
+              "p90": 0.08977302650321405,
+              "top_five_fraction_of_positive_labels": 0.1102888415758598,
+              "mean": -0.010190193551856654,
+              "mean_funding_contribution": -0.0002796403355642767
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.4583333333333333,
+              "down_5pct": 0.2878787878787879,
+              "p10": -0.20958079259122062,
+              "median": 0.03364280681719385,
+              "p90": 0.2081089561378233,
+              "top_five_fraction_of_positive_labels": 0.03475528699281875,
+              "mean": 0.007260700730074068,
+              "mean_funding_contribution": -0.01154714787382593
+            }
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.1893939393939394,
+              "down_5pct": 0.30934343434343436,
+              "p10": -0.11415102051897001,
+              "median": -0.010646188028177659,
+              "p90": 0.08859660191589416,
+              "top_five_fraction_of_positive_labels": 0.10827082697317318,
+              "mean": -0.008433553711301557,
+              "mean_funding_contribution": 9.698867911795951e-05
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.4532828282828283,
+              "down_5pct": 0.2904040404040404,
+              "p10": -0.20414687491385392,
+              "median": 0.029750103068285582,
+              "p90": 0.20841366309671278,
+              "top_five_fraction_of_positive_labels": 0.03499439091654863,
+              "mean": 0.008507722380500887,
+              "mean_funding_contribution": -0.010099814164940256
+            }
+          }
+        },
+        "8": {
+          "core_crypto_low_diffusive_residual": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.1893939393939394,
+              "down_5pct": 0.33207070707070707,
+              "p10": -0.11756756572659759,
+              "median": -0.014172616902795605,
+              "p90": 0.09296064287811641,
+              "top_five_fraction_of_positive_labels": 0.08597331763580887,
+              "mean": -0.011332012267641016,
+              "mean_funding_contribution": -2.162150099485756e-05
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.476010101010101,
+              "down_5pct": 0.27904040404040403,
+              "p10": -0.18561365729668725,
+              "median": 0.04073735709082465,
+              "p90": 0.22827611765905464,
+              "top_five_fraction_of_positive_labels": 0.03424079857536053,
+              "mean": 0.01843126917434402,
+              "mean_funding_contribution": -0.004884819490436608
+            }
+          },
+          "core_crypto_low_total_residual": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.2058080808080808,
+              "down_5pct": 0.32954545454545453,
+              "p10": -0.11513262556820367,
+              "median": -0.013270613176870385,
+              "p90": 0.09130081851046665,
+              "top_five_fraction_of_positive_labels": 0.10852014972271617,
+              "mean": -0.008803291285102561,
+              "mean_funding_contribution": -0.0002798359273257625
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.4621212121212121,
+              "down_5pct": 0.28535353535353536,
+              "p10": -0.20818292546350942,
+              "median": 0.0350382494656597,
+              "p90": 0.20950681978079064,
+              "top_five_fraction_of_positive_labels": 0.034483946484271506,
+              "mean": 0.008649409904504926,
+              "mean_funding_contribution": -0.011555224416103788
+            }
+          },
+          "core_crypto_low_raw_60d_volatility": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.19444444444444445,
+              "down_5pct": 0.3005050505050505,
+              "p10": -0.11290905456358655,
+              "median": -0.009260408738448741,
+              "p90": 0.09012190250054564,
+              "top_five_fraction_of_positive_labels": 0.10638831997503027,
+              "mean": -0.007044454644144986,
+              "mean_funding_contribution": 9.705651692309797e-05
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.45580808080808083,
+              "down_5pct": 0.2878787878787879,
+              "p10": -0.20279990028846448,
+              "median": 0.031147673969159573,
+              "p90": 0.20981172163148104,
+              "top_five_fraction_of_positive_labels": 0.03472516878578277,
+              "mean": 0.009897443878668971,
+              "mean_funding_contribution": -0.010106878383480882
+            }
+          }
+        }
+      }
+    }
+  },
+  "admission": {
+    "shared": {
+      "pooled_ic": false,
+      "annual_ic": true,
+      "coverage": true
+    },
+    "by_side": {
+      "long": {
+        "advance": false,
+        "checks": {
+          "tail_15bp": false,
+          "mean_2025_15bp": false,
+          "mean_2026_15bp": false,
+          "tail_8bp": false,
+          "mean_2025_8bp": false,
+          "mean_2026_8bp": false
+        }
+      },
+      "short": {
+        "advance": false,
+        "checks": {
+          "tail_15bp": true,
+          "mean_2025_15bp": true,
+          "mean_2026_15bp": true,
+          "tail_8bp": true,
+          "mean_2025_8bp": true,
+          "mean_2026_8bp": true
+        }
+      }
+    }
+  },
+  "native_factor_analysis_calls": 18,
+  "orders_enabled": false
+}

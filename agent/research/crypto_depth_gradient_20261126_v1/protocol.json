@@ -1,0 +1,35 @@
+{
+  "hypothesis": "When resting bids are unusually concentrated close to the market relative to buy and sell liquidity deeper in the book, cross-sectional forward prices are stronger than ranking on near imbalance alone or recent price momentum.",
+  "attribution": "Douyin discussion motivates measuring relative bid and offer depth. Cont and Gould study best-quote events or one-tick responses. This is a different factor on Binance percentage-band snapshots. It cannot isolate adds, cancels, or replenishment.",
+  "sources": [
+    "https://www.douyin.com/video/7702697782688130665",
+    "https://www.binance.com/en/support/faq/detail/afd1ccded7ca41108b281c927fefa3a0",
+    "https://arxiv.org/abs/1512.03492",
+    "https://arxiv.org/abs/1011.6402"
+  ],
+  "years": [
+    2024,
+    2025
+  ],
+  "days_of_month": [
+    3,
+    17
+  ],
+  "decision_hours_utc": [
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "sampled_alts": 24,
+  "minimum_observed_alts": 16,
+  "universe": "At each sampled UTC day use the first 24 non-BTC alts in the pinned previous-day Binance USD-M turnover top80, in exchange ranking order. Source dates are fixed for each of 12 months in both years.",
+  "features": "From timestamped cumulative depth in base units define I_b=(bid_b-ask_b)/(bid_b+ask_b) for cumulative 1% and 5% bands. Use their mean of six individual five-minute medians during [clock-30m, clock-5s], with at least six observations per slot and simultaneous paired bands. Compare I_1-I_5 with I_1 and log traded-price momentum over the same 30 minutes. Validate signed band interpretation using notional/base implied prices.",
+  "horizons": {
+    "primary": "4h open to open, 5 minutes after signal, all five clocks per date",
+    "secondary": "24h open to open, five-minute delay, first noon clock per fixed day"
+  },
+  "price_labels": "Only positive-volume observed five-minute trade opens and completed endpoint closes. Net labels are unlevered price outcomes with 8bp and 15bp per side; no funding or capital in this factor screen.",
+  "gate": "For 4h require at least 80 matched scoring clocks in each year, pooled rank IC > .02 and above both controls, IR > .15, positive IC in each year. In each year and each fee setting require top four net mean > zero and both controls and +5% rate above both controls without -5% exceeding the worse control. The 24h table is descriptive and cannot independently admit the factor."
+}

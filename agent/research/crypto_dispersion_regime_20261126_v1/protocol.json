@@ -1,0 +1,12 @@
+{
+  "source": "Stivers and Sun, Cross-Sectional Return Dispersion and Time Variation in Value and Momentum Premiums, doi:10.1017/S0022109010000384. Their stock-market evidence associates high recent dispersion with lower subsequent momentum premia. The crypto, interquartile-gap and sign-reversal implementation is a local hypothesis.",
+  "signal": "At 00:05 UTC, use the last eight consecutive complete positive-volume daily closes to compute each active market's seven-day log return. Compute the unweighted cross-universe 75th minus 25th percentile of these returns when at least 40 of the frozen dynamic 80 Binance perpetual markets qualify. If the current dispersion is at least the median of the preceding 90 complete daily dispersion observations, use seven-day reversal; otherwise use seven-day momentum.",
+  "controls": [
+    "Fixed seven-day momentum",
+    "Fixed seven-day reversal",
+    "Identical momentum/reversal switch when BTC seven-day realized volatility (square root of the sum of squared daily log returns) is at least its own lagged 90-day median"
+  ],
+  "window": "2025-01-01 to 2026-11-25 UTC market-data horizon. Entry t+5m and exit t+24h+5m at exact positive-volume native traded opens, include actual funding payable and mark opens. Avoid cross-year and source-end labels. Require at least 40 comparable active markets per decision. Use Registry and factor_analysis for gross and funding-adjusted returns. Compare top and bottom eight on matched prices/funding, at 15 and 8 bp per fill.",
+  "advance": "Pooled funding-adjusted Rank IC must exceed 0.03 and every control with positive Rank IC and at least 250 complete common dates in both years. A side needs a positive annual mean after both cost tiers above all three controls, a higher pooled +5% hit rate and a no greater pooled -5% loss rate than every control. Preserve negative results and any missing observations.",
+  "orders_enabled": false
+}

@@ -1,0 +1,15 @@
+{
+  "source": "https://doi.org/10.1093/rfs/hhab117",
+  "scope": "Lou and Polk comomentum mechanism adapted to cryptocurrency perpetuals with daily data and an asset-level peer rank",
+  "hypothesis": "Weak comovement within the same momentum sleeve supports continuation. Strong comovement supports reversal.",
+  "instrument_support": "Decision-day causal top 80, excluding BTC, with finite 20-day momentum and a complete nonconstant 30-day residual history. Only outer quartiles of eligible non-BTC contracts.",
+  "market_adjustment": "On each day subtract the intercept and BTC beta times BTC log return. Fit intercept and beta over the 60 prior daily observations, requiring all 60 observations and positive BTC variance.",
+  "score": "Centered 20-day raw momentum percentile times one minus twice the within-sleeve midrank of mean pairwise residual correlation, excluding self. Higher score selects higher expected asset return.",
+  "controls": ["20-day momentum", "negative 20-day momentum"],
+  "comparison_support": "Controls and candidate use the same contracts, dates, and label availability.",
+  "calendar": "UTC 2024, 2025 and 2026 through the archived cutoff. Jan 1 anchors each five-day grid. Omit asset observations without history and label windows crossing the calendar-year or final data boundary.",
+  "label": "Unlevered price change from open(t+1 day) to open(t+6 days). Tail diagnostics deduct 15 bp per side from the entry and exit notional.",
+  "tail_groups": "Top eight long and bottom eight short on paired complete dates.",
+  "advance": "All four Vibe factor_analysis runs for each definition succeed. Candidate full Rank IC exceeds 0.03 and both controls, IR exceeds 0.50, positive-IC share exceeds 55 percent, and annual IC is positive in all three periods. Require at least 40 matched dates. On both sides the candidate must improve +5 percent frequency compared with both controls, while -5 percent frequency does not rise and the median does not fall.",
+  "account_scope": "A positive screen could justify a separately specified candidate using the native Freqtrade account workflow. No wallet, perpetual funding, liquidation, or live execution is used in this diagnostic."
+}

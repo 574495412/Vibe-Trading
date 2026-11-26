@@ -1,0 +1,342 @@
+{
+  "frozen": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/earlier_2023/freeze.json",
+    "sha256": "be89eabbe596586ad299644c211b515f3a50cbf0a73df6970e8ea3c14297eea0"
+  },
+  "scheduled_clocks": 14,
+  "factor_eligible_clocks": 14,
+  "volume_checks": 1120,
+  "native_factor_analysis_runs": 8,
+  "market_coverage": {
+    "native_archive_reads": {
+      "klines": 623,
+      "markPriceKlines": 623,
+      "fundingRate": 623
+    },
+    "funding_week_recomputations": 2029
+  },
+  "outcome": {
+    "native": {
+      "gross": {
+        "liquid_winner": {
+          "status": "ok",
+          "ic_mean": 0.010789,
+          "ic_std": 0.188247,
+          "ir": 0.0573,
+          "ic_positive_ratio": 0.4286,
+          "ic_count": 14,
+          "n_groups": 5,
+          "long_short_spread": 0.0539,
+          "group_final_equity": {
+            "Group_1": 1.3142,
+            "Group_2": 1.6144,
+            "Group_3": 1.7518,
+            "Group_4": 1.0084,
+            "Group_5": 1.3681
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/earlier_2023/diagnostics/gross/liquid_winner",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ],
+          "independently_checked_ic_rows": 14
+        },
+        "illiquid_loser": {
+          "status": "ok",
+          "ic_mean": 0.129156,
+          "ic_std": 0.269726,
+          "ir": 0.4788,
+          "ic_positive_ratio": 0.7143,
+          "ic_count": 14,
+          "n_groups": 5,
+          "long_short_spread": 0.5726,
+          "group_final_equity": {
+            "Group_1": 0.9912,
+            "Group_2": 1.33,
+            "Group_3": 1.4862,
+            "Group_4": 1.337,
+            "Group_5": 1.5638
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/earlier_2023/diagnostics/gross/illiquid_loser",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ],
+          "independently_checked_ic_rows": 14
+        },
+        "winner_control": {
+          "status": "ok",
+          "ic_mean": -0.043601,
+          "ic_std": 0.224087,
+          "ir": -0.1946,
+          "ic_positive_ratio": 0.5,
+          "ic_count": 14,
+          "n_groups": 5,
+          "long_short_spread": -0.228,
+          "group_final_equity": {
+            "Group_1": 1.7153,
+            "Group_2": 1.1018,
+            "Group_3": 1.5286,
+            "Group_4": 1.1796,
+            "Group_5": 1.4873
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/earlier_2023/diagnostics/gross/winner_control",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ],
+          "independently_checked_ic_rows": 14
+        },
+        "loser_control": {
+          "status": "ok",
+          "ic_mean": -0.01035,
+          "ic_std": 0.269404,
+          "ir": -0.0384,
+          "ic_positive_ratio": 0.5714,
+          "ic_count": 14,
+          "n_groups": 5,
+          "long_short_spread": 0.3735,
+          "group_final_equity": {
+            "Group_1": 1.3463,
+            "Group_2": 1.4342,
+            "Group_3": 0.8785,
+            "Group_4": 1.238,
+            "Group_5": 1.7198
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/earlier_2023/diagnostics/gross/loser_control",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ],
+          "independently_checked_ic_rows": 14
+        }
+      },
+      "with_funding": {
+        "liquid_winner": {
+          "status": "ok",
+          "ic_mean": 0.025373,
+          "ic_std": 0.204314,
+          "ir": 0.1242,
+          "ic_positive_ratio": 0.5,
+          "ic_count": 14,
+          "n_groups": 5,
+          "long_short_spread": 0.2949,
+          "group_final_equity": {
+            "Group_1": 1.4772,
+            "Group_2": 1.4629,
+            "Group_3": 1.756,
+            "Group_4": 1.0797,
+            "Group_5": 1.7722
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/earlier_2023/diagnostics/with_funding/liquid_winner",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ],
+          "independently_checked_ic_rows": 14
+        },
+        "illiquid_loser": {
+          "status": "ok",
+          "ic_mean": 0.12238,
+          "ic_std": 0.27342,
+          "ir": 0.4476,
+          "ic_positive_ratio": 0.7143,
+          "ic_count": 14,
+          "n_groups": 5,
+          "long_short_spread": 0.5327,
+          "group_final_equity": {
+            "Group_1": 0.9795,
+            "Group_2": 1.2905,
+            "Group_3": 1.5025,
+            "Group_4": 1.2957,
+            "Group_5": 1.5122
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/earlier_2023/diagnostics/with_funding/illiquid_loser",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ],
+          "independently_checked_ic_rows": 14
+        },
+        "winner_control": {
+          "status": "ok",
+          "ic_mean": -0.024163,
+          "ic_std": 0.226362,
+          "ir": -0.1067,
+          "ic_positive_ratio": 0.5,
+          "ic_count": 14,
+          "n_groups": 5,
+          "long_short_spread": 0.7232,
+          "group_final_equity": {
+            "Group_1": 1.6732,
+            "Group_2": 1.0816,
+            "Group_3": 1.3841,
+            "Group_4": 1.2428,
+            "Group_5": 2.3963
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/earlier_2023/diagnostics/with_funding/winner_control",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ],
+          "independently_checked_ic_rows": 14
+        },
+        "loser_control": {
+          "status": "ok",
+          "ic_mean": -0.020272,
+          "ic_std": 0.272555,
+          "ir": -0.0744,
+          "ic_positive_ratio": 0.5714,
+          "ic_count": 14,
+          "n_groups": 5,
+          "long_short_spread": 0.3658,
+          "group_final_equity": {
+            "Group_1": 1.3216,
+            "Group_2": 1.4114,
+            "Group_3": 0.863,
+            "Group_4": 1.209,
+            "Group_5": 1.6874
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_momentum_liquidity_20261126_v1/earlier_2023/diagnostics/with_funding/loser_control",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ],
+          "independently_checked_ic_rows": 14
+        }
+      }
+    },
+    "by_cost_bp": {
+      "15": {
+        "liquid_winner": {
+          "labels": 69,
+          "up_5pct": 0.391304347826087,
+          "down_5pct": 0.37681159420289856,
+          "p10": -0.18173697334733113,
+          "median": -0.005657971667750785,
+          "p90": 0.3244144937938147,
+          "top_five_fraction_of_positive_labels": 0.44825086201631265,
+          "equal_clock_mean": 0.03823323451766621
+        },
+        "illiquid_loser": {
+          "labels": 48,
+          "up_5pct": 0.4166666666666667,
+          "down_5pct": 0.22916666666666666,
+          "p10": -0.2234179979127538,
+          "median": 0.02113313388093908,
+          "p90": 0.2535564976402398,
+          "top_five_fraction_of_positive_labels": 0.4698734054031535,
+          "equal_clock_mean": 0.0535560439478625
+        },
+        "winner_control": {
+          "labels": 69,
+          "up_5pct": 0.4782608695652174,
+          "down_5pct": 0.391304347826087,
+          "p10": -0.18950496553785898,
+          "median": 0.013259885606959565,
+          "p90": 0.3539420761119475,
+          "top_five_fraction_of_positive_labels": 0.5341251771581061,
+          "equal_clock_mean": 0.06843428550048204
+        },
+        "loser_control": {
+          "labels": 48,
+          "up_5pct": 0.5,
+          "down_5pct": 0.2708333333333333,
+          "p10": -0.21152345314686868,
+          "median": 0.04712013595357405,
+          "p90": 0.2515557566444837,
+          "top_five_fraction_of_positive_labels": 0.44496009209357024,
+          "equal_clock_mean": 0.06743132830335238
+        }
+      },
+      "8": {
+        "liquid_winner": {
+          "labels": 69,
+          "up_5pct": 0.391304347826087,
+          "down_5pct": 0.37681159420289856,
+          "p10": -0.1805919709132466,
+          "median": -0.0042637674796356315,
+          "p90": 0.32627317991822957,
+          "top_five_fraction_of_positive_labels": 0.4461337794206197,
+          "equal_clock_mean": 0.03967972730537359
+        },
+        "illiquid_loser": {
+          "labels": 48,
+          "up_5pct": 0.4166666666666667,
+          "down_5pct": 0.22916666666666666,
+          "p10": -0.22232842792532576,
+          "median": 0.022565591590811198,
+          "p90": 0.2552937431901949,
+          "top_five_fraction_of_positive_labels": 0.46769396384093653,
+          "equal_clock_mean": 0.05503347548918123
+        },
+        "winner_control": {
+          "labels": 69,
+          "up_5pct": 0.4782608695652174,
+          "down_5pct": 0.391304347826087,
+          "p10": -0.18836810832993853,
+          "median": 0.014674098834365192,
+          "p90": 0.35584116607736327,
+          "top_five_fraction_of_positive_labels": 0.5319781115294979,
+          "equal_clock_mean": 0.0699181379894322
+        },
+        "loser_control": {
+          "labels": 48,
+          "up_5pct": 0.5,
+          "down_5pct": 0.2708333333333333,
+          "p10": -0.21041920361759317,
+          "median": 0.048586853711732284,
+          "p90": 0.25327784272278636,
+          "top_five_fraction_of_positive_labels": 0.44279772073313134,
+          "equal_clock_mean": 0.06892685630423655
+        }
+      }
+    },
+    "matched_clocks": [
+      "2023-06-05T00:00:00+00:00",
+      "2023-06-19T00:00:00+00:00",
+      "2023-07-03T00:00:00+00:00",
+      "2023-07-17T00:00:00+00:00",
+      "2023-07-31T00:00:00+00:00",
+      "2023-08-28T00:00:00+00:00",
+      "2023-09-25T00:00:00+00:00",
+      "2023-10-09T00:00:00+00:00",
+      "2023-10-23T00:00:00+00:00"
+    ]
+  },
+  "decisions": {
+    "liquid_winner": {
+      "checks": {
+        "coverage": false,
+        "ic": false,
+        "net_15": false,
+        "tails_15": false,
+        "net_8": false,
+        "tails_8": false
+      },
+      "confirmed_earlier_slice": false
+    },
+    "illiquid_loser": {
+      "checks": {
+        "coverage": false,
+        "ic": true,
+        "net_15": false,
+        "tails_15": false,
+        "net_8": false,
+        "tails_8": false
+      },
+      "confirmed_earlier_slice": false
+    }
+  },
+  "parent_admission_changed": false,
+  "funded_accounts": 0,
+  "orders_enabled": false
+}

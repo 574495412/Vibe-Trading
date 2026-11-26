@@ -1,0 +1,14 @@
+{
+  "hypothesis": "A contract declining less than expected under current aggressive selling earns stronger subsequent positive tails than simple weak-price or strong-selling rankings.",
+  "sources": ["https://arxiv.org/abs/1011.6402", "https://github.com/binance/binance-public-data"],
+  "adaptation": "Use aggressive traded quote volume in public futures K-lines. Order-book imbalance and passive buyer identity are not observed.",
+  "universe": "Use all qualifying entries in the dynamic top 80 of the frozen 2024 and 2025 annual Freqtrade cohorts, excluding BTC.",
+  "clock": "Aggregate all twelve 5m Binance USD-M observations for an hour. Use only complete hourly closes at decision. Evaluate every four UTC hours.",
+  "factor": "Hourly signed taker flow is 2*taker_buy_quote/total_quote - 1. For each asset fit the slope, intercept and residual variance of the last 720 matched hourly log returns on flow, strictly excluding the candidate hour. The score is the latest return minus fitted return divided by historical residual standard deviation.",
+  "support": "Use only contracts with flow <= -0.05, positive fitted flow coefficient, positive residual standard deviation, and at least 12 eligible assets in a cross section. Use a continuous UTC panel and no interpolation.",
+  "controls": ["Sell pressure magnitude alone", "Price reversal alone, negative latest log return divided by the historical hourly return standard deviation"],
+  "labels": "The next four-hour unlevered perpetual price change from t+5m to t+4h+5m, positive volume at both endpoints. Compare the same top four longs, lexicographic ties and matched complete outcomes, with 15 and 8 bp per side.",
+  "entry_diagnostic": "Within actual natural NFI 2025 long campaigns, take the latest four-hour decision at or before five minutes before the first fill. First fill must match an accepted native call. When the symbol is common-supported, compare the three control selections at their own pre-outcome median score by clock. Large profit is at least one percent of entry-prior-equity. This is a diagnostic of the existing trade paths.",
+  "advance": "At least 40 paired clocks in each year. Require pooled Rank IC >0.03 and above both controls, IC IR >0.50, positive-IC share >55 percent, and positive IC in both years. For each cost require positive mean and higher mean and +5 percent frequency than both controls without a higher -5 percent frequency. Preserve all results.",
+  "scope": "Native factor scoring and prediction diagnostics. Any new wallet must use the native Freqtrade chain."
+}

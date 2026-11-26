@@ -1,0 +1,12 @@
+{
+  "hypothesis": "Prior market state can help identify unusually profitable NFI X8 entry events beyond the original entry mode.",
+  "accounts": "Train only on 2025 original, 15 bp. Check the untouched fitted rule using the actual 2026 original daily-universe accounts at 15 and 8 bp. Start 1000 USDT, 3x isolated, 12 slots and native sizing/rules in both years.",
+  "eligible_entries": "Naturally closed positive-equity native campaigns with the first fill at the recorded native initial-entry approval clock and with all prior features known. Use the last fully closed hourly bar by five minutes before first fill.",
+  "label": "Native realized net PnL divided by marked equity five minutes before actual first fill. Binary target is at least +1 percent. Preserve the -1 percent tail for evaluation.",
+  "control": "Logistic regression on categorical source tags and trade side only. One-hot encode fixed full tag token list and side from the training set. Ignore novel categories.",
+  "candidate": "Add direction-aligned 4-hour and 24-hour cumulative log returns relative to BTC, and unannualized root mean squared hourly log returns over 24 hours for the asset and BTC.",
+  "fit": "Logistic C=1, lbfgs, max_iter=2000. Standardize continuous features using 2025 only. Each rule has its own fixed 75th percentile training probability threshold.",
+  "primary_evidence": "Out-of-time AP and Brier scores plus 2026 trade outcomes at the frozen thresholds. Use native Registry scoring and factor_analysis with complete 2026 UTC weeks as cross sections of observed trade events, at least 5 events per week for Spearman. Group curves describe selected historical events.",
+  "advance": "On both cost tiers, candidate AP rises, Brier falls, weekly Rank IC above 0.03 and above control on at least 20 weeks, and at least 20 accepted 2026 events in each rule. Candidate +1 percent frequency rises and -1 percent frequency does not rise. Retain first and second half results for time stability and require candidate AP to exceed the control in both halves at 15 bp.",
+  "scope": "Predictions on already occurring, naturally closed historical NFI campaigns. Excluded declined/unfilled and end-of-window open events are counted where applicable. No new wallet or orders."
+}

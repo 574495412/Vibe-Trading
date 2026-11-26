@@ -1,0 +1,53 @@
+{
+  "files": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/protocol.json",
+      "sha256": "5eaca8077fff51d16591f5844127a7099eb18464c1837e01fe374e50b5c2016f"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/sources/LICENSE",
+      "sha256": "655977b3002415a54ceef3749599e7f70141a6172a705fd946238a6cbb421b1c"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/sources/README.md",
+      "sha256": "01d14c0c582de84e9bb9fb49920775237571695329778927de4de28c84509e0d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/sources/walkforward.py",
+      "sha256": "8c229eb2f7252133ac29ea4e46a80714973b082902a7595ae762917996a77f64"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/study.py",
+      "sha256": "76f4fbcfe9d7d3318e77c9f4d1e15cd016ae7592ac510218664b188135d555f0"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/zoo/core/apex_breakout.py",
+      "sha256": "b5d7c5cebd86bfe90c7944d2f3341bf0d3044a74530dbab1dba05f2cf4a86c2e"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/apex_volume_crypto_native_20261126_v1/zoo/core/apex_volume_breakout.py",
+      "sha256": "07a22c1bb050d01fd74c76825ac5e45f0039680a76842589c5de38fa985d8c7c"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/factor_analysis_core.py",
+      "sha256": "4a611040f39e09d043ad2a7116c9a7bf7633d0f1054bed63a6f538c61591c86b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/registry.py",
+      "sha256": "a60f7489b8a8ab2439bfcc29157ef3147a0a599e1d6d5484895a9ca91f19c11d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/factor_analysis_tool.py",
+      "sha256": "bdba14f96992593589e1bf31ed6a11d7fd8092edc9ba4ca39fe34054bc05745b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_online_baseline_20261125_v1/plan.json",
+      "sha256": "d12d43c421d1172ae177bd27e10d16f70be0cb6b22fe69a5b591429288793e16"
+    }
+  ],
+  "data_receipts": {
+    "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/data-receipts.json",
+    "sha256": "7d274bb76e4d6244c121cf551b353f15684563e83690fa5570daec19dbb92b8b"
+  },
+  "economics_observed": false
+}

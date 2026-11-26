@@ -1,0 +1,328 @@
+{
+  "fitted_native_entry_events": 562,
+  "held_out": {
+    "15": {
+      "cohort": {
+        "omissions": {
+          "force_exit": 4,
+          "no_same_clock_approval": 0,
+          "unknown_prior_equity": 0,
+          "incomplete_24h": 0
+        },
+        "usable_events": 304,
+        "native_trade_records": 308,
+        "plan": {
+          "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/accounts-v003/original_15bps/registered_plan.json",
+          "sha256": "31ca952a38a1b4b9ad3f4818fae223c408b5fdc808211bfbe4a18715ac419ed0"
+        },
+        "strategy": {
+          "path": "/Users/chrise/GitHub/freqtrade/research/crypto/strategy_comparison_20261105/sources/nfi-x8-1x/NostalgiaForInfinityX8.py",
+          "sha256": "fc5cb221f29ebca5f336429d97920eb93917cdd87f9769381b23b467ca6d5bf3"
+        },
+        "data_receipts": {
+          "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/data-receipts.json",
+          "sha256": "7d274bb76e4d6244c121cf551b353f15684563e83690fa5570daec19dbb92b8b"
+        }
+      },
+      "weekly_native": {
+        "core_nfi_tag_payoff": {
+          "status": "ok",
+          "ic_mean": 0.307201,
+          "ic_std": 0.409454,
+          "ir": 0.7503,
+          "ic_positive_ratio": 0.8214,
+          "ic_count": 28,
+          "n_groups": 5,
+          "long_short_spread": 0.1063,
+          "group_final_equity": {
+            "Group_1": 1.0548,
+            "Group_2": 0.8944,
+            "Group_3": 1.1307,
+            "Group_4": 1.1713,
+            "Group_5": 1.1611
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_entry_payoff_20261126_v1/diagnostics/15bp/core_nfi_tag_payoff",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_entry_payoff": {
+          "status": "ok",
+          "ic_mean": 0.210762,
+          "ic_std": 0.444347,
+          "ir": 0.4743,
+          "ic_positive_ratio": 0.7241,
+          "ic_count": 29,
+          "n_groups": 5,
+          "long_short_spread": 0.1926,
+          "group_final_equity": {
+            "Group_1": 0.9716,
+            "Group_2": 1.1068,
+            "Group_3": 1.1208,
+            "Group_4": 1.1423,
+            "Group_5": 1.1642
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_entry_payoff_20261126_v1/diagnostics/15bp/core_nfi_entry_payoff",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        }
+      },
+      "probabilities": {
+        "full": {
+          "core_nfi_tag_payoff": {
+            "events": 304,
+            "positive_target_events": 40,
+            "average_precision": 0.36322041424148915,
+            "brier": 0.09739693013792787,
+            "accepted_at_frozen_threshold": 41,
+            "accepted_positive": 14,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.34146341463414637,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.006718464930548869
+          },
+          "core_nfi_entry_payoff": {
+            "events": 304,
+            "positive_target_events": 40,
+            "average_precision": 0.39492143914830885,
+            "brier": 0.09753088729251959,
+            "accepted_at_frozen_threshold": 36,
+            "accepted_positive": 14,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.3888888888888889,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.0064764634423551065
+          }
+        },
+        "h1": {
+          "core_nfi_tag_payoff": {
+            "events": 175,
+            "positive_target_events": 25,
+            "average_precision": 0.33878571791009476,
+            "brier": 0.10730477992765897,
+            "accepted_at_frozen_threshold": 22,
+            "accepted_positive": 7,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.3181818181818182,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.005866047637711797
+          },
+          "core_nfi_entry_payoff": {
+            "events": 175,
+            "positive_target_events": 25,
+            "average_precision": 0.38694788318231677,
+            "brier": 0.10612249059291108,
+            "accepted_at_frozen_threshold": 21,
+            "accepted_positive": 8,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.38095238095238093,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.006082937625422512
+          }
+        },
+        "h2": {
+          "core_nfi_tag_payoff": {
+            "events": 129,
+            "positive_target_events": 15,
+            "average_precision": 0.5108071242763292,
+            "brier": 0.08395604864023064,
+            "accepted_at_frozen_threshold": 19,
+            "accepted_positive": 7,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.3684210526315789,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.007705474427518113
+          },
+          "core_nfi_entry_payoff": {
+            "events": 129,
+            "positive_target_events": 15,
+            "average_precision": 0.4347322813884532,
+            "brier": 0.08587561149741488,
+            "accepted_at_frozen_threshold": 15,
+            "accepted_positive": 6,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.4,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.0070273995860607435
+          }
+        }
+      }
+    },
+    "8": {
+      "cohort": {
+        "omissions": {
+          "force_exit": 4,
+          "no_same_clock_approval": 0,
+          "unknown_prior_equity": 0,
+          "incomplete_24h": 0
+        },
+        "usable_events": 308,
+        "native_trade_records": 312,
+        "plan": {
+          "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/accounts-v003/original_8bps/registered_plan.json",
+          "sha256": "31ca952a38a1b4b9ad3f4818fae223c408b5fdc808211bfbe4a18715ac419ed0"
+        },
+        "strategy": {
+          "path": "/Users/chrise/GitHub/freqtrade/research/crypto/strategy_comparison_20261105/sources/nfi-x8-1x/NostalgiaForInfinityX8.py",
+          "sha256": "fc5cb221f29ebca5f336429d97920eb93917cdd87f9769381b23b467ca6d5bf3"
+        },
+        "data_receipts": {
+          "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/data-receipts.json",
+          "sha256": "7d274bb76e4d6244c121cf551b353f15684563e83690fa5570daec19dbb92b8b"
+        }
+      },
+      "weekly_native": {
+        "core_nfi_tag_payoff": {
+          "status": "ok",
+          "ic_mean": 0.333764,
+          "ic_std": 0.391362,
+          "ir": 0.8528,
+          "ic_positive_ratio": 0.8214,
+          "ic_count": 28,
+          "n_groups": 5,
+          "long_short_spread": 0.1196,
+          "group_final_equity": {
+            "Group_1": 1.0534,
+            "Group_2": 1.0949,
+            "Group_3": 1.1277,
+            "Group_4": 1.1648,
+            "Group_5": 1.173
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_entry_payoff_20261126_v1/diagnostics/8bp/core_nfi_tag_payoff",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "core_nfi_entry_payoff": {
+          "status": "ok",
+          "ic_mean": 0.209363,
+          "ic_std": 0.441667,
+          "ir": 0.474,
+          "ic_positive_ratio": 0.7241,
+          "ic_count": 29,
+          "n_groups": 5,
+          "long_short_spread": 0.1086,
+          "group_final_equity": {
+            "Group_1": 1.0669,
+            "Group_2": 1.1106,
+            "Group_3": 1.1223,
+            "Group_4": 1.1299,
+            "Group_5": 1.1755
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_entry_payoff_20261126_v1/diagnostics/8bp/core_nfi_entry_payoff",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        }
+      },
+      "probabilities": {
+        "full": {
+          "core_nfi_tag_payoff": {
+            "events": 308,
+            "positive_target_events": 41,
+            "average_precision": 0.36565556076524386,
+            "brier": 0.0978808534341688,
+            "accepted_at_frozen_threshold": 41,
+            "accepted_positive": 14,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.34146341463414637,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.006851283507977199
+          },
+          "core_nfi_entry_payoff": {
+            "events": 308,
+            "positive_target_events": 41,
+            "average_precision": 0.3974536926028956,
+            "brier": 0.09836866928764462,
+            "accepted_at_frozen_threshold": 36,
+            "accepted_positive": 14,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.3888888888888889,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.006684613591208953
+          }
+        },
+        "h1": {
+          "core_nfi_tag_payoff": {
+            "events": 176,
+            "positive_target_events": 25,
+            "average_precision": 0.3340508694252463,
+            "brier": 0.10714375065242078,
+            "accepted_at_frozen_threshold": 22,
+            "accepted_positive": 7,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.3181818181818182,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.006108021300427493
+          },
+          "core_nfi_entry_payoff": {
+            "events": 176,
+            "positive_target_events": 25,
+            "average_precision": 0.3837764442551692,
+            "brier": 0.10588605685299259,
+            "accepted_at_frozen_threshold": 21,
+            "accepted_positive": 8,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.38095238095238093,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.006309126313757251
+          }
+        },
+        "h2": {
+          "core_nfi_tag_payoff": {
+            "events": 132,
+            "positive_target_events": 16,
+            "average_precision": 0.5141455870405216,
+            "brier": 0.08553032380983287,
+            "accepted_at_frozen_threshold": 19,
+            "accepted_positive": 7,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.3684210526315789,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.00771190290619265
+          },
+          "core_nfi_entry_payoff": {
+            "events": 132,
+            "positive_target_events": 16,
+            "average_precision": 0.4425282838561504,
+            "brier": 0.08834548586718072,
+            "accepted_at_frozen_threshold": 15,
+            "accepted_positive": 6,
+            "accepted_negative": 0,
+            "accepted_up_1pct": 0.4,
+            "accepted_down_1pct": 0.0,
+            "accepted_mean_payoff": 0.007210295779641338
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "15": {
+      "average_precision_improves": true,
+      "brier_improves": false,
+      "weekly_ic_passes": false,
+      "threshold_tails_improve": true,
+      "positive_lift_both_halves": false
+    },
+    "8": {
+      "average_precision_improves": true,
+      "brier_improves": false,
+      "weekly_ic_passes": false,
+      "threshold_tails_improve": true
+    }
+  },
+  "advance": false,
+  "native_factor_analysis_runs": 4,
+  "funded_accounts": 0,
+  "orders_enabled": false
+}

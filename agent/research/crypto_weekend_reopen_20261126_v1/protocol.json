@@ -1,0 +1,15 @@
+{
+  "hypothesis": "Relative price declines on Binance perpetuals during the traditional CME weekend closure rebound more strongly after the historical opening clock than a same-duration weekday control.",
+  "sources": [
+    "https://www.cmegroup.com/education/courses/event-contracts-underlying-markets/what-are-bitcoin-futures",
+    "https://investor.cmegroup.com/news-releases/news-release-details/cme-group-announces-launch-247-cryptocurrency-futures-and",
+    "https://www.sciencedirect.com/science/article/pii/S1544612324004598"
+  ],
+  "timing": "America/Chicago local Friday 16:00 to Sunday 17:00. Match Thursday 17:00 control with the same elapsed lookback; this is Tuesday 16:00 on normal weeks. The nominal civil-time convention keeps holidays without inferring actual CME order flow.",
+  "transition": "CME expanded cryptocurrency futures trading on Friday 2026-05-29. Treat the Sunday 2026-05-31 clock and later as post expansion; exclude that boundary week's Thursday from regime comparisons.",
+  "scope": "Binance USD-M dynamic prior-day top 80 in the existing 2024, 2025 and 2026 account input windows, excluding BTC as a traded leg.",
+  "candidate": "Rank negative lookback log return after subtracting BTC log return times a 60-calendar-day asset beta estimated as of the lookback opening. The beta uses only completed daily close observations. First control ranks raw reversal on the same common inputs; a second matched weekly comparison uses both formulas on the weekday anchor.",
+  "labels": "Unlevered perpetual OPEN to OPEN return from anchor +5 minutes through anchor +24 hours +5 minutes, both endpoint bars with positive volume. Match top four longs from each model; do not use later labels to rank. Deduct 15 and 8 bp per side.",
+  "evaluation": "Report 2024, 2025, and 2026 prior and post expansion for weekend and weekday. Never treat the contrast as a causal estimate of CME trading. Require 80 matched pre-transition weekends and at least 16 post-transition. Candidate pooled weekend IC must exceed .03 and both raw reversal and weekday candidate, IR >.50, positive share >55 percent, positive 2024/25 IC and post-transition IC >.03. At both costs require positive mean and greater +5 percent and no greater -5 percent frequency than raw reversal post-transition.",
+  "scope_boundary": "Technical factor diagnostics without funding cash, actual capital, or production orders. All source timing choices are set before analysis."
+}

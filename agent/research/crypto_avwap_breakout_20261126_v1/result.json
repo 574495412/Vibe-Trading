@@ -1,0 +1,737 @@
+{
+  "checks": {
+    "2024": {
+      "archives": 2345,
+      "prefix_checks": 185,
+      "scalar_checks": 555,
+      "native_close_checks": 9479
+    },
+    "2025": {
+      "archives": 3072,
+      "prefix_checks": 221,
+      "scalar_checks": 663,
+      "native_close_checks": 8552
+    }
+  },
+  "horizons": {
+    "24h": {
+      "native": {
+        "2024": {
+          "core_crypto_avwap_event": {
+            "status": "ok",
+            "ic_mean": -0.034908,
+            "ic_std": 0.21649,
+            "ir": -0.1612,
+            "ic_positive_ratio": 0.4267,
+            "ic_count": 232,
+            "n_groups": 5,
+            "long_short_spread": 0.0162,
+            "group_final_equity": {
+              "Group_1": 0.9307,
+              "Group_2": 0.6589,
+              "Group_3": 1.0212,
+              "Group_4": 0.6804,
+              "Group_5": 0.9469
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/24h/2024/core_crypto_avwap_event",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_close": {
+            "status": "ok",
+            "ic_mean": -0.034888,
+            "ic_std": 0.214884,
+            "ir": -0.1624,
+            "ic_positive_ratio": 0.4095,
+            "ic_count": 232,
+            "n_groups": 5,
+            "long_short_spread": 0.1222,
+            "group_final_equity": {
+              "Group_1": 1.1057,
+              "Group_2": 0.9258,
+              "Group_3": 0.5394,
+              "Group_4": 0.6003,
+              "Group_5": 1.2279
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/24h/2024/core_crypto_avwap_close",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_rolling": {
+            "status": "ok",
+            "ic_mean": -0.032013,
+            "ic_std": 0.209276,
+            "ir": -0.153,
+            "ic_positive_ratio": 0.4483,
+            "ic_count": 232,
+            "n_groups": 5,
+            "long_short_spread": -0.1904,
+            "group_final_equity": {
+              "Group_1": 1.0162,
+              "Group_2": 0.9434,
+              "Group_3": 0.9767,
+              "Group_4": 0.563,
+              "Group_5": 0.8259
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/24h/2024/core_crypto_avwap_rolling",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "2025": {
+          "core_crypto_avwap_event": {
+            "status": "ok",
+            "ic_mean": -0.008277,
+            "ic_std": 0.232327,
+            "ir": -0.0356,
+            "ic_positive_ratio": 0.5167,
+            "ic_count": 180,
+            "n_groups": 5,
+            "long_short_spread": -0.0341,
+            "group_final_equity": {
+              "Group_1": 0.1846,
+              "Group_2": 0.1468,
+              "Group_3": 0.1739,
+              "Group_4": 0.1753,
+              "Group_5": 0.1505
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/24h/2025/core_crypto_avwap_event",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_close": {
+            "status": "ok",
+            "ic_mean": -0.025869,
+            "ic_std": 0.228664,
+            "ir": -0.1131,
+            "ic_positive_ratio": 0.4167,
+            "ic_count": 180,
+            "n_groups": 5,
+            "long_short_spread": 0.019,
+            "group_final_equity": {
+              "Group_1": 0.1374,
+              "Group_2": 0.1815,
+              "Group_3": 0.1577,
+              "Group_4": 0.2231,
+              "Group_5": 0.1565
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/24h/2025/core_crypto_avwap_close",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_rolling": {
+            "status": "ok",
+            "ic_mean": 0.003288,
+            "ic_std": 0.244233,
+            "ir": 0.0135,
+            "ic_positive_ratio": 0.4833,
+            "ic_count": 180,
+            "n_groups": 5,
+            "long_short_spread": 0.0749,
+            "group_final_equity": {
+              "Group_1": 0.1154,
+              "Group_2": 0.2322,
+              "Group_3": 0.1862,
+              "Group_4": 0.1315,
+              "Group_5": 0.1903
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/24h/2025/core_crypto_avwap_rolling",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "full": {
+          "core_crypto_avwap_event": {
+            "status": "ok",
+            "ic_mean": -0.023273,
+            "ic_std": 0.223662,
+            "ir": -0.1041,
+            "ic_positive_ratio": 0.466,
+            "ic_count": 412,
+            "n_groups": 5,
+            "long_short_spread": -0.0293,
+            "group_final_equity": {
+              "Group_1": 0.1718,
+              "Group_2": 0.0967,
+              "Group_3": 0.1776,
+              "Group_4": 0.1193,
+              "Group_5": 0.1425
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/24h/full/core_crypto_avwap_event",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_close": {
+            "status": "ok",
+            "ic_mean": -0.030947,
+            "ic_std": 0.220782,
+            "ir": -0.1402,
+            "ic_positive_ratio": 0.4126,
+            "ic_count": 412,
+            "n_groups": 5,
+            "long_short_spread": 0.0402,
+            "group_final_equity": {
+              "Group_1": 0.152,
+              "Group_2": 0.168,
+              "Group_3": 0.0851,
+              "Group_4": 0.1339,
+              "Group_5": 0.1921
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/24h/full/core_crypto_avwap_close",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_rolling": {
+            "status": "ok",
+            "ic_mean": -0.01659,
+            "ic_std": 0.225614,
+            "ir": -0.0735,
+            "ic_positive_ratio": 0.4636,
+            "ic_count": 412,
+            "n_groups": 5,
+            "long_short_spread": 0.0399,
+            "group_final_equity": {
+              "Group_1": 0.1173,
+              "Group_2": 0.219,
+              "Group_3": 0.1819,
+              "Group_4": 0.074,
+              "Group_5": 0.1572
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/24h/full/core_crypto_avwap_rolling",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "tails": {
+        "2024": {
+          "8": {
+            "core_crypto_avwap_event": {
+              "n": 928,
+              "mean": -0.0009653296828517267,
+              "up_5pct": 0.15625,
+              "down_5pct": 0.19288793103448276
+            },
+            "core_crypto_avwap_close": {
+              "n": 928,
+              "mean": -0.0015061866986152232,
+              "up_5pct": 0.15193965517241378,
+              "down_5pct": 0.1875
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 928,
+              "mean": -0.001244626816345886,
+              "up_5pct": 0.15948275862068967,
+              "down_5pct": 0.2101293103448276
+            }
+          },
+          "15": {
+            "core_crypto_avwap_event": {
+              "n": 928,
+              "mean": -0.002363001528210267,
+              "up_5pct": 0.15193965517241378,
+              "down_5pct": 0.19719827586206898
+            },
+            "core_crypto_avwap_close": {
+              "n": 928,
+              "mean": -0.002903101872913431,
+              "up_5pct": 0.14870689655172414,
+              "down_5pct": 0.19288793103448276
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 928,
+              "mean": -0.002641907918768695,
+              "up_5pct": 0.15732758620689655,
+              "down_5pct": 0.21982758620689655
+            }
+          }
+        },
+        "2025": {
+          "8": {
+            "core_crypto_avwap_event": {
+              "n": 720,
+              "mean": -0.011126548565828417,
+              "up_5pct": 0.1486111111111111,
+              "down_5pct": 0.24444444444444444
+            },
+            "core_crypto_avwap_close": {
+              "n": 720,
+              "mean": -0.009591108979728783,
+              "up_5pct": 0.1527777777777778,
+              "down_5pct": 0.25833333333333336
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 720,
+              "mean": -0.01003696954475542,
+              "up_5pct": 0.14722222222222223,
+              "down_5pct": 0.24444444444444444
+            }
+          },
+          "15": {
+            "core_crypto_avwap_event": {
+              "n": 720,
+              "mean": -0.012510004638732588,
+              "up_5pct": 0.14444444444444443,
+              "down_5pct": 0.25
+            },
+            "core_crypto_avwap_close": {
+              "n": 720,
+              "mean": -0.010976713166951202,
+              "up_5pct": 0.15,
+              "down_5pct": 0.2625
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 720,
+              "mean": -0.011421949963076505,
+              "up_5pct": 0.14305555555555555,
+              "down_5pct": 0.25
+            }
+          }
+        },
+        "full": {
+          "8": {
+            "core_crypto_avwap_event": {
+              "n": 1648,
+              "mean": -0.005404697155996883,
+              "up_5pct": 0.1529126213592233,
+              "down_5pct": 0.2154126213592233
+            },
+            "core_crypto_avwap_close": {
+              "n": 1648,
+              "mean": -0.005038434297159983,
+              "up_5pct": 0.15230582524271843,
+              "down_5pct": 0.21844660194174756
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 1648,
+              "mean": -0.005085941600602478,
+              "up_5pct": 0.154126213592233,
+              "down_5pct": 0.22512135922330098
+            }
+          },
+          "15": {
+            "core_crypto_avwap_event": {
+              "n": 1648,
+              "mean": -0.0067961582269821545,
+              "up_5pct": 0.1486650485436893,
+              "down_5pct": 0.22026699029126215
+            },
+            "core_crypto_avwap_close": {
+              "n": 1648,
+              "mean": -0.006430407778075563,
+              "up_5pct": 0.14927184466019416,
+              "down_5pct": 0.22330097087378642
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 1648,
+              "mean": -0.006477848617738126,
+              "up_5pct": 0.15109223300970873,
+              "down_5pct": 0.23300970873786409
+            }
+          }
+        }
+      },
+      "checks": {
+        "all_native_ok": true,
+        "pooled_ic": false,
+        "pooled_ir": false,
+        "positive_both_years": false,
+        "2024_8bp": false,
+        "2024_15bp": false,
+        "2025_8bp": false,
+        "2025_15bp": false
+      },
+      "advance": false
+    },
+    "72h": {
+      "native": {
+        "2024": {
+          "core_crypto_avwap_event": {
+            "status": "ok",
+            "ic_mean": -0.007463,
+            "ic_std": 0.22161,
+            "ir": -0.0337,
+            "ic_positive_ratio": 0.5,
+            "ic_count": 78,
+            "n_groups": 5,
+            "long_short_spread": 0.2162,
+            "group_final_equity": {
+              "Group_1": 0.5204,
+              "Group_2": 0.5193,
+              "Group_3": 0.508,
+              "Group_4": 0.6243,
+              "Group_5": 0.7366
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/72h/2024/core_crypto_avwap_event",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_close": {
+            "status": "ok",
+            "ic_mean": -0.012222,
+            "ic_std": 0.217923,
+            "ir": -0.0561,
+            "ic_positive_ratio": 0.5385,
+            "ic_count": 78,
+            "n_groups": 5,
+            "long_short_spread": 0.4392,
+            "group_final_equity": {
+              "Group_1": 0.379,
+              "Group_2": 0.704,
+              "Group_3": 0.632,
+              "Group_4": 0.5213,
+              "Group_5": 0.8183
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/72h/2024/core_crypto_avwap_close",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_rolling": {
+            "status": "ok",
+            "ic_mean": -0.025902,
+            "ic_std": 0.200388,
+            "ir": -0.1293,
+            "ic_positive_ratio": 0.4872,
+            "ic_count": 78,
+            "n_groups": 5,
+            "long_short_spread": -0.0002,
+            "group_final_equity": {
+              "Group_1": 0.4778,
+              "Group_2": 0.8283,
+              "Group_3": 0.6657,
+              "Group_4": 0.5181,
+              "Group_5": 0.4776
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/72h/2024/core_crypto_avwap_rolling",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "2025": {
+          "core_crypto_avwap_event": {
+            "status": "ok",
+            "ic_mean": 0.022543,
+            "ic_std": 0.190984,
+            "ir": 0.118,
+            "ic_positive_ratio": 0.5902,
+            "ic_count": 61,
+            "n_groups": 5,
+            "long_short_spread": 0.0535,
+            "group_final_equity": {
+              "Group_1": 0.2777,
+              "Group_2": 0.3761,
+              "Group_3": 0.4654,
+              "Group_4": 0.3696,
+              "Group_5": 0.3312
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/72h/2025/core_crypto_avwap_event",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_close": {
+            "status": "ok",
+            "ic_mean": -0.011087,
+            "ic_std": 0.221173,
+            "ir": -0.0501,
+            "ic_positive_ratio": 0.4754,
+            "ic_count": 61,
+            "n_groups": 5,
+            "long_short_spread": -0.0571,
+            "group_final_equity": {
+              "Group_1": 0.3315,
+              "Group_2": 0.3198,
+              "Group_3": 0.4091,
+              "Group_4": 0.5245,
+              "Group_5": 0.2744
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/72h/2025/core_crypto_avwap_close",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_rolling": {
+            "status": "ok",
+            "ic_mean": 0.021925,
+            "ic_std": 0.198562,
+            "ir": 0.1104,
+            "ic_positive_ratio": 0.5246,
+            "ic_count": 61,
+            "n_groups": 5,
+            "long_short_spread": 0.0175,
+            "group_final_equity": {
+              "Group_1": 0.3064,
+              "Group_2": 0.3887,
+              "Group_3": 0.2888,
+              "Group_4": 0.5348,
+              "Group_5": 0.3238
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/72h/2025/core_crypto_avwap_rolling",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "full": {
+          "core_crypto_avwap_event": {
+            "status": "ok",
+            "ic_mean": 0.005705,
+            "ic_std": 0.208529,
+            "ir": 0.0274,
+            "ic_positive_ratio": 0.5396,
+            "ic_count": 139,
+            "n_groups": 5,
+            "long_short_spread": 0.0995,
+            "group_final_equity": {
+              "Group_1": 0.1445,
+              "Group_2": 0.1953,
+              "Group_3": 0.2364,
+              "Group_4": 0.2307,
+              "Group_5": 0.244
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/72h/full/core_crypto_avwap_event",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_close": {
+            "status": "ok",
+            "ic_mean": -0.011724,
+            "ic_std": 0.218557,
+            "ir": -0.0536,
+            "ic_positive_ratio": 0.5108,
+            "ic_count": 139,
+            "n_groups": 5,
+            "long_short_spread": 0.0989,
+            "group_final_equity": {
+              "Group_1": 0.1257,
+              "Group_2": 0.2252,
+              "Group_3": 0.2586,
+              "Group_4": 0.2734,
+              "Group_5": 0.2245
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/72h/full/core_crypto_avwap_close",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_avwap_rolling": {
+            "status": "ok",
+            "ic_mean": -0.004913,
+            "ic_std": 0.200287,
+            "ir": -0.0245,
+            "ic_positive_ratio": 0.5036,
+            "ic_count": 139,
+            "n_groups": 5,
+            "long_short_spread": 0.0083,
+            "group_final_equity": {
+              "Group_1": 0.1464,
+              "Group_2": 0.3219,
+              "Group_3": 0.1922,
+              "Group_4": 0.2771,
+              "Group_5": 0.1547
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/diagnostics/72h/full/core_crypto_avwap_rolling",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "tails": {
+        "2024": {
+          "8": {
+            "core_crypto_avwap_event": {
+              "n": 312,
+              "mean": -0.006225185231520733,
+              "up_5pct": 0.22435897435897437,
+              "down_5pct": 0.34935897435897434
+            },
+            "core_crypto_avwap_close": {
+              "n": 312,
+              "mean": -0.0004144249880201925,
+              "up_5pct": 0.22756410256410256,
+              "down_5pct": 0.33974358974358976
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 312,
+              "mean": -0.007658822421754885,
+              "up_5pct": 0.1987179487179487,
+              "down_5pct": 0.34935897435897434
+            }
+          },
+          "15": {
+            "core_crypto_avwap_event": {
+              "n": 312,
+              "mean": -0.007615498421339622,
+              "up_5pct": 0.21474358974358973,
+              "down_5pct": 0.3525641025641026
+            },
+            "core_crypto_avwap_close": {
+              "n": 312,
+              "mean": -0.0018128675613667726,
+              "up_5pct": 0.22756410256410256,
+              "down_5pct": 0.34294871794871795
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 312,
+              "mean": -0.009047129921083972,
+              "up_5pct": 0.19230769230769232,
+              "down_5pct": 0.3525641025641026
+            }
+          }
+        },
+        "2025": {
+          "8": {
+            "core_crypto_avwap_event": {
+              "n": 244,
+              "mean": -0.021879968265393276,
+              "up_5pct": 0.19672131147540983,
+              "down_5pct": 0.4180327868852459
+            },
+            "core_crypto_avwap_close": {
+              "n": 244,
+              "mean": -0.016893316999669707,
+              "up_5pct": 0.21311475409836064,
+              "down_5pct": 0.39344262295081966
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 244,
+              "mean": -0.024647674243641234,
+              "up_5pct": 0.19672131147540983,
+              "down_5pct": 0.4016393442622951
+            }
+          },
+          "15": {
+            "core_crypto_avwap_event": {
+              "n": 244,
+              "mean": -0.023248380063657155,
+              "up_5pct": 0.1885245901639344,
+              "down_5pct": 0.4262295081967213
+            },
+            "core_crypto_avwap_close": {
+              "n": 244,
+              "mean": -0.018268705234571678,
+              "up_5pct": 0.20901639344262296,
+              "down_5pct": 0.4057377049180328
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 244,
+              "mean": -0.02601221395934685,
+              "up_5pct": 0.18442622950819673,
+              "down_5pct": 0.4098360655737705
+            }
+          }
+        },
+        "full": {
+          "8": {
+            "core_crypto_avwap_event": {
+              "n": 556,
+              "mean": -0.013095269872284944,
+              "up_5pct": 0.21223021582733814,
+              "down_5pct": 0.37949640287769787
+            },
+            "core_crypto_avwap_close": {
+              "n": 556,
+              "mean": -0.007646168964355593,
+              "up_5pct": 0.22122302158273383,
+              "down_5pct": 0.36330935251798563
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 556,
+              "mean": -0.015114361710496377,
+              "up_5pct": 0.19784172661870503,
+              "down_5pct": 0.3723021582733813
+            }
+          },
+          "15": {
+            "core_crypto_avwap_event": {
+              "n": 556,
+              "mean": -0.01447597166005451,
+              "up_5pct": 0.20323741007194246,
+              "down_5pct": 0.38489208633093525
+            },
+            "core_crypto_avwap_close": {
+              "n": 556,
+              "mean": -0.009034494166154537,
+              "up_5pct": 0.21942446043165467,
+              "down_5pct": 0.37050359712230213
+            },
+            "core_crypto_avwap_rolling": {
+              "n": 556,
+              "mean": -0.01649223874363099,
+              "up_5pct": 0.18884892086330934,
+              "down_5pct": 0.3776978417266187
+            }
+          }
+        }
+      },
+      "checks": {
+        "all_native_ok": true,
+        "pooled_ic": false,
+        "pooled_ir": false,
+        "positive_both_years": false,
+        "2024_8bp": false,
+        "2024_15bp": false,
+        "2025_8bp": false,
+        "2025_15bp": false
+      },
+      "advance": false
+    }
+  },
+  "native_factor_analysis_runs": 18,
+  "funded_accounts": 0,
+  "orders_enabled": false,
+  "projected_source": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/projected/manifest.json",
+    "sha256": "b164cd242cbcff822a713301e97afcbc1a1fe007dad09bc7276c1292ce2c0c80"
+  }
+}

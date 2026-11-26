@@ -1,0 +1,11 @@
+{
+  "source": "Peter Reinhard Hansen, Chan Kim and Wade Kimbrough, Periodicity in Cryptocurrency Volatility and Liquidity, arXiv:2109.12142v1, https://arxiv.org/abs/2109.12142v1. The paper documents recurring intraday volume patterns. The directional cross-sectional strategy is a local research hypothesis.",
+  "window": "2025-01-01 through 2026-11-25 UTC. Use the archived dynamic 80 Binance USD-M markets at 04:00, 12:00 and 20:00 UTC. Use only positive-volume complete native four-hour candles ending at those decisions. Skip labels crossing the year boundary or broader tape end.",
+  "candidate": "Four-hour simple close/open return times log1p(completed bar base volume divided by prior 28-calendar-day within-symbol median base volume of four-hour bars with the same UTC end time). Require 14 prior valid same-slot bars and 84 valid prior bars overall. Active and score-coverage masks are identical for every model.",
+  "controls": [
+    "Four-hour simple close/open return.",
+    "Same volume multiplier with the median of all four-hour bars in the same preceding 28 calendar days."
+  ],
+  "labels": "Enter at the exact positive-volume futures open t+5m, exit at t+4h+5m, and subtract actual Binance settlement rates times the corresponding hourly mark opens for longs. Require a published event on both sides of the interval, no interior or bracketing settlement gap over nine hours, and marks for all held settlements. Compare first and last eight ranks only where their chosen forward tape is complete across all models. Analyze at 15 and 8 bp each side; one opportunity label is not portfolio or levered account performance.",
+  "admission": "At least 700 shared economic clocks in each year, positive funded-label Rank IC in both, and pooled Rank IC above 0.03 and both controls. Advance a leg only if its cost-and-funding adjusted mean is positive and above both controls in each year and both cost tiers, its pooled +5% rate is strictly above both controls and its -5% rate is no larger than either. Record all failed gates."
+}

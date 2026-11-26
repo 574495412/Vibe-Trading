@@ -1,0 +1,21 @@
+{
+  "own_source": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/recent_check.py",
+    "sha256": "fa7b7f4c4b1db8bd772f71c38628c200a6e5e006417d9cfe6ca2654973fe0c52"
+  },
+  "original_freeze": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/freeze.json",
+    "sha256": "8d3e60fa668f3004eb5d2e39eb00a11eb77564c68723e67a0fa84146ab45b031"
+  },
+  "recent_coverage": {
+    "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/coverage.json",
+    "sha256": "c39c69db341d84741c911d56c1a28041b58e6e36ff9a1a1c89c0b16c1dea1756"
+  },
+  "combined_daily_index": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/recent_diagnostics/merged_daily_sources.json",
+    "sha256": "1113b12827115f4aefe221e03d49330ad2da92ba88c390b8e04073c75d83bb07"
+  },
+  "reserve_start": "2026-11-10T00:00:00+00:00",
+  "reserve_end_exclusive": "2026-11-26T00:00:00+00:00",
+  "purpose": "No parameter changes and no account or promotion decision on the 14-label reserve."
+}

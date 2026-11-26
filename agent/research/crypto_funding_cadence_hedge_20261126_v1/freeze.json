@@ -1,0 +1,49 @@
+{
+  "parent_result": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/result.json",
+    "sha256": "9db58a40cf782db653b26217a4ff986a4b5473b125548e8749bcbfa02c7f902e"
+  },
+  "parent_verification": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/verification.json",
+    "sha256": "93f3f4173c1571ee9c7237384ea99cfc46240d6615e7ec7dc61165a1d6938a6d"
+  },
+  "market_manifest": {
+    "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/continuous_wallet_november_inputs_20261126/shards.json",
+    "sha256": "2a669d6aa9100f92ccadabff38234aeaae6534945865106a95d76d640b5c96ef"
+  },
+  "files": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_cadence_hedge_20261126_v1/protocol.json",
+      "sha256": "c372704bb2f3b696b0509fe217e00f084933526d5ab65237e8ce78e672661df2"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_cadence_hedge_20261126_v1/study.py",
+      "sha256": "21cb28297b3163ca709ed33cd09ef0aad00eccfbc55b1d14d2a2bf000d4ca240"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/study.py",
+      "sha256": "95e9c3a2f09099bb7d28f83043b3ce82fb36f2e7f057deeb34b19691a691dfde"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/pooled/gross/labels.csv.gz",
+      "sha256": "25ce13892f72ee81fa177b09c6b90570c8dca6125ad02c8ba190cc60f31c3ad6"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/pooled/funding.csv.gz",
+      "sha256": "9e0372e9b5b8f3a6979ad7349bcecd05cdd6f3ffd3477fdc62f2c5365e3271cd"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_extreme_bar_skew_20261126_v1/study.py",
+      "sha256": "1aa1baff64adf96d0e9d43eb21d55a629fd1cf03c270775e0486e28557d50962"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_weekly_high_anchor_20261126_v1/study.py",
+      "sha256": "ca6436deede0ad64c39ba7d602acfe658e1d695eaac6347047e122198b3b0728"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/continuous_native_inputs.py",
+      "sha256": "8753f33fcb567288c8bc7abb14593aa1d791f5f3f3b8cec6db18ee797b03d957"
+    }
+  ],
+  "hedged_economics_observed_at_freeze": false
+}

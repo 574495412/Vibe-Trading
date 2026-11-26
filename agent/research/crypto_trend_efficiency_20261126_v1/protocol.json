@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Trend direction with a more direct path over 20 days predicts larger 5-day directional continuation than plain 20-day momentum.",
+  "source": "Perry Kaufman's unsigned efficiency ratio https://kaufmansignals.com/matching-the-markets-to-the-strategy/. The signed cross-asset rank and 20-day clock are local adaptations; no published account results are attributed to this test.",
+  "formula": "Use 21 consecutive daily closes, as observable at UTC decision time. Signed score is (C_t-C_t-20) divided by the sum of the 20 absolute one-day price changes. Flat path yields no score. Compare simple 20-day fractional price return on the exact same support.",
+  "universe": "Frozen prior-day turnover top 80 of 222 Binance USD-M contracts; warmup from earlier 2023 daily archives. Combine the 2024 monthly archive decision panel and frozen 2025/2026 daily exchange series as admitted separately. Historical identity remains retrospective.",
+  "label": "At UTC decision day t, use actual next UTC open t+1, then open t+6. Every fifth decision date beginning January 1 of each calendar year. The complete label must end before the next year, or before the 2026 data cutoff. No imputation, re-selection after missing outcomes, or simulated execution.",
+  "tails": "Take the top and bottom eight per matched date, equal asset counts, subtract 15bp per side from observed directional price outcomes. Compare sign-sensitive +5% and -5% frequency and median, separately for both directions.",
+  "advance": "Native factor_analysis on full and each of the three years. Require positive annual IC in all periods; full IC>.03 and IR>.5, positive IC share>.55, and higher IC than ordinary 20-day momentum. Require more +5% events and no worse -5% events or median for both long and short sides on at least 40 shared days. This is a first screen.",
+  "orders_enabled": false
+}

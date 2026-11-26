@@ -1,0 +1,17 @@
+{
+  "source": "Zehua Zhang and Ran Zhao, Good volatility, bad volatility, and the cross section of cryptocurrency returns, sections 3.1 and 4.2–4.3, archived author manuscript and published DOI 10.1016/j.irfa.2023.102712",
+  "market": "Binance USD-M perpetuals in the archived Freqtrade previous-day turnover top-80 lists, including BTC when eligible",
+  "windows": ["2024 UTC", "2025 UTC", "2026-01-01 through 2026-11-09 05:00 UTC"],
+  "signal": "At UTC midnight take 288 consecutive five-minute close-to-close log returns over the prior UTC day. The 289 endpoint closes must be positive trade observations, with no crossed gaps. The score is (sum of negative squared returns minus sum of positive squared returns) divided by total squared returns, requiring positive total.",
+  "controls": ["negative prior-day log return on the same endpoints", "negative total prior-day realized variance on the same returns"],
+  "clock": "The last feature bar ends by midnight. Entry price is the 00:05 futures open. Exit price is the next 00:05 futures open. Labels must fit the frozen source window and use positive observed opens on positive-volume bars. Endpoint evidence is evaluated after ranking. Source paper uses older cryptocurrency data and different portfolio construction. This study transfers the formula, ranking direction and one-day holding horizon to perpetuals.",
+  "native_diagnostic": "Vibe-Trading 0.1.18 Registry and FactorAnalysisTool, five groups, per year and pooled, matching rows and asset columns",
+  "minimum_feature_coverage": "40 complete eligible pairs per decision",
+  "cost_per_side_bp": [15, 8],
+  "tail_comparison": "Select top and bottom eight by each score from identical feature eligibility. Lexical symbol tie-break. Exclude a whole timestamp from tail comparison if any selected endpoint is unavailable. Report separately for both directions and both fee cases. Fee PnL is normalized by opening notional plus opening fee. Price labels omit historical funding and other execution effects.",
+  "gate": {
+    "shared": "All native calls successful. Pooled mean Rank IC > 0.03 and > both controls, each year Rank IC > 0 and at least 100 matched timestamps per year.",
+    "selection": "A frozen side can advance independently. Its mean net label must be positive and above both controls in each year at both fees. Pooled frequency of gains >= 5% must exceed both controls and frequency of losses <= -5% must be no worse than one-day reversal at both fees.",
+    "next": "On pass only, pre-register equal-contract Freqtrade NFI and concurrent or standalone candidate arms, including actual funding, allocation, position collisions, all costs and continuous wallet marking. Account validation requires historical and later-window improvement; factor diagnostics here do not contain account economics."
+  }
+}

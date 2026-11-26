@@ -1,0 +1,15 @@
+{
+  "hypothesis": "A middle exposure to innovations in the BTC option-implied volatility index identifies better upside opportunities than low option-volatility exposure or middle BTC price beta.",
+  "sources": [
+    "https://www.sciencedirect.com/science/article/abs/pii/S0275531926001017",
+    "https://insights.deribit.com/exchange-updates/dvol-deribit-implied-volatility-index/",
+    "https://www.deribit.com/api/v2/public/get_volatility_index_data"
+  ],
+  "scope": "Local adaptation of the published intermediate volatility-risk finding. Weekly clocks in 2024, 2025 and the fixed 2026 cutoff. Daily dynamically ranked Binance USD-M top 80, excluding BTC as a traded contract.",
+  "feature": "For each asset estimate an intercept and partial betas to contemporaneous Binance BTC daily log return and first difference of BTC Deribit DVOL in points over 60 consecutive observed days. Use an ordinary regression on complete UTC days. Rank negative absolute deviation of the DVOL coefficient from the median DVOL coefficient of the eligible current cohort.",
+  "controls": "Rank negative absolute deviation of the marginal BTC price beta from its cohort median, and separately rank negative uncentered DVOL beta, on the identical per-clock support.",
+  "timing": "Assign each daily candle to the right calendar edge. On dates every seven days from January 1 of each window use values through that edge. Enter at the positive-volume Binance five-minute open at decision plus five minutes. Label the positive-volume open seven days later. Drop dates with fewer than 40 shared source-supported assets or with exits beyond the registered cutoff. Retain raw series and validity gaps; historical index publication is represented by completed bar times and a five-minute delay.",
+  "payoff": "Top eight longs for every model, equal signal counts, priced before capital or funding, with 8 and 15 bp per-side trading-cost deductions.",
+  "gate": "Require records at at least 35 top-eight matched clocks each year. Full Rank IC > .02, above both controls, and IR > .15. Positive IC each year. At both costs in each year require positive net mean above both controls, greater +5% rate than both, and -5% rate no higher than the worse control.",
+  "orders_enabled": false
+}

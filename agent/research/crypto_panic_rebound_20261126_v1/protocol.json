@@ -1,0 +1,18 @@
+{
+  "hypothesis": "After synchronized downside in crypto perpetuals, requiring a recoverable initial reaction improves the upper tail over simply ranking the largest falls.",
+  "sources": [
+    "https://www.sciencedirect.com/science/article/abs/pii/S1062940822000833",
+    "https://doi.org/10.1007/s42521-024-00116-1"
+  ],
+  "source_scope": "A locally defined cross-sectional variation motivated by intraday reversal and jump clustering. The cited studies do not specify this trading rule.",
+  "universe": "The archived prior-UTC-day-turnover dynamic top 80 Binance USD-M contracts, excluding BTC.",
+  "clock": "Every four UTC hours. At time t use hourly candles closed by t and the universe admitted for that UTC day.",
+  "shock": "From t-4h to t-1h, at least 64 non-BTC members with valid prices, median log return at most log(0.975), and at least 70 percent of valid members at or below log(0.99).",
+  "common_support": "Event coins declined at least 1 percent during the shock and have all required closed hourly prices at t-4h, t-1h and t. Negative and positive confirmation returns are admitted. Both controls and candidate use the same coins.",
+  "candidate": "Product of positive percentile ranks of shock loss magnitude and one-hour recovery fraction, log(Ct/Ct-1h) divided by shock loss magnitude. Larger is preferred for long selection.",
+  "controls": ["Shock loss magnitude alone", "One-hour recovery fraction alone"],
+  "label": "Unlevered price return from the t+5m open to the t+4h+5m open, with positive volume on both endpoint bars. Mark missing endpoints without filling. Analyse the top eight long ranks of each definition only when all their outcomes are observed.",
+  "primary_calendar": "Full available 2025 and 2026 through November 9. Exclude observations whose four-hour input or label interval intersects October 10 or 11 UTC 2025, the observed exceptional event that suggested this investigation. Keep that interval as a diagnostic with no promotion effect.",
+  "advance": "At least 40 matched primary events and at least 10 in each year. Candidate full Rank IC >0.03 and above both controls, IC IR >0.50, positive IC share >55 percent and positive IC in both years. For both costs (15 and 8 bp per side), top-eight +5 percent hit rate and mean net price return must exceed both controls, and -5 percent loss frequency may not increase. Preserve failures.",
+  "scope": "Vibe registry and native factor_analysis diagnostic. The price labels contain no wallet, funding, dynamic leverage, or order-book execution."
+}

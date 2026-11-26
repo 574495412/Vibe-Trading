@@ -1,0 +1,7 @@
+{
+  "selection": "Reuse all three public OKX lead-trader identities from the archived apex study snapshot, including the restricted profile. Keep their archived rank labels. Do not replace restricted profiles or filter on updated results.",
+  "source": "Use the documented unauthenticated GET /api/v5/copytrading/public-subpositions-history only. Read pages of up to 100 by strictly decreasing subPosId, at least half a second apart. Stop on empty response, repeated cursor, HTTP/API failure, or 20 requests per fixed profile. Preserve separate current snapshots and raw page fingerprints.",
+  "economic_scope": "Position records support direction, held interval, average entry and close, reported margin, leverage and realized PnL diagnostics. They do not provide complete timestamped order fills, account cashflows or two-year marked equity. Compute gross directional average-price return and PnL divided by reported margin times reported leverage for records with valid fields. The latter is only an exposure proxy. Report dataset coverage and source-specific denominators without ranking against NFI.",
+  "binance_reference": "Portfolio Performance Indicators in Binance Futures Copy Trading and How to Use Binance Futures Smart Money. Preserve independent ROI definitions and portfolio disclosure limits.",
+  "orders_enabled": false
+}

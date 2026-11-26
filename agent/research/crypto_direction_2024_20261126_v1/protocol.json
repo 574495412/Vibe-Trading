@@ -1,0 +1,11 @@
+{
+  "hypothesis": "An unchanged directional-ranking model observed during the 2025–2026 experiment can rank both sides in the earlier 2024 calendar year and improve cost-adjusted extreme outcomes over one-day reversal.",
+  "scope": "A separate retrospective calendar outside the previously tested dates. Present-day frozen venue identities and prior original research remain known. The 2025–2026 positive direction result motivated this hypothesis.",
+  "source": "Inherited feature matrix and monthly 180-day fixed estimation from crypto_tail_decomposition_20261126_v1. Change only the first forecast month to 2024-01-01. No sign changes, parameter selection or model search.",
+  "panel": "Same author eligibility blacklist and previous completed UTC quote-turnover ranking, 80 from the same 222 eligible symbols when sufficiently seasoned. SHA-verified Binance USD-M daily archives, with past 2023 prices for training, no unobserved symbols or labels imputed.",
+  "label": "Score at UTC day t. Use next UTC open at t+1 and close the label at the open at t+2. Only complete dates inside 2024. Two-sided price label tests rank first, then require every selected label available for each comparator. Four diagnostic sleeves of equal asset count, with no cash account.",
+  "roles": ["unchanged direction score", "unchanged direct conditional mean", "simple one-day reversal"],
+  "tail": "Take top eight and bottom eight finite scores per day regardless of sign, deterministic symbol order for ties. Evaluate equal-count matched sleeve labels with price movement and 15bp per side; funding not evaluated. All required selections are fixed before looking up outcomes. Report >=5% and <=-5% label frequency, mean and median for each sleeve. Report day-level differences as price labels only.",
+  "gate": "Report all controls and all quarters. Direction must achieve IC>.03, IR>.5, IC positive share>.55, beat both comparators on full-period IC and have positive IC in both halves. Each direction sleeve must increase >=5% label frequency and avoid higher <=-5% frequency versus reversal, with no lower median. Passing this separate check would yield a candidate, not an approved funded strategy.",
+  "orders_enabled": false
+}

@@ -1,0 +1,2002 @@
+{
+  "freeze": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/freeze.json",
+    "sha256": "0385147bf159701e68d089755225d0ef48e4aaa1ae0e140907a0821531a8d68c"
+  },
+  "coverage": {
+    "source_equation_equivalent_estimates": 11088,
+    "funding_cash_window_recomputations": 11239,
+    "causal_prefix_checks": 5,
+    "decision_clocks": 151,
+    "independent_source_reads": {
+      "1d-futures": 222,
+      "5m-futures": 222,
+      "1h-mark": 222,
+      "1h-funding_rate": 222
+    }
+  },
+  "downside_risk_premium": {
+    "2024": {
+      "native": {
+        "gross": {
+          "core_perp_downside_beta": {
+            "status": "ok",
+            "ic_mean": -0.073448,
+            "ic_std": 0.194719,
+            "ir": -0.3772,
+            "ic_positive_ratio": 0.3396,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -1.5383,
+            "group_final_equity": {
+              "Group_1": 2.3832,
+              "Group_2": 1.8663,
+              "Group_3": 1.4899,
+              "Group_4": 0.9456,
+              "Group_5": 0.8449
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2024/gross/core_perp_downside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_ordinary_beta": {
+            "status": "ok",
+            "ic_mean": -0.006028,
+            "ic_std": 0.244384,
+            "ir": -0.0247,
+            "ic_positive_ratio": 0.4717,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 0.0273,
+            "group_final_equity": {
+              "Group_1": 1.8201,
+              "Group_2": 1.2666,
+              "Group_3": 1.2198,
+              "Group_4": 0.9488,
+              "Group_5": 1.8474
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2024/gross/core_perp_ordinary_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_upside_beta": {
+            "status": "ok",
+            "ic_mean": 0.035391,
+            "ic_std": 0.181246,
+            "ir": 0.1953,
+            "ic_positive_ratio": 0.5472,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 1.3305,
+            "group_final_equity": {
+              "Group_1": 1.2695,
+              "Group_2": 1.0115,
+              "Group_3": 1.2934,
+              "Group_4": 1.1975,
+              "Group_5": 2.6
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2024/gross/core_perp_upside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "with_funding": {
+          "core_perp_downside_beta": {
+            "status": "ok",
+            "ic_mean": -0.07359,
+            "ic_std": 0.194973,
+            "ir": -0.3774,
+            "ic_positive_ratio": 0.3396,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -1.3361,
+            "group_final_equity": {
+              "Group_1": 2.0893,
+              "Group_2": 1.6898,
+              "Group_3": 1.3494,
+              "Group_4": 0.8346,
+              "Group_5": 0.7531
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2024/with_funding/core_perp_downside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_ordinary_beta": {
+            "status": "ok",
+            "ic_mean": -0.006282,
+            "ic_std": 0.243098,
+            "ir": -0.0258,
+            "ic_positive_ratio": 0.4717,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -0.0353,
+            "group_final_equity": {
+              "Group_1": 1.6613,
+              "Group_2": 1.1247,
+              "Group_3": 1.0888,
+              "Group_4": 0.8412,
+              "Group_5": 1.6261
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2024/with_funding/core_perp_ordinary_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_upside_beta": {
+            "status": "ok",
+            "ic_mean": 0.03574,
+            "ic_std": 0.17981,
+            "ir": 0.1988,
+            "ic_positive_ratio": 0.5283,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 1.1382,
+            "group_final_equity": {
+              "Group_1": 1.1552,
+              "Group_2": 0.8996,
+              "Group_3": 1.1389,
+              "Group_4": 1.0752,
+              "Group_5": 2.2935
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2024/with_funding/core_perp_upside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "rank_ic_reconciliation_rows": {
+        "gross": 159,
+        "with_funding": 159
+      },
+      "matched_economic_dates": [
+        "2024-01-01T00:00:00+00:00",
+        "2024-01-08T00:00:00+00:00",
+        "2024-01-15T00:00:00+00:00",
+        "2024-01-22T00:00:00+00:00",
+        "2024-01-29T00:00:00+00:00",
+        "2024-02-05T00:00:00+00:00",
+        "2024-02-12T00:00:00+00:00",
+        "2024-02-19T00:00:00+00:00",
+        "2024-02-26T00:00:00+00:00",
+        "2024-03-04T00:00:00+00:00",
+        "2024-03-11T00:00:00+00:00",
+        "2024-03-18T00:00:00+00:00",
+        "2024-03-25T00:00:00+00:00",
+        "2024-04-01T00:00:00+00:00",
+        "2024-04-08T00:00:00+00:00",
+        "2024-04-15T00:00:00+00:00",
+        "2024-04-22T00:00:00+00:00",
+        "2024-04-29T00:00:00+00:00",
+        "2024-05-06T00:00:00+00:00",
+        "2024-05-13T00:00:00+00:00",
+        "2024-05-20T00:00:00+00:00",
+        "2024-05-27T00:00:00+00:00",
+        "2024-06-03T00:00:00+00:00",
+        "2024-06-10T00:00:00+00:00",
+        "2024-06-17T00:00:00+00:00",
+        "2024-06-24T00:00:00+00:00",
+        "2024-07-01T00:00:00+00:00",
+        "2024-07-08T00:00:00+00:00",
+        "2024-07-15T00:00:00+00:00",
+        "2024-07-22T00:00:00+00:00",
+        "2024-07-29T00:00:00+00:00",
+        "2024-08-05T00:00:00+00:00",
+        "2024-08-12T00:00:00+00:00",
+        "2024-08-19T00:00:00+00:00",
+        "2024-08-26T00:00:00+00:00",
+        "2024-09-02T00:00:00+00:00",
+        "2024-09-09T00:00:00+00:00",
+        "2024-09-16T00:00:00+00:00",
+        "2024-09-23T00:00:00+00:00",
+        "2024-09-30T00:00:00+00:00",
+        "2024-10-07T00:00:00+00:00",
+        "2024-10-14T00:00:00+00:00",
+        "2024-10-21T00:00:00+00:00",
+        "2024-10-28T00:00:00+00:00",
+        "2024-11-04T00:00:00+00:00",
+        "2024-11-11T00:00:00+00:00",
+        "2024-11-18T00:00:00+00:00",
+        "2024-11-25T00:00:00+00:00",
+        "2024-12-02T00:00:00+00:00",
+        "2024-12-09T00:00:00+00:00",
+        "2024-12-16T00:00:00+00:00",
+        "2024-12-23T00:00:00+00:00",
+        "2024-12-30T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_perp_downside_beta": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.33962264150943394,
+              "down_5pct": 0.4033018867924528,
+              "p10": -0.2142511717752197,
+              "median": -0.012674998044431606,
+              "p90": 0.22470237142229757,
+              "top_five_fraction_of_positive_labels": 0.1265862924110827,
+              "mean": 0.00133979837525889,
+              "mean_funding_contribution": -0.0022955756494535263
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.35141509433962265,
+              "down_5pct": 0.33490566037735847,
+              "p10": -0.23147656330503194,
+              "median": 0.004287511266046963,
+              "p90": 0.1665856414959795,
+              "top_five_fraction_of_positive_labels": 0.07499613918010045,
+              "mean": -0.029846030277845336,
+              "mean_funding_contribution": 0.0026541466476506445
+            }
+          },
+          "core_perp_ordinary_beta": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.37028301886792453,
+              "down_5pct": 0.41509433962264153,
+              "p10": -0.2019750377045835,
+              "median": -0.01071614872112874,
+              "p90": 0.2442765241449222,
+              "top_five_fraction_of_positive_labels": 0.18009780814211335,
+              "mean": 0.020161746768452646,
+              "mean_funding_contribution": -0.002722099390781237
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.3419811320754717,
+              "down_5pct": 0.3136792452830189,
+              "p10": -0.18152792516678365,
+              "median": 0.005143406344155719,
+              "p90": 0.16915179456566903,
+              "top_five_fraction_of_positive_labels": 0.06873418173525923,
+              "mean": -0.01568710160427995,
+              "mean_funding_contribution": 0.0017966326368371239
+            }
+          },
+          "core_perp_upside_beta": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.37028301886792453,
+              "down_5pct": 0.4056603773584906,
+              "p10": -0.19172243081670992,
+              "median": -0.007995019440674279,
+              "p90": 0.258862837301706,
+              "top_five_fraction_of_positive_labels": 0.18319178836132213,
+              "mean": 0.025120409403823957,
+              "mean_funding_contribution": -0.0027900432003206896
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.3561320754716981,
+              "down_5pct": 0.32547169811320753,
+              "p10": -0.17652454864548622,
+              "median": -0.0006209018036498015,
+              "p90": 0.18565607855175612,
+              "top_five_fraction_of_positive_labels": 0.06819402709282167,
+              "mean": -0.013728857691398802,
+              "mean_funding_contribution": 0.0019771117010221584
+            }
+          }
+        },
+        "8": {
+          "core_perp_downside_beta": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.3419811320754717,
+              "down_5pct": 0.4009433962264151,
+              "p10": -0.2131476469557921,
+              "median": -0.011290441098593403,
+              "p90": 0.2264254817004162,
+              "top_five_fraction_of_positive_labels": 0.12563663876284006,
+              "mean": 0.0027442682205488173,
+              "mean_funding_contribution": -0.002297181267913376
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.35377358490566035,
+              "down_5pct": 0.330188679245283,
+              "p10": -0.23007737085361943,
+              "median": 0.005684347770201034,
+              "p90": 0.16798317063529447,
+              "top_five_fraction_of_positive_labels": 0.07430474708525234,
+              "mean": -0.028447388143617285,
+              "mean_funding_contribution": 0.0026560030651699854
+            }
+          },
+          "core_perp_ordinary_beta": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.37264150943396224,
+              "down_5pct": 0.41037735849056606,
+              "p10": -0.20085481715760004,
+              "median": -0.00932955165459424,
+              "p90": 0.2460210686554372,
+              "top_five_fraction_of_positive_labels": 0.17889489690884983,
+              "mean": 0.021592885055873527,
+              "mean_funding_contribution": -0.0027240033371976513
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.3466981132075472,
+              "down_5pct": 0.30660377358490565,
+              "p10": -0.18013015649662426,
+              "median": 0.006543117164791438,
+              "p90": 0.17054967989174294,
+              "top_five_fraction_of_positive_labels": 0.06808767027084353,
+              "mean": -0.014289059250035487,
+              "mean_funding_contribution": 0.0017978892743728816
+            }
+          },
+          "core_perp_upside_beta": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.37028301886792453,
+              "down_5pct": 0.4033018867924528,
+              "p10": -0.19058561705532545,
+              "median": -0.006600732276237534,
+              "p90": 0.2606274117973658,
+              "top_five_fraction_of_positive_labels": 0.18195663439150117,
+              "mean": 0.026558542355600675,
+              "mean_funding_contribution": -0.0027919946693856627
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.3608490566037736,
+              "down_5pct": 0.31839622641509435,
+              "p10": -0.17512865465379732,
+              "median": 0.0007767847482919635,
+              "p90": 0.18705604610652304,
+              "top_five_fraction_of_positive_labels": 0.06762538325414641,
+              "mean": -0.012330689102796895,
+              "mean_funding_contribution": 0.0019784945729153596
+            }
+          }
+        }
+      }
+    },
+    "2025": {
+      "native": {
+        "gross": {
+          "core_perp_downside_beta": {
+            "status": "ok",
+            "ic_mean": -0.05438,
+            "ic_std": 0.235964,
+            "ir": -0.2305,
+            "ic_positive_ratio": 0.3654,
+            "ic_count": 52,
+            "n_groups": 5,
+            "long_short_spread": -0.2225,
+            "group_final_equity": {
+              "Group_1": 0.4247,
+              "Group_2": 0.2756,
+              "Group_3": 0.2402,
+              "Group_4": 0.2896,
+              "Group_5": 0.2022
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2025/gross/core_perp_downside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_ordinary_beta": {
+            "status": "ok",
+            "ic_mean": -0.039994,
+            "ic_std": 0.25368,
+            "ir": -0.1577,
+            "ic_positive_ratio": 0.4231,
+            "ic_count": 52,
+            "n_groups": 5,
+            "long_short_spread": -0.0017,
+            "group_final_equity": {
+              "Group_1": 0.2451,
+              "Group_2": 0.3694,
+              "Group_3": 0.2516,
+              "Group_4": 0.3063,
+              "Group_5": 0.2434
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2025/gross/core_perp_ordinary_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_upside_beta": {
+            "status": "ok",
+            "ic_mean": -0.030758,
+            "ic_std": 0.232427,
+            "ir": -0.1323,
+            "ic_positive_ratio": 0.4231,
+            "ic_count": 52,
+            "n_groups": 5,
+            "long_short_spread": -0.0041,
+            "group_final_equity": {
+              "Group_1": 0.3408,
+              "Group_2": 0.2724,
+              "Group_3": 0.2041,
+              "Group_4": 0.2525,
+              "Group_5": 0.3367
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2025/gross/core_perp_upside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "with_funding": {
+          "core_perp_downside_beta": {
+            "status": "ok",
+            "ic_mean": -0.05718,
+            "ic_std": 0.235789,
+            "ir": -0.2425,
+            "ic_positive_ratio": 0.3462,
+            "ic_count": 52,
+            "n_groups": 5,
+            "long_short_spread": -0.2454,
+            "group_final_equity": {
+              "Group_1": 0.4762,
+              "Group_2": 0.2848,
+              "Group_3": 0.2508,
+              "Group_4": 0.31,
+              "Group_5": 0.2308
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2025/with_funding/core_perp_downside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_ordinary_beta": {
+            "status": "ok",
+            "ic_mean": -0.043863,
+            "ic_std": 0.252906,
+            "ir": -0.1734,
+            "ic_positive_ratio": 0.4038,
+            "ic_count": 52,
+            "n_groups": 5,
+            "long_short_spread": -0.0255,
+            "group_final_equity": {
+              "Group_1": 0.2924,
+              "Group_2": 0.3837,
+              "Group_3": 0.2592,
+              "Group_4": 0.3233,
+              "Group_5": 0.2669
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2025/with_funding/core_perp_ordinary_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_upside_beta": {
+            "status": "ok",
+            "ic_mean": -0.032289,
+            "ic_std": 0.232328,
+            "ir": -0.139,
+            "ic_positive_ratio": 0.4231,
+            "ic_count": 52,
+            "n_groups": 5,
+            "long_short_spread": -0.0219,
+            "group_final_equity": {
+              "Group_1": 0.3897,
+              "Group_2": 0.2851,
+              "Group_3": 0.2124,
+              "Group_4": 0.2743,
+              "Group_5": 0.3678
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2025/with_funding/core_perp_upside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "rank_ic_reconciliation_rows": {
+        "gross": 156,
+        "with_funding": 156
+      },
+      "matched_economic_dates": [
+        "2025-01-06T00:00:00+00:00",
+        "2025-01-13T00:00:00+00:00",
+        "2025-01-20T00:00:00+00:00",
+        "2025-01-27T00:00:00+00:00",
+        "2025-02-03T00:00:00+00:00",
+        "2025-02-10T00:00:00+00:00",
+        "2025-02-17T00:00:00+00:00",
+        "2025-02-24T00:00:00+00:00",
+        "2025-03-03T00:00:00+00:00",
+        "2025-03-10T00:00:00+00:00",
+        "2025-03-17T00:00:00+00:00",
+        "2025-03-24T00:00:00+00:00",
+        "2025-03-31T00:00:00+00:00",
+        "2025-04-07T00:00:00+00:00",
+        "2025-04-14T00:00:00+00:00",
+        "2025-04-21T00:00:00+00:00",
+        "2025-04-28T00:00:00+00:00",
+        "2025-05-05T00:00:00+00:00",
+        "2025-05-12T00:00:00+00:00",
+        "2025-05-19T00:00:00+00:00",
+        "2025-05-26T00:00:00+00:00",
+        "2025-06-02T00:00:00+00:00",
+        "2025-06-09T00:00:00+00:00",
+        "2025-06-16T00:00:00+00:00",
+        "2025-06-23T00:00:00+00:00",
+        "2025-06-30T00:00:00+00:00",
+        "2025-07-07T00:00:00+00:00",
+        "2025-07-14T00:00:00+00:00",
+        "2025-07-21T00:00:00+00:00",
+        "2025-07-28T00:00:00+00:00",
+        "2025-08-04T00:00:00+00:00",
+        "2025-08-11T00:00:00+00:00",
+        "2025-08-18T00:00:00+00:00",
+        "2025-08-25T00:00:00+00:00",
+        "2025-09-01T00:00:00+00:00",
+        "2025-09-08T00:00:00+00:00",
+        "2025-09-15T00:00:00+00:00",
+        "2025-09-22T00:00:00+00:00",
+        "2025-09-29T00:00:00+00:00",
+        "2025-10-06T00:00:00+00:00",
+        "2025-10-13T00:00:00+00:00",
+        "2025-10-20T00:00:00+00:00",
+        "2025-10-27T00:00:00+00:00",
+        "2025-11-03T00:00:00+00:00",
+        "2025-11-10T00:00:00+00:00",
+        "2025-11-17T00:00:00+00:00",
+        "2025-11-24T00:00:00+00:00",
+        "2025-12-01T00:00:00+00:00",
+        "2025-12-08T00:00:00+00:00",
+        "2025-12-15T00:00:00+00:00",
+        "2025-12-22T00:00:00+00:00",
+        "2025-12-29T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_perp_downside_beta": {
+            "long": {
+              "labels": 416,
+              "up_5pct": 0.25961538461538464,
+              "down_5pct": 0.46153846153846156,
+              "p10": -0.21810767095532368,
+              "median": -0.04071771957062786,
+              "p90": 0.16955669653489264,
+              "top_five_fraction_of_positive_labels": 0.1592336877573369,
+              "mean": -0.0240579215758804,
+              "mean_funding_contribution": 0.0012425100786331177
+            },
+            "short": {
+              "labels": 416,
+              "up_5pct": 0.3942307692307692,
+              "down_5pct": 0.25,
+              "p10": -0.1570072332312691,
+              "median": 0.02306963877338419,
+              "p90": 0.19051322940764637,
+              "top_five_fraction_of_positive_labels": 0.07721522011671796,
+              "mean": 0.012610313978709277,
+              "mean_funding_contribution": -0.0031665702885035865
+            }
+          },
+          "core_perp_ordinary_beta": {
+            "long": {
+              "labels": 416,
+              "up_5pct": 0.2764423076923077,
+              "down_5pct": 0.45913461538461536,
+              "p10": -0.20631291029085339,
+              "median": -0.04172904293192833,
+              "p90": 0.18757277100468872,
+              "top_five_fraction_of_positive_labels": 0.14530977154582142,
+              "mean": -0.015240399833075948,
+              "mean_funding_contribution": 0.00207118829858949
+            },
+            "short": {
+              "labels": 416,
+              "up_5pct": 0.3701923076923077,
+              "down_5pct": 0.23317307692307693,
+              "p10": -0.12701787757491678,
+              "median": 0.020123468518372108,
+              "p90": 0.16000082692013706,
+              "top_five_fraction_of_positive_labels": 0.08977019822902625,
+              "mean": 0.011639005575380165,
+              "mean_funding_contribution": -0.0034406531695585904
+            }
+          },
+          "core_perp_upside_beta": {
+            "long": {
+              "labels": 416,
+              "up_5pct": 0.2692307692307692,
+              "down_5pct": 0.4639423076923077,
+              "p10": -0.20106385319545356,
+              "median": -0.043171733262114625,
+              "p90": 0.18330464204136385,
+              "top_five_fraction_of_positive_labels": 0.1556611326498433,
+              "mean": -0.014781010324714017,
+              "mean_funding_contribution": 0.0007648409490974644
+            },
+            "short": {
+              "labels": 416,
+              "up_5pct": 0.375,
+              "down_5pct": 0.25,
+              "p10": -0.12557060505866302,
+              "median": 0.02391637307418326,
+              "p90": 0.15948026623678435,
+              "top_five_fraction_of_positive_labels": 0.08833943509688257,
+              "mean": 0.012052551079474515,
+              "mean_funding_contribution": -0.003875522460103511
+            }
+          }
+        },
+        "8": {
+          "core_perp_downside_beta": {
+            "long": {
+              "labels": 416,
+              "up_5pct": 0.2620192307692308,
+              "down_5pct": 0.45913461538461536,
+              "p10": -0.21701219276781747,
+              "median": -0.03937396823568372,
+              "p90": 0.17119628146000973,
+              "top_five_fraction_of_positive_labels": 0.1579486993129096,
+              "mean": -0.02269151560390971,
+              "mean_funding_contribution": 0.0012433791404387168
+            },
+            "short": {
+              "labels": 416,
+              "up_5pct": 0.39663461538461536,
+              "down_5pct": 0.25,
+              "p10": -0.1556111909541269,
+              "median": 0.024466722786536235,
+              "p90": 0.19191096087338394,
+              "top_five_fraction_of_positive_labels": 0.07649169148184093,
+              "mean": 0.014004884868077912,
+              "mean_funding_contribution": -0.003168785115843668
+            }
+          },
+          "core_perp_ordinary_beta": {
+            "long": {
+              "labels": 416,
+              "up_5pct": 0.28125,
+              "down_5pct": 0.4543269230769231,
+              "p10": -0.20520008196727937,
+              "median": -0.0403857090546699,
+              "p90": 0.1892366083908718,
+              "top_five_fraction_of_positive_labels": 0.14420103105526236,
+              "mean": -0.013862222021117235,
+              "mean_funding_contribution": 0.002072636971460206
+            },
+            "short": {
+              "labels": 416,
+              "up_5pct": 0.375,
+              "down_5pct": 0.23317307692307693,
+              "p10": -0.12562033151202406,
+              "median": 0.02152137970184094,
+              "p90": 0.1613981575464944,
+              "top_five_fraction_of_positive_labels": 0.0887661350046594,
+              "mean": 0.01303338476009578,
+              "mean_funding_contribution": -0.0034430597015516875
+            }
+          },
+          "core_perp_upside_beta": {
+            "long": {
+              "labels": 416,
+              "up_5pct": 0.27403846153846156,
+              "down_5pct": 0.45913461538461536,
+              "p10": -0.19994437644312257,
+              "median": -0.04183091366480021,
+              "p90": 0.1849618648092111,
+              "top_five_fraction_of_positive_labels": 0.1544722410679692,
+              "mean": -0.013401272458724352,
+              "mean_funding_contribution": 0.0007653759097932761
+            },
+            "short": {
+              "labels": 416,
+              "up_5pct": 0.3798076923076923,
+              "down_5pct": 0.24759615384615385,
+              "p10": -0.12417209435069951,
+              "median": 0.02531380712110738,
+              "p90": 0.1608782626082394,
+              "top_five_fraction_of_positive_labels": 0.08735671110397224,
+              "mean": 0.01344662609901889,
+              "mean_funding_contribution": -0.0038782331572678515
+            }
+          }
+        }
+      }
+    },
+    "2026": {
+      "native": {
+        "gross": {
+          "core_perp_downside_beta": {
+            "status": "ok",
+            "ic_mean": -0.036891,
+            "ic_std": 0.180251,
+            "ir": -0.2047,
+            "ic_positive_ratio": 0.3696,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": -0.1751,
+            "group_final_equity": {
+              "Group_1": 0.5354,
+              "Group_2": 0.3908,
+              "Group_3": 0.4554,
+              "Group_4": 0.3672,
+              "Group_5": 0.3603
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2026/gross/core_perp_downside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_ordinary_beta": {
+            "status": "ok",
+            "ic_mean": -0.045273,
+            "ic_std": 0.211706,
+            "ir": -0.2138,
+            "ic_positive_ratio": 0.4783,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": -0.1573,
+            "group_final_equity": {
+              "Group_1": 0.4784,
+              "Group_2": 0.4731,
+              "Group_3": 0.4648,
+              "Group_4": 0.3727,
+              "Group_5": 0.3211
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2026/gross/core_perp_ordinary_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_upside_beta": {
+            "status": "ok",
+            "ic_mean": -0.014479,
+            "ic_std": 0.178427,
+            "ir": -0.0811,
+            "ic_positive_ratio": 0.5435,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": 0.0779,
+            "group_final_equity": {
+              "Group_1": 0.3088,
+              "Group_2": 0.4156,
+              "Group_3": 0.5485,
+              "Group_4": 0.4775,
+              "Group_5": 0.3867
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2026/gross/core_perp_upside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "with_funding": {
+          "core_perp_downside_beta": {
+            "status": "ok",
+            "ic_mean": -0.035034,
+            "ic_std": 0.179597,
+            "ir": -0.1951,
+            "ic_positive_ratio": 0.3913,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": -0.1515,
+            "group_final_equity": {
+              "Group_1": 0.5953,
+              "Group_2": 0.454,
+              "Group_3": 0.5118,
+              "Group_4": 0.4268,
+              "Group_5": 0.4438
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2026/with_funding/core_perp_downside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_ordinary_beta": {
+            "status": "ok",
+            "ic_mean": -0.06056,
+            "ic_std": 0.211299,
+            "ir": -0.2866,
+            "ic_positive_ratio": 0.4565,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": -0.2738,
+            "group_final_equity": {
+              "Group_1": 0.6239,
+              "Group_2": 0.5681,
+              "Group_3": 0.5141,
+              "Group_4": 0.4082,
+              "Group_5": 0.3501
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2026/with_funding/core_perp_ordinary_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_upside_beta": {
+            "status": "ok",
+            "ic_mean": -0.032631,
+            "ic_std": 0.176341,
+            "ir": -0.185,
+            "ic_positive_ratio": 0.5217,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": -0.016,
+            "group_final_equity": {
+              "Group_1": 0.4283,
+              "Group_2": 0.4662,
+              "Group_3": 0.6359,
+              "Group_4": 0.5169,
+              "Group_5": 0.4123
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/2026/with_funding/core_perp_upside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "rank_ic_reconciliation_rows": {
+        "gross": 138,
+        "with_funding": 138
+      },
+      "matched_economic_dates": [
+        "2026-01-05T00:00:00+00:00",
+        "2026-01-12T00:00:00+00:00",
+        "2026-01-19T00:00:00+00:00",
+        "2026-01-26T00:00:00+00:00",
+        "2026-02-02T00:00:00+00:00",
+        "2026-02-09T00:00:00+00:00",
+        "2026-02-16T00:00:00+00:00",
+        "2026-02-23T00:00:00+00:00",
+        "2026-03-02T00:00:00+00:00",
+        "2026-03-09T00:00:00+00:00",
+        "2026-03-16T00:00:00+00:00",
+        "2026-03-23T00:00:00+00:00",
+        "2026-03-30T00:00:00+00:00",
+        "2026-04-06T00:00:00+00:00",
+        "2026-04-13T00:00:00+00:00",
+        "2026-04-20T00:00:00+00:00",
+        "2026-04-27T00:00:00+00:00",
+        "2026-05-04T00:00:00+00:00",
+        "2026-05-11T00:00:00+00:00",
+        "2026-05-18T00:00:00+00:00",
+        "2026-05-25T00:00:00+00:00",
+        "2026-06-01T00:00:00+00:00",
+        "2026-06-08T00:00:00+00:00",
+        "2026-06-15T00:00:00+00:00",
+        "2026-06-22T00:00:00+00:00",
+        "2026-06-29T00:00:00+00:00",
+        "2026-07-06T00:00:00+00:00",
+        "2026-07-13T00:00:00+00:00",
+        "2026-07-20T00:00:00+00:00",
+        "2026-07-27T00:00:00+00:00",
+        "2026-08-03T00:00:00+00:00",
+        "2026-08-10T00:00:00+00:00",
+        "2026-08-17T00:00:00+00:00",
+        "2026-08-24T00:00:00+00:00",
+        "2026-08-31T00:00:00+00:00",
+        "2026-09-07T00:00:00+00:00",
+        "2026-09-14T00:00:00+00:00",
+        "2026-09-21T00:00:00+00:00",
+        "2026-09-28T00:00:00+00:00",
+        "2026-10-05T00:00:00+00:00",
+        "2026-10-12T00:00:00+00:00",
+        "2026-10-19T00:00:00+00:00",
+        "2026-10-26T00:00:00+00:00",
+        "2026-11-02T00:00:00+00:00",
+        "2026-11-09T00:00:00+00:00",
+        "2026-11-16T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_perp_downside_beta": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.2554347826086957,
+              "down_5pct": 0.4375,
+              "p10": -0.17707435116056236,
+              "median": -0.03340053939825716,
+              "p90": 0.16686576328488295,
+              "top_five_fraction_of_positive_labels": 0.18877388242585028,
+              "mean": -0.013675029556686777,
+              "mean_funding_contribution": 0.0048693091075309855
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.38315217391304346,
+              "down_5pct": 0.2418478260869565,
+              "p10": -0.14179784806092977,
+              "median": 0.01602179559713017,
+              "p90": 0.15734384946228722,
+              "top_five_fraction_of_positive_labels": 0.0717330079483163,
+              "mean": 0.004826460126287899,
+              "mean_funding_contribution": -0.0020063994154560796
+            }
+          },
+          "core_perp_ordinary_beta": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.24728260869565216,
+              "down_5pct": 0.47282608695652173,
+              "p10": -0.16695048099469434,
+              "median": -0.04217877719624696,
+              "p90": 0.14837107154855853,
+              "top_five_fraction_of_positive_labels": 0.20668303850692465,
+              "mean": -0.020570745994512824,
+              "mean_funding_contribution": 0.0016832634323766039
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.33695652173913043,
+              "down_5pct": 0.23369565217391305,
+              "p10": -0.11721371467399191,
+              "median": 0.013542772666616552,
+              "p90": 0.14611345923565436,
+              "top_five_fraction_of_positive_labels": 0.08261870905866595,
+              "mean": 0.011057474988994884,
+              "mean_funding_contribution": -0.00294231381803811
+            }
+          },
+          "core_perp_upside_beta": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.2554347826086957,
+              "down_5pct": 0.46195652173913043,
+              "p10": -0.1726944534552411,
+              "median": -0.038879612774422825,
+              "p90": 0.1512554569088823,
+              "top_five_fraction_of_positive_labels": 0.18559872821326517,
+              "mean": -0.018721603294403113,
+              "mean_funding_contribution": 0.001047029033876616
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.31521739130434784,
+              "down_5pct": 0.21467391304347827,
+              "p10": -0.12724319250603547,
+              "median": 0.013430974299247923,
+              "p90": 0.14659192161057777,
+              "top_five_fraction_of_positive_labels": 0.08395922895201355,
+              "mean": 0.009673054897527752,
+              "mean_funding_contribution": -0.007480835058414278
+            }
+          }
+        },
+        "8": {
+          "core_perp_downside_beta": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.25815217391304346,
+              "down_5pct": 0.42934782608695654,
+              "p10": -0.1759234941398425,
+              "median": -0.032061226721679714,
+              "p90": 0.16850125924640996,
+              "top_five_fraction_of_positive_labels": 0.18717915534489662,
+              "mean": -0.01229662168761818,
+              "mean_funding_contribution": 0.004872714899272865
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.391304347826087,
+              "down_5pct": 0.2391304347826087,
+              "p10": -0.14040053770183758,
+              "median": 0.017419002456913676,
+              "p90": 0.1587399432367657,
+              "top_five_fraction_of_positive_labels": 0.07100012089285587,
+              "mean": 0.0062218424860913165,
+              "mean_funding_contribution": -0.002007802772361375
+            }
+          },
+          "core_perp_ordinary_beta": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.25,
+              "down_5pct": 0.4592391304347826,
+              "p10": -0.16578199201165608,
+              "median": -0.04083853078576772,
+              "p90": 0.1499798486307927,
+              "top_five_fraction_of_positive_labels": 0.2048358766039719,
+              "mean": -0.019199763757990165,
+              "mean_funding_contribution": 0.0016844407749052447
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.3451086956521739,
+              "down_5pct": 0.23369565217391305,
+              "p10": -0.11581766904291818,
+              "median": 0.014939390554750168,
+              "p90": 0.1475093875178223,
+              "top_five_fraction_of_positive_labels": 0.0816720710413649,
+              "mean": 0.0124522027324096,
+              "mean_funding_contribution": -0.0029443717913321017
+            }
+          },
+          "core_perp_upside_beta": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.25815217391304346,
+              "down_5pct": 0.453804347826087,
+              "p10": -0.1715354987681744,
+              "median": -0.037535017925392544,
+              "p90": 0.1528606772565299,
+              "top_five_fraction_of_positive_labels": 0.18389879681178048,
+              "mean": -0.01734758409645788,
+              "mean_funding_contribution": 0.0010477613683327648
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.3342391304347826,
+              "down_5pct": 0.21467391304347827,
+              "p10": -0.1258445807572614,
+              "median": 0.014825204986546159,
+              "p90": 0.14798568344623667,
+              "top_five_fraction_of_positive_labels": 0.08297113685583082,
+              "mean": 0.01106460821561447,
+              "mean_funding_contribution": -0.007486067457036271
+            }
+          }
+        }
+      }
+    },
+    "pooled": {
+      "native": {
+        "gross": {
+          "core_perp_downside_beta": {
+            "status": "ok",
+            "ic_mean": -0.055745,
+            "ic_std": 0.205043,
+            "ir": -0.2719,
+            "ic_positive_ratio": 0.3576,
+            "ic_count": 151,
+            "n_groups": 5,
+            "long_short_spread": -0.4804,
+            "group_final_equity": {
+              "Group_1": 0.5419,
+              "Group_2": 0.201,
+              "Group_3": 0.163,
+              "Group_4": 0.1005,
+              "Group_5": 0.0616
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/pooled/gross/core_perp_downside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_ordinary_beta": {
+            "status": "ok",
+            "ic_mean": -0.02968,
+            "ic_std": 0.237359,
+            "ir": -0.125,
+            "ic_positive_ratio": 0.457,
+            "ic_count": 151,
+            "n_groups": 5,
+            "long_short_spread": -0.0691,
+            "group_final_equity": {
+              "Group_1": 0.2134,
+              "Group_2": 0.2213,
+              "Group_3": 0.1427,
+              "Group_4": 0.1083,
+              "Group_5": 0.1444
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/pooled/gross/core_perp_ordinary_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_upside_beta": {
+            "status": "ok",
+            "ic_mean": -0.002581,
+            "ic_std": 0.200336,
+            "ir": -0.0129,
+            "ic_positive_ratio": 0.5033,
+            "ic_count": 151,
+            "n_groups": 5,
+            "long_short_spread": 0.2049,
+            "group_final_equity": {
+              "Group_1": 0.1336,
+              "Group_2": 0.1145,
+              "Group_3": 0.1448,
+              "Group_4": 0.1444,
+              "Group_5": 0.3385
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/pooled/gross/core_perp_upside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "with_funding": {
+          "core_perp_downside_beta": {
+            "status": "ok",
+            "ic_mean": -0.056193,
+            "ic_std": 0.204944,
+            "ir": -0.2742,
+            "ic_positive_ratio": 0.3576,
+            "ic_count": 151,
+            "n_groups": 5,
+            "long_short_spread": -0.5151,
+            "group_final_equity": {
+              "Group_1": 0.5923,
+              "Group_2": 0.2185,
+              "Group_3": 0.1732,
+              "Group_4": 0.1104,
+              "Group_5": 0.0772
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/pooled/with_funding/core_perp_downside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_ordinary_beta": {
+            "status": "ok",
+            "ic_mean": -0.035759,
+            "ic_std": 0.236952,
+            "ir": -0.1509,
+            "ic_positive_ratio": 0.4437,
+            "ic_count": 151,
+            "n_groups": 5,
+            "long_short_spread": -0.1511,
+            "group_final_equity": {
+              "Group_1": 0.3031,
+              "Group_2": 0.2452,
+              "Group_3": 0.1451,
+              "Group_4": 0.111,
+              "Group_5": 0.152
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/pooled/with_funding/core_perp_ordinary_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_perp_upside_beta": {
+            "status": "ok",
+            "ic_mean": -0.008515,
+            "ic_std": 0.199889,
+            "ir": -0.0426,
+            "ic_positive_ratio": 0.4901,
+            "ic_count": 151,
+            "n_groups": 5,
+            "long_short_spread": 0.155,
+            "group_final_equity": {
+              "Group_1": 0.1928,
+              "Group_2": 0.1195,
+              "Group_3": 0.1538,
+              "Group_4": 0.1525,
+              "Group_5": 0.3478
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_downside_beta_20261126_v1/diagnostics/pooled/with_funding/core_perp_upside_beta",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "rank_ic_reconciliation_rows": {
+        "gross": 453,
+        "with_funding": 453
+      },
+      "matched_economic_dates": [
+        "2024-01-01T00:00:00+00:00",
+        "2024-01-08T00:00:00+00:00",
+        "2024-01-15T00:00:00+00:00",
+        "2024-01-22T00:00:00+00:00",
+        "2024-01-29T00:00:00+00:00",
+        "2024-02-05T00:00:00+00:00",
+        "2024-02-12T00:00:00+00:00",
+        "2024-02-19T00:00:00+00:00",
+        "2024-02-26T00:00:00+00:00",
+        "2024-03-04T00:00:00+00:00",
+        "2024-03-11T00:00:00+00:00",
+        "2024-03-18T00:00:00+00:00",
+        "2024-03-25T00:00:00+00:00",
+        "2024-04-01T00:00:00+00:00",
+        "2024-04-08T00:00:00+00:00",
+        "2024-04-15T00:00:00+00:00",
+        "2024-04-22T00:00:00+00:00",
+        "2024-04-29T00:00:00+00:00",
+        "2024-05-06T00:00:00+00:00",
+        "2024-05-13T00:00:00+00:00",
+        "2024-05-20T00:00:00+00:00",
+        "2024-05-27T00:00:00+00:00",
+        "2024-06-03T00:00:00+00:00",
+        "2024-06-10T00:00:00+00:00",
+        "2024-06-17T00:00:00+00:00",
+        "2024-06-24T00:00:00+00:00",
+        "2024-07-01T00:00:00+00:00",
+        "2024-07-08T00:00:00+00:00",
+        "2024-07-15T00:00:00+00:00",
+        "2024-07-22T00:00:00+00:00",
+        "2024-07-29T00:00:00+00:00",
+        "2024-08-05T00:00:00+00:00",
+        "2024-08-12T00:00:00+00:00",
+        "2024-08-19T00:00:00+00:00",
+        "2024-08-26T00:00:00+00:00",
+        "2024-09-02T00:00:00+00:00",
+        "2024-09-09T00:00:00+00:00",
+        "2024-09-16T00:00:00+00:00",
+        "2024-09-23T00:00:00+00:00",
+        "2024-09-30T00:00:00+00:00",
+        "2024-10-07T00:00:00+00:00",
+        "2024-10-14T00:00:00+00:00",
+        "2024-10-21T00:00:00+00:00",
+        "2024-10-28T00:00:00+00:00",
+        "2024-11-04T00:00:00+00:00",
+        "2024-11-11T00:00:00+00:00",
+        "2024-11-18T00:00:00+00:00",
+        "2024-11-25T00:00:00+00:00",
+        "2024-12-02T00:00:00+00:00",
+        "2024-12-09T00:00:00+00:00",
+        "2024-12-16T00:00:00+00:00",
+        "2024-12-23T00:00:00+00:00",
+        "2024-12-30T00:00:00+00:00",
+        "2025-01-06T00:00:00+00:00",
+        "2025-01-13T00:00:00+00:00",
+        "2025-01-20T00:00:00+00:00",
+        "2025-01-27T00:00:00+00:00",
+        "2025-02-03T00:00:00+00:00",
+        "2025-02-10T00:00:00+00:00",
+        "2025-02-17T00:00:00+00:00",
+        "2025-02-24T00:00:00+00:00",
+        "2025-03-03T00:00:00+00:00",
+        "2025-03-10T00:00:00+00:00",
+        "2025-03-17T00:00:00+00:00",
+        "2025-03-24T00:00:00+00:00",
+        "2025-03-31T00:00:00+00:00",
+        "2025-04-07T00:00:00+00:00",
+        "2025-04-14T00:00:00+00:00",
+        "2025-04-21T00:00:00+00:00",
+        "2025-04-28T00:00:00+00:00",
+        "2025-05-05T00:00:00+00:00",
+        "2025-05-12T00:00:00+00:00",
+        "2025-05-19T00:00:00+00:00",
+        "2025-05-26T00:00:00+00:00",
+        "2025-06-02T00:00:00+00:00",
+        "2025-06-09T00:00:00+00:00",
+        "2025-06-16T00:00:00+00:00",
+        "2025-06-23T00:00:00+00:00",
+        "2025-06-30T00:00:00+00:00",
+        "2025-07-07T00:00:00+00:00",
+        "2025-07-14T00:00:00+00:00",
+        "2025-07-21T00:00:00+00:00",
+        "2025-07-28T00:00:00+00:00",
+        "2025-08-04T00:00:00+00:00",
+        "2025-08-11T00:00:00+00:00",
+        "2025-08-18T00:00:00+00:00",
+        "2025-08-25T00:00:00+00:00",
+        "2025-09-01T00:00:00+00:00",
+        "2025-09-08T00:00:00+00:00",
+        "2025-09-15T00:00:00+00:00",
+        "2025-09-22T00:00:00+00:00",
+        "2025-09-29T00:00:00+00:00",
+        "2025-10-06T00:00:00+00:00",
+        "2025-10-13T00:00:00+00:00",
+        "2025-10-20T00:00:00+00:00",
+        "2025-10-27T00:00:00+00:00",
+        "2025-11-03T00:00:00+00:00",
+        "2025-11-10T00:00:00+00:00",
+        "2025-11-17T00:00:00+00:00",
+        "2025-11-24T00:00:00+00:00",
+        "2025-12-01T00:00:00+00:00",
+        "2025-12-08T00:00:00+00:00",
+        "2025-12-15T00:00:00+00:00",
+        "2025-12-22T00:00:00+00:00",
+        "2025-12-29T00:00:00+00:00",
+        "2026-01-05T00:00:00+00:00",
+        "2026-01-12T00:00:00+00:00",
+        "2026-01-19T00:00:00+00:00",
+        "2026-01-26T00:00:00+00:00",
+        "2026-02-02T00:00:00+00:00",
+        "2026-02-09T00:00:00+00:00",
+        "2026-02-16T00:00:00+00:00",
+        "2026-02-23T00:00:00+00:00",
+        "2026-03-02T00:00:00+00:00",
+        "2026-03-09T00:00:00+00:00",
+        "2026-03-16T00:00:00+00:00",
+        "2026-03-23T00:00:00+00:00",
+        "2026-03-30T00:00:00+00:00",
+        "2026-04-06T00:00:00+00:00",
+        "2026-04-13T00:00:00+00:00",
+        "2026-04-20T00:00:00+00:00",
+        "2026-04-27T00:00:00+00:00",
+        "2026-05-04T00:00:00+00:00",
+        "2026-05-11T00:00:00+00:00",
+        "2026-05-18T00:00:00+00:00",
+        "2026-05-25T00:00:00+00:00",
+        "2026-06-01T00:00:00+00:00",
+        "2026-06-08T00:00:00+00:00",
+        "2026-06-15T00:00:00+00:00",
+        "2026-06-22T00:00:00+00:00",
+        "2026-06-29T00:00:00+00:00",
+        "2026-07-06T00:00:00+00:00",
+        "2026-07-13T00:00:00+00:00",
+        "2026-07-20T00:00:00+00:00",
+        "2026-07-27T00:00:00+00:00",
+        "2026-08-03T00:00:00+00:00",
+        "2026-08-10T00:00:00+00:00",
+        "2026-08-17T00:00:00+00:00",
+        "2026-08-24T00:00:00+00:00",
+        "2026-08-31T00:00:00+00:00",
+        "2026-09-07T00:00:00+00:00",
+        "2026-09-14T00:00:00+00:00",
+        "2026-09-21T00:00:00+00:00",
+        "2026-09-28T00:00:00+00:00",
+        "2026-10-05T00:00:00+00:00",
+        "2026-10-12T00:00:00+00:00",
+        "2026-10-19T00:00:00+00:00",
+        "2026-10-26T00:00:00+00:00",
+        "2026-11-02T00:00:00+00:00",
+        "2026-11-09T00:00:00+00:00",
+        "2026-11-16T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_perp_downside_beta": {
+            "long": {
+              "labels": 1208,
+              "up_5pct": 0.28642384105960267,
+              "down_5pct": 0.4337748344370861,
+              "p10": -0.20323310198578695,
+              "median": -0.032133257342502754,
+              "p90": 0.18978362218798678,
+              "top_five_fraction_of_positive_labels": 0.07135969696783143,
+              "mean": -0.011980489852083779,
+              "mean_funding_contribution": 0.00110551810340603
+            },
+            "short": {
+              "labels": 1208,
+              "up_5pct": 0.3758278145695364,
+              "down_5pct": 0.277317880794702,
+              "p10": -0.17243015903873302,
+              "median": 0.013811201117559506,
+              "p90": 0.17685336838547455,
+              "top_five_fraction_of_positive_labels": 0.030593248028701135,
+              "mean": -0.004662821933931635,
+              "mean_funding_contribution": -0.0007701076542230594
+            }
+          },
+          "core_perp_ordinary_beta": {
+            "long": {
+              "labels": 1208,
+              "up_5pct": 0.30049668874172186,
+              "down_5pct": 0.4478476821192053,
+              "p10": -0.19612738194307566,
+              "median": -0.03354480325034408,
+              "p90": 0.19740496205538977,
+              "top_five_fraction_of_positive_labels": 0.09012937731483674,
+              "mean": -0.004438294889665887,
+              "mean_funding_contribution": 0.0002706002761892168
+            },
+            "short": {
+              "labels": 1208,
+              "up_5pct": 0.35016556291390727,
+              "down_5pct": 0.26158940397350994,
+              "p10": -0.14196490947427523,
+              "median": 0.012875465948415014,
+              "p90": 0.1570302173576939,
+              "top_five_fraction_of_positive_labels": 0.0335320164144308,
+              "mean": 0.0018705679098456642,
+              "mean_funding_contribution": -0.0014505885476452463
+            }
+          },
+          "core_perp_upside_beta": {
+            "long": {
+              "labels": 1208,
+              "up_5pct": 0.30049668874172186,
+              "down_5pct": 0.44288079470198677,
+              "p10": -0.19191072999497522,
+              "median": -0.032627992509648776,
+              "p90": 0.19328010792864328,
+              "top_five_fraction_of_positive_labels": 0.09395317143408895,
+              "mean": -0.001976321788245052,
+              "mean_funding_contribution": -0.00039693526295102034
+            },
+            "short": {
+              "labels": 1208,
+              "up_5pct": 0.35016556291390727,
+              "down_5pct": 0.26572847682119205,
+              "p10": -0.14863586978658735,
+              "median": 0.013430974299247923,
+              "p90": 0.16224951504248142,
+              "top_five_fraction_of_positive_labels": 0.03250466509869704,
+              "mean": 0.002278567707117981,
+              "mean_funding_contribution": -0.002919593777869304
+            }
+          }
+        },
+        "8": {
+          "core_perp_downside_beta": {
+            "long": {
+              "labels": 1208,
+              "up_5pct": 0.2889072847682119,
+              "down_5pct": 0.429635761589404,
+              "p10": -0.2021163499728411,
+              "median": -0.030777320961198923,
+              "p90": 0.1914308474562866,
+              "top_five_fraction_of_positive_labels": 0.07075509928469825,
+              "mean": -0.010597067505593735,
+              "mean_funding_contribution": 0.001106291347483153
+            },
+            "short": {
+              "labels": 1208,
+              "up_5pct": 0.37996688741721857,
+              "down_5pct": 0.27483443708609273,
+              "p10": -0.17103323034420362,
+              "median": 0.015208818344060723,
+              "p90": 0.17825139248089497,
+              "top_five_fraction_of_positive_labels": 0.030278153946984843,
+              "mean": -0.0032665748616653276,
+              "mean_funding_contribution": -0.0007706462986654617
+            }
+          },
+          "core_perp_ordinary_beta": {
+            "long": {
+              "labels": 1208,
+              "up_5pct": 0.3038079470198676,
+              "down_5pct": 0.44039735099337746,
+              "p10": -0.1950003667695287,
+              "median": -0.03219066965986815,
+              "p90": 0.19908389096383888,
+              "top_five_fraction_of_positive_labels": 0.08940640912315898,
+              "mean": -0.0030437203311546135,
+              "mean_funding_contribution": 0.00027078954496752636
+            },
+            "short": {
+              "labels": 1208,
+              "up_5pct": 0.35596026490066224,
+              "down_5pct": 0.2591059602649007,
+              "p10": -0.1405692670857376,
+              "median": 0.01427252320856415,
+              "p90": 0.1584330330857518,
+              "top_five_fraction_of_positive_labels": 0.03314524323142264,
+              "mean": 0.0032663390262512673,
+              "mean_funding_contribution": -0.0014516031479483557
+            }
+          },
+          "core_perp_upside_beta": {
+            "long": {
+              "labels": 1208,
+              "up_5pct": 0.3029801324503311,
+              "down_5pct": 0.4379139072847682,
+              "p10": -0.19077698858611766,
+              "median": -0.03127332220643522,
+              "p90": 0.19495340602882383,
+              "top_five_fraction_of_positive_labels": 0.09318872960660411,
+              "mean": -0.0005778297446615417,
+              "mean_funding_contribution": -0.0003972128955290238
+            },
+            "short": {
+              "labels": 1208,
+              "up_5pct": 0.35927152317880795,
+              "down_5pct": 0.26241721854304634,
+              "p10": -0.1472367080923744,
+              "median": 0.014825204986546159,
+              "p90": 0.163645156717103,
+              "top_five_fraction_of_positive_labels": 0.0321448770953308,
+              "mean": 0.003673311341847765,
+              "mean_funding_contribution": -0.0029216358598482305
+            }
+          }
+        }
+      }
+    }
+  },
+  "stress_short": {
+    "2024": {
+      "matched_clocks": [
+        "2024-01-01T00:00:00+00:00",
+        "2024-01-15T00:00:00+00:00",
+        "2024-01-22T00:00:00+00:00",
+        "2024-02-26T00:00:00+00:00",
+        "2024-03-18T00:00:00+00:00",
+        "2024-03-25T00:00:00+00:00",
+        "2024-04-08T00:00:00+00:00",
+        "2024-04-15T00:00:00+00:00",
+        "2024-04-22T00:00:00+00:00",
+        "2024-04-29T00:00:00+00:00",
+        "2024-05-13T00:00:00+00:00",
+        "2024-06-03T00:00:00+00:00",
+        "2024-06-17T00:00:00+00:00",
+        "2024-06-24T00:00:00+00:00",
+        "2024-07-01T00:00:00+00:00",
+        "2024-07-08T00:00:00+00:00",
+        "2024-08-05T00:00:00+00:00",
+        "2024-08-19T00:00:00+00:00",
+        "2024-09-02T00:00:00+00:00",
+        "2024-09-09T00:00:00+00:00",
+        "2024-10-07T00:00:00+00:00",
+        "2024-10-28T00:00:00+00:00",
+        "2024-12-02T00:00:00+00:00",
+        "2024-12-23T00:00:00+00:00",
+        "2024-12-30T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_perp_downside_beta": {
+            "labels": 200,
+            "up_5pct": 0.335,
+            "down_5pct": 0.32,
+            "p10": -0.20407821293303882,
+            "median": 0.005304081191996211,
+            "p90": 0.18501650920977855,
+            "top_five_fraction_of_positive_labels": 0.14777499939718403,
+            "mean": -0.0012598812667755654
+          },
+          "core_perp_ordinary_beta": {
+            "labels": 200,
+            "up_5pct": 0.33,
+            "down_5pct": 0.39,
+            "p10": -0.1996224437125145,
+            "median": -0.0027868687194297207,
+            "p90": 0.19123059036953544,
+            "top_five_fraction_of_positive_labels": 0.1574329177982993,
+            "mean": -0.026863564162806698
+          },
+          "BTC": {
+            "labels": 25,
+            "up_5pct": 0.12,
+            "down_5pct": 0.28,
+            "p10": -0.08981858816387256,
+            "median": -0.010483513904770689,
+            "p90": 0.04712629762624328,
+            "top_five_fraction_of_positive_labels": 0.8461636378300896,
+            "mean": -0.019973872484133806
+          }
+        },
+        "8": {
+          "core_perp_downside_beta": {
+            "labels": 200,
+            "up_5pct": 0.34,
+            "down_5pct": 0.315,
+            "p10": -0.20267907111211667,
+            "median": 0.006706397990241251,
+            "p90": 0.18641632977327652,
+            "top_five_fraction_of_positive_labels": 0.1465276554602023,
+            "mean": 0.00013818780171124257
+          },
+          "core_perp_ordinary_beta": {
+            "labels": 200,
+            "up_5pct": 0.34,
+            "down_5pct": 0.385,
+            "p10": -0.1982248228719773,
+            "median": -0.0013903321584805355,
+            "p90": 0.19262885180411612,
+            "top_five_fraction_of_positive_labels": 0.1560695115493934,
+            "mean": -0.02546481249496984
+          },
+          "BTC": {
+            "labels": 25,
+            "up_5pct": 0.12,
+            "down_5pct": 0.28,
+            "p10": -0.08842125904452787,
+            "median": -0.009085220940426757,
+            "p90": 0.04852372602203127,
+            "top_five_fraction_of_positive_labels": 0.8323547597676748,
+            "mean": -0.01857549131283608
+          }
+        }
+      }
+    },
+    "2025": {
+      "matched_clocks": [
+        "2025-01-13T00:00:00+00:00",
+        "2025-02-03T00:00:00+00:00",
+        "2025-02-10T00:00:00+00:00",
+        "2025-02-17T00:00:00+00:00",
+        "2025-03-03T00:00:00+00:00",
+        "2025-03-10T00:00:00+00:00",
+        "2025-03-31T00:00:00+00:00",
+        "2025-04-07T00:00:00+00:00",
+        "2025-06-02T00:00:00+00:00",
+        "2025-06-16T00:00:00+00:00",
+        "2025-06-23T00:00:00+00:00",
+        "2025-07-21T00:00:00+00:00",
+        "2025-08-04T00:00:00+00:00",
+        "2025-08-18T00:00:00+00:00",
+        "2025-08-25T00:00:00+00:00",
+        "2025-09-01T00:00:00+00:00",
+        "2025-09-22T00:00:00+00:00",
+        "2025-09-29T00:00:00+00:00",
+        "2025-10-13T00:00:00+00:00",
+        "2025-10-20T00:00:00+00:00",
+        "2025-11-03T00:00:00+00:00",
+        "2025-11-10T00:00:00+00:00",
+        "2025-11-17T00:00:00+00:00",
+        "2025-11-24T00:00:00+00:00",
+        "2025-12-15T00:00:00+00:00",
+        "2025-12-29T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_perp_downside_beta": {
+            "labels": 208,
+            "up_5pct": 0.4230769230769231,
+            "down_5pct": 0.2644230769230769,
+            "p10": -0.17603347035096384,
+            "median": 0.035673889076965684,
+            "p90": 0.20039562323021382,
+            "top_five_fraction_of_positive_labels": 0.10867778714783259,
+            "mean": 0.016234876823489584
+          },
+          "core_perp_ordinary_beta": {
+            "labels": 208,
+            "up_5pct": 0.4423076923076923,
+            "down_5pct": 0.2932692307692308,
+            "p10": -0.19639617697844838,
+            "median": 0.03367616412714565,
+            "p90": 0.18426679047628927,
+            "top_five_fraction_of_positive_labels": 0.11602444870613264,
+            "mean": 0.008473724638311078
+          },
+          "BTC": {
+            "labels": 26,
+            "up_5pct": 0.23076923076923078,
+            "down_5pct": 0.19230769230769232,
+            "p10": -0.07306440555544351,
+            "median": -0.0032284882249474997,
+            "p90": 0.06694329941665929,
+            "top_five_fraction_of_positive_labels": 0.666959012422153,
+            "mean": 0.0008902528855450742
+          }
+        },
+        "8": {
+          "core_perp_downside_beta": {
+            "labels": 208,
+            "up_5pct": 0.44711538461538464,
+            "down_5pct": 0.2644230769230769,
+            "p10": -0.17463568426343457,
+            "median": 0.037071713021012496,
+            "p90": 0.20179280806256317,
+            "top_five_fraction_of_positive_labels": 0.1078191213095625,
+            "mean": 0.017630938058866973
+          },
+          "core_perp_ordinary_beta": {
+            "labels": 208,
+            "up_5pct": 0.44711538461538464,
+            "down_5pct": 0.2932692307692308,
+            "p10": -0.1950001291422009,
+            "median": 0.035073841302348016,
+            "p90": 0.18565929088282093,
+            "top_five_fraction_of_positive_labels": 0.11509251859347666,
+            "mean": 0.009868313957909405
+          },
+          "BTC": {
+            "labels": 26,
+            "up_5pct": 0.23076923076923078,
+            "down_5pct": 0.19230769230769232,
+            "p10": -0.07166688771751903,
+            "median": -0.0018312549121608569,
+            "p90": 0.06834033923673283,
+            "top_five_fraction_of_positive_labels": 0.6604094467506642,
+            "mean": 0.0022877096067371035
+          }
+        }
+      }
+    },
+    "2026": {
+      "matched_clocks": [
+        "2026-01-12T00:00:00+00:00",
+        "2026-01-26T00:00:00+00:00",
+        "2026-02-02T00:00:00+00:00",
+        "2026-02-09T00:00:00+00:00",
+        "2026-02-16T00:00:00+00:00",
+        "2026-02-23T00:00:00+00:00",
+        "2026-03-02T00:00:00+00:00",
+        "2026-03-23T00:00:00+00:00",
+        "2026-03-30T00:00:00+00:00",
+        "2026-05-04T00:00:00+00:00",
+        "2026-05-18T00:00:00+00:00",
+        "2026-05-25T00:00:00+00:00",
+        "2026-06-01T00:00:00+00:00",
+        "2026-06-08T00:00:00+00:00",
+        "2026-06-22T00:00:00+00:00",
+        "2026-06-29T00:00:00+00:00",
+        "2026-08-03T00:00:00+00:00",
+        "2026-08-17T00:00:00+00:00",
+        "2026-08-31T00:00:00+00:00",
+        "2026-09-14T00:00:00+00:00",
+        "2026-10-12T00:00:00+00:00",
+        "2026-10-19T00:00:00+00:00",
+        "2026-10-26T00:00:00+00:00",
+        "2026-11-02T00:00:00+00:00",
+        "2026-11-09T00:00:00+00:00",
+        "2026-11-16T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_perp_downside_beta": {
+            "labels": 208,
+            "up_5pct": 0.4182692307692308,
+            "down_5pct": 0.27403846153846156,
+            "p10": -0.21284432805594367,
+            "median": 0.02002393568170835,
+            "p90": 0.1720994589613818,
+            "top_five_fraction_of_positive_labels": 0.11326132450480579,
+            "mean": 0.0007928693906488546
+          },
+          "core_perp_ordinary_beta": {
+            "labels": 208,
+            "up_5pct": 0.46153846153846156,
+            "down_5pct": 0.27403846153846156,
+            "p10": -0.18238441014228812,
+            "median": 0.03191249359320673,
+            "p90": 0.16217737972850743,
+            "top_five_fraction_of_positive_labels": 0.0966412867045673,
+            "mean": 0.006902051352191045
+          },
+          "BTC": {
+            "labels": 26,
+            "up_5pct": 0.23076923076923078,
+            "down_5pct": 0.15384615384615385,
+            "p10": -0.058119181645331315,
+            "median": 0.01814545034998072,
+            "p90": 0.09602837483409837,
+            "top_five_fraction_of_positive_labels": 0.6369430098224682,
+            "mean": 0.007923894153553723
+          }
+        },
+        "8": {
+          "core_perp_downside_beta": {
+            "labels": 208,
+            "up_5pct": 0.4182692307692308,
+            "down_5pct": 0.27403846153846156,
+            "p10": -0.21144599972735062,
+            "median": 0.021421393660101325,
+            "p90": 0.1734968490622618,
+            "top_five_fraction_of_positive_labels": 0.11230765101817225,
+            "mean": 0.0021852254715881317
+          },
+          "core_perp_ordinary_beta": {
+            "labels": 208,
+            "up_5pct": 0.46153846153846156,
+            "down_5pct": 0.27403846153846156,
+            "p10": -0.1809863546412468,
+            "median": 0.033306557720492354,
+            "p90": 0.163574909460932,
+            "top_five_fraction_of_positive_labels": 0.09589693450668367,
+            "mean": 0.008297209130637643
+          },
+          "BTC": {
+            "labels": 26,
+            "up_5pct": 0.23076923076923078,
+            "down_5pct": 0.15384615384615385,
+            "p10": -0.056721823806097055,
+            "median": 0.019543131642174562,
+            "p90": 0.09742526078582639,
+            "top_five_fraction_of_positive_labels": 0.6282240426116383,
+            "mean": 0.009321179446695086
+          }
+        }
+      }
+    },
+    "pooled": {
+      "matched_clocks": [
+        "2024-01-01T00:00:00+00:00",
+        "2024-01-15T00:00:00+00:00",
+        "2024-01-22T00:00:00+00:00",
+        "2024-02-26T00:00:00+00:00",
+        "2024-03-18T00:00:00+00:00",
+        "2024-03-25T00:00:00+00:00",
+        "2024-04-08T00:00:00+00:00",
+        "2024-04-15T00:00:00+00:00",
+        "2024-04-22T00:00:00+00:00",
+        "2024-04-29T00:00:00+00:00",
+        "2024-05-13T00:00:00+00:00",
+        "2024-06-03T00:00:00+00:00",
+        "2024-06-17T00:00:00+00:00",
+        "2024-06-24T00:00:00+00:00",
+        "2024-07-01T00:00:00+00:00",
+        "2024-07-08T00:00:00+00:00",
+        "2024-08-05T00:00:00+00:00",
+        "2024-08-19T00:00:00+00:00",
+        "2024-09-02T00:00:00+00:00",
+        "2024-09-09T00:00:00+00:00",
+        "2024-10-07T00:00:00+00:00",
+        "2024-10-28T00:00:00+00:00",
+        "2024-12-02T00:00:00+00:00",
+        "2024-12-23T00:00:00+00:00",
+        "2024-12-30T00:00:00+00:00",
+        "2025-01-13T00:00:00+00:00",
+        "2025-02-03T00:00:00+00:00",
+        "2025-02-10T00:00:00+00:00",
+        "2025-02-17T00:00:00+00:00",
+        "2025-03-03T00:00:00+00:00",
+        "2025-03-10T00:00:00+00:00",
+        "2025-03-31T00:00:00+00:00",
+        "2025-04-07T00:00:00+00:00",
+        "2025-06-02T00:00:00+00:00",
+        "2025-06-16T00:00:00+00:00",
+        "2025-06-23T00:00:00+00:00",
+        "2025-07-21T00:00:00+00:00",
+        "2025-08-04T00:00:00+00:00",
+        "2025-08-18T00:00:00+00:00",
+        "2025-08-25T00:00:00+00:00",
+        "2025-09-01T00:00:00+00:00",
+        "2025-09-22T00:00:00+00:00",
+        "2025-09-29T00:00:00+00:00",
+        "2025-10-13T00:00:00+00:00",
+        "2025-10-20T00:00:00+00:00",
+        "2025-11-03T00:00:00+00:00",
+        "2025-11-10T00:00:00+00:00",
+        "2025-11-17T00:00:00+00:00",
+        "2025-11-24T00:00:00+00:00",
+        "2025-12-15T00:00:00+00:00",
+        "2025-12-29T00:00:00+00:00",
+        "2026-01-12T00:00:00+00:00",
+        "2026-01-26T00:00:00+00:00",
+        "2026-02-02T00:00:00+00:00",
+        "2026-02-09T00:00:00+00:00",
+        "2026-02-16T00:00:00+00:00",
+        "2026-02-23T00:00:00+00:00",
+        "2026-03-02T00:00:00+00:00",
+        "2026-03-23T00:00:00+00:00",
+        "2026-03-30T00:00:00+00:00",
+        "2026-05-04T00:00:00+00:00",
+        "2026-05-18T00:00:00+00:00",
+        "2026-05-25T00:00:00+00:00",
+        "2026-06-01T00:00:00+00:00",
+        "2026-06-08T00:00:00+00:00",
+        "2026-06-22T00:00:00+00:00",
+        "2026-06-29T00:00:00+00:00",
+        "2026-08-03T00:00:00+00:00",
+        "2026-08-17T00:00:00+00:00",
+        "2026-08-31T00:00:00+00:00",
+        "2026-09-14T00:00:00+00:00",
+        "2026-10-12T00:00:00+00:00",
+        "2026-10-19T00:00:00+00:00",
+        "2026-10-26T00:00:00+00:00",
+        "2026-11-02T00:00:00+00:00",
+        "2026-11-09T00:00:00+00:00",
+        "2026-11-16T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_perp_downside_beta": {
+            "labels": 616,
+            "up_5pct": 0.39285714285714285,
+            "down_5pct": 0.2857142857142857,
+            "p10": -0.19454185312032557,
+            "median": 0.023350590766379554,
+            "p90": 0.18645836680839423,
+            "top_five_fraction_of_positive_labels": 0.047952588883573864,
+            "mean": 0.005340576232444288
+          },
+          "core_perp_ordinary_beta": {
+            "labels": 616,
+            "up_5pct": 0.41233766233766234,
+            "down_5pct": 0.3181818181818182,
+            "p10": -0.19277802233489383,
+            "median": 0.02132556988092175,
+            "p90": 0.181256211049621,
+            "top_five_fraction_of_positive_labels": 0.047956293793863625,
+            "mean": -0.0035301159521702896
+          },
+          "BTC": {
+            "labels": 77,
+            "up_5pct": 0.19480519480519481,
+            "down_5pct": 0.2077922077922078,
+            "p10": -0.07789187245118717,
+            "median": -0.0017953198952971525,
+            "p90": 0.06827731949175399,
+            "top_five_fraction_of_positive_labels": 0.34918938852933423,
+            "mean": -0.0035088180400880058
+          }
+        },
+        "8": {
+          "core_perp_downside_beta": {
+            "labels": 616,
+            "up_5pct": 0.4025974025974026,
+            "down_5pct": 0.2840909090909091,
+            "p10": -0.19315910109262846,
+            "median": 0.024747541284233458,
+            "p90": 0.1878542555721675,
+            "top_five_fraction_of_positive_labels": 0.04752428594188916,
+            "mean": 0.006736038270579404
+          },
+          "core_perp_ordinary_beta": {
+            "labels": 616,
+            "up_5pct": 0.4172077922077922,
+            "down_5pct": 0.31655844155844154,
+            "p10": -0.19138097352153213,
+            "median": 0.022721985782485982,
+            "p90": 0.18265171083292114,
+            "top_five_fraction_of_positive_labels": 0.04752907008150388,
+            "mean": -0.0021339832736626337
+          },
+          "BTC": {
+            "labels": 77,
+            "up_5pct": 0.19480519480519481,
+            "down_5pct": 0.2077922077922078,
+            "p10": -0.07649461125801124,
+            "median": -0.0003980209701325845,
+            "p90": 0.06967459248275527,
+            "top_five_fraction_of_positive_labels": 0.34285161437104145,
+            "mean": -0.002111119057554091
+          }
+        }
+      }
+    }
+  },
+  "decision": {
+    "risk_premium_predictive_gate": false,
+    "risk_premium_payoffs": {
+      "long_15bp": {
+        "all_years_positive_and_superior": false,
+        "better_tails": false
+      },
+      "short_15bp": {
+        "all_years_positive_and_superior": false,
+        "better_tails": false
+      },
+      "long_8bp": {
+        "all_years_positive_and_superior": false,
+        "better_tails": false
+      },
+      "short_8bp": {
+        "all_years_positive_and_superior": false,
+        "better_tails": false
+      }
+    },
+    "stress_short_checks": {
+      "15": {
+        "all_years_positive_and_superior": false,
+        "better_tails": false
+      },
+      "8": {
+        "all_years_positive_and_superior": false,
+        "better_tails": false
+      }
+    },
+    "risk_premium_advance": false,
+    "stress_short_advance": false
+  },
+  "native_factor_analysis_runs": 24,
+  "funded_accounts": 0,
+  "orders_enabled": false
+}

@@ -1,0 +1,75 @@
+{
+  "source_files": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/protocol.json",
+      "sha256": "1e6290bc74cd8fb3a40fd1e9d6f60642c3c8d8e3ba51ed5147975f0f79be8e6f"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/study.py",
+      "sha256": "9bfa12c88ce7f489751d0ea908bf132afdc8caef1a81bd9dd3f6cb7b2ca1f3ab"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/archive_tape.py",
+      "sha256": "e9757e5563752d22177898877af580bce2b4a57e0bc1a79b2a95e5e228f4fbc2"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/registry.py",
+      "sha256": "a60f7489b8a8ab2439bfcc29157ef3147a0a599e1d6d5484895a9ca91f19c11d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/factor_analysis_core.py",
+      "sha256": "4a611040f39e09d043ad2a7116c9a7bf7633d0f1054bed63a6f538c61591c86b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/factor_analysis_tool.py",
+      "sha256": "bdba14f96992593589e1bf31ed6a11d7fd8092edc9ba4ca39fe34054bc05745b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_panic_rebound_20261126_v1/study.py",
+      "sha256": "f4b8bef66cc96c9e8fb9b00577e22bf6c3c9822ea280b946251f26f3aabba2aa"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/study.py",
+      "sha256": "3590dbff1ae9d1c9d26465d3384f857e9bddee52910783d3adc7df1a003dd949"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/annual_inputs.py",
+      "sha256": "d011c693f479b6610dd05919877ee6f2e67b62530e72ea2b260d256865420c8d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/zoo/core/crypto_avwap_close.py",
+      "sha256": "7be2b5e8d0116ca4cb4692756b0060036385eddfd74b58105d29ee812ee2e39e"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/zoo/core/crypto_avwap_event.py",
+      "sha256": "ab6dd41040669ded3581d7fcd8c85ec0f6d844eaa2f4a2dc410384d4e8f4eb71"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_avwap_breakout_20261126_v1/zoo/core/crypto_avwap_rolling.py",
+      "sha256": "442d0aba0870e3f29eeda166eff860e5da8656036d88186e486f6a514ddb558d"
+    }
+  ],
+  "annual_inputs": {
+    "2024": [
+      {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2024/registrations/original-plan.json",
+        "sha256": "b2050a6cb86c42582791dd5334ad851fc2a93141cbfae57e49de1f013dfe829b"
+      },
+      {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2024/intake_progress.json",
+        "sha256": "e1b2502f9deea6d91c503762a06825da5a2a08b8455d70724a7d172e50a05e6a"
+      }
+    ],
+    "2025": [
+      {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/registrations/original-plan.json",
+        "sha256": "c063fbe5a4005ba390d9759dae6ef3009fad10b8ac20ba9acb5b9085447e8917"
+      },
+      {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/intake_progress.json",
+        "sha256": "4dbef493a6eebc195f08b408819239ce34801b1e57abd14c41e501c3af27681f"
+      }
+    ]
+  },
+  "financial_results_observed": false
+}

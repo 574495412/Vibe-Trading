@@ -1,0 +1,12 @@
+{
+  "hypothesis": "Among contracts with negative settled daily funding, downweighting high short-run volatility improves the upper tail of subsequent long perpetual price returns.",
+  "source": "https://ssrn.com/abstract=7529458",
+  "adaptation_scope": "The preprint abstract concerns time to parity restoration. Forward price prediction and this weighting rule are local hypotheses. Full text was not accessible.",
+  "membership": "Archived causal Binance USD-M daily top 80, excluding BTC, with matched observed data in 2025 and 2026 through November 9.",
+  "observation": "At UTC midnight sum the released funding in the previous 24 hours, with one-hour settlement delay and existing continuity rules for release gaps. Use exactly the prior 24 and 168 full hourly log returns on positive-volume perpetual bars.",
+  "factor": "max(0,-funding_24h) / max(1, RMS_24h/RMS_168h). Evaluate only negative funding, positive volatility, and at least 12 common-score contracts per decision. Controls rank raw negative funding and inverse volatility ratio, respectively.",
+  "labels": "Perpetual OPEN return from UTC 00:05 to the next day 00:05, with positive endpoint volume. Quantify 8 and 15 bp per side price costs. The supplementary next-24h funding change uses the same release lag.",
+  "tail_groups": "Top four longs in each definition on matched clocks. Ties use alphabetical column order. Keep missing future endpoints out of paired outcomes after selecting names.",
+  "advance": "Require at least 60 paired clocks in total and 30 in each year. Require candidate pooled Rank IC >0.03, above each control, IC IR >0.50, positive IC share >55 percent and positive IC in every period. At both fee assumptions, require a positive and higher mean price return and higher +5 percent frequency than both controls, with no greater -5 percent frequency.",
+  "scope": "Vibe registry and native factor_analysis diagnostics with observed data. No perpetual funding cash flow, wallet, or real orders."
+}

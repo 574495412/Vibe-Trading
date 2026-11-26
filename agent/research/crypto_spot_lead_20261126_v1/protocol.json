@@ -1,0 +1,14 @@
+{
+  "hypothesis": "A positive spot lead estimated from prior matched market returns identifies instruments whose latest spot move the perpetual may subsequently follow.",
+  "reference": "https://onlinelibrary.wiley.com/doi/10.1002/fut.22560",
+  "adaptation": "The source studies regulated Bitcoin futures at a much shorter clock. This local hypothesis uses Binance spot and USD-M perpetual closing prices, at an hourly signal clock.",
+  "universe": "The fixed, archived Binance spot inventory of 36 named contracts intersected with the dynamic decision-day top-80 USDT perpetual schedules, excluding BTC. Match spot base and quote to perpetual base and settle USDT without remapping.",
+  "clock": "Observe every four UTC hours. Hourly closes are useable when their candle end arrives. Use exactly 720 prior consecutive hourly lagged-return pairs via rolling correlations with one-hour exclusion of the current observation.",
+  "candidate": "Latest one-hour spot return minus latest one-hour perpetual return, multiplied by max(0, corr(previous-hour spot return, current-hour perpetual return) - corr(previous-hour perpetual return, current-hour spot return)). Leadership correlations use only historical returns ending before the decision.",
+  "controls": ["Same one-hour raw spot minus perpetual price move", "Same one-hour spot price return alone"],
+  "label": "The perpetual open return from decision +5 minutes to decision +4 hours +5 minutes, with positive volume at both endpoints. No overlap or missing-endpoint fill. Keep same contemporaneously available inputs in comparisons.",
+  "windows": "2025 and 2026 through the earliest source comparison cutoff. Require at least 16 common scores per clock.",
+  "tails": "At each eligible clock take top four longs and bottom four shorts per ranking, columns lexicographically ordered in ties. Require observed outcome for all selected coins in both directions and all definitions. Account fees modelled as 8 and 15 bp per side on price labels.",
+  "advance": "At least 40 matched clocks in each year. Full candidate Rank IC above 0.03 and above both controls, IC IR above 0.50, positive share above 55 percent, and positive IC in each year. For each cost and direction, the candidate must improve mean and +5 percent frequency across both controls without increasing -5 percent loss frequency.",
+  "scope": "Native factor diagnostic. No wallet, perpetual funding or order-book execution."
+}

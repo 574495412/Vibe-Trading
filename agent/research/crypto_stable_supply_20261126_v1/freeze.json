@@ -1,0 +1,221 @@
+{
+  "source_files": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/protocol.json",
+      "sha256": "263d64a95580e7369a475624317c0d11c816369022a7300df320e93f88709725"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/study.py",
+      "sha256": "65a680053efc59862f7c5367270d4eb9138517d60c40798cc0ca4241eba690b0"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2024/registrations/original-plan.json",
+      "sha256": "b2050a6cb86c42582791dd5334ad851fc2a93141cbfae57e49de1f013dfe829b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/registrations/original-plan.json",
+      "sha256": "c063fbe5a4005ba390d9759dae6ef3009fad10b8ac20ba9acb5b9085447e8917"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_online_baseline_20261125_v1/plan.json",
+      "sha256": "d12d43c421d1172ae177bd27e10d16f70be0cb6b22fe69a5b591429288793e16"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_panic_rebound_20261126_v1/study.py",
+      "sha256": "f4b8bef66cc96c9e8fb9b00577e22bf6c3c9822ea280b946251f26f3aabba2aa"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/study.py",
+      "sha256": "3590dbff1ae9d1c9d26465d3384f857e9bddee52910783d3adc7df1a003dd949"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/registry.py",
+      "sha256": "a60f7489b8a8ab2439bfcc29157ef3147a0a599e1d6d5484895a9ca91f19c11d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/factor_analysis_core.py",
+      "sha256": "4a611040f39e09d043ad2a7116c9a7bf7633d0f1054bed63a6f538c61591c86b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/factor_analysis_tool.py",
+      "sha256": "bdba14f96992593589e1bf31ed6a11d7fd8092edc9ba4ca39fe34054bc05745b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/zoo/core/crypto_supply_momentum.py",
+      "sha256": "819955501d8466d45b1b30824d4bef0c920ce22e43e2b72ffcde409891e0135a"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/zoo/core/crypto_supply_price_control.py",
+      "sha256": "a6058a7d61e4369d8a45b92fbcbfb2c8805569ae4c66c7931c4b5af912bf112f"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/zoo/core/crypto_supply_price_gap.py",
+      "sha256": "2ed28e9471c52552bf75ccc1d943aa29689156d75c5de657494782fbb24aaebc"
+    }
+  ],
+  "raw_vintage": {
+    "Ethereum": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Ethereum",
+      "requested_at_utc": "2026-11-26T04:26:00.946264+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Ethereum.json",
+        "sha256": "2643a3b6361504aacaf77b20fe6cf2819aceb78b2c5032da800c5c42cb18638b"
+      },
+      "records": 3285
+    },
+    "Solana": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Solana",
+      "requested_at_utc": "2026-11-26T04:26:00.930899+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Solana.json",
+        "sha256": "8f1b1425a00c0641be050007c3c2bb9fe6e15d9f1ac1ca0e9935be8cad6ae0e0"
+      },
+      "records": 1661
+    },
+    "BSC": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/BSC",
+      "requested_at_utc": "2026-11-26T04:26:00.772725+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/BSC.json",
+        "sha256": "d51df08b95d181a5c0034096e0fb7a99a420d1bd3018615378954b747a7cfc0a"
+      },
+      "records": 2230
+    },
+    "Tron": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Tron",
+      "requested_at_utc": "2026-11-26T04:26:00.925820+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Tron.json",
+        "sha256": "42610cd84fb280b952d61efc34c0bd6725b4732719d5e0fab793d58e223108d4"
+      },
+      "records": 2782
+    },
+    "Avalanche": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Avalanche",
+      "requested_at_utc": "2026-11-26T04:26:02.340004+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Avalanche.json",
+        "sha256": "4028dda568b21bc4b6b649374b10f9d77987bcc52e744a8cac0507d7c8081042"
+      },
+      "records": 2123
+    },
+    "Sui": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Sui",
+      "requested_at_utc": "2026-11-26T04:26:00.918579+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Sui.json",
+        "sha256": "e57455ba66df23b2707ff2fbf9bcc932b2b0d0ee19f5a8d06c4b017942379377"
+      },
+      "records": 1039
+    },
+    "Aptos": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Aptos",
+      "requested_at_utc": "2026-11-26T04:26:02.398256+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Aptos.json",
+        "sha256": "d0ab2a22b604dd03d3d382dd476b2525e9a78522bf453f84ac8471f0142429e4"
+      },
+      "records": 1494
+    },
+    "Near": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Near",
+      "requested_at_utc": "2026-11-26T04:26:01.108801+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Near.json",
+        "sha256": "c3e26326a41d7aa367cc54163f0c24108ef58d9ad60a89ef8d53ea33debd578c"
+      },
+      "records": 1601
+    },
+    "Injective": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Injective",
+      "requested_at_utc": "2026-11-26T04:26:01.075426+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Injective.json",
+        "sha256": "c46ca90580a9ca139be9ee61352abed431e49181e9c56565988cf15c1844096c"
+      },
+      "records": 843
+    },
+    "Sei": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Sei",
+      "requested_at_utc": "2026-11-26T04:26:02.335097+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Sei.json",
+        "sha256": "e94c33e8aefeba5fc220bc8a2b593602c533f738ccadd334882edd8171e6e01f"
+      },
+      "records": 638
+    },
+    "TON": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/TON",
+      "requested_at_utc": "2026-11-26T04:26:01.082846+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/TON.json",
+        "sha256": "82746f6334b49565e46e894d2585172d87ffc4539a5fbe1ba82017a1d81edfd6"
+      },
+      "records": 906
+    },
+    "Starknet": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Starknet",
+      "requested_at_utc": "2026-11-26T04:26:01.189087+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Starknet.json",
+        "sha256": "2e4a8351bb884c7c115e445f70822e37153e51a44a988fbd03cc1a7d9a30e58a"
+      },
+      "records": 1632
+    },
+    "Cardano": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Cardano",
+      "requested_at_utc": "2026-11-26T04:26:01.194416+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Cardano.json",
+        "sha256": "e2e61b758ba49541d2308f6ffb38931baa543baddd3e6bd32b27fa85eda9fdd5"
+      },
+      "records": 1464
+    },
+    "Algorand": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Algorand",
+      "requested_at_utc": "2026-11-26T04:26:02.560152+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Algorand.json",
+        "sha256": "567de21067429f541e8e8d8d152b40103a8dd1c40540cb76dccc0bff3f918235"
+      },
+      "records": 1661
+    },
+    "Hedera": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Hedera",
+      "requested_at_utc": "2026-11-26T04:26:02.748209+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Hedera.json",
+        "sha256": "1c56196f4f0fce290cb7450664663cf3a5266297840c107fb0a8817195c781d9"
+      },
+      "records": 1659
+    },
+    "Kava": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Kava",
+      "requested_at_utc": "2026-11-26T04:26:02.750503+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Kava.json",
+        "sha256": "e5aed4d819a4c222dece89c9156e6ea8b77dbe287dac9ae512269be1cf79b82a"
+      },
+      "records": 1616
+    },
+    "MultiversX": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/MultiversX",
+      "requested_at_utc": "2026-11-26T04:26:02.521635+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/MultiversX.json",
+        "sha256": "b3f4e1dedab09b70ef094c577dc9da2c54cfebe0f631adce7347e1492d31ff48"
+      },
+      "records": 1494
+    },
+    "Tezos": {
+      "url": "https://stablecoins.llama.fi/stablecoincharts/Tezos",
+      "requested_at_utc": "2026-11-26T04:26:03.799240+00:00",
+      "raw": {
+        "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/provider_vintage/Tezos.json",
+        "sha256": "8492ef0ad7e3f53f61ecce7a38ab362870264be0cf021e27fa0629e5a402c5e5"
+      },
+      "records": 1565
+    }
+  },
+  "economics_observed_at_freeze": false
+}

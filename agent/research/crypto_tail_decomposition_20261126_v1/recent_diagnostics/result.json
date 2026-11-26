@@ -1,0 +1,87 @@
+{
+  "predictions": {
+    "core_crypto_forecast_direction": {
+      "status": "ok",
+      "ic_mean": 0.094074,
+      "ic_std": 0.176233,
+      "ir": 0.5338,
+      "ic_positive_ratio": 0.7143,
+      "ic_count": 14,
+      "n_groups": 5,
+      "long_short_spread": 0.0874,
+      "group_final_equity": {
+        "Group_1": 0.7228,
+        "Group_2": 0.7718,
+        "Group_3": 0.7686,
+        "Group_4": 0.7629,
+        "Group_5": 0.8101
+      },
+      "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/recent_diagnostics/core_crypto_forecast_direction",
+      "files": [
+        "ic_series.csv",
+        "ic_summary.json",
+        "group_equity.csv"
+      ]
+    },
+    "core_crypto_forecast_mean": {
+      "status": "ok",
+      "ic_mean": 0.129561,
+      "ic_std": 0.168317,
+      "ir": 0.7697,
+      "ic_positive_ratio": 0.7857,
+      "ic_count": 14,
+      "n_groups": 5,
+      "long_short_spread": 0.0683,
+      "group_final_equity": {
+        "Group_1": 0.7502,
+        "Group_2": 0.6956,
+        "Group_3": 0.7829,
+        "Group_4": 0.792,
+        "Group_5": 0.8185
+      },
+      "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/recent_diagnostics/core_crypto_forecast_mean",
+      "files": [
+        "ic_series.csv",
+        "ic_summary.json",
+        "group_equity.csv"
+      ]
+    },
+    "core_crypto_tail_decomposition": {
+      "status": "ok",
+      "ic_mean": 0.10771,
+      "ic_std": 0.165545,
+      "ir": 0.6506,
+      "ic_positive_ratio": 0.6429,
+      "ic_count": 14,
+      "n_groups": 5,
+      "long_short_spread": 0.0842,
+      "group_final_equity": {
+        "Group_1": 0.7212,
+        "Group_2": 0.7498,
+        "Group_3": 0.777,
+        "Group_4": 0.7832,
+        "Group_5": 0.8053
+      },
+      "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/recent_diagnostics/core_crypto_tail_decomposition",
+      "files": [
+        "ic_series.csv",
+        "ic_summary.json",
+        "group_equity.csv"
+      ]
+    }
+  },
+  "treatment": "Out-of-time factor labels on the later 14 eligible decision dates; frozen model; descriptive.",
+  "same_november_fit_clock_and_training_rows": true,
+  "tail": {
+    "matched_dates": 0,
+    "core_crypto_forecast_direction": null,
+    "core_crypto_tail_decomposition": null
+  },
+  "registry": {
+    "loaded": 3,
+    "failed": 0,
+    "errors": []
+  },
+  "funded_accounts": 0,
+  "orders_enabled": false
+}

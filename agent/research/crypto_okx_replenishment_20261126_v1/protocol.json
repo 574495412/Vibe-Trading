@@ -1,0 +1,17 @@
+{
+  "hypothesis": "Persistent bid replenishment after locally matched visible depletion is more informative for 4-hour upside on the same Binance USD-M instrument than raw aggressive flow and contemporaneous traded-price momentum.",
+  "sources": [
+    "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-historical-market-data",
+    "https://www.okx.com/historical-data",
+    "https://www.sciencedirect.com/science/article/pii/S1386418106000528",
+    "https://www.sciencedirect.com/science/article/pii/S0165188915001797",
+    "https://www.douyin.com/video/7702697782688130665"
+  ],
+  "cohort": "Reuse previous 2024 and 2025 Binance annual market schedules. In each calendar month use days 3 and 17 at 00:05 UTC; first 24 non-BTC contracts in prior-day turnover order. OKX exact quoted underlying/family only; missing sources retained. Filing format without source field is admitted as legacy reported trades; where source is furnished use source=0. Report each variant.",
+  "mechanism": "Aggregate OKX aggressive trades by side, exact price, timestamp. Associate a visible depletion on the matching side and price if it occurs within 100 ms after the trade. Use a depletion event once and require recovery before any replacement full snapshot. Recovery at the same price means a visible size update restores at least half the lost size within 1000 ms. Score bid recovery incidence minus ask recovery incidence; minimum 3 matched depletions on each side.",
+  "timing": "Only historical source prefixes spanning midnight UTC - 00:04:55 UTC, independently confirmed by observing a source message past the cutoff. Start trades at UTC midnight + 5 seconds. End trade eligibility 1100 ms before the last book cutoff to fully observe recovery. Decision at 00:05 UTC, trade at next observed 5-minute opening (00:10 UTC).",
+  "controls": "OKX normal aggressive buy-minus-sell notional fraction over the identical accepted clock interval, and Binance 5-minute traded-price momentum ending at decision time. Each score has identical eligibility. Ranked returns are in Binance traded prices for same perpetual underlyings.",
+  "labels": "4h primary and 24h secondary, open-to-open labels, 8 and 15 bp per side, top four equally counted. Minimum 12 alts each scoring date. Net price diagnostics exclude leverage, funding and account capital.",
+  "gate": "Same 4h formula across both years. Each year requires 16 complete matched clocks. Pooled IC > .02 and above both controls; IR > .15 and each year IC > 0. Each year and at both costs must exceed both control means and zero and exceed both controls in +5% chance; -5% at or below the worse control. 24h is descriptive and cannot advance the hypothesis.",
+  "implementation_boundary": "Visible price-level observations and timing association do not identify individual placement, cancellation, execution attribution, or trading intent. The range capture validates timestamps and prefixes; measured transfer size and SHA256 apply to fetched bytes only. No trading."
+}

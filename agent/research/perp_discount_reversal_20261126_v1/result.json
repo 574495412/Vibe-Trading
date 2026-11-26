@@ -1,0 +1,403 @@
+{
+  "registry": {
+    "loaded": 3,
+    "failed": 0,
+    "errors": []
+  },
+  "independent_score_checks": {
+    "truncation_boundaries": 2,
+    "scalar_reconciliations": 3315,
+    "maximum_absolute_error": 1.3322676295501878e-13
+  },
+  "native_factor_analysis_calls": 15,
+  "predictive": {
+    "core_perp_selloff_control": {
+      "24h_full": {
+        "status": "ok",
+        "ic_mean": 0.014609,
+        "ic_std": 0.151892,
+        "ir": 0.0962,
+        "ic_positive_ratio": 0.5397,
+        "ic_count": 302,
+        "n_groups": 5,
+        "long_short_spread": 0.053,
+        "group_final_equity": {
+          "Group_1": 0.4113,
+          "Group_2": 0.7756,
+          "Group_3": 0.5516,
+          "Group_4": 0.5216,
+          "Group_5": 0.4643
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_perp_selloff_control/24h_full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "24h_first": {
+        "status": "ok",
+        "ic_mean": 0.012789,
+        "ic_std": 0.154088,
+        "ir": 0.083,
+        "ic_positive_ratio": 0.5235,
+        "ic_count": 170,
+        "n_groups": 5,
+        "long_short_spread": 0.0364,
+        "group_final_equity": {
+          "Group_1": 0.4387,
+          "Group_2": 0.7135,
+          "Group_3": 0.4596,
+          "Group_4": 0.4921,
+          "Group_5": 0.4751
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_perp_selloff_control/24h_first",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "24h_second": {
+        "status": "ok",
+        "ic_mean": 0.016499,
+        "ic_std": 0.150051,
+        "ir": 0.11,
+        "ic_positive_ratio": 0.5573,
+        "ic_count": 131,
+        "n_groups": 5,
+        "long_short_spread": 0.0223,
+        "group_final_equity": {
+          "Group_1": 0.977,
+          "Group_2": 1.1372,
+          "Group_3": 1.2334,
+          "Group_4": 1.0821,
+          "Group_5": 0.9993
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_perp_selloff_control/24h_second",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "4h_full": {
+        "status": "ok",
+        "ic_mean": 0.026012,
+        "ic_std": 0.143158,
+        "ir": 0.1817,
+        "ic_positive_ratio": 0.5797,
+        "ic_count": 1825,
+        "n_groups": 5,
+        "long_short_spread": 0.157,
+        "group_final_equity": {
+          "Group_1": 0.5153,
+          "Group_2": 0.4484,
+          "Group_3": 0.5083,
+          "Group_4": 0.646,
+          "Group_5": 0.6724
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_perp_selloff_control/4h_full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "72h_full": {
+        "status": "ok",
+        "ic_mean": 0.014061,
+        "ic_std": 0.139785,
+        "ir": 0.1006,
+        "ic_positive_ratio": 0.5149,
+        "ic_count": 101,
+        "n_groups": 5,
+        "long_short_spread": -0.0715,
+        "group_final_equity": {
+          "Group_1": 0.6132,
+          "Group_2": 0.5363,
+          "Group_3": 0.6589,
+          "Group_4": 0.4895,
+          "Group_5": 0.5416
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_perp_selloff_control/72h_full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    },
+    "core_perp_mark_discount": {
+      "24h_full": {
+        "status": "ok",
+        "ic_mean": -0.005437,
+        "ic_std": 0.121583,
+        "ir": -0.0447,
+        "ic_positive_ratio": 0.4737,
+        "ic_count": 304,
+        "n_groups": 5,
+        "long_short_spread": -0.1539,
+        "group_final_equity": {
+          "Group_1": 0.7498,
+          "Group_2": 0.4785,
+          "Group_3": 0.4567,
+          "Group_4": 0.4427,
+          "Group_5": 0.5959
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_perp_mark_discount/24h_full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "24h_first": {
+        "status": "ok",
+        "ic_mean": -0.003603,
+        "ic_std": 0.128887,
+        "ir": -0.028,
+        "ic_positive_ratio": 0.4826,
+        "ic_count": 172,
+        "n_groups": 5,
+        "long_short_spread": -0.0718,
+        "group_final_equity": {
+          "Group_1": 0.6398,
+          "Group_2": 0.4589,
+          "Group_3": 0.4375,
+          "Group_4": 0.4661,
+          "Group_5": 0.5679
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_perp_mark_discount/24h_first",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "24h_second": {
+        "status": "ok",
+        "ic_mean": -0.008989,
+        "ic_std": 0.111417,
+        "ir": -0.0807,
+        "ic_positive_ratio": 0.458,
+        "ic_count": 131,
+        "n_groups": 5,
+        "long_short_spread": -0.1297,
+        "group_final_equity": {
+          "Group_1": 1.2132,
+          "Group_2": 1.0818,
+          "Group_3": 1.0898,
+          "Group_4": 0.9593,
+          "Group_5": 1.0834
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_perp_mark_discount/24h_second",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "4h_full": {
+        "status": "ok",
+        "ic_mean": -0.004641,
+        "ic_std": 0.11997,
+        "ir": -0.0387,
+        "ic_positive_ratio": 0.4732,
+        "ic_count": 1830,
+        "n_groups": 5,
+        "long_short_spread": -0.1543,
+        "group_final_equity": {
+          "Group_1": 0.6022,
+          "Group_2": 0.5862,
+          "Group_3": 0.65,
+          "Group_4": 0.4991,
+          "Group_5": 0.4479
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_perp_mark_discount/4h_full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "72h_full": {
+        "status": "ok",
+        "ic_mean": 1e-05,
+        "ic_std": 0.121653,
+        "ir": 0.0001,
+        "ic_positive_ratio": 0.495,
+        "ic_count": 101,
+        "n_groups": 5,
+        "long_short_spread": 0.0609,
+        "group_final_equity": {
+          "Group_1": 0.4371,
+          "Group_2": 0.555,
+          "Group_3": 0.7695,
+          "Group_4": 0.6133,
+          "Group_5": 0.498
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_perp_mark_discount/72h_full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    },
+    "core_discount_after_selloff": {
+      "24h_full": {
+        "status": "ok",
+        "ic_mean": 0.007199,
+        "ic_std": 0.130395,
+        "ir": 0.0552,
+        "ic_positive_ratio": 0.5133,
+        "ic_count": 300,
+        "n_groups": 5,
+        "long_short_spread": -0.0147,
+        "group_final_equity": {
+          "Group_1": 0.5112,
+          "Group_2": 0.4989,
+          "Group_3": 0.603,
+          "Group_4": 0.5625,
+          "Group_5": 0.4965
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_discount_after_selloff/24h_full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "24h_first": {
+        "status": "ok",
+        "ic_mean": 0.009409,
+        "ic_std": 0.131558,
+        "ir": 0.0715,
+        "ic_positive_ratio": 0.5207,
+        "ic_count": 169,
+        "n_groups": 5,
+        "long_short_spread": -0.0262,
+        "group_final_equity": {
+          "Group_1": 0.4882,
+          "Group_2": 0.5251,
+          "Group_3": 0.5589,
+          "Group_4": 0.511,
+          "Group_5": 0.462
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_discount_after_selloff/24h_first",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "24h_second": {
+        "status": "ok",
+        "ic_mean": 0.002877,
+        "ic_std": 0.128722,
+        "ir": 0.0223,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 130,
+        "n_groups": 5,
+        "long_short_spread": 0.0181,
+        "group_final_equity": {
+          "Group_1": 1.0763,
+          "Group_2": 0.9873,
+          "Group_3": 1.1346,
+          "Group_4": 1.1257,
+          "Group_5": 1.0944
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_discount_after_selloff/24h_second",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "4h_full": {
+        "status": "ok",
+        "ic_mean": 0.014269,
+        "ic_std": 0.12372,
+        "ir": 0.1153,
+        "ic_positive_ratio": 0.547,
+        "ic_count": 1808,
+        "n_groups": 5,
+        "long_short_spread": 0.113,
+        "group_final_equity": {
+          "Group_1": 0.609,
+          "Group_2": 0.4352,
+          "Group_3": 0.5624,
+          "Group_4": 0.4761,
+          "Group_5": 0.7219
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_discount_after_selloff/4h_full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "72h_full": {
+        "status": "ok",
+        "ic_mean": 0.00393,
+        "ic_std": 0.131286,
+        "ir": 0.0299,
+        "ic_positive_ratio": 0.52,
+        "ic_count": 100,
+        "n_groups": 5,
+        "long_short_spread": -0.0381,
+        "group_final_equity": {
+          "Group_1": 0.5543,
+          "Group_2": 0.4715,
+          "Group_3": 0.8487,
+          "Group_4": 0.4995,
+          "Group_5": 0.5163
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/diagnostics/core_discount_after_selloff/72h_full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    }
+  },
+  "primary_tail": {
+    "paired_dates": 245,
+    "shared_ranked_labels": 762,
+    "core_discount_after_selloff": {
+      "labels": 1960,
+      "up_5pct": 0.1086734693877551,
+      "down_5pct": 0.13979591836734695,
+      "p10": -0.0596994378219059,
+      "median": -0.00729499941447892,
+      "p90": 0.053686602835365714,
+      "top_five_fraction_of_positive_labels": 0.07327166703710081
+    },
+    "core_perp_selloff_control": {
+      "labels": 1960,
+      "up_5pct": 0.11122448979591837,
+      "down_5pct": 0.15510204081632653,
+      "p10": -0.0634590206342954,
+      "median": -0.008693661171572387,
+      "p90": 0.055772714101408244,
+      "top_five_fraction_of_positive_labels": 0.0826121579794127
+    }
+  },
+  "advance_checks": {
+    "full_ic": false,
+    "full_ir": false,
+    "full_positive_fraction": false,
+    "full_observations": true,
+    "both_segments_positive": true,
+    "better_than_both_controls": false,
+    "complete_native_primary": true,
+    "enough_tail_dates": true,
+    "better_tail_without_weaker_median": false
+  },
+  "advance": false,
+  "account_run_count": 0,
+  "bench_run_count": 0,
+  "orders_enabled": false
+}

@@ -1,0 +1,1160 @@
+{
+  "freeze": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/freeze.json",
+    "sha256": "b424a4a580d8cf6675b01b300d56e396074e28556a588fc20141c1a8ec9a3191"
+  },
+  "coverage": {
+    "scheduled_weeks": 99,
+    "weeks_with_common_features": 99,
+    "causal_prefix_checks": 219,
+    "venue_turnover_checks": 7920,
+    "native_close_checks": 7908,
+    "funding_cash_checks": 7908,
+    "shard_reader_calls": {
+      "1d-futures": 219,
+      "5m-futures": 219,
+      "1h-mark": 219,
+      "1h-funding_rate": 219
+    }
+  },
+  "periods": {
+    "2025": {
+      "native": {
+        "gross": {
+          "core_crypto_price_impact_variation": {
+            "status": "ok",
+            "ic_mean": -0.081196,
+            "ic_std": 0.165273,
+            "ir": -0.4913,
+            "ic_positive_ratio": 0.3208,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -0.1577,
+            "group_final_equity": {
+              "Group_1": 0.3953,
+              "Group_2": 0.3689,
+              "Group_3": 0.3816,
+              "Group_4": 0.2831,
+              "Group_5": 0.2376
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2025/gross/core_crypto_price_impact_variation",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_price_impact_mean_control": {
+            "status": "ok",
+            "ic_mean": -0.148803,
+            "ic_std": 0.181827,
+            "ir": -0.8184,
+            "ic_positive_ratio": 0.2075,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -0.3643,
+            "group_final_equity": {
+              "Group_1": 0.5985,
+              "Group_2": 0.3934,
+              "Group_3": 0.2599,
+              "Group_4": 0.2573,
+              "Group_5": 0.2343
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2025/gross/core_crypto_price_impact_mean_control",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "status": "ok",
+            "ic_mean": -0.187486,
+            "ic_std": 0.252973,
+            "ir": -0.7411,
+            "ic_positive_ratio": 0.3019,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -0.4164,
+            "group_final_equity": {
+              "Group_1": 0.6315,
+              "Group_2": 0.359,
+              "Group_3": 0.324,
+              "Group_4": 0.2253,
+              "Group_5": 0.2151
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2025/gross/core_crypto_impact_sample_price_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "with_funding": {
+          "core_crypto_price_impact_variation": {
+            "status": "ok",
+            "ic_mean": -0.063826,
+            "ic_std": 0.162992,
+            "ir": -0.3916,
+            "ic_positive_ratio": 0.3396,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -0.0664,
+            "group_final_equity": {
+              "Group_1": 0.395,
+              "Group_2": 0.3726,
+              "Group_3": 0.3969,
+              "Group_4": 0.2996,
+              "Group_5": 0.3286
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2025/with_funding/core_crypto_price_impact_variation",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_price_impact_mean_control": {
+            "status": "ok",
+            "ic_mean": -0.127709,
+            "ic_std": 0.182576,
+            "ir": -0.6995,
+            "ic_positive_ratio": 0.2453,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -0.2622,
+            "group_final_equity": {
+              "Group_1": 0.5877,
+              "Group_2": 0.3945,
+              "Group_3": 0.2781,
+              "Group_4": 0.2698,
+              "Group_5": 0.3255
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2025/with_funding/core_crypto_price_impact_mean_control",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "status": "ok",
+            "ic_mean": -0.168467,
+            "ic_std": 0.252846,
+            "ir": -0.6663,
+            "ic_positive_ratio": 0.3019,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -0.3268,
+            "group_final_equity": {
+              "Group_1": 0.6175,
+              "Group_2": 0.3739,
+              "Group_3": 0.3402,
+              "Group_4": 0.2388,
+              "Group_5": 0.2907
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2025/with_funding/core_crypto_impact_sample_price_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "rank_ic_reconciliation_rows": {
+        "gross": 159,
+        "with_funding": 159
+      },
+      "matched_economic_dates": [
+        "2025-01-01T00:00:00+00:00",
+        "2025-01-08T00:00:00+00:00",
+        "2025-01-15T00:00:00+00:00",
+        "2025-01-22T00:00:00+00:00",
+        "2025-01-29T00:00:00+00:00",
+        "2025-02-05T00:00:00+00:00",
+        "2025-02-12T00:00:00+00:00",
+        "2025-02-19T00:00:00+00:00",
+        "2025-02-26T00:00:00+00:00",
+        "2025-03-05T00:00:00+00:00",
+        "2025-03-12T00:00:00+00:00",
+        "2025-03-19T00:00:00+00:00",
+        "2025-03-26T00:00:00+00:00",
+        "2025-04-02T00:00:00+00:00",
+        "2025-04-09T00:00:00+00:00",
+        "2025-04-16T00:00:00+00:00",
+        "2025-04-23T00:00:00+00:00",
+        "2025-04-30T00:00:00+00:00",
+        "2025-05-07T00:00:00+00:00",
+        "2025-05-14T00:00:00+00:00",
+        "2025-05-21T00:00:00+00:00",
+        "2025-05-28T00:00:00+00:00",
+        "2025-06-04T00:00:00+00:00",
+        "2025-06-11T00:00:00+00:00",
+        "2025-06-18T00:00:00+00:00",
+        "2025-06-25T00:00:00+00:00",
+        "2025-07-02T00:00:00+00:00",
+        "2025-07-09T00:00:00+00:00",
+        "2025-07-16T00:00:00+00:00",
+        "2025-07-23T00:00:00+00:00",
+        "2025-07-30T00:00:00+00:00",
+        "2025-08-06T00:00:00+00:00",
+        "2025-08-13T00:00:00+00:00",
+        "2025-08-20T00:00:00+00:00",
+        "2025-08-27T00:00:00+00:00",
+        "2025-09-03T00:00:00+00:00",
+        "2025-09-10T00:00:00+00:00",
+        "2025-09-17T00:00:00+00:00",
+        "2025-09-24T00:00:00+00:00",
+        "2025-10-01T00:00:00+00:00",
+        "2025-10-08T00:00:00+00:00",
+        "2025-10-15T00:00:00+00:00",
+        "2025-10-22T00:00:00+00:00",
+        "2025-10-29T00:00:00+00:00",
+        "2025-11-05T00:00:00+00:00",
+        "2025-11-12T00:00:00+00:00",
+        "2025-11-19T00:00:00+00:00",
+        "2025-11-26T00:00:00+00:00",
+        "2025-12-03T00:00:00+00:00",
+        "2025-12-10T00:00:00+00:00",
+        "2025-12-17T00:00:00+00:00",
+        "2025-12-24T00:00:00+00:00",
+        "2025-12-31T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_crypto_price_impact_variation": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.24056603773584906,
+              "down_5pct": 0.4858490566037736,
+              "p10": -0.19731478251983867,
+              "median": -0.043159150884743036,
+              "p90": 0.1913922546824741,
+              "top_five_fraction_of_positive_labels": 0.23046659593581031,
+              "mean": -0.013647960297000411,
+              "mean_funding_contribution": 0.009303722357860218
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.4080188679245283,
+              "down_5pct": 0.2759433962264151,
+              "p10": -0.17108210516505337,
+              "median": 0.016259004387989363,
+              "p90": 0.18117068190105629,
+              "top_five_fraction_of_positive_labels": 0.07006484394458806,
+              "mean": 0.006562478776929858,
+              "mean_funding_contribution": -0.0001267365574930385
+            }
+          },
+          "core_crypto_price_impact_mean_control": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.2429245283018868,
+              "down_5pct": 0.5070754716981132,
+              "p10": -0.2154986980648033,
+              "median": -0.052335133419328814,
+              "p90": 0.17771717279918495,
+              "top_five_fraction_of_positive_labels": 0.2011620092148061,
+              "mean": -0.02477712243141055,
+              "mean_funding_contribution": 0.009566833647145114
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.33490566037735847,
+              "down_5pct": 0.2665094339622642,
+              "p10": -0.15683768675870816,
+              "median": 0.007608295084774239,
+              "p90": 0.13764400140013197,
+              "top_five_fraction_of_positive_labels": 0.07237848800470438,
+              "mean": -0.0009352322945957657,
+              "mean_funding_contribution": 0.0006768903261976588
+            }
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.25235849056603776,
+              "down_5pct": 0.5212264150943396,
+              "p10": -0.2327914266148558,
+              "median": -0.058563430476741826,
+              "p90": 0.20436911696407442,
+              "top_five_fraction_of_positive_labels": 0.2114945046267867,
+              "mean": -0.021028534395824444,
+              "mean_funding_contribution": 0.009229124676576588
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.27358490566037735,
+              "down_5pct": 0.24528301886792453,
+              "p10": -0.10815252866816254,
+              "median": 0.001191081684581818,
+              "p90": 0.11102242037548403,
+              "top_five_fraction_of_positive_labels": 0.08739714257621793,
+              "mean": -0.0006188348537108714,
+              "mean_funding_contribution": 0.0006234072353524837
+            }
+          }
+        },
+        "8": {
+          "core_crypto_price_impact_variation": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.2429245283018868,
+              "down_5pct": 0.4834905660377358,
+              "p10": -0.1961952688843643,
+              "median": -0.04181892339082201,
+              "p90": 0.19304060075604895,
+              "top_five_fraction_of_positive_labels": 0.2288149352677878,
+              "mean": -0.012272625431167269,
+              "mean_funding_contribution": 0.00931022975759094
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.41273584905660377,
+              "down_5pct": 0.2759433962264151,
+              "p10": -0.16968453811098727,
+              "median": 0.017656466619837906,
+              "p90": 0.18256610942158932,
+              "top_five_fraction_of_positive_labels": 0.06942199570602706,
+              "mean": 0.007959175848964063,
+              "mean_funding_contribution": -0.00012682520216754397
+            }
+          },
+          "core_crypto_price_impact_mean_control": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.24764150943396226,
+              "down_5pct": 0.5047169811320755,
+              "p10": -0.21440091699361333,
+              "median": -0.05101636813077377,
+              "p90": 0.17936842815752566,
+              "top_five_fraction_of_positive_labels": 0.19966934391166305,
+              "mean": -0.02341756390910702,
+              "mean_funding_contribution": 0.009573525077553791
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.33962264150943394,
+              "down_5pct": 0.2617924528301887,
+              "p10": -0.1554395484369851,
+              "median": 0.00900568961916304,
+              "p90": 0.13904053633169616,
+              "top_five_fraction_of_positive_labels": 0.07151541679190487,
+              "mean": 0.0004620268665857011,
+              "mean_funding_contribution": 0.0006773637706704191
+            }
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "long": {
+              "labels": 424,
+              "up_5pct": 0.25471698113207547,
+              "down_5pct": 0.5188679245283019,
+              "p10": -0.2317180607842173,
+              "median": -0.05724301595223095,
+              "p90": 0.20605680301292442,
+              "top_five_fraction_of_positive_labels": 0.21018540208454653,
+              "mean": -0.019663487250775002,
+              "mean_funding_contribution": 0.009235579899671718
+            },
+            "short": {
+              "labels": 424,
+              "up_5pct": 0.2783018867924528,
+              "down_5pct": 0.2429245283018868,
+              "p10": -0.10675500889310029,
+              "median": 0.0025886626126478945,
+              "p90": 0.11241989455581787,
+              "top_five_fraction_of_positive_labels": 0.08610065395345524,
+              "mean": 0.0007783868992335963,
+              "mean_funding_contribution": 0.0006238432715882419
+            }
+          }
+        }
+      }
+    },
+    "2026": {
+      "native": {
+        "gross": {
+          "core_crypto_price_impact_variation": {
+            "status": "ok",
+            "ic_mean": -0.039445,
+            "ic_std": 0.132741,
+            "ir": -0.2972,
+            "ic_positive_ratio": 0.3696,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": -0.0982,
+            "group_final_equity": {
+              "Group_1": 0.4545,
+              "Group_2": 0.4101,
+              "Group_3": 0.6191,
+              "Group_4": 0.5,
+              "Group_5": 0.3563
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2026/gross/core_crypto_price_impact_variation",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_price_impact_mean_control": {
+            "status": "ok",
+            "ic_mean": -0.101297,
+            "ic_std": 0.157006,
+            "ir": -0.6452,
+            "ic_positive_ratio": 0.2174,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": -0.0466,
+            "group_final_equity": {
+              "Group_1": 0.4957,
+              "Group_2": 0.5216,
+              "Group_3": 0.4368,
+              "Group_4": 0.3959,
+              "Group_5": 0.449
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2026/gross/core_crypto_price_impact_mean_control",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "status": "ok",
+            "ic_mean": -0.129692,
+            "ic_std": 0.182781,
+            "ir": -0.7096,
+            "ic_positive_ratio": 0.1739,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": -0.3865,
+            "group_final_equity": {
+              "Group_1": 0.724,
+              "Group_2": 0.4267,
+              "Group_3": 0.4041,
+              "Group_4": 0.4819,
+              "Group_5": 0.3375
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2026/gross/core_crypto_impact_sample_price_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "with_funding": {
+          "core_crypto_price_impact_variation": {
+            "status": "ok",
+            "ic_mean": -0.011701,
+            "ic_std": 0.134306,
+            "ir": -0.0871,
+            "ic_positive_ratio": 0.413,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": 0.131,
+            "group_final_equity": {
+              "Group_1": 0.4647,
+              "Group_2": 0.4239,
+              "Group_3": 0.6571,
+              "Group_4": 0.5855,
+              "Group_5": 0.5957
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2026/with_funding/core_crypto_price_impact_variation",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_price_impact_mean_control": {
+            "status": "ok",
+            "ic_mean": -0.070702,
+            "ic_std": 0.158828,
+            "ir": -0.4451,
+            "ic_positive_ratio": 0.2826,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": 0.3623,
+            "group_final_equity": {
+              "Group_1": 0.4935,
+              "Group_2": 0.5296,
+              "Group_3": 0.4621,
+              "Group_4": 0.4204,
+              "Group_5": 0.8558
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2026/with_funding/core_crypto_price_impact_mean_control",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "status": "ok",
+            "ic_mean": -0.103147,
+            "ic_std": 0.182642,
+            "ir": -0.5648,
+            "ic_positive_ratio": 0.1957,
+            "ic_count": 46,
+            "n_groups": 5,
+            "long_short_spread": -0.2041,
+            "group_final_equity": {
+              "Group_1": 0.7709,
+              "Group_2": 0.4427,
+              "Group_3": 0.4184,
+              "Group_4": 0.5488,
+              "Group_5": 0.5668
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/2026/with_funding/core_crypto_impact_sample_price_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "rank_ic_reconciliation_rows": {
+        "gross": 138,
+        "with_funding": 138
+      },
+      "matched_economic_dates": [
+        "2026-01-07T00:00:00+00:00",
+        "2026-01-14T00:00:00+00:00",
+        "2026-01-21T00:00:00+00:00",
+        "2026-01-28T00:00:00+00:00",
+        "2026-02-04T00:00:00+00:00",
+        "2026-02-11T00:00:00+00:00",
+        "2026-02-18T00:00:00+00:00",
+        "2026-02-25T00:00:00+00:00",
+        "2026-03-04T00:00:00+00:00",
+        "2026-03-11T00:00:00+00:00",
+        "2026-03-18T00:00:00+00:00",
+        "2026-03-25T00:00:00+00:00",
+        "2026-04-01T00:00:00+00:00",
+        "2026-04-08T00:00:00+00:00",
+        "2026-04-15T00:00:00+00:00",
+        "2026-04-22T00:00:00+00:00",
+        "2026-04-29T00:00:00+00:00",
+        "2026-05-06T00:00:00+00:00",
+        "2026-05-13T00:00:00+00:00",
+        "2026-05-20T00:00:00+00:00",
+        "2026-05-27T00:00:00+00:00",
+        "2026-06-03T00:00:00+00:00",
+        "2026-06-10T00:00:00+00:00",
+        "2026-06-17T00:00:00+00:00",
+        "2026-06-24T00:00:00+00:00",
+        "2026-07-01T00:00:00+00:00",
+        "2026-07-08T00:00:00+00:00",
+        "2026-07-15T00:00:00+00:00",
+        "2026-07-22T00:00:00+00:00",
+        "2026-07-29T00:00:00+00:00",
+        "2026-08-05T00:00:00+00:00",
+        "2026-08-12T00:00:00+00:00",
+        "2026-08-19T00:00:00+00:00",
+        "2026-08-26T00:00:00+00:00",
+        "2026-09-02T00:00:00+00:00",
+        "2026-09-09T00:00:00+00:00",
+        "2026-09-16T00:00:00+00:00",
+        "2026-09-23T00:00:00+00:00",
+        "2026-09-30T00:00:00+00:00",
+        "2026-10-07T00:00:00+00:00",
+        "2026-10-14T00:00:00+00:00",
+        "2026-10-21T00:00:00+00:00",
+        "2026-10-28T00:00:00+00:00",
+        "2026-11-04T00:00:00+00:00",
+        "2026-11-11T00:00:00+00:00",
+        "2026-11-18T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_crypto_price_impact_variation": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.26902173913043476,
+              "down_5pct": 0.3858695652173913,
+              "p10": -0.18530688179536117,
+              "median": -0.025542127470203863,
+              "p90": 0.1594136092094534,
+              "top_five_fraction_of_positive_labels": 0.21408127417867281,
+              "mean": -0.005633847486066944,
+              "mean_funding_contribution": 0.018428219448565816
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.3804347826086957,
+              "down_5pct": 0.22282608695652173,
+              "p10": -0.1214693311880522,
+              "median": 0.02447558807355389,
+              "p90": 0.15006363111225965,
+              "top_five_fraction_of_positive_labels": 0.06926026108770424,
+              "mean": 0.0136195945368032,
+              "mean_funding_contribution": -0.0006288542027252953
+            }
+          },
+          "core_crypto_price_impact_mean_control": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.26358695652173914,
+              "down_5pct": 0.39945652173913043,
+              "p10": -0.18613171590284294,
+              "median": -0.02573183174553474,
+              "p90": 0.17886904252453717,
+              "top_five_fraction_of_positive_labels": 0.24288577484952623,
+              "mean": 0.003581616367217439,
+              "mean_funding_contribution": 0.021588780791122142
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.3342391304347826,
+              "down_5pct": 0.21195652173913043,
+              "p10": -0.10387309189762578,
+              "median": 0.019124987948698408,
+              "p90": 0.11682749391255402,
+              "top_five_fraction_of_positive_labels": 0.08942071103574452,
+              "mean": 0.0067720272179759775,
+              "mean_funding_contribution": 0.00017723666102118638
+            }
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.2798913043478261,
+              "down_5pct": 0.4375,
+              "p10": -0.19402867423368078,
+              "median": -0.030066383917608464,
+              "p90": 0.23631233461246995,
+              "top_five_fraction_of_positive_labels": 0.20328736234344508,
+              "mean": 0.0016974775138302821,
+              "mean_funding_contribution": 0.01890889513170202
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.2418478260869565,
+              "down_5pct": 0.18206521739130435,
+              "p10": -0.08042024465996435,
+              "median": 0.009191773594181527,
+              "p90": 0.0978150479169422,
+              "top_five_fraction_of_positive_labels": 0.10038167639233951,
+              "mean": 0.0014078678792782576,
+              "mean_funding_contribution": -0.0007324226662379298
+            }
+          }
+        },
+        "8": {
+          "core_crypto_price_impact_variation": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.2717391304347826,
+              "down_5pct": 0.3858695652173913,
+              "p10": -0.18416584669815225,
+              "median": -0.02417757180077592,
+              "p90": 0.16104255418885002,
+              "top_five_fraction_of_positive_labels": 0.2123785473474445,
+              "mean": -0.004253686206702764,
+              "mean_funding_contribution": 0.01844110889062617
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.38858695652173914,
+              "down_5pct": 0.22010869565217392,
+              "p10": -0.12007315022229138,
+              "median": 0.025871688228060526,
+              "p90": 0.15145891081493537,
+              "top_five_fraction_of_positive_labels": 0.06850915251687026,
+              "mean": 0.015015940407446858,
+              "mean_funding_contribution": -0.0006292940487903511
+            }
+          },
+          "core_crypto_price_impact_mean_control": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.2717391304347826,
+              "down_5pct": 0.39945652173913043,
+              "p10": -0.1849916887464341,
+              "median": -0.02436592796271929,
+              "p90": 0.18050292933693943,
+              "top_five_fraction_of_positive_labels": 0.24110687507519812,
+              "mean": 0.004972471082684414,
+              "mean_funding_contribution": 0.021603880857622725
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.34782608695652173,
+              "down_5pct": 0.21195652173913043,
+              "p10": -0.1024764211776151,
+              "median": 0.02052215215122763,
+              "p90": 0.11822257040465914,
+              "top_five_fraction_of_positive_labels": 0.08817744331954255,
+              "mean": 0.008168936901174212,
+              "mean_funding_contribution": 0.00017736062751070962
+            }
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "long": {
+              "labels": 368,
+              "up_5pct": 0.28532608695652173,
+              "down_5pct": 0.4375,
+              "p10": -0.19290085642967697,
+              "median": -0.028712236470038364,
+              "p90": 0.23804943420136723,
+              "top_five_fraction_of_positive_labels": 0.20196919453660955,
+              "mean": 0.003087572636117312,
+              "mean_funding_contribution": 0.018922120777777354
+            },
+            "short": {
+              "labels": 368,
+              "up_5pct": 0.25,
+              "down_5pct": 0.1766304347826087,
+              "p10": -0.07902296997462092,
+              "median": 0.010588643250029773,
+              "p90": 0.09921170558497047,
+              "top_five_fraction_of_positive_labels": 0.09859364903109333,
+              "mean": 0.002804141309949431,
+              "mean_funding_contribution": -0.0007329349522754665
+            }
+          }
+        }
+      }
+    },
+    "pooled": {
+      "native": {
+        "gross": {
+          "core_crypto_price_impact_variation": {
+            "status": "ok",
+            "ic_mean": -0.061796,
+            "ic_std": 0.151732,
+            "ir": -0.4073,
+            "ic_positive_ratio": 0.3434,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": -0.095,
+            "group_final_equity": {
+              "Group_1": 0.1797,
+              "Group_2": 0.1513,
+              "Group_3": 0.2363,
+              "Group_4": 0.1415,
+              "Group_5": 0.0846
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/pooled/gross/core_crypto_price_impact_variation",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_price_impact_mean_control": {
+            "status": "ok",
+            "ic_mean": -0.12673,
+            "ic_std": 0.171549,
+            "ir": -0.7387,
+            "ic_positive_ratio": 0.2121,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": -0.1915,
+            "group_final_equity": {
+              "Group_1": 0.2967,
+              "Group_2": 0.2052,
+              "Group_3": 0.1135,
+              "Group_4": 0.1019,
+              "Group_5": 0.1052
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/pooled/gross/core_crypto_price_impact_mean_control",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "status": "ok",
+            "ic_mean": -0.160632,
+            "ic_std": 0.223912,
+            "ir": -0.7174,
+            "ic_positive_ratio": 0.2424,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": -0.3846,
+            "group_final_equity": {
+              "Group_1": 0.4572,
+              "Group_2": 0.1532,
+              "Group_3": 0.1309,
+              "Group_4": 0.1086,
+              "Group_5": 0.0726
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/pooled/gross/core_crypto_impact_sample_price_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "with_funding": {
+          "core_crypto_price_impact_variation": {
+            "status": "ok",
+            "ic_mean": -0.039606,
+            "ic_std": 0.151862,
+            "ir": -0.2608,
+            "ic_positive_ratio": 0.3737,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": 0.0122,
+            "group_final_equity": {
+              "Group_1": 0.1835,
+              "Group_2": 0.1579,
+              "Group_3": 0.2608,
+              "Group_4": 0.1754,
+              "Group_5": 0.1957
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/pooled/with_funding/core_crypto_price_impact_variation",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_price_impact_mean_control": {
+            "status": "ok",
+            "ic_mean": -0.101221,
+            "ic_std": 0.173458,
+            "ir": -0.5835,
+            "ic_positive_ratio": 0.2626,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": -0.0115,
+            "group_final_equity": {
+              "Group_1": 0.29,
+              "Group_2": 0.2089,
+              "Group_3": 0.1285,
+              "Group_4": 0.1134,
+              "Group_5": 0.2786
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/pooled/with_funding/core_crypto_price_impact_mean_control",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "status": "ok",
+            "ic_mean": -0.138116,
+            "ic_std": 0.224304,
+            "ir": -0.6158,
+            "ic_positive_ratio": 0.2525,
+            "ic_count": 99,
+            "n_groups": 5,
+            "long_short_spread": -0.3112,
+            "group_final_equity": {
+              "Group_1": 0.476,
+              "Group_2": 0.1655,
+              "Group_3": 0.1423,
+              "Group_4": 0.1311,
+              "Group_5": 0.1648
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_liquidity_volatility_20261126_v1/diagnostics/pooled/with_funding/core_crypto_impact_sample_price_volatility",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "rank_ic_reconciliation_rows": {
+        "gross": 297,
+        "with_funding": 297
+      },
+      "matched_economic_dates": [
+        "2025-01-01T00:00:00+00:00",
+        "2025-01-08T00:00:00+00:00",
+        "2025-01-15T00:00:00+00:00",
+        "2025-01-22T00:00:00+00:00",
+        "2025-01-29T00:00:00+00:00",
+        "2025-02-05T00:00:00+00:00",
+        "2025-02-12T00:00:00+00:00",
+        "2025-02-19T00:00:00+00:00",
+        "2025-02-26T00:00:00+00:00",
+        "2025-03-05T00:00:00+00:00",
+        "2025-03-12T00:00:00+00:00",
+        "2025-03-19T00:00:00+00:00",
+        "2025-03-26T00:00:00+00:00",
+        "2025-04-02T00:00:00+00:00",
+        "2025-04-09T00:00:00+00:00",
+        "2025-04-16T00:00:00+00:00",
+        "2025-04-23T00:00:00+00:00",
+        "2025-04-30T00:00:00+00:00",
+        "2025-05-07T00:00:00+00:00",
+        "2025-05-14T00:00:00+00:00",
+        "2025-05-21T00:00:00+00:00",
+        "2025-05-28T00:00:00+00:00",
+        "2025-06-04T00:00:00+00:00",
+        "2025-06-11T00:00:00+00:00",
+        "2025-06-18T00:00:00+00:00",
+        "2025-06-25T00:00:00+00:00",
+        "2025-07-02T00:00:00+00:00",
+        "2025-07-09T00:00:00+00:00",
+        "2025-07-16T00:00:00+00:00",
+        "2025-07-23T00:00:00+00:00",
+        "2025-07-30T00:00:00+00:00",
+        "2025-08-06T00:00:00+00:00",
+        "2025-08-13T00:00:00+00:00",
+        "2025-08-20T00:00:00+00:00",
+        "2025-08-27T00:00:00+00:00",
+        "2025-09-03T00:00:00+00:00",
+        "2025-09-10T00:00:00+00:00",
+        "2025-09-17T00:00:00+00:00",
+        "2025-09-24T00:00:00+00:00",
+        "2025-10-01T00:00:00+00:00",
+        "2025-10-08T00:00:00+00:00",
+        "2025-10-15T00:00:00+00:00",
+        "2025-10-22T00:00:00+00:00",
+        "2025-10-29T00:00:00+00:00",
+        "2025-11-05T00:00:00+00:00",
+        "2025-11-12T00:00:00+00:00",
+        "2025-11-19T00:00:00+00:00",
+        "2025-11-26T00:00:00+00:00",
+        "2025-12-03T00:00:00+00:00",
+        "2025-12-10T00:00:00+00:00",
+        "2025-12-17T00:00:00+00:00",
+        "2025-12-24T00:00:00+00:00",
+        "2025-12-31T00:00:00+00:00",
+        "2026-01-07T00:00:00+00:00",
+        "2026-01-14T00:00:00+00:00",
+        "2026-01-21T00:00:00+00:00",
+        "2026-01-28T00:00:00+00:00",
+        "2026-02-04T00:00:00+00:00",
+        "2026-02-11T00:00:00+00:00",
+        "2026-02-18T00:00:00+00:00",
+        "2026-02-25T00:00:00+00:00",
+        "2026-03-04T00:00:00+00:00",
+        "2026-03-11T00:00:00+00:00",
+        "2026-03-18T00:00:00+00:00",
+        "2026-03-25T00:00:00+00:00",
+        "2026-04-01T00:00:00+00:00",
+        "2026-04-08T00:00:00+00:00",
+        "2026-04-15T00:00:00+00:00",
+        "2026-04-22T00:00:00+00:00",
+        "2026-04-29T00:00:00+00:00",
+        "2026-05-06T00:00:00+00:00",
+        "2026-05-13T00:00:00+00:00",
+        "2026-05-20T00:00:00+00:00",
+        "2026-05-27T00:00:00+00:00",
+        "2026-06-03T00:00:00+00:00",
+        "2026-06-10T00:00:00+00:00",
+        "2026-06-17T00:00:00+00:00",
+        "2026-06-24T00:00:00+00:00",
+        "2026-07-01T00:00:00+00:00",
+        "2026-07-08T00:00:00+00:00",
+        "2026-07-15T00:00:00+00:00",
+        "2026-07-22T00:00:00+00:00",
+        "2026-07-29T00:00:00+00:00",
+        "2026-08-05T00:00:00+00:00",
+        "2026-08-12T00:00:00+00:00",
+        "2026-08-19T00:00:00+00:00",
+        "2026-08-26T00:00:00+00:00",
+        "2026-09-02T00:00:00+00:00",
+        "2026-09-09T00:00:00+00:00",
+        "2026-09-16T00:00:00+00:00",
+        "2026-09-23T00:00:00+00:00",
+        "2026-09-30T00:00:00+00:00",
+        "2026-10-07T00:00:00+00:00",
+        "2026-10-14T00:00:00+00:00",
+        "2026-10-21T00:00:00+00:00",
+        "2026-10-28T00:00:00+00:00",
+        "2026-11-04T00:00:00+00:00",
+        "2026-11-11T00:00:00+00:00",
+        "2026-11-18T00:00:00+00:00"
+      ],
+      "by_cost_bp": {
+        "15": {
+          "core_crypto_price_impact_variation": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.2537878787878788,
+              "down_5pct": 0.4393939393939394,
+              "p10": -0.19291627552815102,
+              "median": -0.03331414596192951,
+              "p90": 0.17964756765436884,
+              "top_five_fraction_of_positive_labels": 0.13588444081909903,
+              "mean": -0.009924231112122235,
+              "mean_funding_contribution": 0.013543387672733526
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.3952020202020202,
+              "down_5pct": 0.25126262626262624,
+              "p10": -0.1539015854733739,
+              "median": 0.02047094617895231,
+              "p90": 0.1670306959084499,
+              "top_five_fraction_of_positive_labels": 0.03971378503363651,
+              "mean": 0.009841542665355854,
+              "mean_funding_contribution": -0.0003600437461868143
+            }
+          },
+          "core_crypto_price_impact_mean_control": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.25252525252525254,
+              "down_5pct": 0.45707070707070707,
+              "p10": -0.19905932671389642,
+              "median": -0.03479214350346663,
+              "p90": 0.17838805353610768,
+              "top_five_fraction_of_positive_labels": 0.14893253994822,
+              "mean": -0.011600334706795523,
+              "mean_funding_contribution": 0.015152788885760703
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.3345959595959596,
+              "down_5pct": 0.24116161616161616,
+              "p10": -0.12417914918537037,
+              "median": 0.014000184782590342,
+              "p90": 0.12134077370824997,
+              "top_five_fraction_of_positive_labels": 0.045117343618197116,
+              "mean": 0.0026459185900335274,
+              "mean_funding_contribution": 0.00044472801712576253
+            }
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.26515151515151514,
+              "down_5pct": 0.4823232323232323,
+              "p10": -0.2171592451871442,
+              "median": -0.04249650646692484,
+              "p90": 0.22205873797764156,
+              "top_five_fraction_of_positive_labels": 0.14270458338991937,
+              "mean": -0.010468973306489928,
+              "mean_funding_contribution": 0.013726795797139922
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.2588383838383838,
+              "down_5pct": 0.2159090909090909,
+              "p10": -0.1003174792276697,
+              "median": 0.004438865889705727,
+              "p90": 0.10503924157585465,
+              "top_five_fraction_of_positive_labels": 0.05594169265382435,
+              "mean": 0.00032286540606185605,
+              "mean_funding_contribution": -6.5743350834661665e-06
+            }
+          }
+        },
+        "8": {
+          "core_crypto_price_impact_variation": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.2563131313131313,
+              "down_5pct": 0.43813131313131315,
+              "p10": -0.19179524121467847,
+              "median": -0.0319592337626043,
+              "p90": 0.18129603964678295,
+              "top_five_fraction_of_positive_labels": 0.13482788219948882,
+              "mean": -0.008546653670304974,
+              "mean_funding_contribution": 0.013552860465869935
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.4015151515151515,
+              "down_5pct": 0.25,
+              "p10": -0.15250665843383612,
+              "median": 0.021867109176209473,
+              "p90": 0.168427709450212,
+              "top_five_fraction_of_positive_labels": 0.03929916171051082,
+              "mean": 0.011238076552905565,
+              "mean_funding_contribution": -0.00036029557534581803
+            }
+          },
+          "core_crypto_price_impact_mean_control": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.2588383838383838,
+              "down_5pct": 0.45580808080808083,
+              "p10": -0.19793747878105433,
+              "median": -0.03344615314214312,
+              "p90": 0.18003766156510595,
+              "top_five_fraction_of_positive_labels": 0.14777989268504022,
+              "mean": -0.010226234518981707,
+              "mean_funding_contribution": 0.015163387359201985
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.3434343434343434,
+              "down_5pct": 0.23863636363636365,
+              "p10": -0.12278115891640833,
+              "median": 0.015397547386650928,
+              "p90": 0.12273784733342971,
+              "top_five_fraction_of_positive_labels": 0.044512729610171005,
+              "mean": 0.004043015367505615,
+              "mean_funding_contribution": 0.0004450390778891399
+            }
+          },
+          "core_crypto_impact_sample_price_volatility": {
+            "long": {
+              "labels": 792,
+              "up_5pct": 0.2689393939393939,
+              "down_5pct": 0.4810606060606061,
+              "p10": -0.21606357919663274,
+              "median": -0.04116092759354902,
+              "p90": 0.22377237802304065,
+              "top_five_fraction_of_positive_labels": 0.14175687786248634,
+              "mean": -0.009092287707370493,
+              "mean_funding_contribution": 0.013736396873336961
+            },
+            "short": {
+              "labels": 792,
+              "up_5pct": 0.26515151515151514,
+              "down_5pct": 0.21212121212121213,
+              "p10": -0.09891952831437907,
+              "median": 0.00583594815482438,
+              "p90": 0.10643658929222512,
+              "top_five_fraction_of_positive_labels": 0.05498886851472655,
+              "mean": 0.0017196465244146916,
+              "mean_funding_contribution": -6.578933439339781e-06
+            }
+          }
+        }
+      }
+    }
+  },
+  "admission": {
+    "shared_checks": {
+      "qualified_pooled_ic": false,
+      "positive_both_years": false,
+      "enough_matched_weeks": true
+    },
+    "sides": {
+      "long": {
+        "advance": false,
+        "checks": {
+          "tail_at_15bp": false,
+          "2025_mean_at_15bp": false,
+          "2026_mean_at_15bp": false,
+          "tail_at_8bp": false,
+          "2025_mean_at_8bp": false,
+          "2026_mean_at_8bp": false
+        }
+      },
+      "short": {
+        "advance": false,
+        "checks": {
+          "tail_at_15bp": false,
+          "2025_mean_at_15bp": true,
+          "2026_mean_at_15bp": true,
+          "tail_at_8bp": false,
+          "2025_mean_at_8bp": true,
+          "2026_mean_at_8bp": true
+        }
+      }
+    }
+  },
+  "native_factor_analysis_runs": 18,
+  "funded_accounts": 0,
+  "orders_enabled": false
+}

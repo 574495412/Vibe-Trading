@@ -1,0 +1,82 @@
+{
+  "files": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_weekly_high_anchor_20261126_v1/protocol.json",
+      "sha256": "09ffc70f3525b0797b42f7031295c66daa71c0602b53fb0972f5e54753c42fe8"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_weekly_high_anchor_20261126_v1/source_notes.md",
+      "sha256": "05f3df6b346cec1aaddde5fdd1befc6306fa5bdac2bc035ba6405a0a36043795"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_weekly_high_anchor_20261126_v1/source_review.json",
+      "sha256": "9934021f060e645d664aeca0a3231f50790ab03621e70ed40aa6411a583bd204"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_weekly_high_anchor_20261126_v1/study.py",
+      "sha256": "ca6436deede0ad64c39ba7d602acfe658e1d695eaac6347047e122198b3b0728"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/pyproject.toml",
+      "sha256": "c3388720d186ad51ddd5826494e3afefc36f78789366dd94d9a1812909c82ab5"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/study.py",
+      "sha256": "3590dbff1ae9d1c9d26465d3384f857e9bddee52910783d3adc7df1a003dd949"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_signed_semivariance_20261126_v1/study.py",
+      "sha256": "d0d441cf5785a7a77bc6aa86992ad4bb9db4a2c398e9bfdd12f23c4af2ebe8c8"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/continuous_native_inputs.py",
+      "sha256": "8753f33fcb567288c8bc7abb14593aa1d791f5f3f3b8cec6db18ee797b03d957"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/registry.py",
+      "sha256": "a60f7489b8a8ab2439bfcc29157ef3147a0a599e1d6d5484895a9ca91f19c11d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/factor_analysis_core.py",
+      "sha256": "4a611040f39e09d043ad2a7116c9a7bf7633d0f1054bed63a6f538c61591c86b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/skills/factor-research/SKILL.md",
+      "sha256": "378fbaaeca799415913a41a2d42e5e6b05f23afd5714e4022e521243581c9ff5"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/skills/strategy-dev-manager/SKILL.md",
+      "sha256": "800c6364af32edab85252593e6c5c4fc4d7f8271e4cb35b92fb7540d0f64716b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/factor_analysis_tool.py",
+      "sha256": "bdba14f96992593589e1bf31ed6a11d7fd8092edc9ba4ca39fe34054bc05745b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/doc_reader_tool.py",
+      "sha256": "621ac9b086836c6d0f78cb3f1918c793d50b8f13c9a7feb3151bfa562b5a6a9f"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_weekly_high_anchor_20261126_v1/zoo/core/weekly_anchor_long_control.py",
+      "sha256": "98206eae5358e97be2d8f0506fb1c814fdc42a343e804a392bd8623ca568139e"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_weekly_high_anchor_20261126_v1/zoo/core/weekly_anchor_short_control.py",
+      "sha256": "baafa10c2f441e6b990e9cf06ecfc94251aafe1bce07b1d0c8aaa36b97a10fe2"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_weekly_high_anchor_20261126_v1/zoo/core/weekly_high_anchor.py",
+      "sha256": "f45659432480281bcccb27994633a6dd44a72e56222aa6471ab537378330733f"
+    }
+  ],
+  "source_gate": {
+    "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_extended_windows_20261126_v1/continuous_november_source_gate.json",
+    "sha256": "fc10199bbee970c77fd92270bc3418217c11683ac816b4a7f33194f31a99df78"
+  },
+  "market_manifest": {
+    "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/continuous_wallet_november_inputs_20261126/shards.json",
+    "sha256": "2a669d6aa9100f92ccadabff38234aeaae6534945865106a95d76d640b5c96ef"
+  },
+  "git_head": "915f2713e2d5476a26663c69f32c5a9a1d4bea64",
+  "economics_observed_at_freeze": false
+}

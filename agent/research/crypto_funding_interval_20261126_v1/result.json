@@ -1,0 +1,2399 @@
+{
+  "frozen": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/freeze.json",
+    "sha256": "d691b77d88eab66b4e1ad9154a171010785f6d5f9592c4af4187f52172ca4a29"
+  },
+  "coverage": {
+    "clock_count": 570,
+    "active_event_clocks": 53,
+    "prefix_checks": 222,
+    "funding_label_checks": 45600,
+    "source_switches": {
+      "1000XEC/USDT:USDT": {
+        "2026-07-13T10:00:00+00:00": -0.0017149
+      },
+      "ANKR/USDT:USDT": {
+        "2026-03-18T10:00:00+00:00": -0.0047226149999999995
+      },
+      "API3/USDT:USDT": {
+        "2025-08-19T14:00:00+00:00": -0.011943019999999999
+      },
+      "AUCTION/USDT:USDT": {
+        "2026-01-25T18:00:00+00:00": -0.001491375
+      },
+      "AXL/USDT:USDT": {
+        "2025-06-10T10:00:00+00:00": -0.019639570000000002
+      },
+      "AXS/USDT:USDT": {
+        "2026-01-17T18:00:00+00:00": -0.001535715
+      },
+      "BANANA/USDT:USDT": {
+        "2025-12-25T02:00:00+00:00": -0.00178878
+      },
+      "BIGTIME/USDT:USDT": {
+        "2026-11-25T10:00:00+00:00": -0.01364506
+      },
+      "BIO/USDT:USDT": {
+        "2025-10-20T14:00:00+00:00": -0.00724377
+      },
+      "COTI/USDT:USDT": {
+        "2026-07-28T02:00:00+00:00": -0.002919035
+      },
+      "DUSK/USDT:USDT": {
+        "2026-01-19T10:00:00+00:00": -0.0029866650000000003
+      },
+      "ENJ/USDT:USDT": {
+        "2026-03-18T10:00:00+00:00": -0.00693765,
+        "2026-04-08T18:00:00+00:00": -0.012451009999999998
+      },
+      "FIDA/USDT:USDT": {
+        "2026-06-07T02:00:00+00:00": -0.00387417
+      },
+      "G/USDT:USDT": {
+        "2026-03-16T14:00:00+00:00": -0.00631613,
+        "2026-09-20T14:00:00+00:00": -0.004624145
+      },
+      "GMT/USDT:USDT": {
+        "2026-01-09T18:00:00+00:00": -0.000891205
+      },
+      "GTC/USDT:USDT": {
+        "2026-10-12T18:00:00+00:00": -0.001409155
+      },
+      "HIVE/USDT:USDT": {
+        "2026-05-31T10:00:00+00:00": -0.000907015
+      },
+      "HOT/USDT:USDT": {
+        "2026-11-03T02:00:00+00:00": -0.00160822,
+        "2026-11-08T14:00:00+00:00": -0.00943451
+      },
+      "ID/USDT:USDT": {
+        "2026-05-29T18:00:00+00:00": -0.002405585
+      },
+      "IOST/USDT:USDT": {
+        "2026-09-10T02:00:00+00:00": -0.00905703,
+        "2026-10-21T22:00:00+00:00": -0.0059952949999999994
+      },
+      "KAIA/USDT:USDT": {
+        "2026-10-09T14:00:00+00:00": -0.005187499999999999
+      },
+      "KAVA/USDT:USDT": {
+        "2025-11-09T10:00:00+00:00": -0.0032316
+      },
+      "LPT/USDT:USDT": {
+        "2025-05-30T10:00:00+00:00": -0.02
+      },
+      "LUNA2/USDT:USDT": {
+        "2025-12-05T18:00:00+00:00": -0.002543755
+      },
+      "MASK/USDT:USDT": {
+        "2025-06-07T02:00:00+00:00": -0.0075
+      },
+      "ME/USDT:USDT": {
+        "2025-10-27T14:00:00+00:00": -0.003193065,
+        "2026-02-12T14:00:00+00:00": -0.00385896
+      },
+      "MOVE/USDT:USDT": {
+        "2026-02-12T14:00:00+00:00": -0.00362226
+      },
+      "MTL/USDT:USDT": {
+        "2026-09-13T10:00:00+00:00": -0.00504571
+      },
+      "OGN/USDT:USDT": {
+        "2026-03-12T02:00:00+00:00": -0.001127025
+      },
+      "ONG/USDT:USDT": {
+        "2026-08-21T02:00:00+00:00": -0.016782175,
+        "2026-08-26T22:00:00+00:00": -0.011594690000000001
+      },
+      "ONT/USDT:USDT": {
+        "2025-12-27T18:00:00+00:00": -0.00095871,
+        "2026-03-24T14:00:00+00:00": -0.0102936
+      },
+      "ORCA/USDT:USDT": {
+        "2025-11-27T10:00:00+00:00": -0.00982767,
+        "2026-02-17T06:00:00+00:00": -0.004733465,
+        "2026-04-26T10:00:00+00:00": -0.007171245
+      },
+      "POLYX/USDT:USDT": {
+        "2025-12-31T06:00:00+00:00": -0.0030713
+      },
+      "RLC/USDT:USDT": {
+        "2026-10-05T18:00:00+00:00": -0.001383505
+      },
+      "RPL/USDT:USDT": {
+        "2026-02-16T22:00:00+00:00": -0.008120245
+      },
+      "RVN/USDT:USDT": {
+        "2025-06-05T18:00:00+00:00": -0.004162505
+      },
+      "SKL/USDT:USDT": {
+        "2025-11-29T18:00:00+00:00": -0.000933865
+      },
+      "STEEM/USDT:USDT": {
+        "2026-02-24T06:00:00+00:00": -0.00774343
+      },
+      "SUPER/USDT:USDT": {
+        "2025-09-29T14:00:00+00:00": -0.00413698,
+        "2025-11-27T14:00:00+00:00": -0.00930004
+      },
+      "T/USDT:USDT": {
+        "2026-07-11T18:00:00+00:00": -0.00557454,
+        "2026-09-02T14:00:00+00:00": -0.00581119,
+        "2026-09-14T14:00:00+00:00": -0.00370113,
+        "2026-10-25T10:00:00+00:00": -0.009721515
+      },
+      "WAXP/USDT:USDT": {
+        "2026-03-20T14:00:00+00:00": -0.007109295
+      },
+      "XTZ/USDT:USDT": {
+        "2025-07-20T10:00:00+00:00": -0.00315868
+      },
+      "ZIL/USDT:USDT": {
+        "2026-02-02T18:00:00+00:00": -0.002599855
+      },
+      "ZK/USDT:USDT": {
+        "2026-02-01T14:00:00+00:00": -0.00744409
+      },
+      "ZRX/USDT:USDT": {
+        "2025-12-30T10:00:00+00:00": -0.0038649699999999997
+      }
+    },
+    "reads": {
+      "1h-funding_rate": 222,
+      "5m-futures": 222,
+      "1h-mark": 222
+    }
+  },
+  "sections": {
+    "2025": {
+      "native": {
+        "gross": {
+          "core_crypto_funding_cadence_shock": {
+            "status": "ok",
+            "ic_mean": -0.069222,
+            "ic_std": 0.161769,
+            "ir": -0.4279,
+            "ic_positive_ratio": 0.3333,
+            "ic_count": 15,
+            "n_groups": 5,
+            "long_short_spread": -0.0666,
+            "group_final_equity": {
+              "Group_1": 1.0241,
+              "Group_2": 0.934,
+              "Group_3": 0.9243,
+              "Group_4": 1.0108,
+              "Group_5": 0.9575
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2025/gross/core_crypto_funding_cadence_shock",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_level": {
+            "status": "ok",
+            "ic_mean": -0.013754,
+            "ic_std": 0.151487,
+            "ir": -0.0908,
+            "ic_positive_ratio": 0.5333,
+            "ic_count": 15,
+            "n_groups": 5,
+            "long_short_spread": -0.0313,
+            "group_final_equity": {
+              "Group_1": 0.945,
+              "Group_2": 0.9842,
+              "Group_3": 0.9914,
+              "Group_4": 1.0137,
+              "Group_5": 0.9137
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2025/gross/core_crypto_funding_cadence_level",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_price": {
+            "status": "ok",
+            "ic_mean": 0.084667,
+            "ic_std": 0.175516,
+            "ir": 0.4824,
+            "ic_positive_ratio": 0.6667,
+            "ic_count": 15,
+            "n_groups": 5,
+            "long_short_spread": 0.0997,
+            "group_final_equity": {
+              "Group_1": 0.8874,
+              "Group_2": 0.9599,
+              "Group_3": 0.9723,
+              "Group_4": 1.0444,
+              "Group_5": 0.9871
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2025/gross/core_crypto_funding_cadence_price",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "funded": {
+          "core_crypto_funding_cadence_shock": {
+            "status": "ok",
+            "ic_mean": -0.032096,
+            "ic_std": 0.168484,
+            "ir": -0.1905,
+            "ic_positive_ratio": 0.4,
+            "ic_count": 15,
+            "n_groups": 5,
+            "long_short_spread": -0.036,
+            "group_final_equity": {
+              "Group_1": 1.0307,
+              "Group_2": 0.9418,
+              "Group_3": 0.9315,
+              "Group_4": 1.0197,
+              "Group_5": 0.9947
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2025/funded/core_crypto_funding_cadence_shock",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_level": {
+            "status": "ok",
+            "ic_mean": 0.01547,
+            "ic_std": 0.158073,
+            "ir": 0.0979,
+            "ic_positive_ratio": 0.5333,
+            "ic_count": 15,
+            "n_groups": 5,
+            "long_short_spread": 0.0376,
+            "group_final_equity": {
+              "Group_1": 0.9428,
+              "Group_2": 0.9831,
+              "Group_3": 0.9915,
+              "Group_4": 1.0157,
+              "Group_5": 0.9805
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2025/funded/core_crypto_funding_cadence_level",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_price": {
+            "status": "ok",
+            "ic_mean": 0.072651,
+            "ic_std": 0.18588,
+            "ir": 0.3909,
+            "ic_positive_ratio": 0.6,
+            "ic_count": 15,
+            "n_groups": 5,
+            "long_short_spread": 0.0557,
+            "group_final_equity": {
+              "Group_1": 0.9378,
+              "Group_2": 0.9621,
+              "Group_3": 0.974,
+              "Group_4": 1.0481,
+              "Group_5": 0.9935
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2025/funded/core_crypto_funding_cadence_price",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "verified_rank_ic_rows": 90,
+      "matched": {
+        "long": [
+          {
+            "clock": "2025-05-31T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "LPT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "LPT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "CATI/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-06-06T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "RVN/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "RVN/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "LPT/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-06-08T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "MASK/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "MASK/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "GRASS/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-06-11T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "AXL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "AXL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "UMA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-07-21T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "XTZ/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "XTZ/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "MEW/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-08-20T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "API3/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "API3/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "SKL/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-09-30T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "SUPER/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "SUPER/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "EIGEN/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-10-21T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "BIO/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "BIO/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "FET/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-10-28T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ME/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ME/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "EIGEN/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-11-10T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "KAVA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "KAVA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "FLUX/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-11-28T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ORCA/USDT:USDT",
+                "SUPER/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ORCA/USDT:USDT",
+                "TURBO/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "DASH/USDT:USDT",
+                "ZEN/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-11-30T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "SKL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "SUPER/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "TURBO/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-12-06T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "LUNA2/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "SPELL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "BAT/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-12-26T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "BANANA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "BANANA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "METIS/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-12-28T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ONT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ONT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "BANANA/USDT:USDT"
+              ]
+            }
+          }
+        ],
+        "short": []
+      },
+      "economics": {
+        "15": {
+          "long": {
+            "core_crypto_funding_cadence_shock": {
+              "mean": 0.009735413420821818,
+              "labels": 16,
+              "up_5pct": 0.1875,
+              "down_5pct": 0.4375,
+              "p10": -0.07957264956397461,
+              "median": -0.03555008729641681,
+              "p90": 0.1398381363882813,
+              "top_five_fraction_of_positive_labels": 0.993429773974798
+            },
+            "core_crypto_funding_cadence_level": {
+              "mean": -0.0009276888548448176,
+              "labels": 16,
+              "up_5pct": 0.1875,
+              "down_5pct": 0.375,
+              "p10": -0.07824703426504726,
+              "median": -0.021145217327004598,
+              "p90": 0.12609332250469618,
+              "top_five_fraction_of_positive_labels": 0.9751720407284055
+            },
+            "core_crypto_funding_cadence_price": {
+              "mean": -0.044285146780993295,
+              "labels": 16,
+              "up_5pct": 0.0625,
+              "down_5pct": 0.5625,
+              "p10": -0.09292929150591765,
+              "median": -0.0551987819192626,
+              "p90": 0.023689654652468847,
+              "top_five_fraction_of_positive_labels": 1.0
+            }
+          },
+          "short": {
+            "core_crypto_funding_cadence_shock": null,
+            "core_crypto_funding_cadence_level": null,
+            "core_crypto_funding_cadence_price": null
+          }
+        },
+        "8": {
+          "long": {
+            "core_crypto_funding_cadence_shock": {
+              "mean": 0.011127024247065936,
+              "labels": 16,
+              "up_5pct": 0.1875,
+              "down_5pct": 0.4375,
+              "p10": -0.07829491088602175,
+              "median": -0.03421686305839641,
+              "p90": 0.1413913884724613,
+              "top_five_fraction_of_positive_labels": 0.9917188801960422
+            },
+            "core_crypto_funding_cadence_level": {
+              "mean": 0.0004475470400300001,
+              "labels": 16,
+              "up_5pct": 0.1875,
+              "down_5pct": 0.375,
+              "p10": -0.07696553192907965,
+              "median": -0.019807111573922825,
+              "p90": 0.12764247576561988,
+              "top_five_fraction_of_positive_labels": 0.9702586981044606
+            },
+            "core_crypto_funding_cadence_price": {
+              "mean": -0.042947594411671564,
+              "labels": 16,
+              "up_5pct": 0.0625,
+              "down_5pct": 0.5625,
+              "p10": -0.09165833666999992,
+              "median": -0.05387514902489786,
+              "p90": 0.025123944435344513,
+              "top_five_fraction_of_positive_labels": 1.0
+            }
+          },
+          "short": {
+            "core_crypto_funding_cadence_shock": null,
+            "core_crypto_funding_cadence_level": null,
+            "core_crypto_funding_cadence_price": null
+          }
+        }
+      }
+    },
+    "2026": {
+      "native": {
+        "gross": {
+          "core_crypto_funding_cadence_shock": {
+            "status": "ok",
+            "ic_mean": -0.037165,
+            "ic_std": 0.179184,
+            "ir": -0.2074,
+            "ic_positive_ratio": 0.4211,
+            "ic_count": 38,
+            "n_groups": 5,
+            "long_short_spread": -0.1031,
+            "group_final_equity": {
+              "Group_1": 1.053,
+              "Group_2": 1.002,
+              "Group_3": 0.9603,
+              "Group_4": 1.0272,
+              "Group_5": 0.9499
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2026/gross/core_crypto_funding_cadence_shock",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_level": {
+            "status": "ok",
+            "ic_mean": -0.036445,
+            "ic_std": 0.108231,
+            "ir": -0.3367,
+            "ic_positive_ratio": 0.3684,
+            "ic_count": 38,
+            "n_groups": 5,
+            "long_short_spread": -0.0982,
+            "group_final_equity": {
+              "Group_1": 0.9782,
+              "Group_2": 0.9384,
+              "Group_3": 1.0892,
+              "Group_4": 1.1204,
+              "Group_5": 0.88
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2026/gross/core_crypto_funding_cadence_level",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_price": {
+            "status": "ok",
+            "ic_mean": 0.087709,
+            "ic_std": 0.165188,
+            "ir": 0.531,
+            "ic_positive_ratio": 0.6579,
+            "ic_count": 38,
+            "n_groups": 5,
+            "long_short_spread": 0.2819,
+            "group_final_equity": {
+              "Group_1": 0.7746,
+              "Group_2": 1.0301,
+              "Group_3": 1.0149,
+              "Group_4": 1.1499,
+              "Group_5": 1.0565
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2026/gross/core_crypto_funding_cadence_price",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "funded": {
+          "core_crypto_funding_cadence_shock": {
+            "status": "ok",
+            "ic_mean": -0.023106,
+            "ic_std": 0.179545,
+            "ir": -0.1287,
+            "ic_positive_ratio": 0.4211,
+            "ic_count": 38,
+            "n_groups": 5,
+            "long_short_spread": -0.0273,
+            "group_final_equity": {
+              "Group_1": 1.08,
+              "Group_2": 1.0193,
+              "Group_3": 0.9949,
+              "Group_4": 1.0611,
+              "Group_5": 1.0527
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2026/funded/core_crypto_funding_cadence_shock",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_level": {
+            "status": "ok",
+            "ic_mean": -0.00541,
+            "ic_std": 0.111455,
+            "ir": -0.0485,
+            "ic_positive_ratio": 0.4737,
+            "ic_count": 38,
+            "n_groups": 5,
+            "long_short_spread": 0.1233,
+            "group_final_equity": {
+              "Group_1": 0.9731,
+              "Group_2": 0.935,
+              "Group_3": 1.0877,
+              "Group_4": 1.1243,
+              "Group_5": 1.0965
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2026/funded/core_crypto_funding_cadence_level",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_price": {
+            "status": "ok",
+            "ic_mean": 0.086301,
+            "ic_std": 0.164719,
+            "ir": 0.5239,
+            "ic_positive_ratio": 0.6316,
+            "ic_count": 38,
+            "n_groups": 5,
+            "long_short_spread": 0.2334,
+            "group_final_equity": {
+              "Group_1": 0.8846,
+              "Group_2": 1.0442,
+              "Group_3": 1.0184,
+              "Group_4": 1.1579,
+              "Group_5": 1.118
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/2026/funded/core_crypto_funding_cadence_price",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "verified_rank_ic_rows": 228,
+      "matched": {
+        "long": [
+          {
+            "clock": "2026-01-01T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "POLYX/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "POLYX/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ZRX/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-01-10T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "GMT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "GMT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "IOST/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-01-18T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "AXS/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "AXS/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "DASH/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-01-20T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "DUSK/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ME/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ORDI/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-01-26T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "AUCTION/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "AUCTION/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "KAIA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-02T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ZK/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ZK/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "C98/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-03T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ZIL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ZIL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ROSE/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-13T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ME/USDT:USDT",
+                "MOVE/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ME/USDT:USDT",
+                "MOVE/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ZRO/USDT:USDT",
+                "AXS/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-17T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "RPL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "RPL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "COMP/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-18T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ORCA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ORCA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "RPL/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-25T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "STEEM/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "STEEM/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "UMA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-03-13T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "OGN/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "TURBO/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "API3/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-03-17T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "G/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "G/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "THE/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-03-19T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ANKR/USDT:USDT",
+                "ENJ/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ENJ/USDT:USDT",
+                "ANKR/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "POLYX/USDT:USDT",
+                "THE/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-03-21T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "WAXP/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "WAXP/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ENJ/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-03-25T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ONT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ONT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "SUN/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-04-09T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ENJ/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ENJ/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ONG/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-04-27T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ORCA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ORCA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "AXS/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-05-30T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ID/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ID/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "FIDA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-06-01T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "HIVE/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "HIVE/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "PHA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-06-08T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "FIDA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "FIDA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "MANTA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-07-12T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "MORPHO/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-07-14T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "1000XEC/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "1000XEC/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "LUMIA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-07-29T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "COTI/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ZIL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "1000XEC/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-08-22T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ONG/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "COTI/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "XMR/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-08-27T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ONG/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ONG/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "POL/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-09-03T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ONG/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-09-11T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "IOST/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "IOST/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "IOST/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-09-14T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "MTL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "POWR/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "KAVA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-09-15T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "MTL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "MINA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-09-21T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "G/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "G/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "G/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-10-06T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "RLC/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "RLC/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "STRK/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-10-10T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "KAIA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "KAIA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "OGN/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-10-13T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "GTC/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "RSR/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "STRK/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-10-22T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "IOST/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "IOST/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "GTC/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-10-26T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "COMP/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-11-04T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "HOT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "1000CAT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "BEAMX/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-11-09T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "HOT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "CYBER/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "CYBER/USDT:USDT"
+              ]
+            }
+          }
+        ],
+        "short": []
+      },
+      "economics": {
+        "15": {
+          "long": {
+            "core_crypto_funding_cadence_shock": {
+              "mean": 0.015547278311641793,
+              "labels": 40,
+              "up_5pct": 0.325,
+              "down_5pct": 0.4,
+              "p10": -0.14631626954472213,
+              "median": -0.025426156483356062,
+              "p90": 0.20204855701672386,
+              "top_five_fraction_of_positive_labels": 0.5726550612378367
+            },
+            "core_crypto_funding_cadence_level": {
+              "mean": 0.006085124570515269,
+              "labels": 40,
+              "up_5pct": 0.3,
+              "down_5pct": 0.375,
+              "p10": -0.12080501235706895,
+              "median": -0.025426156483356062,
+              "p90": 0.1696966168827797,
+              "top_five_fraction_of_positive_labels": 0.5523227335548343
+            },
+            "core_crypto_funding_cadence_price": {
+              "mean": 0.010932619465219161,
+              "labels": 40,
+              "up_5pct": 0.25,
+              "down_5pct": 0.1,
+              "p10": -0.045463309741029745,
+              "median": -0.0038984932114839235,
+              "p90": 0.07606979975109929,
+              "top_five_fraction_of_positive_labels": 0.6479637634128995
+            }
+          },
+          "short": {
+            "core_crypto_funding_cadence_shock": null,
+            "core_crypto_funding_cadence_level": null,
+            "core_crypto_funding_cadence_price": null
+          }
+        },
+        "8": {
+          "long": {
+            "core_crypto_funding_cadence_shock": {
+              "mean": 0.016943131895336923,
+              "labels": 40,
+              "up_5pct": 0.325,
+              "down_5pct": 0.4,
+              "p10": -0.14512671287888626,
+              "median": -0.024073844771759764,
+              "p90": 0.2036874241019084,
+              "top_five_fraction_of_positive_labels": 0.5704489409594079
+            },
+            "core_crypto_funding_cadence_level": {
+              "mean": 0.00746848036157001,
+              "labels": 40,
+              "up_5pct": 0.3,
+              "down_5pct": 0.375,
+              "p10": -0.11958663267031969,
+              "median": -0.024073844771759764,
+              "p90": 0.17128569178860775,
+              "top_five_fraction_of_positive_labels": 0.5495151655282269
+            },
+            "core_crypto_funding_cadence_price": {
+              "mean": 0.012344727136901872,
+              "labels": 40,
+              "up_5pct": 0.25,
+              "down_5pct": 0.1,
+              "p10": -0.04412731762498221,
+              "median": -0.002508556404929303,
+              "p90": 0.07757008247777655,
+              "top_five_fraction_of_positive_labels": 0.6397629954225568
+            }
+          },
+          "short": {
+            "core_crypto_funding_cadence_shock": null,
+            "core_crypto_funding_cadence_level": null,
+            "core_crypto_funding_cadence_price": null
+          }
+        }
+      }
+    },
+    "pooled": {
+      "native": {
+        "gross": {
+          "core_crypto_funding_cadence_shock": {
+            "status": "ok",
+            "ic_mean": -0.046238,
+            "ic_std": 0.173504,
+            "ir": -0.2665,
+            "ic_positive_ratio": 0.3962,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -0.1689,
+            "group_final_equity": {
+              "Group_1": 1.0784,
+              "Group_2": 0.9358,
+              "Group_3": 0.8877,
+              "Group_4": 1.0383,
+              "Group_5": 0.9095
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/pooled/gross/core_crypto_funding_cadence_shock",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_level": {
+            "status": "ok",
+            "ic_mean": -0.030023,
+            "ic_std": 0.120912,
+            "ir": -0.2483,
+            "ic_positive_ratio": 0.4151,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -0.1203,
+            "group_final_equity": {
+              "Group_1": 0.9244,
+              "Group_2": 0.9236,
+              "Group_3": 1.0799,
+              "Group_4": 1.1357,
+              "Group_5": 0.8041
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/pooled/gross/core_crypto_funding_cadence_level",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_price": {
+            "status": "ok",
+            "ic_mean": 0.086848,
+            "ic_std": 0.166468,
+            "ir": 0.5217,
+            "ic_positive_ratio": 0.6604,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 0.3556,
+            "group_final_equity": {
+              "Group_1": 0.6873,
+              "Group_2": 0.9887,
+              "Group_3": 0.9868,
+              "Group_4": 1.2009,
+              "Group_5": 1.0429
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/pooled/gross/core_crypto_funding_cadence_price",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        },
+        "funded": {
+          "core_crypto_funding_cadence_shock": {
+            "status": "ok",
+            "ic_mean": -0.02565,
+            "ic_std": 0.174919,
+            "ir": -0.1466,
+            "ic_positive_ratio": 0.4151,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": -0.0661,
+            "group_final_equity": {
+              "Group_1": 1.1131,
+              "Group_2": 0.96,
+              "Group_3": 0.9267,
+              "Group_4": 1.082,
+              "Group_5": 1.0471
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/pooled/funded/core_crypto_funding_cadence_shock",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_level": {
+            "status": "ok",
+            "ic_mean": 0.0005,
+            "ic_std": 0.125125,
+            "ir": 0.004,
+            "ic_positive_ratio": 0.4906,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 0.1575,
+            "group_final_equity": {
+              "Group_1": 0.9175,
+              "Group_2": 0.9192,
+              "Group_3": 1.0784,
+              "Group_4": 1.142,
+              "Group_5": 1.075
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/pooled/funded/core_crypto_funding_cadence_level",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          },
+          "core_crypto_funding_cadence_price": {
+            "status": "ok",
+            "ic_mean": 0.082438,
+            "ic_std": 0.169253,
+            "ir": 0.4871,
+            "ic_positive_ratio": 0.6226,
+            "ic_count": 53,
+            "n_groups": 5,
+            "long_short_spread": 0.2812,
+            "group_final_equity": {
+              "Group_1": 0.8295,
+              "Group_2": 1.0046,
+              "Group_3": 0.9919,
+              "Group_4": 1.2136,
+              "Group_5": 1.1107
+            },
+            "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_funding_interval_20261126_v1/diagnostics/pooled/funded/core_crypto_funding_cadence_price",
+            "files": [
+              "ic_series.csv",
+              "ic_summary.json",
+              "group_equity.csv"
+            ]
+          }
+        }
+      },
+      "verified_rank_ic_rows": 318,
+      "matched": {
+        "long": [
+          {
+            "clock": "2025-05-31T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "LPT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "LPT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "CATI/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-06-06T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "RVN/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "RVN/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "LPT/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-06-08T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "MASK/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "MASK/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "GRASS/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-06-11T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "AXL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "AXL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "UMA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-07-21T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "XTZ/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "XTZ/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "MEW/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-08-20T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "API3/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "API3/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "SKL/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-09-30T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "SUPER/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "SUPER/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "EIGEN/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-10-21T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "BIO/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "BIO/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "FET/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-10-28T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ME/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ME/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "EIGEN/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-11-10T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "KAVA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "KAVA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "FLUX/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-11-28T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ORCA/USDT:USDT",
+                "SUPER/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ORCA/USDT:USDT",
+                "TURBO/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "DASH/USDT:USDT",
+                "ZEN/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-11-30T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "SKL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "SUPER/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "TURBO/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-12-06T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "LUNA2/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "SPELL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "BAT/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-12-26T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "BANANA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "BANANA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "METIS/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2025-12-28T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ONT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ONT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "BANANA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-01-01T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "POLYX/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "POLYX/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ZRX/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-01-10T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "GMT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "GMT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "IOST/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-01-18T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "AXS/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "AXS/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "DASH/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-01-20T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "DUSK/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ME/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ORDI/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-01-26T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "AUCTION/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "AUCTION/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "KAIA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-02T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ZK/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ZK/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "C98/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-03T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ZIL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ZIL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ROSE/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-13T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ME/USDT:USDT",
+                "MOVE/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ME/USDT:USDT",
+                "MOVE/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ZRO/USDT:USDT",
+                "AXS/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-17T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "RPL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "RPL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "COMP/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-18T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ORCA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ORCA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "RPL/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-02-25T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "STEEM/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "STEEM/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "UMA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-03-13T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "OGN/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "TURBO/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "API3/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-03-17T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "G/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "G/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "THE/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-03-19T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ANKR/USDT:USDT",
+                "ENJ/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ENJ/USDT:USDT",
+                "ANKR/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "POLYX/USDT:USDT",
+                "THE/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-03-21T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "WAXP/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "WAXP/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ENJ/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-03-25T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ONT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ONT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "SUN/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-04-09T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ENJ/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ENJ/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ONG/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-04-27T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ORCA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ORCA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "AXS/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-05-30T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ID/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ID/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "FIDA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-06-01T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "HIVE/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "HIVE/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "PHA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-06-08T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "FIDA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "FIDA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "MANTA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-07-12T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "MORPHO/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-07-14T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "1000XEC/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "1000XEC/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "LUMIA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-07-29T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "COTI/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ZIL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "1000XEC/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-08-22T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ONG/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "COTI/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "XMR/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-08-27T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "ONG/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "ONG/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "POL/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-09-03T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "ONG/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-09-11T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "IOST/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "IOST/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "IOST/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-09-14T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "MTL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "POWR/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "KAVA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-09-15T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "MTL/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "MINA/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-09-21T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "G/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "G/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "G/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-10-06T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "RLC/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "RLC/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "STRK/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-10-10T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "KAIA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "KAIA/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "OGN/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-10-13T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "GTC/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "RSR/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "STRK/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-10-22T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "IOST/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "IOST/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "GTC/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-10-26T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "T/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "COMP/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-11-04T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "HOT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "1000CAT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "BEAMX/USDT:USDT"
+              ]
+            }
+          },
+          {
+            "clock": "2026-11-09T00:05:00+00:00",
+            "selections": {
+              "core_crypto_funding_cadence_shock": [
+                "HOT/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_level": [
+                "CYBER/USDT:USDT"
+              ],
+              "core_crypto_funding_cadence_price": [
+                "CYBER/USDT:USDT"
+              ]
+            }
+          }
+        ],
+        "short": []
+      },
+      "economics": {
+        "15": {
+          "long": {
+            "core_crypto_funding_cadence_shock": {
+              "mean": 0.013886745485693226,
+              "labels": 56,
+              "up_5pct": 0.2857142857142857,
+              "down_5pct": 0.4107142857142857,
+              "p10": -0.13058013516944278,
+              "median": -0.030638679570813364,
+              "p90": 0.19085796930197557,
+              "top_five_fraction_of_positive_labels": 0.5154130541870944
+            },
+            "core_crypto_funding_cadence_level": {
+              "mean": 0.004081463591840954,
+              "labels": 56,
+              "up_5pct": 0.26785714285714285,
+              "down_5pct": 0.375,
+              "p10": -0.11216140534410793,
+              "median": -0.025426156483356062,
+              "p90": 0.16241164502265512,
+              "top_five_fraction_of_positive_labels": 0.4548098753457994
+            },
+            "core_crypto_funding_cadence_price": {
+              "mean": -0.0048438851765558255,
+              "labels": 56,
+              "up_5pct": 0.19642857142857142,
+              "down_5pct": 0.23214285714285715,
+              "p10": -0.08047301588026333,
+              "median": -0.012695737664754656,
+              "p90": 0.06471164279601373,
+              "top_five_fraction_of_positive_labels": 0.5982934549198518
+            }
+          },
+          "short": {
+            "core_crypto_funding_cadence_shock": null,
+            "core_crypto_funding_cadence_level": null,
+            "core_crypto_funding_cadence_price": null
+          }
+        },
+        "8": {
+          "long": {
+            "core_crypto_funding_cadence_shock": {
+              "mean": 0.015281386852973783,
+              "labels": 56,
+              "up_5pct": 0.2857142857142857,
+              "down_5pct": 0.4107142857142857,
+              "p10": -0.1293776974745703,
+              "median": -0.02929846822779384,
+              "p90": 0.19247616486524177,
+              "top_five_fraction_of_positive_labels": 0.5128723184683867
+            },
+            "core_crypto_funding_cadence_level": {
+              "mean": 0.00546249941255858,
+              "labels": 56,
+              "up_5pct": 0.26785714285714285,
+              "down_5pct": 0.375,
+              "p10": -0.11095477491269314,
+              "median": -0.024073844771759764,
+              "p90": 0.16400101603006306,
+              "top_five_fraction_of_positive_labels": 0.4517416686626706
+            },
+            "core_crypto_funding_cadence_price": {
+              "mean": -0.0034530790198333944,
+              "labels": 56,
+              "up_5pct": 0.19642857142857142,
+              "down_5pct": 0.23214285714285715,
+              "p10": -0.07918808189817486,
+              "median": -0.011313427792696697,
+              "p90": 0.06619794922516724,
+              "top_five_fraction_of_positive_labels": 0.5898453617126901
+            }
+          },
+          "short": {
+            "core_crypto_funding_cadence_shock": null,
+            "core_crypto_funding_cadence_level": null,
+            "core_crypto_funding_cadence_price": null
+          }
+        }
+      }
+    }
+  },
+  "admission": {
+    "long": {
+      "advance": false,
+      "checks": {
+        "pooled_rank_ic": false,
+        "annual_rank_ic": false,
+        "event_day_support": true,
+        "tails_15bp": false,
+        "2025_mean_15bp": true,
+        "2026_mean_15bp": true,
+        "tails_8bp": false,
+        "2025_mean_8bp": true,
+        "2026_mean_8bp": true
+      }
+    },
+    "short": {
+      "advance": false,
+      "checks": {
+        "pooled_rank_ic": false,
+        "annual_rank_ic": false,
+        "event_day_support": false,
+        "tails_15bp": false,
+        "2025_mean_15bp": false,
+        "2026_mean_15bp": false,
+        "tails_8bp": false,
+        "2025_mean_8bp": false,
+        "2026_mean_8bp": false
+      }
+    }
+  },
+  "funded_accounts": 0,
+  "orders_enabled": false
+}

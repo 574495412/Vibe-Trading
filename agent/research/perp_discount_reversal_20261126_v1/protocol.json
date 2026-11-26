@@ -1,0 +1,26 @@
+{
+  "objective": "Improve crypto perpetual factor selection and the capture of large genuine winners, then verify any promoted factor in Freqtrade against the archived online NFI strategy across longer comparable account windows.",
+  "hypothesis": "After a large negative four-hour move, a wider-than-typical discount of the traded perpetual close to its synchronized exchange mark close helps rank the next day's rebounds.",
+  "source_boundary": "The formula is local. The creator's Glassnode sell-off report and Bianchi, Babiak and Dickerson's liquidity-provision paper motivate the hypothesis. Neither specifies this input or establishes its result. The mark is an exchange valuation series, not liquidation volume or a fill.",
+  "sources": {
+    "creator_report_index": "https://www.youtube.com/watch?v=_gcp4sqeAKM",
+    "paper_accepted_version": "https://eprints.lancs.ac.uk/id/eprint/172093/",
+    "exchange_market_data": "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data",
+    "exchange_archive": "https://github.com/binance/binance-public-data/",
+    "binance_copy_metrics": "https://www.binance.com/en-IN/support/faq/detail/607c124c574a417bbf734f9035ee9d28",
+    "okx_public_lead_history": "https://www.okx.com/docs-v5/en/#copy-trading-rest-api-get-lead-trader-lead-position-history"
+  },
+  "cohort": "Existing 313-day dynamic top-80 schedule with frozen November contract identities, exactly as in the archived NFI parallel work. January 1, 2026 through November 9, 2026 05:00 UTC. Discovery only. UTC July 1 is an embargoed segment boundary for labels.",
+  "formula": {
+    "selloff_control": "max(-log(four_hour_close / four_hour_open) / sample_stdev(previous 42 completed four-hour log open-to-close returns), 0); zero volatility is unavailable",
+    "discount_control": "max(log(mark_close / traded_close), 0) / max(median(abs(previous 42 four-hour clock-aligned log mark/trade closes)), 0.0001). Mark and trade use corresponding completed five-minute closes. Zero-trade candles have unavailable basis.",
+    "combined": "selloff_control * discount_control; all three factors use common input and label support."
+  },
+  "decision_clock": "Four-hour close using data finished at that instant. First eligible label quote is the trade-candle OPEN five minutes later. No revenues before this point. Label exits use the same quote type and require actual positive traded volume.",
+  "primary": "24h non-overlapping labels, 00:00 UTC signal, full and two independent calendar slices of the same discovery data.",
+  "secondary": "4h non-overlapping at all six UTC anchors and 72h non-overlapping every third UTC date from January 1. Diagnostic only, cannot overturn the primary outcome.",
+  "tail": "At shared dates require at least eight strictly positive, label-valid ranks of both the candidate and price-only control. Compare the first eight per factor, descending score and ascending pair on exact ties. Report count, rate at or above +5%, rate at or below -5%, p10, median, p90 and largest-five share of positive labels. Labels account for a modeled 15bp entry and exit haircut each, with no funding or fill inference.",
+  "advance": "Require positive native status for all primary windows, full IC > .03, IR > .5 and positive IC share > .55, at least 40 full IC dates, positive IC in both discovery slices, full IC better than either control, and at least 40 paired tail dates with strictly higher +5% rate, no higher -5% rate and no lower median than the price-only control. No re-tuning this version after results.",
+  "account_followthrough": "For passing factors, freeze standalone and archived-NFI-plus-factor versions with matched Freqtrade starting equity, slots, historical eligible universe, leverage, execution, fee, funding and five-minute marked NAV. Inspect contribution of large winning trades, concentration and losses. Require comparison in the separate later window and a longer window before declaring superiority.",
+  "orders_enabled": false
+}

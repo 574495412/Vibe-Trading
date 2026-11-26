@@ -1,0 +1,1496 @@
+{
+  "freeze": {
+    "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/freeze.json",
+    "sha256": "178611735a391520083149e8ddee1199da9f482b1741eb28182ac6fc766fc8c2"
+  },
+  "data": {
+    "causal_prefix_reproductions": 2,
+    "independent_source_reads": {
+      "1d-futures": 222
+    }
+  },
+  "cases": {
+    "2025_15bp": {
+      "matched_clocks": 54,
+      "native_rank_ic_clocks": 14,
+      "native": {
+        "market_salience": {
+          "status": "ok",
+          "ic_mean": -0.011783,
+          "ic_std": 0.495349,
+          "ir": -0.0238,
+          "ic_positive_ratio": 0.5,
+          "ic_count": 14,
+          "n_groups": 5,
+          "long_short_spread": -0.0056,
+          "group_final_equity": {
+            "Group_1": 1.09,
+            "Group_2": 1.0941,
+            "Group_3": 1.1023,
+            "Group_4": 1.0888,
+            "Group_5": 1.0844
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2025_15bp/market_salience",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "price_reversal": {
+          "status": "ok",
+          "ic_mean": -0.090247,
+          "ic_std": 0.399092,
+          "ir": -0.2261,
+          "ic_positive_ratio": 0.3571,
+          "ic_count": 14,
+          "n_groups": 5,
+          "long_short_spread": -0.0133,
+          "group_final_equity": {
+            "Group_1": 1.0929,
+            "Group_2": 1.1046,
+            "Group_3": 1.0895,
+            "Group_4": 1.1037,
+            "Group_5": 1.0796
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2025_15bp/price_reversal",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "quote_turnover": {
+          "status": "ok",
+          "ic_mean": -0.271154,
+          "ic_std": 0.38785,
+          "ir": -0.6991,
+          "ic_positive_ratio": 0.2857,
+          "ic_count": 14,
+          "n_groups": 5,
+          "long_short_spread": -0.0289,
+          "group_final_equity": {
+            "Group_1": 1.1092,
+            "Group_2": 1.1122,
+            "Group_3": 1.0728,
+            "Group_4": 1.0858,
+            "Group_5": 1.0803
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2025_15bp/quote_turnover",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        }
+      },
+      "top_trade": {
+        "market_salience": {
+          "mean_observed_payoff": 0.006570142070253435,
+          "positive_tail_count": 10,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2025-01-19T11:40:00+00:00": "PNUT/USDT:USDT",
+            "2025-01-19T22:50:00+00:00": "UNI/USDT:USDT",
+            "2025-01-20T17:40:00+00:00": "WLD/USDT:USDT",
+            "2025-01-24T02:05:00+00:00": "COW/USDT:USDT",
+            "2025-01-27T07:30:00+00:00": "XLM/USDT:USDT",
+            "2025-02-02T18:55:00+00:00": "BOME/USDT:USDT",
+            "2025-02-02T19:00:00+00:00": "WLD/USDT:USDT",
+            "2025-02-03T00:45:00+00:00": "ADA/USDT:USDT",
+            "2025-02-03T01:55:00+00:00": "RUNE/USDT:USDT",
+            "2025-02-03T03:30:00+00:00": "PNUT/USDT:USDT",
+            "2025-02-03T05:00:00+00:00": "DOGE/USDT:USDT",
+            "2025-02-04T05:35:00+00:00": "AVAX/USDT:USDT",
+            "2025-02-04T07:40:00+00:00": "IO/USDT:USDT",
+            "2025-02-12T13:40:00+00:00": "LDO/USDT:USDT",
+            "2025-02-23T20:35:00+00:00": "HBAR/USDT:USDT",
+            "2025-02-24T10:35:00+00:00": "XLM/USDT:USDT",
+            "2025-02-24T19:45:00+00:00": "VIRTUAL/USDT:USDT",
+            "2025-02-25T07:35:00+00:00": "WLD/USDT:USDT",
+            "2025-02-28T02:35:00+00:00": "UNI/USDT:USDT",
+            "2025-03-07T00:40:00+00:00": "XRP/USDT:USDT",
+            "2025-03-07T00:55:00+00:00": "JUP/USDT:USDT",
+            "2025-03-10T19:00:00+00:00": "TRB/USDT:USDT",
+            "2025-03-11T00:55:00+00:00": "LDO/USDT:USDT",
+            "2025-03-11T01:05:00+00:00": "INJ/USDT:USDT",
+            "2025-03-16T19:20:00+00:00": "AAVE/USDT:USDT",
+            "2025-04-07T06:55:00+00:00": "LTC/USDT:USDT",
+            "2025-05-30T16:35:00+00:00": "1000FLOKI/USDT:USDT",
+            "2025-06-05T19:20:00+00:00": "TIA/USDT:USDT",
+            "2025-06-13T00:35:00+00:00": "SOL/USDT:USDT",
+            "2025-06-13T00:40:00+00:00": "WIF/USDT:USDT",
+            "2025-06-20T22:10:00+00:00": "ONDO/USDT:USDT",
+            "2025-07-24T06:45:00+00:00": "INJ/USDT:USDT",
+            "2025-08-14T12:35:00+00:00": "HBAR/USDT:USDT",
+            "2025-08-19T14:30:00+00:00": "NEAR/USDT:USDT",
+            "2025-09-21T16:45:00+00:00": "ALGO/USDT:USDT",
+            "2025-09-22T06:05:00+00:00": "ADA/USDT:USDT",
+            "2025-09-28T10:05:00+00:00": "AAVE/USDT:USDT",
+            "2025-10-10T21:25:00+00:00": "AVAX/USDT:USDT",
+            "2025-10-10T21:30:00+00:00": "SAND/USDT:USDT",
+            "2025-10-10T21:40:00+00:00": "ADA/USDT:USDT",
+            "2025-10-10T22:05:00+00:00": "ORDI/USDT:USDT",
+            "2025-10-10T22:20:00+00:00": "ADA/USDT:USDT",
+            "2025-10-11T00:20:00+00:00": "ZEC/USDT:USDT",
+            "2025-10-15T19:55:00+00:00": "1000SHIB/USDT:USDT",
+            "2025-10-15T20:35:00+00:00": "DOT/USDT:USDT",
+            "2025-10-29T18:40:00+00:00": "FIL/USDT:USDT",
+            "2025-11-03T15:35:00+00:00": "APT/USDT:USDT",
+            "2025-11-04T21:35:00+00:00": "DOGE/USDT:USDT",
+            "2025-11-05T01:20:00+00:00": "AVAX/USDT:USDT",
+            "2025-11-20T23:40:00+00:00": "XRP/USDT:USDT",
+            "2025-11-21T07:35:00+00:00": "AXS/USDT:USDT",
+            "2025-11-21T07:50:00+00:00": "GALA/USDT:USDT",
+            "2025-12-01T00:55:00+00:00": "ONDO/USDT:USDT",
+            "2025-12-21T21:45:00+00:00": "ADA/USDT:USDT"
+          }
+        },
+        "price_reversal": {
+          "mean_observed_payoff": 0.00638864481048065,
+          "positive_tail_count": 8,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2025-01-19T11:40:00+00:00": "PNUT/USDT:USDT",
+            "2025-01-19T22:50:00+00:00": "GALA/USDT:USDT",
+            "2025-01-20T17:40:00+00:00": "POPCAT/USDT:USDT",
+            "2025-01-24T02:05:00+00:00": "COW/USDT:USDT",
+            "2025-01-27T07:30:00+00:00": "XLM/USDT:USDT",
+            "2025-02-02T18:55:00+00:00": "BOME/USDT:USDT",
+            "2025-02-02T19:00:00+00:00": "DOGS/USDT:USDT",
+            "2025-02-03T00:45:00+00:00": "WIF/USDT:USDT",
+            "2025-02-03T01:55:00+00:00": "RUNE/USDT:USDT",
+            "2025-02-03T03:30:00+00:00": "PNUT/USDT:USDT",
+            "2025-02-03T05:00:00+00:00": "AXS/USDT:USDT",
+            "2025-02-04T05:35:00+00:00": "PEOPLE/USDT:USDT",
+            "2025-02-04T07:40:00+00:00": "IO/USDT:USDT",
+            "2025-02-12T13:40:00+00:00": "LDO/USDT:USDT",
+            "2025-02-23T20:35:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-02-24T10:35:00+00:00": "WLD/USDT:USDT",
+            "2025-02-24T19:45:00+00:00": "PENDLE/USDT:USDT",
+            "2025-02-25T07:35:00+00:00": "WLD/USDT:USDT",
+            "2025-02-28T02:35:00+00:00": "UNI/USDT:USDT",
+            "2025-03-07T00:40:00+00:00": "XRP/USDT:USDT",
+            "2025-03-07T00:55:00+00:00": "JUP/USDT:USDT",
+            "2025-03-10T19:00:00+00:00": "ALGO/USDT:USDT",
+            "2025-03-11T00:55:00+00:00": "LDO/USDT:USDT",
+            "2025-03-11T01:05:00+00:00": "INJ/USDT:USDT",
+            "2025-03-16T19:20:00+00:00": "1000BONK/USDT:USDT",
+            "2025-04-07T06:55:00+00:00": "LTC/USDT:USDT",
+            "2025-05-30T16:35:00+00:00": "PNUT/USDT:USDT",
+            "2025-06-05T19:20:00+00:00": "TIA/USDT:USDT",
+            "2025-06-13T00:35:00+00:00": "SOL/USDT:USDT",
+            "2025-06-13T00:40:00+00:00": "WIF/USDT:USDT",
+            "2025-06-20T22:10:00+00:00": "IO/USDT:USDT",
+            "2025-07-24T06:45:00+00:00": "INJ/USDT:USDT",
+            "2025-08-14T12:35:00+00:00": "HBAR/USDT:USDT",
+            "2025-08-19T14:30:00+00:00": "HBAR/USDT:USDT",
+            "2025-09-21T16:45:00+00:00": "ALGO/USDT:USDT",
+            "2025-09-22T06:05:00+00:00": "ETC/USDT:USDT",
+            "2025-09-28T10:05:00+00:00": "BCH/USDT:USDT",
+            "2025-10-10T21:25:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-10-10T21:30:00+00:00": "SAND/USDT:USDT",
+            "2025-10-10T21:40:00+00:00": "ONDO/USDT:USDT",
+            "2025-10-10T22:05:00+00:00": "RENDER/USDT:USDT",
+            "2025-10-10T22:20:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-10-11T00:20:00+00:00": "ZEN/USDT:USDT",
+            "2025-10-15T19:55:00+00:00": "1000SHIB/USDT:USDT",
+            "2025-10-15T20:35:00+00:00": "PYTH/USDT:USDT",
+            "2025-10-29T18:40:00+00:00": "RENDER/USDT:USDT",
+            "2025-11-03T15:35:00+00:00": "APT/USDT:USDT",
+            "2025-11-04T21:35:00+00:00": "TIA/USDT:USDT",
+            "2025-11-05T01:20:00+00:00": "AVAX/USDT:USDT",
+            "2025-11-20T23:40:00+00:00": "ETH/USDT:USDT",
+            "2025-11-21T07:35:00+00:00": "NEAR/USDT:USDT",
+            "2025-11-21T07:50:00+00:00": "TIA/USDT:USDT",
+            "2025-12-01T00:55:00+00:00": "SEI/USDT:USDT",
+            "2025-12-21T21:45:00+00:00": "ALGO/USDT:USDT"
+          }
+        },
+        "quote_turnover": {
+          "mean_observed_payoff": 0.007044373443222825,
+          "positive_tail_count": 13,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2025-01-19T11:40:00+00:00": "PNUT/USDT:USDT",
+            "2025-01-19T22:50:00+00:00": "ADA/USDT:USDT",
+            "2025-01-20T17:40:00+00:00": "XRP/USDT:USDT",
+            "2025-01-24T02:05:00+00:00": "1MBABYDOGE/USDT:USDT",
+            "2025-01-27T07:30:00+00:00": "DOT/USDT:USDT",
+            "2025-02-02T18:55:00+00:00": "PEOPLE/USDT:USDT",
+            "2025-02-02T19:00:00+00:00": "WLD/USDT:USDT",
+            "2025-02-03T00:45:00+00:00": "WIF/USDT:USDT",
+            "2025-02-03T01:55:00+00:00": "XRP/USDT:USDT",
+            "2025-02-03T03:30:00+00:00": "PNUT/USDT:USDT",
+            "2025-02-03T05:00:00+00:00": "DOGE/USDT:USDT",
+            "2025-02-04T05:35:00+00:00": "AVAX/USDT:USDT",
+            "2025-02-04T07:40:00+00:00": "GALA/USDT:USDT",
+            "2025-02-12T13:40:00+00:00": "ADA/USDT:USDT",
+            "2025-02-23T20:35:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-02-24T10:35:00+00:00": "DOGE/USDT:USDT",
+            "2025-02-24T19:45:00+00:00": "VIRTUAL/USDT:USDT",
+            "2025-02-25T07:35:00+00:00": "WLD/USDT:USDT",
+            "2025-02-28T02:35:00+00:00": "ETH/USDT:USDT",
+            "2025-03-07T00:40:00+00:00": "XRP/USDT:USDT",
+            "2025-03-07T00:55:00+00:00": "LINK/USDT:USDT",
+            "2025-03-10T19:00:00+00:00": "ETH/USDT:USDT",
+            "2025-03-11T00:55:00+00:00": "IOST/USDT:USDT",
+            "2025-03-11T01:05:00+00:00": "FIL/USDT:USDT",
+            "2025-03-16T19:20:00+00:00": "LINK/USDT:USDT",
+            "2025-04-07T06:55:00+00:00": "LTC/USDT:USDT",
+            "2025-05-30T16:35:00+00:00": "SUI/USDT:USDT",
+            "2025-06-05T19:20:00+00:00": "TIA/USDT:USDT",
+            "2025-06-13T00:35:00+00:00": "SOL/USDT:USDT",
+            "2025-06-13T00:40:00+00:00": "LINK/USDT:USDT",
+            "2025-06-20T22:10:00+00:00": "ONDO/USDT:USDT",
+            "2025-07-24T06:45:00+00:00": "ONDO/USDT:USDT",
+            "2025-08-14T12:35:00+00:00": "ADA/USDT:USDT",
+            "2025-08-19T14:30:00+00:00": "NEAR/USDT:USDT",
+            "2025-09-21T16:45:00+00:00": "1000FLOKI/USDT:USDT",
+            "2025-09-22T06:05:00+00:00": "ADA/USDT:USDT",
+            "2025-09-28T10:05:00+00:00": "AAVE/USDT:USDT",
+            "2025-10-10T21:25:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-10-10T21:30:00+00:00": "SEI/USDT:USDT",
+            "2025-10-10T21:40:00+00:00": "ADA/USDT:USDT",
+            "2025-10-10T22:05:00+00:00": "SOL/USDT:USDT",
+            "2025-10-10T22:20:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-10-11T00:20:00+00:00": "ZEC/USDT:USDT",
+            "2025-10-15T19:55:00+00:00": "XRP/USDT:USDT",
+            "2025-10-15T20:35:00+00:00": "DOT/USDT:USDT",
+            "2025-10-29T18:40:00+00:00": "SUI/USDT:USDT",
+            "2025-11-03T15:35:00+00:00": "HBAR/USDT:USDT",
+            "2025-11-04T21:35:00+00:00": "DOGE/USDT:USDT",
+            "2025-11-05T01:20:00+00:00": "ZEC/USDT:USDT",
+            "2025-11-20T23:40:00+00:00": "ETH/USDT:USDT",
+            "2025-11-21T07:35:00+00:00": "NEAR/USDT:USDT",
+            "2025-11-21T07:50:00+00:00": "FIL/USDT:USDT",
+            "2025-12-01T00:55:00+00:00": "ARB/USDT:USDT",
+            "2025-12-21T21:45:00+00:00": "ADA/USDT:USDT"
+          }
+        }
+      },
+      "capacity_clocks": 3,
+      "same_count_capacity_diagnostic": {
+        "market_salience": {
+          "2025-02-02T19:00:00+00:00": {
+            "chosen": [
+              "WLD/USDT:USDT",
+              "DOGS/USDT:USDT",
+              "DYDX/USDT:USDT",
+              "NOT/USDT:USDT",
+              "TURBO/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "DOGS/USDT:USDT",
+              "DYDX/USDT:USDT",
+              "EIGEN/USDT:USDT",
+              "TURBO/USDT:USDT",
+              "WLD/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.015437605961268488
+          },
+          "2025-02-03T01:55:00+00:00": {
+            "chosen": [
+              "RUNE/USDT:USDT",
+              "HBAR/USDT:USDT",
+              "LINK/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "XRP/USDT:USDT",
+              "DOT/USDT:USDT",
+              "1000PEPE/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "HBAR/USDT:USDT",
+              "LINK/USDT:USDT",
+              "LTC/USDT:USDT",
+              "RUNE/USDT:USDT",
+              "XRP/USDT:USDT"
+            ],
+            "normalized_outcome_difference": -0.0016578576349146126
+          },
+          "2025-02-04T07:40:00+00:00": {
+            "chosen": [
+              "IO/USDT:USDT",
+              "APE/USDT:USDT",
+              "GALA/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "APE/USDT:USDT",
+              "GALA/USDT:USDT",
+              "IO/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          }
+        },
+        "price_reversal": {
+          "2025-02-02T19:00:00+00:00": {
+            "chosen": [
+              "DOGS/USDT:USDT",
+              "WLD/USDT:USDT",
+              "NOT/USDT:USDT",
+              "1MBABYDOGE/USDT:USDT",
+              "TURBO/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "DOGS/USDT:USDT",
+              "DYDX/USDT:USDT",
+              "EIGEN/USDT:USDT",
+              "TURBO/USDT:USDT",
+              "WLD/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.025480094643534828
+          },
+          "2025-02-03T01:55:00+00:00": {
+            "chosen": [
+              "RUNE/USDT:USDT",
+              "1000PEPE/USDT:USDT",
+              "HBAR/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "LINK/USDT:USDT",
+              "DOT/USDT:USDT",
+              "XRP/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "HBAR/USDT:USDT",
+              "LINK/USDT:USDT",
+              "LTC/USDT:USDT",
+              "RUNE/USDT:USDT",
+              "XRP/USDT:USDT"
+            ],
+            "normalized_outcome_difference": -0.0016578576349146126
+          },
+          "2025-02-04T07:40:00+00:00": {
+            "chosen": [
+              "IO/USDT:USDT",
+              "APE/USDT:USDT",
+              "GALA/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "APE/USDT:USDT",
+              "GALA/USDT:USDT",
+              "IO/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          }
+        },
+        "quote_turnover": {
+          "2025-02-02T19:00:00+00:00": {
+            "chosen": [
+              "WLD/USDT:USDT",
+              "EIGEN/USDT:USDT",
+              "DYDX/USDT:USDT",
+              "TURBO/USDT:USDT",
+              "DOGS/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "DOGS/USDT:USDT",
+              "DYDX/USDT:USDT",
+              "EIGEN/USDT:USDT",
+              "TURBO/USDT:USDT",
+              "WLD/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          },
+          "2025-02-03T01:55:00+00:00": {
+            "chosen": [
+              "XRP/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "RUNE/USDT:USDT",
+              "1000PEPE/USDT:USDT",
+              "LINK/USDT:USDT",
+              "LTC/USDT:USDT",
+              "HBAR/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "HBAR/USDT:USDT",
+              "LINK/USDT:USDT",
+              "LTC/USDT:USDT",
+              "RUNE/USDT:USDT",
+              "XRP/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          },
+          "2025-02-04T07:40:00+00:00": {
+            "chosen": [
+              "GALA/USDT:USDT",
+              "APE/USDT:USDT",
+              "IO/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "APE/USDT:USDT",
+              "GALA/USDT:USDT",
+              "IO/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          }
+        }
+      },
+      "excluded_clocks": {}
+    },
+    "2026_to_nov09_15bp": {
+      "matched_clocks": 26,
+      "native_rank_ic_clocks": 3,
+      "native": {
+        "market_salience": {
+          "status": "ok",
+          "ic_mean": -0.085714,
+          "ic_std": 0.412063,
+          "ir": -0.208,
+          "ic_positive_ratio": 0.3333,
+          "ic_count": 3,
+          "n_groups": 5,
+          "long_short_spread": 0.0049,
+          "group_final_equity": {
+            "Group_1": 1.0224,
+            "Group_2": 1.0297,
+            "Group_3": 1.0274,
+            "Group_4": 1.0189,
+            "Group_5": 1.0273
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2026_to_nov09_15bp/market_salience",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "price_reversal": {
+          "status": "ok",
+          "ic_mean": -0.011111,
+          "ic_std": 0.577435,
+          "ir": -0.0192,
+          "ic_positive_ratio": 0.3333,
+          "ic_count": 3,
+          "n_groups": 5,
+          "long_short_spread": -0.009,
+          "group_final_equity": {
+            "Group_1": 1.0255,
+            "Group_2": 1.02,
+            "Group_3": 1.0231,
+            "Group_4": 1.0313,
+            "Group_5": 1.0165
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2026_to_nov09_15bp/price_reversal",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "quote_turnover": {
+          "status": "ok",
+          "ic_mean": 0.293651,
+          "ic_std": 0.254588,
+          "ir": 1.1534,
+          "ic_positive_ratio": 0.6667,
+          "ic_count": 3,
+          "n_groups": 5,
+          "long_short_spread": 0.0136,
+          "group_final_equity": {
+            "Group_1": 1.0172,
+            "Group_2": 1.0261,
+            "Group_3": 1.0132,
+            "Group_4": 1.0347,
+            "Group_5": 1.0308
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2026_to_nov09_15bp/quote_turnover",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        }
+      },
+      "top_trade": {
+        "market_salience": {
+          "mean_observed_payoff": 0.005296673386472671,
+          "positive_tail_count": 5,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-01-31T14:40:00+00:00": "SUI/USDT:USDT",
+            "2026-01-31T17:35:00+00:00": "XMR/USDT:USDT",
+            "2026-01-31T18:45:00+00:00": "EIGEN/USDT:USDT",
+            "2026-02-05T15:35:00+00:00": "HBAR/USDT:USDT",
+            "2026-02-06T00:15:00+00:00": "ENA/USDT:USDT",
+            "2026-02-08T21:35:00+00:00": "JTO/USDT:USDT",
+            "2026-02-11T09:05:00+00:00": "ZRO/USDT:USDT",
+            "2026-02-23T00:40:00+00:00": "LINK/USDT:USDT",
+            "2026-02-28T06:55:00+00:00": "DASH/USDT:USDT",
+            "2026-03-27T09:15:00+00:00": "1000BONK/USDT:USDT",
+            "2026-05-24T08:55:00+00:00": "GRASS/USDT:USDT",
+            "2026-06-04T01:55:00+00:00": "W/USDT:USDT",
+            "2026-06-04T02:05:00+00:00": "1000PEPE/USDT:USDT",
+            "2026-06-05T06:20:00+00:00": "FIL/USDT:USDT",
+            "2026-06-05T06:25:00+00:00": "VIRTUAL/USDT:USDT",
+            "2026-06-05T18:55:00+00:00": "ZEC/USDT:USDT",
+            "2026-06-24T13:10:00+00:00": "1000FLOKI/USDT:USDT",
+            "2026-08-22T07:50:00+00:00": "OP/USDT:USDT",
+            "2026-09-23T14:20:00+00:00": "DASH/USDT:USDT",
+            "2026-10-02T18:40:00+00:00": "STRK/USDT:USDT",
+            "2026-10-02T18:50:00+00:00": "DOT/USDT:USDT",
+            "2026-10-08T15:25:00+00:00": "ARB/USDT:USDT",
+            "2026-10-09T06:35:00+00:00": "SKL/USDT:USDT",
+            "2026-10-15T02:25:00+00:00": "CRV/USDT:USDT",
+            "2026-10-29T20:55:00+00:00": "LDO/USDT:USDT",
+            "2026-11-05T15:55:00+00:00": "CRV/USDT:USDT"
+          }
+        },
+        "price_reversal": {
+          "mean_observed_payoff": 0.0055606892182873315,
+          "positive_tail_count": 4,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-01-31T14:40:00+00:00": "SUI/USDT:USDT",
+            "2026-01-31T17:35:00+00:00": "NEAR/USDT:USDT",
+            "2026-01-31T18:45:00+00:00": "EIGEN/USDT:USDT",
+            "2026-02-05T15:35:00+00:00": "SAND/USDT:USDT",
+            "2026-02-06T00:15:00+00:00": "ENA/USDT:USDT",
+            "2026-02-08T21:35:00+00:00": "TIA/USDT:USDT",
+            "2026-02-11T09:05:00+00:00": "ZRO/USDT:USDT",
+            "2026-02-23T00:40:00+00:00": "LINK/USDT:USDT",
+            "2026-02-28T06:55:00+00:00": "APE/USDT:USDT",
+            "2026-03-27T09:15:00+00:00": "1000BONK/USDT:USDT",
+            "2026-05-24T08:55:00+00:00": "GRASS/USDT:USDT",
+            "2026-06-04T01:55:00+00:00": "W/USDT:USDT",
+            "2026-06-04T02:05:00+00:00": "SUI/USDT:USDT",
+            "2026-06-05T06:20:00+00:00": "TIA/USDT:USDT",
+            "2026-06-05T06:25:00+00:00": "ETHFI/USDT:USDT",
+            "2026-06-05T18:55:00+00:00": "ZEC/USDT:USDT",
+            "2026-06-24T13:10:00+00:00": "1000FLOKI/USDT:USDT",
+            "2026-08-22T07:50:00+00:00": "OP/USDT:USDT",
+            "2026-09-23T14:20:00+00:00": "ICP/USDT:USDT",
+            "2026-10-02T18:40:00+00:00": "SAND/USDT:USDT",
+            "2026-10-02T18:50:00+00:00": "DOT/USDT:USDT",
+            "2026-10-08T15:25:00+00:00": "PENGU/USDT:USDT",
+            "2026-10-09T06:35:00+00:00": "SKL/USDT:USDT",
+            "2026-10-15T02:25:00+00:00": "CRV/USDT:USDT",
+            "2026-10-29T20:55:00+00:00": "ARB/USDT:USDT",
+            "2026-11-05T15:55:00+00:00": "CRV/USDT:USDT"
+          }
+        },
+        "quote_turnover": {
+          "mean_observed_payoff": 0.005594197229769316,
+          "positive_tail_count": 6,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-01-31T14:40:00+00:00": "SUI/USDT:USDT",
+            "2026-01-31T17:35:00+00:00": "NEAR/USDT:USDT",
+            "2026-01-31T18:45:00+00:00": "PENGU/USDT:USDT",
+            "2026-02-05T15:35:00+00:00": "HBAR/USDT:USDT",
+            "2026-02-06T00:15:00+00:00": "ENA/USDT:USDT",
+            "2026-02-08T21:35:00+00:00": "TIA/USDT:USDT",
+            "2026-02-11T09:05:00+00:00": "ZRO/USDT:USDT",
+            "2026-02-23T00:40:00+00:00": "LINK/USDT:USDT",
+            "2026-02-28T06:55:00+00:00": "DASH/USDT:USDT",
+            "2026-03-27T09:15:00+00:00": "PENGU/USDT:USDT",
+            "2026-05-24T08:55:00+00:00": "FIDA/USDT:USDT",
+            "2026-06-04T01:55:00+00:00": "SUSHI/USDT:USDT",
+            "2026-06-04T02:05:00+00:00": "ZEC/USDT:USDT",
+            "2026-06-05T06:20:00+00:00": "FIL/USDT:USDT",
+            "2026-06-05T06:25:00+00:00": "VIRTUAL/USDT:USDT",
+            "2026-06-05T18:55:00+00:00": "ZEC/USDT:USDT",
+            "2026-06-24T13:10:00+00:00": "1000LUNC/USDT:USDT",
+            "2026-08-22T07:50:00+00:00": "DASH/USDT:USDT",
+            "2026-09-23T14:20:00+00:00": "DASH/USDT:USDT",
+            "2026-10-02T18:40:00+00:00": "STRK/USDT:USDT",
+            "2026-10-02T18:50:00+00:00": "DOT/USDT:USDT",
+            "2026-10-08T15:25:00+00:00": "SUI/USDT:USDT",
+            "2026-10-09T06:35:00+00:00": "GTC/USDT:USDT",
+            "2026-10-15T02:25:00+00:00": "WLD/USDT:USDT",
+            "2026-10-29T20:55:00+00:00": "ARB/USDT:USDT",
+            "2026-11-05T15:55:00+00:00": "CRV/USDT:USDT"
+          }
+        }
+      },
+      "capacity_clocks": 1,
+      "same_count_capacity_diagnostic": {
+        "market_salience": {
+          "2026-06-04T02:05:00+00:00": {
+            "chosen": [
+              "1000PEPE/USDT:USDT",
+              "AVAX/USDT:USDT",
+              "SUI/USDT:USDT",
+              "DOT/USDT:USDT",
+              "FIL/USDT:USDT",
+              "ENA/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "AVAX/USDT:USDT",
+              "ENA/USDT:USDT",
+              "FIL/USDT:USDT",
+              "SUI/USDT:USDT",
+              "ZEC/USDT:USDT"
+            ],
+            "normalized_outcome_difference": -0.008740426623557673
+          }
+        },
+        "price_reversal": {
+          "2026-06-04T02:05:00+00:00": {
+            "chosen": [
+              "SUI/USDT:USDT",
+              "AVAX/USDT:USDT",
+              "DOT/USDT:USDT",
+              "FIL/USDT:USDT",
+              "1000PEPE/USDT:USDT",
+              "ZEC/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "AVAX/USDT:USDT",
+              "ENA/USDT:USDT",
+              "FIL/USDT:USDT",
+              "SUI/USDT:USDT",
+              "ZEC/USDT:USDT"
+            ],
+            "normalized_outcome_difference": -0.013247793682086867
+          }
+        },
+        "quote_turnover": {
+          "2026-06-04T02:05:00+00:00": {
+            "chosen": [
+              "ZEC/USDT:USDT",
+              "ENA/USDT:USDT",
+              "SUI/USDT:USDT",
+              "1000PEPE/USDT:USDT",
+              "FIL/USDT:USDT",
+              "AVAX/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "AVAX/USDT:USDT",
+              "ENA/USDT:USDT",
+              "FIL/USDT:USDT",
+              "SUI/USDT:USDT",
+              "ZEC/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          }
+        }
+      },
+      "excluded_clocks": {
+        "2026-10-29T20:05:00+00:00": [
+          "unfinished_natural_close"
+        ]
+      }
+    },
+    "2026_nov10_to_nov25_restart_15bp": {
+      "matched_clocks": 2,
+      "native_rank_ic_clocks": 0,
+      "native": {},
+      "top_trade": {
+        "market_salience": {
+          "mean_observed_payoff": 0.0017664813293056967,
+          "positive_tail_count": 0,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-11-14T20:55:00+00:00": "FARTCOIN/USDT:USDT",
+            "2026-11-20T15:20:00+00:00": "OP/USDT:USDT"
+          }
+        },
+        "price_reversal": {
+          "mean_observed_payoff": 0.0017664813293056967,
+          "positive_tail_count": 0,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-11-14T20:55:00+00:00": "FARTCOIN/USDT:USDT",
+            "2026-11-20T15:20:00+00:00": "OP/USDT:USDT"
+          }
+        },
+        "quote_turnover": {
+          "mean_observed_payoff": 0.011135415243292753,
+          "positive_tail_count": 1,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-11-14T20:55:00+00:00": "JUP/USDT:USDT",
+            "2026-11-20T15:20:00+00:00": "OP/USDT:USDT"
+          }
+        }
+      },
+      "capacity_clocks": 0,
+      "same_count_capacity_diagnostic": {
+        "market_salience": {},
+        "price_reversal": {},
+        "quote_turnover": {}
+      },
+      "excluded_clocks": {
+        "2026-11-20T15:25:00+00:00": [
+          "unfinished_natural_close"
+        ]
+      }
+    },
+    "2025_8bp": {
+      "matched_clocks": 60,
+      "native_rank_ic_clocks": 15,
+      "native": {
+        "market_salience": {
+          "status": "ok",
+          "ic_mean": 0.042173,
+          "ic_std": 0.462216,
+          "ir": 0.0912,
+          "ic_positive_ratio": 0.6667,
+          "ic_count": 15,
+          "n_groups": 5,
+          "long_short_spread": 0.0145,
+          "group_final_equity": {
+            "Group_1": 1.0871,
+            "Group_2": 1.103,
+            "Group_3": 1.1125,
+            "Group_4": 1.0807,
+            "Group_5": 1.1016
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2025_8bp/market_salience",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "price_reversal": {
+          "status": "ok",
+          "ic_mean": -0.007107,
+          "ic_std": 0.309195,
+          "ir": -0.023,
+          "ic_positive_ratio": 0.4,
+          "ic_count": 15,
+          "n_groups": 5,
+          "long_short_spread": -0.0001,
+          "group_final_equity": {
+            "Group_1": 1.0888,
+            "Group_2": 1.1161,
+            "Group_3": 1.1048,
+            "Group_4": 1.1148,
+            "Group_5": 1.0887
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2025_8bp/price_reversal",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "quote_turnover": {
+          "status": "ok",
+          "ic_mean": -0.221011,
+          "ic_std": 0.444547,
+          "ir": -0.4972,
+          "ic_positive_ratio": 0.2667,
+          "ic_count": 15,
+          "n_groups": 5,
+          "long_short_spread": -0.0262,
+          "group_final_equity": {
+            "Group_1": 1.113,
+            "Group_2": 1.1234,
+            "Group_3": 1.083,
+            "Group_4": 1.0964,
+            "Group_5": 1.0868
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2025_8bp/quote_turnover",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        }
+      },
+      "top_trade": {
+        "market_salience": {
+          "mean_observed_payoff": 0.007337938503735055,
+          "positive_tail_count": 14,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2025-01-19T11:40:00+00:00": "PNUT/USDT:USDT",
+            "2025-01-19T22:50:00+00:00": "UNI/USDT:USDT",
+            "2025-01-20T00:40:00+00:00": "AAVE/USDT:USDT",
+            "2025-01-20T17:40:00+00:00": "WLD/USDT:USDT",
+            "2025-01-24T02:05:00+00:00": "COW/USDT:USDT",
+            "2025-01-27T07:30:00+00:00": "XLM/USDT:USDT",
+            "2025-02-02T18:55:00+00:00": "BOME/USDT:USDT",
+            "2025-02-02T19:00:00+00:00": "WLD/USDT:USDT",
+            "2025-02-03T00:45:00+00:00": "ADA/USDT:USDT",
+            "2025-02-03T01:55:00+00:00": "RUNE/USDT:USDT",
+            "2025-02-03T02:00:00+00:00": "SOL/USDT:USDT",
+            "2025-02-03T02:55:00+00:00": "ICP/USDT:USDT",
+            "2025-02-03T03:30:00+00:00": "PNUT/USDT:USDT",
+            "2025-02-03T04:20:00+00:00": "LINK/USDT:USDT",
+            "2025-02-03T05:00:00+00:00": "DOGE/USDT:USDT",
+            "2025-02-04T05:35:00+00:00": "AVAX/USDT:USDT",
+            "2025-02-04T07:40:00+00:00": "IO/USDT:USDT",
+            "2025-02-12T13:40:00+00:00": "LDO/USDT:USDT",
+            "2025-02-23T20:35:00+00:00": "HBAR/USDT:USDT",
+            "2025-02-24T10:35:00+00:00": "XLM/USDT:USDT",
+            "2025-02-24T19:45:00+00:00": "VIRTUAL/USDT:USDT",
+            "2025-02-25T07:35:00+00:00": "WLD/USDT:USDT",
+            "2025-02-28T02:35:00+00:00": "UNI/USDT:USDT",
+            "2025-03-07T00:40:00+00:00": "XRP/USDT:USDT",
+            "2025-03-07T00:55:00+00:00": "JUP/USDT:USDT",
+            "2025-03-10T19:00:00+00:00": "TRB/USDT:USDT",
+            "2025-03-11T00:55:00+00:00": "LDO/USDT:USDT",
+            "2025-03-11T01:05:00+00:00": "INJ/USDT:USDT",
+            "2025-03-16T19:20:00+00:00": "AAVE/USDT:USDT",
+            "2025-04-07T06:55:00+00:00": "LTC/USDT:USDT",
+            "2025-05-30T16:35:00+00:00": "1000FLOKI/USDT:USDT",
+            "2025-06-05T19:20:00+00:00": "TIA/USDT:USDT",
+            "2025-06-13T00:35:00+00:00": "SOL/USDT:USDT",
+            "2025-06-13T00:40:00+00:00": "WIF/USDT:USDT",
+            "2025-06-20T22:10:00+00:00": "ONDO/USDT:USDT",
+            "2025-07-24T06:45:00+00:00": "INJ/USDT:USDT",
+            "2025-08-14T12:35:00+00:00": "HBAR/USDT:USDT",
+            "2025-08-19T14:30:00+00:00": "NEAR/USDT:USDT",
+            "2025-09-21T16:45:00+00:00": "ALGO/USDT:USDT",
+            "2025-09-22T06:05:00+00:00": "ADA/USDT:USDT",
+            "2025-09-28T10:05:00+00:00": "AAVE/USDT:USDT",
+            "2025-10-10T21:25:00+00:00": "AVAX/USDT:USDT",
+            "2025-10-10T21:30:00+00:00": "SAND/USDT:USDT",
+            "2025-10-10T21:40:00+00:00": "ADA/USDT:USDT",
+            "2025-10-10T22:05:00+00:00": "ORDI/USDT:USDT",
+            "2025-10-10T22:20:00+00:00": "ADA/USDT:USDT",
+            "2025-10-10T22:30:00+00:00": "ORDI/USDT:USDT",
+            "2025-10-10T23:10:00+00:00": "FARTCOIN/USDT:USDT",
+            "2025-10-11T00:20:00+00:00": "ZEC/USDT:USDT",
+            "2025-10-15T19:55:00+00:00": "1000SHIB/USDT:USDT",
+            "2025-10-15T20:35:00+00:00": "DOT/USDT:USDT",
+            "2025-10-29T18:40:00+00:00": "FIL/USDT:USDT",
+            "2025-11-03T15:35:00+00:00": "APT/USDT:USDT",
+            "2025-11-04T21:35:00+00:00": "DOGE/USDT:USDT",
+            "2025-11-05T01:20:00+00:00": "AVAX/USDT:USDT",
+            "2025-11-20T23:40:00+00:00": "XRP/USDT:USDT",
+            "2025-11-21T07:35:00+00:00": "AXS/USDT:USDT",
+            "2025-11-21T07:50:00+00:00": "GALA/USDT:USDT",
+            "2025-12-01T00:55:00+00:00": "ONDO/USDT:USDT",
+            "2025-12-21T21:45:00+00:00": "ADA/USDT:USDT"
+          }
+        },
+        "price_reversal": {
+          "mean_observed_payoff": 0.006947047946048123,
+          "positive_tail_count": 13,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2025-01-19T11:40:00+00:00": "PNUT/USDT:USDT",
+            "2025-01-19T22:50:00+00:00": "GALA/USDT:USDT",
+            "2025-01-20T00:40:00+00:00": "OP/USDT:USDT",
+            "2025-01-20T17:40:00+00:00": "POPCAT/USDT:USDT",
+            "2025-01-24T02:05:00+00:00": "COW/USDT:USDT",
+            "2025-01-27T07:30:00+00:00": "XLM/USDT:USDT",
+            "2025-02-02T18:55:00+00:00": "BOME/USDT:USDT",
+            "2025-02-02T19:00:00+00:00": "DOGS/USDT:USDT",
+            "2025-02-03T00:45:00+00:00": "WIF/USDT:USDT",
+            "2025-02-03T01:55:00+00:00": "RUNE/USDT:USDT",
+            "2025-02-03T02:00:00+00:00": "SOL/USDT:USDT",
+            "2025-02-03T02:55:00+00:00": "ICP/USDT:USDT",
+            "2025-02-03T03:30:00+00:00": "PNUT/USDT:USDT",
+            "2025-02-03T04:20:00+00:00": "LINK/USDT:USDT",
+            "2025-02-03T05:00:00+00:00": "AXS/USDT:USDT",
+            "2025-02-04T05:35:00+00:00": "PEOPLE/USDT:USDT",
+            "2025-02-04T07:40:00+00:00": "IO/USDT:USDT",
+            "2025-02-12T13:40:00+00:00": "LDO/USDT:USDT",
+            "2025-02-23T20:35:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-02-24T10:35:00+00:00": "WLD/USDT:USDT",
+            "2025-02-24T19:45:00+00:00": "PENDLE/USDT:USDT",
+            "2025-02-25T07:35:00+00:00": "WLD/USDT:USDT",
+            "2025-02-28T02:35:00+00:00": "UNI/USDT:USDT",
+            "2025-03-07T00:40:00+00:00": "XRP/USDT:USDT",
+            "2025-03-07T00:55:00+00:00": "JUP/USDT:USDT",
+            "2025-03-10T19:00:00+00:00": "ALGO/USDT:USDT",
+            "2025-03-11T00:55:00+00:00": "LDO/USDT:USDT",
+            "2025-03-11T01:05:00+00:00": "INJ/USDT:USDT",
+            "2025-03-16T19:20:00+00:00": "1000BONK/USDT:USDT",
+            "2025-04-07T06:55:00+00:00": "LTC/USDT:USDT",
+            "2025-05-30T16:35:00+00:00": "PNUT/USDT:USDT",
+            "2025-06-05T19:20:00+00:00": "TIA/USDT:USDT",
+            "2025-06-13T00:35:00+00:00": "SOL/USDT:USDT",
+            "2025-06-13T00:40:00+00:00": "WIF/USDT:USDT",
+            "2025-06-20T22:10:00+00:00": "IO/USDT:USDT",
+            "2025-07-24T06:45:00+00:00": "INJ/USDT:USDT",
+            "2025-08-14T12:35:00+00:00": "HBAR/USDT:USDT",
+            "2025-08-19T14:30:00+00:00": "HBAR/USDT:USDT",
+            "2025-09-21T16:45:00+00:00": "ALGO/USDT:USDT",
+            "2025-09-22T06:05:00+00:00": "ETC/USDT:USDT",
+            "2025-09-28T10:05:00+00:00": "BCH/USDT:USDT",
+            "2025-10-10T21:25:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-10-10T21:30:00+00:00": "SAND/USDT:USDT",
+            "2025-10-10T21:40:00+00:00": "ONDO/USDT:USDT",
+            "2025-10-10T22:05:00+00:00": "RENDER/USDT:USDT",
+            "2025-10-10T22:20:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-10-10T22:30:00+00:00": "ORDI/USDT:USDT",
+            "2025-10-10T23:10:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-10-11T00:20:00+00:00": "ZEN/USDT:USDT",
+            "2025-10-15T19:55:00+00:00": "1000SHIB/USDT:USDT",
+            "2025-10-15T20:35:00+00:00": "PYTH/USDT:USDT",
+            "2025-10-29T18:40:00+00:00": "RENDER/USDT:USDT",
+            "2025-11-03T15:35:00+00:00": "APT/USDT:USDT",
+            "2025-11-04T21:35:00+00:00": "TIA/USDT:USDT",
+            "2025-11-05T01:20:00+00:00": "AVAX/USDT:USDT",
+            "2025-11-20T23:40:00+00:00": "ETH/USDT:USDT",
+            "2025-11-21T07:35:00+00:00": "NEAR/USDT:USDT",
+            "2025-11-21T07:50:00+00:00": "TIA/USDT:USDT",
+            "2025-12-01T00:55:00+00:00": "SEI/USDT:USDT",
+            "2025-12-21T21:45:00+00:00": "ALGO/USDT:USDT"
+          }
+        },
+        "quote_turnover": {
+          "mean_observed_payoff": 0.007233641414463186,
+          "positive_tail_count": 15,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2025-01-19T11:40:00+00:00": "PNUT/USDT:USDT",
+            "2025-01-19T22:50:00+00:00": "ADA/USDT:USDT",
+            "2025-01-20T00:40:00+00:00": "AAVE/USDT:USDT",
+            "2025-01-20T17:40:00+00:00": "XRP/USDT:USDT",
+            "2025-01-24T02:05:00+00:00": "1MBABYDOGE/USDT:USDT",
+            "2025-01-27T07:30:00+00:00": "DOT/USDT:USDT",
+            "2025-02-02T18:55:00+00:00": "PEOPLE/USDT:USDT",
+            "2025-02-02T19:00:00+00:00": "WLD/USDT:USDT",
+            "2025-02-03T00:45:00+00:00": "WIF/USDT:USDT",
+            "2025-02-03T01:55:00+00:00": "XRP/USDT:USDT",
+            "2025-02-03T02:00:00+00:00": "SOL/USDT:USDT",
+            "2025-02-03T02:55:00+00:00": "AR/USDT:USDT",
+            "2025-02-03T03:30:00+00:00": "PNUT/USDT:USDT",
+            "2025-02-03T04:20:00+00:00": "LINK/USDT:USDT",
+            "2025-02-03T05:00:00+00:00": "DOGE/USDT:USDT",
+            "2025-02-04T05:35:00+00:00": "AVAX/USDT:USDT",
+            "2025-02-04T07:40:00+00:00": "GALA/USDT:USDT",
+            "2025-02-12T13:40:00+00:00": "ADA/USDT:USDT",
+            "2025-02-23T20:35:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-02-24T10:35:00+00:00": "DOGE/USDT:USDT",
+            "2025-02-24T19:45:00+00:00": "VIRTUAL/USDT:USDT",
+            "2025-02-25T07:35:00+00:00": "WLD/USDT:USDT",
+            "2025-02-28T02:35:00+00:00": "ETH/USDT:USDT",
+            "2025-03-07T00:40:00+00:00": "XRP/USDT:USDT",
+            "2025-03-07T00:55:00+00:00": "LINK/USDT:USDT",
+            "2025-03-10T19:00:00+00:00": "ETH/USDT:USDT",
+            "2025-03-11T00:55:00+00:00": "IOST/USDT:USDT",
+            "2025-03-11T01:05:00+00:00": "FIL/USDT:USDT",
+            "2025-03-16T19:20:00+00:00": "LINK/USDT:USDT",
+            "2025-04-07T06:55:00+00:00": "LTC/USDT:USDT",
+            "2025-05-30T16:35:00+00:00": "SUI/USDT:USDT",
+            "2025-06-05T19:20:00+00:00": "TIA/USDT:USDT",
+            "2025-06-13T00:35:00+00:00": "SOL/USDT:USDT",
+            "2025-06-13T00:40:00+00:00": "LINK/USDT:USDT",
+            "2025-06-20T22:10:00+00:00": "ONDO/USDT:USDT",
+            "2025-07-24T06:45:00+00:00": "ONDO/USDT:USDT",
+            "2025-08-14T12:35:00+00:00": "ADA/USDT:USDT",
+            "2025-08-19T14:30:00+00:00": "NEAR/USDT:USDT",
+            "2025-09-21T16:45:00+00:00": "1000FLOKI/USDT:USDT",
+            "2025-09-22T06:05:00+00:00": "ADA/USDT:USDT",
+            "2025-09-28T10:05:00+00:00": "AAVE/USDT:USDT",
+            "2025-10-10T21:25:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-10-10T21:30:00+00:00": "SEI/USDT:USDT",
+            "2025-10-10T21:40:00+00:00": "ADA/USDT:USDT",
+            "2025-10-10T22:05:00+00:00": "SOL/USDT:USDT",
+            "2025-10-10T22:20:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-10-10T22:30:00+00:00": "GALA/USDT:USDT",
+            "2025-10-10T23:10:00+00:00": "1000PEPE/USDT:USDT",
+            "2025-10-11T00:20:00+00:00": "ZEC/USDT:USDT",
+            "2025-10-15T19:55:00+00:00": "XRP/USDT:USDT",
+            "2025-10-15T20:35:00+00:00": "DOT/USDT:USDT",
+            "2025-10-29T18:40:00+00:00": "SUI/USDT:USDT",
+            "2025-11-03T15:35:00+00:00": "HBAR/USDT:USDT",
+            "2025-11-04T21:35:00+00:00": "DOGE/USDT:USDT",
+            "2025-11-05T01:20:00+00:00": "ZEC/USDT:USDT",
+            "2025-11-20T23:40:00+00:00": "ETH/USDT:USDT",
+            "2025-11-21T07:35:00+00:00": "NEAR/USDT:USDT",
+            "2025-11-21T07:50:00+00:00": "FIL/USDT:USDT",
+            "2025-12-01T00:55:00+00:00": "ARB/USDT:USDT",
+            "2025-12-21T21:45:00+00:00": "ADA/USDT:USDT"
+          }
+        }
+      },
+      "capacity_clocks": 3,
+      "same_count_capacity_diagnostic": {
+        "market_salience": {
+          "2025-02-02T19:00:00+00:00": {
+            "chosen": [
+              "WLD/USDT:USDT",
+              "DOGS/USDT:USDT",
+              "DYDX/USDT:USDT",
+              "NOT/USDT:USDT",
+              "TURBO/USDT:USDT",
+              "EIGEN/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "DOGS/USDT:USDT",
+              "DYDX/USDT:USDT",
+              "EIGEN/USDT:USDT",
+              "NOT/USDT:USDT",
+              "TURBO/USDT:USDT",
+              "WLD/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          },
+          "2025-02-03T01:55:00+00:00": {
+            "chosen": [
+              "RUNE/USDT:USDT",
+              "XLM/USDT:USDT",
+              "HBAR/USDT:USDT",
+              "LINK/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "XRP/USDT:USDT",
+              "DOT/USDT:USDT",
+              "1000PEPE/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "DOT/USDT:USDT",
+              "HBAR/USDT:USDT",
+              "LINK/USDT:USDT",
+              "LTC/USDT:USDT",
+              "RUNE/USDT:USDT",
+              "XRP/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0030619763201268566
+          },
+          "2025-02-03T02:00:00+00:00": {
+            "chosen": [
+              "SOL/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "SOL/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          }
+        },
+        "price_reversal": {
+          "2025-02-02T19:00:00+00:00": {
+            "chosen": [
+              "DOGS/USDT:USDT",
+              "WLD/USDT:USDT",
+              "NOT/USDT:USDT",
+              "1MBABYDOGE/USDT:USDT",
+              "TURBO/USDT:USDT",
+              "DYDX/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "DOGS/USDT:USDT",
+              "DYDX/USDT:USDT",
+              "EIGEN/USDT:USDT",
+              "NOT/USDT:USDT",
+              "TURBO/USDT:USDT",
+              "WLD/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.012978007308794684
+          },
+          "2025-02-03T01:55:00+00:00": {
+            "chosen": [
+              "RUNE/USDT:USDT",
+              "1000PEPE/USDT:USDT",
+              "HBAR/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "LINK/USDT:USDT",
+              "DOT/USDT:USDT",
+              "XRP/USDT:USDT",
+              "XLM/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "DOT/USDT:USDT",
+              "HBAR/USDT:USDT",
+              "LINK/USDT:USDT",
+              "LTC/USDT:USDT",
+              "RUNE/USDT:USDT",
+              "XRP/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0030619763201268566
+          },
+          "2025-02-03T02:00:00+00:00": {
+            "chosen": [
+              "SOL/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "SOL/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          }
+        },
+        "quote_turnover": {
+          "2025-02-02T19:00:00+00:00": {
+            "chosen": [
+              "WLD/USDT:USDT",
+              "EIGEN/USDT:USDT",
+              "DYDX/USDT:USDT",
+              "TURBO/USDT:USDT",
+              "DOGS/USDT:USDT",
+              "NOT/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "DOGS/USDT:USDT",
+              "DYDX/USDT:USDT",
+              "EIGEN/USDT:USDT",
+              "NOT/USDT:USDT",
+              "TURBO/USDT:USDT",
+              "WLD/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          },
+          "2025-02-03T01:55:00+00:00": {
+            "chosen": [
+              "XRP/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "RUNE/USDT:USDT",
+              "1000PEPE/USDT:USDT",
+              "LINK/USDT:USDT",
+              "LTC/USDT:USDT",
+              "HBAR/USDT:USDT",
+              "DOT/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "DOGE/USDT:USDT",
+              "DOT/USDT:USDT",
+              "HBAR/USDT:USDT",
+              "LINK/USDT:USDT",
+              "LTC/USDT:USDT",
+              "RUNE/USDT:USDT",
+              "XRP/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          },
+          "2025-02-03T02:00:00+00:00": {
+            "chosen": [
+              "SOL/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "SOL/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          }
+        }
+      },
+      "excluded_clocks": {}
+    },
+    "2026_to_nov09_8bp": {
+      "matched_clocks": 27,
+      "native_rank_ic_clocks": 3,
+      "native": {
+        "market_salience": {
+          "status": "ok",
+          "ic_mean": -0.185714,
+          "ic_std": 0.48382,
+          "ir": -0.3839,
+          "ic_positive_ratio": 0.3333,
+          "ic_count": 3,
+          "n_groups": 5,
+          "long_short_spread": 0.0031,
+          "group_final_equity": {
+            "Group_1": 1.0235,
+            "Group_2": 1.0306,
+            "Group_3": 1.0286,
+            "Group_4": 1.0201,
+            "Group_5": 1.0267
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2026_to_nov09_8bp/market_salience",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "price_reversal": {
+          "status": "ok",
+          "ic_mean": 0.022222,
+          "ic_std": 0.630774,
+          "ir": 0.0352,
+          "ic_positive_ratio": 0.3333,
+          "ic_count": 3,
+          "n_groups": 5,
+          "long_short_spread": -0.0082,
+          "group_final_equity": {
+            "Group_1": 1.0259,
+            "Group_2": 1.021,
+            "Group_3": 1.0243,
+            "Group_4": 1.0314,
+            "Group_5": 1.0176
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2026_to_nov09_8bp/price_reversal",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        },
+        "quote_turnover": {
+          "status": "ok",
+          "ic_mean": 0.193651,
+          "ic_std": 0.42768,
+          "ir": 0.4528,
+          "ic_positive_ratio": 0.6667,
+          "ic_count": 3,
+          "n_groups": 5,
+          "long_short_spread": 0.0129,
+          "group_final_equity": {
+            "Group_1": 1.0183,
+            "Group_2": 1.0261,
+            "Group_3": 1.0145,
+            "Group_4": 1.0357,
+            "Group_5": 1.0312
+          },
+          "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/nfi_crowded_entry_ranking_20261126_v1/diagnostics/2026_to_nov09_8bp/quote_turnover",
+          "files": [
+            "ic_series.csv",
+            "ic_summary.json",
+            "group_equity.csv"
+          ]
+        }
+      },
+      "top_trade": {
+        "market_salience": {
+          "mean_observed_payoff": 0.005262216568026502,
+          "positive_tail_count": 5,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-01-31T14:40:00+00:00": "SUI/USDT:USDT",
+            "2026-01-31T17:35:00+00:00": "XMR/USDT:USDT",
+            "2026-01-31T18:45:00+00:00": "EIGEN/USDT:USDT",
+            "2026-02-05T15:35:00+00:00": "HBAR/USDT:USDT",
+            "2026-02-06T00:15:00+00:00": "ENA/USDT:USDT",
+            "2026-02-08T21:35:00+00:00": "JTO/USDT:USDT",
+            "2026-02-11T09:05:00+00:00": "ZRO/USDT:USDT",
+            "2026-02-23T00:40:00+00:00": "LINK/USDT:USDT",
+            "2026-02-28T06:55:00+00:00": "DASH/USDT:USDT",
+            "2026-03-27T09:15:00+00:00": "1000BONK/USDT:USDT",
+            "2026-05-24T08:55:00+00:00": "GRASS/USDT:USDT",
+            "2026-06-02T23:00:00+00:00": "STRK/USDT:USDT",
+            "2026-06-04T01:55:00+00:00": "W/USDT:USDT",
+            "2026-06-04T02:05:00+00:00": "1000PEPE/USDT:USDT",
+            "2026-06-05T06:20:00+00:00": "FIL/USDT:USDT",
+            "2026-06-05T06:25:00+00:00": "VIRTUAL/USDT:USDT",
+            "2026-06-05T18:55:00+00:00": "ZEC/USDT:USDT",
+            "2026-06-24T13:10:00+00:00": "1000FLOKI/USDT:USDT",
+            "2026-08-22T07:50:00+00:00": "OP/USDT:USDT",
+            "2026-09-23T14:20:00+00:00": "DASH/USDT:USDT",
+            "2026-10-02T18:40:00+00:00": "STRK/USDT:USDT",
+            "2026-10-02T18:50:00+00:00": "DOT/USDT:USDT",
+            "2026-10-08T15:25:00+00:00": "ARB/USDT:USDT",
+            "2026-10-09T06:35:00+00:00": "SKL/USDT:USDT",
+            "2026-10-15T02:25:00+00:00": "CRV/USDT:USDT",
+            "2026-10-29T20:55:00+00:00": "LDO/USDT:USDT",
+            "2026-11-05T15:55:00+00:00": "CRV/USDT:USDT"
+          }
+        },
+        "price_reversal": {
+          "mean_observed_payoff": 0.005628368719905862,
+          "positive_tail_count": 4,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-01-31T14:40:00+00:00": "SUI/USDT:USDT",
+            "2026-01-31T17:35:00+00:00": "NEAR/USDT:USDT",
+            "2026-01-31T18:45:00+00:00": "EIGEN/USDT:USDT",
+            "2026-02-05T15:35:00+00:00": "SAND/USDT:USDT",
+            "2026-02-06T00:15:00+00:00": "ENA/USDT:USDT",
+            "2026-02-08T21:35:00+00:00": "TIA/USDT:USDT",
+            "2026-02-11T09:05:00+00:00": "ZRO/USDT:USDT",
+            "2026-02-23T00:40:00+00:00": "LINK/USDT:USDT",
+            "2026-02-28T06:55:00+00:00": "APE/USDT:USDT",
+            "2026-03-27T09:15:00+00:00": "1000BONK/USDT:USDT",
+            "2026-05-24T08:55:00+00:00": "GRASS/USDT:USDT",
+            "2026-06-02T23:00:00+00:00": "WIF/USDT:USDT",
+            "2026-06-04T01:55:00+00:00": "W/USDT:USDT",
+            "2026-06-04T02:05:00+00:00": "SUI/USDT:USDT",
+            "2026-06-05T06:20:00+00:00": "TIA/USDT:USDT",
+            "2026-06-05T06:25:00+00:00": "ETHFI/USDT:USDT",
+            "2026-06-05T18:55:00+00:00": "ZEC/USDT:USDT",
+            "2026-06-24T13:10:00+00:00": "1000FLOKI/USDT:USDT",
+            "2026-08-22T07:50:00+00:00": "OP/USDT:USDT",
+            "2026-09-23T14:20:00+00:00": "ICP/USDT:USDT",
+            "2026-10-02T18:40:00+00:00": "SAND/USDT:USDT",
+            "2026-10-02T18:50:00+00:00": "DOT/USDT:USDT",
+            "2026-10-08T15:25:00+00:00": "PENGU/USDT:USDT",
+            "2026-10-09T06:35:00+00:00": "SKL/USDT:USDT",
+            "2026-10-15T02:25:00+00:00": "CRV/USDT:USDT",
+            "2026-10-29T20:55:00+00:00": "ARB/USDT:USDT",
+            "2026-11-05T15:55:00+00:00": "CRV/USDT:USDT"
+          }
+        },
+        "quote_turnover": {
+          "mean_observed_payoff": 0.0050974432470530795,
+          "positive_tail_count": 5,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-01-31T14:40:00+00:00": "SUI/USDT:USDT",
+            "2026-01-31T17:35:00+00:00": "NEAR/USDT:USDT",
+            "2026-01-31T18:45:00+00:00": "PENGU/USDT:USDT",
+            "2026-02-05T15:35:00+00:00": "HBAR/USDT:USDT",
+            "2026-02-06T00:15:00+00:00": "ENA/USDT:USDT",
+            "2026-02-08T21:35:00+00:00": "TIA/USDT:USDT",
+            "2026-02-11T09:05:00+00:00": "ZRO/USDT:USDT",
+            "2026-02-23T00:40:00+00:00": "LINK/USDT:USDT",
+            "2026-02-28T06:55:00+00:00": "DASH/USDT:USDT",
+            "2026-03-27T09:15:00+00:00": "PENGU/USDT:USDT",
+            "2026-05-24T08:55:00+00:00": "FIDA/USDT:USDT",
+            "2026-06-02T23:00:00+00:00": "WIF/USDT:USDT",
+            "2026-06-04T01:55:00+00:00": "SUSHI/USDT:USDT",
+            "2026-06-04T02:05:00+00:00": "ZEC/USDT:USDT",
+            "2026-06-05T06:20:00+00:00": "FIL/USDT:USDT",
+            "2026-06-05T06:25:00+00:00": "VIRTUAL/USDT:USDT",
+            "2026-06-05T18:55:00+00:00": "ZEC/USDT:USDT",
+            "2026-06-24T13:10:00+00:00": "1000LUNC/USDT:USDT",
+            "2026-08-22T07:50:00+00:00": "DASH/USDT:USDT",
+            "2026-09-23T14:20:00+00:00": "DASH/USDT:USDT",
+            "2026-10-02T18:40:00+00:00": "STRK/USDT:USDT",
+            "2026-10-02T18:50:00+00:00": "DOT/USDT:USDT",
+            "2026-10-08T15:25:00+00:00": "SUI/USDT:USDT",
+            "2026-10-09T06:35:00+00:00": "GTC/USDT:USDT",
+            "2026-10-15T02:25:00+00:00": "WLD/USDT:USDT",
+            "2026-10-29T20:55:00+00:00": "ARB/USDT:USDT",
+            "2026-11-05T15:55:00+00:00": "CRV/USDT:USDT"
+          }
+        }
+      },
+      "capacity_clocks": 1,
+      "same_count_capacity_diagnostic": {
+        "market_salience": {
+          "2026-06-04T02:05:00+00:00": {
+            "chosen": [
+              "1000PEPE/USDT:USDT",
+              "AVAX/USDT:USDT",
+              "SUI/USDT:USDT",
+              "DOT/USDT:USDT",
+              "FIL/USDT:USDT",
+              "ENA/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "AVAX/USDT:USDT",
+              "ENA/USDT:USDT",
+              "FIL/USDT:USDT",
+              "SUI/USDT:USDT",
+              "ZEC/USDT:USDT"
+            ],
+            "normalized_outcome_difference": -0.008797649364556681
+          }
+        },
+        "price_reversal": {
+          "2026-06-04T02:05:00+00:00": {
+            "chosen": [
+              "SUI/USDT:USDT",
+              "AVAX/USDT:USDT",
+              "DOT/USDT:USDT",
+              "FIL/USDT:USDT",
+              "1000PEPE/USDT:USDT",
+              "ZEC/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "AVAX/USDT:USDT",
+              "ENA/USDT:USDT",
+              "FIL/USDT:USDT",
+              "SUI/USDT:USDT",
+              "ZEC/USDT:USDT"
+            ],
+            "normalized_outcome_difference": -0.013302549566788599
+          }
+        },
+        "quote_turnover": {
+          "2026-06-04T02:05:00+00:00": {
+            "chosen": [
+              "ZEC/USDT:USDT",
+              "ENA/USDT:USDT",
+              "SUI/USDT:USDT",
+              "1000PEPE/USDT:USDT",
+              "FIL/USDT:USDT",
+              "AVAX/USDT:USDT"
+            ],
+            "observed_front_of_queue": [
+              "1000PEPE/USDT:USDT",
+              "AVAX/USDT:USDT",
+              "ENA/USDT:USDT",
+              "FIL/USDT:USDT",
+              "SUI/USDT:USDT",
+              "ZEC/USDT:USDT"
+            ],
+            "normalized_outcome_difference": 0.0
+          }
+        }
+      },
+      "excluded_clocks": {
+        "2026-10-29T20:05:00+00:00": [
+          "unfinished_natural_close"
+        ]
+      }
+    },
+    "2026_nov10_to_nov25_restart_8bp": {
+      "matched_clocks": 2,
+      "native_rank_ic_clocks": 0,
+      "native": {},
+      "top_trade": {
+        "market_salience": {
+          "mean_observed_payoff": 0.001986177884815637,
+          "positive_tail_count": 0,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-11-14T20:55:00+00:00": "FARTCOIN/USDT:USDT",
+            "2026-11-20T15:20:00+00:00": "OP/USDT:USDT"
+          }
+        },
+        "price_reversal": {
+          "mean_observed_payoff": 0.001986177884815637,
+          "positive_tail_count": 0,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-11-14T20:55:00+00:00": "FARTCOIN/USDT:USDT",
+            "2026-11-20T15:20:00+00:00": "OP/USDT:USDT"
+          }
+        },
+        "quote_turnover": {
+          "mean_observed_payoff": 0.011530020479977433,
+          "positive_tail_count": 1,
+          "negative_tail_count": 0,
+          "top_by_clock": {
+            "2026-11-14T20:55:00+00:00": "JUP/USDT:USDT",
+            "2026-11-20T15:20:00+00:00": "OP/USDT:USDT"
+          }
+        }
+      },
+      "capacity_clocks": 0,
+      "same_count_capacity_diagnostic": {
+        "market_salience": {},
+        "price_reversal": {},
+        "quote_turnover": {}
+      },
+      "excluded_clocks": {
+        "2026-11-20T15:25:00+00:00": [
+          "unfinished_natural_close"
+        ]
+      }
+    }
+  },
+  "decision": {
+    "by_window_and_cost": {
+      "2025_15bp": {
+        "support": true,
+        "mean": false,
+        "positive_tail": false,
+        "negative_tail": true
+      },
+      "2026_to_nov09_15bp": {
+        "support": true,
+        "mean": false,
+        "positive_tail": false,
+        "negative_tail": true
+      },
+      "2025_8bp": {
+        "support": true,
+        "mean": true,
+        "positive_tail": false,
+        "negative_tail": true
+      },
+      "2026_to_nov09_8bp": {
+        "support": true,
+        "mean": false,
+        "positive_tail": false,
+        "negative_tail": true
+      }
+    },
+    "advance": false
+  },
+  "funded_accounts": 0,
+  "orders_enabled": false
+}

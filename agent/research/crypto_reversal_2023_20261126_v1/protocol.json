@@ -1,0 +1,11 @@
+{
+  "source_for_one_day_control": "https://www.sciencedirect.com/science/article/pii/S1057521921002349",
+  "candidate": "Reuse the unchanged 20-day reversal control from the adjacent comomentum study as a standalone score across all eligible top-80 perpetuals.",
+  "control": "Reuse the unchanged 1-day reversal factor from the earlier direction study.",
+  "independence": "The preceding comomentum screen saw 2024–2026. This diagnostic uses only 2023 labels, and selects no parameters on that period.",
+  "calendar": "UTC June 1 to December 31 2023, the supported portion of the historical rank schedule. Fix June 1 as the five-day decision grid anchor.",
+  "support": "Same causal decision-day top80 BTC-excluded contracts with both scores and valid labels. At least 40 contracts per evaluated date.",
+  "label": "Open(t+1) to open(t+6), nonoverlapping. All exit opens must precede 2024-01-01. Price-tail comparisons use 15 bp per side, top 8 long and bottom 8 short.",
+  "advance": "Require at least 40 dates, full Rank IC > 0.03 and greater than control, IR > 0.50, positive IC share > 55 percent, and positive IC across both June–September and October–December subsamples. Both tail sleeves require higher +5 percent frequency, no higher -5 percent frequency and no lower median than the 1-day control.",
+  "scope": "Unlevered forward-price diagnostic through the Vibe registry and factor_analysis. No funded account."
+}

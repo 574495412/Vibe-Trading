@@ -1,0 +1,17 @@
+{
+  "hypothesis": "Combining a forecast of large absolute moves with a direction forecast conditional on such moves improves coin selection for large net gains.",
+  "source": "https://arxiv.org/abs/2606.04153",
+  "source_scope": "Local binary-tail adaptation of magnitude-conditioned sign forecasting. The author's stock-market estimation and published gains are separate.",
+  "universe": "Frozen 2025 and 2026 prior-day turnover top 80 Binance USD-M schedule.",
+  "features": ["completed 1-day return", "completed 7-day return", "trailing 14-day log-return standard deviation", "distance below trailing 30-day peak", "current quote turnover relative to its previous 20-day median"],
+  "training": "Five same-day cross-sectional percentile features on common observed membership. Pool only full data and past labels whose exit date is strictly earlier than the first decision of each calendar-month forecast. Fit from the previous 180 calendar days. Fixed logistic C=1 and Ridge alpha=1. No validation search or parameter changes. Begin forecasting July 2025.",
+  "label": "Observe close by 00:00 UTC on day t. Enter at the next UTC day's open and exit at day t+2 open. Label is the raw fractional price return. A large event for training has absolute return at least 5% before trading costs.",
+  "roles": {
+    "direction": "Logistic signed probability on the entire sample, 2P(up)-1.",
+    "linear": "Direct regularized conditional mean via Ridge.",
+    "tail": "P(absolute return of at least 5%) * (2P(up | absolute return of at least 5%) - 1)."
+  },
+  "primary": "396+ non-overlapping daily forecast clocks from July 2025 through the last valid October/November 2026 close. Run native factor_analysis on all, 2025 and 2026 separately. Long tail selection requires exactly eight strictly positive-ranked coins in candidate and unconditional direction benchmark before outcome inspection. Drop a date for both if any selected label is unavailable. Deduct modeled 15bp each side.",
+  "advance": "Full native Spearman IC above .03, IR above .5, above .55 positive IC share, better IC than both controls and positive IC in each year. At least 40 shared long tail dates, higher +5% hit rate than direction-only, no worse -5% hit rate or median. Separate 2025 and 2026 reporting. No funded account until primary passes.",
+  "orders_enabled": false
+}

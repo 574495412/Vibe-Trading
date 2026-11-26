@@ -1,0 +1,12 @@
+{
+  "source": "https://doi.org/10.1017/S0022109024000747",
+  "scope": "Binance USD-M adaptation of the price and traded-volume SMA families and the equal forecast average in Fieberg et al., equation 9. The paper's full 28-indicator, market-cap-weighted elastic-net selection is outside this test.",
+  "hypothesis": "Combining ranked normalized price and quote-volume moving averages can pick stronger weekly perpetual longs and shorts than price-only modeled forecasts and simple reversal.",
+  "windows": [3, 5, 10, 20, 50, 100, 200],
+  "universe": "Same archived weekly dynamic Binance pool, 52-week formation eligibility, price and funding labels as the weekly anchor study. Reuse only fully closed UTC candles and historical quote volume; do not form signals from label availability.",
+  "model": "At every eligible UTC weekly decision map each common indicator rank to [-0.5, 0.5]. For every feature, regress the next-week funding-adjusted price return on the rank with intercept and equal weight per contract. Average the last 26 weekly coefficients whose exit is strictly earlier than decision time. No adaptive feature selection. Combine the 14 individual slope-times-rank forecasts with equal weights in the project combination module. Intercepts are common across assets and omitted from rankings.",
+  "comparators": "Identical fit using the seven price SMA features only, and negative trailing seven-day close return. Same point-in-time common mask across all three models.",
+  "validation": "2024 provides initial model history. Score 2025, 2026, and pooled with nonoverlapping weekly price and funding-adjusted diagnostics. Fee-adjusted top/bottom eight labels use 8 and 15 bps per side.",
+  "admission": "Pooled funding-adjusted Rank IC must exceed 0.03 and both controls; both test years must remain positive, with >=30 common economic weeks each. At both fees, a leg must beat both controls' pooled +5% hit rate without increasing -5% loss rate, and beat zero and both control means in each year before a matched wallet replay.",
+  "orders_enabled": false
+}

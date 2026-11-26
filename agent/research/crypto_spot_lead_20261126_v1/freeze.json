@@ -1,0 +1,83 @@
+{
+  "sources": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_spot_lead_20261126_v1/protocol.json",
+      "sha256": "3f12f79b533ea575f541b842dece854afdbeaf2f7fcccfd32a4fc9042fa24ef0"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_spot_lead_20261126_v1/study.py",
+      "sha256": "887c361b03edcc5eda9a638cfbbc70041ea9726b53734fab3d6ff517b91e8bd2"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/spot_baseline_20261105_v003/plan-long.json",
+      "sha256": "ee471524b1b3892a9a85219b3d3ac04e8a7837a69157000ebe489f59d1763d60"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/registrations/original-plan.json",
+      "sha256": "c063fbe5a4005ba390d9759dae6ef3009fad10b8ac20ba9acb5b9085447e8917"
+    },
+    {
+      "path": "/Users/chrise/GitHub/freqtrade/research/crypto/nfi80_online_baseline_20261125_v1/plan.json",
+      "sha256": "d12d43c421d1172ae177bd27e10d16f70be0cb6b22fe69a5b591429288793e16"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_panic_rebound_20261126_v1/study.py",
+      "sha256": "f4b8bef66cc96c9e8fb9b00577e22bf6c3c9822ea280b946251f26f3aabba2aa"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/perp_discount_reversal_20261126_v1/study.py",
+      "sha256": "3590dbff1ae9d1c9d26465d3384f857e9bddee52910783d3adc7df1a003dd949"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/registry.py",
+      "sha256": "a60f7489b8a8ab2439bfcc29157ef3147a0a599e1d6d5484895a9ca91f19c11d"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/factors/factor_analysis_core.py",
+      "sha256": "4a611040f39e09d043ad2a7116c9a7bf7633d0f1054bed63a6f538c61591c86b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/tools/factor_analysis_tool.py",
+      "sha256": "bdba14f96992593589e1bf31ed6a11d7fd8092edc9ba4ca39fe34054bc05745b"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_spot_lead_20261126_v1/zoo/core/crypto_spot_gap.py",
+      "sha256": "2b70a4f4b52ff686e2e1504431f5789b4c43042ca3135aaf71fd2343f75289a3"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_spot_lead_20261126_v1/zoo/core/crypto_spot_lead.py",
+      "sha256": "f1966ccccba3fafcfa8d2c55488af611b9816e95651d86432033ad83e9f0a534"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_spot_lead_20261126_v1/zoo/core/crypto_spot_move.py",
+      "sha256": "8cfa034eaf46ad6c0b987fb974bfdf26700fc2bb95edc5de3f2ba78f453c7b87"
+    }
+  ],
+  "spot": {
+    "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/spot_baseline_data_long_20261105_v001/data-receipts.json",
+    "sha256": "9df7f6e687ee2563698bbef2e69b772b16b50550e1c66479470fec360cc26e86"
+  },
+  "futures": {
+    "2025": {
+      "data_receipts": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/normalized-receipts.json",
+        "sha256": "e05abb3ec6d76ba5dc56b3c79b8ce3646ba1728791c313b9650e967045891bbb"
+      },
+      "historical_schedule": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/schedule_2025.json",
+        "sha256": "7ac752c676c89d4f7394aef400454838a1c40149543f138ec1358ae986379a30"
+      }
+    },
+    "2026": {
+      "data_receipts": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/data-receipts.json",
+        "sha256": "7d274bb76e4d6244c121cf551b353f15684563e83690fa5570daec19dbb92b8b"
+      },
+      "historical_schedule": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/schedule.json",
+        "sha256": "27139ea6ca7c6755d9d40c835a2ee69fcd10281fbee07562536cb65b35231a2d"
+      }
+    }
+  },
+  "economics_observed_at_freeze": false
+}

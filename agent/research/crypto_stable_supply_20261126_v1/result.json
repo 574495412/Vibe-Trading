@@ -1,0 +1,859 @@
+{
+  "native": {
+    "core_crypto_supply_price_gap": {
+      "2024": {
+        "status": "ok",
+        "ic_mean": -0.066392,
+        "ic_std": 0.316925,
+        "ir": -0.2095,
+        "ic_positive_ratio": 0.42,
+        "ic_count": 50,
+        "n_groups": 5,
+        "long_short_spread": -0.8304,
+        "group_final_equity": {
+          "Group_1": 1.8018,
+          "Group_2": 2.58,
+          "Group_3": 0.9764,
+          "Group_4": 0.7838,
+          "Group_5": 0.9714
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_price_gap/2024",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2025": {
+        "status": "ok",
+        "ic_mean": 0.033766,
+        "ic_std": 0.328821,
+        "ir": 0.1027,
+        "ic_positive_ratio": 0.5294,
+        "ic_count": 51,
+        "n_groups": 5,
+        "long_short_spread": 0.0048,
+        "group_final_equity": {
+          "Group_1": 0.3468,
+          "Group_2": 0.4112,
+          "Group_3": 0.2922,
+          "Group_4": 0.43,
+          "Group_5": 0.3516
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_price_gap/2025",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2026": {
+        "status": "ok",
+        "ic_mean": -0.012222,
+        "ic_std": 0.354926,
+        "ir": -0.0344,
+        "ic_positive_ratio": 0.4545,
+        "ic_count": 44,
+        "n_groups": 5,
+        "long_short_spread": 0.3087,
+        "group_final_equity": {
+          "Group_1": 0.4617,
+          "Group_2": 0.736,
+          "Group_3": 0.9243,
+          "Group_4": 0.4562,
+          "Group_5": 0.7704
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_price_gap/2026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "full": {
+        "status": "ok",
+        "ic_mean": -0.014726,
+        "ic_std": 0.333315,
+        "ir": -0.0442,
+        "ic_positive_ratio": 0.469,
+        "ic_count": 145,
+        "n_groups": 5,
+        "long_short_spread": -0.0254,
+        "group_final_equity": {
+          "Group_1": 0.2885,
+          "Group_2": 0.7808,
+          "Group_3": 0.2637,
+          "Group_4": 0.1537,
+          "Group_5": 0.2631
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_price_gap/full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    },
+    "core_crypto_supply_momentum": {
+      "2024": {
+        "status": "ok",
+        "ic_mean": -0.016205,
+        "ic_std": 0.314969,
+        "ir": -0.0514,
+        "ic_positive_ratio": 0.42,
+        "ic_count": 50,
+        "n_groups": 5,
+        "long_short_spread": 0.0069,
+        "group_final_equity": {
+          "Group_1": 1.5757,
+          "Group_2": 1.5821,
+          "Group_3": 1.3889,
+          "Group_4": 0.8747,
+          "Group_5": 1.5826
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_momentum/2024",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2025": {
+        "status": "ok",
+        "ic_mean": 0.082555,
+        "ic_std": 0.334712,
+        "ir": 0.2466,
+        "ic_positive_ratio": 0.6471,
+        "ic_count": 51,
+        "n_groups": 5,
+        "long_short_spread": 0.2317,
+        "group_final_equity": {
+          "Group_1": 0.2142,
+          "Group_2": 0.3069,
+          "Group_3": 0.479,
+          "Group_4": 0.4339,
+          "Group_5": 0.4459
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_momentum/2025",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2026": {
+        "status": "ok",
+        "ic_mean": -0.056489,
+        "ic_std": 0.299146,
+        "ir": -0.1888,
+        "ic_positive_ratio": 0.4773,
+        "ic_count": 44,
+        "n_groups": 5,
+        "long_short_spread": -0.4634,
+        "group_final_equity": {
+          "Group_1": 0.9091,
+          "Group_2": 0.5747,
+          "Group_3": 0.5539,
+          "Group_4": 0.9212,
+          "Group_5": 0.4457
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_momentum/2026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "full": {
+        "status": "ok",
+        "ic_mean": 0.006307,
+        "ic_std": 0.320655,
+        "ir": 0.0197,
+        "ic_positive_ratio": 0.5172,
+        "ic_count": 145,
+        "n_groups": 5,
+        "long_short_spread": 0.0077,
+        "group_final_equity": {
+          "Group_1": 0.3068,
+          "Group_2": 0.279,
+          "Group_3": 0.3685,
+          "Group_4": 0.3496,
+          "Group_5": 0.3145
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_momentum/full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    },
+    "core_crypto_supply_price_control": {
+      "2024": {
+        "status": "ok",
+        "ic_mean": -0.054309,
+        "ic_std": 0.403614,
+        "ir": -0.1346,
+        "ic_positive_ratio": 0.48,
+        "ic_count": 50,
+        "n_groups": 5,
+        "long_short_spread": -2.2952,
+        "group_final_equity": {
+          "Group_1": 2.9612,
+          "Group_2": 1.2278,
+          "Group_3": 0.9658,
+          "Group_4": 1.7822,
+          "Group_5": 0.666
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_price_control/2024",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2025": {
+        "status": "ok",
+        "ic_mean": -0.0336,
+        "ic_std": 0.346812,
+        "ir": -0.0969,
+        "ic_positive_ratio": 0.4118,
+        "ic_count": 51,
+        "n_groups": 5,
+        "long_short_spread": -0.1208,
+        "group_final_equity": {
+          "Group_1": 0.582,
+          "Group_2": 0.2387,
+          "Group_3": 0.2758,
+          "Group_4": 0.2827,
+          "Group_5": 0.4612
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_price_control/2025",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2026": {
+        "status": "ok",
+        "ic_mean": 0.034715,
+        "ic_std": 0.403178,
+        "ir": 0.0861,
+        "ic_positive_ratio": 0.5682,
+        "ic_count": 44,
+        "n_groups": 5,
+        "long_short_spread": 0.4063,
+        "group_final_equity": {
+          "Group_1": 0.5572,
+          "Group_2": 0.4834,
+          "Group_3": 0.4485,
+          "Group_4": 0.7307,
+          "Group_5": 0.9635
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_price_control/2026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "full": {
+        "status": "ok",
+        "ic_mean": -0.020011,
+        "ic_std": 0.383569,
+        "ir": -0.0522,
+        "ic_positive_ratio": 0.4828,
+        "ic_count": 145,
+        "n_groups": 5,
+        "long_short_spread": -0.6643,
+        "group_final_equity": {
+          "Group_1": 0.9602,
+          "Group_2": 0.1417,
+          "Group_3": 0.1195,
+          "Group_4": 0.3682,
+          "Group_5": 0.2959
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_stable_supply_20261126_v1/diagnostics/core_crypto_supply_price_control/full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    }
+  },
+  "tails": {
+    "2024": {
+      "matched_dates": [
+        "2024-01-01T00:00:00+00:00",
+        "2024-01-08T00:00:00+00:00",
+        "2024-01-15T00:00:00+00:00",
+        "2024-01-22T00:00:00+00:00",
+        "2024-01-29T00:00:00+00:00",
+        "2024-02-05T00:00:00+00:00",
+        "2024-02-12T00:00:00+00:00",
+        "2024-02-26T00:00:00+00:00",
+        "2024-03-04T00:00:00+00:00",
+        "2024-03-18T00:00:00+00:00",
+        "2024-03-25T00:00:00+00:00",
+        "2024-04-01T00:00:00+00:00",
+        "2024-04-08T00:00:00+00:00",
+        "2024-04-15T00:00:00+00:00",
+        "2024-04-22T00:00:00+00:00",
+        "2024-04-29T00:00:00+00:00",
+        "2024-05-06T00:00:00+00:00",
+        "2024-05-13T00:00:00+00:00",
+        "2024-05-20T00:00:00+00:00",
+        "2024-05-27T00:00:00+00:00",
+        "2024-06-03T00:00:00+00:00",
+        "2024-06-10T00:00:00+00:00",
+        "2024-06-17T00:00:00+00:00",
+        "2024-06-24T00:00:00+00:00",
+        "2024-07-01T00:00:00+00:00",
+        "2024-07-08T00:00:00+00:00",
+        "2024-07-15T00:00:00+00:00",
+        "2024-07-22T00:00:00+00:00",
+        "2024-07-29T00:00:00+00:00",
+        "2024-08-05T00:00:00+00:00",
+        "2024-08-12T00:00:00+00:00",
+        "2024-08-19T00:00:00+00:00",
+        "2024-08-26T00:00:00+00:00",
+        "2024-09-02T00:00:00+00:00",
+        "2024-09-09T00:00:00+00:00",
+        "2024-09-16T00:00:00+00:00",
+        "2024-09-23T00:00:00+00:00",
+        "2024-09-30T00:00:00+00:00",
+        "2024-10-07T00:00:00+00:00",
+        "2024-10-14T00:00:00+00:00",
+        "2024-10-21T00:00:00+00:00",
+        "2024-10-28T00:00:00+00:00",
+        "2024-11-04T00:00:00+00:00",
+        "2024-11-11T00:00:00+00:00",
+        "2024-11-18T00:00:00+00:00",
+        "2024-11-25T00:00:00+00:00",
+        "2024-12-02T00:00:00+00:00",
+        "2024-12-09T00:00:00+00:00",
+        "2024-12-16T00:00:00+00:00",
+        "2024-12-23T00:00:00+00:00"
+      ],
+      "by_cost": {
+        "15": {
+          "core_crypto_supply_price_gap": {
+            "observations": 100,
+            "mean": 0.00314053838395148,
+            "up_5pct": 0.33,
+            "down_5pct": 0.36
+          },
+          "core_crypto_supply_momentum": {
+            "observations": 100,
+            "mean": 0.014849133448159009,
+            "up_5pct": 0.35,
+            "down_5pct": 0.37
+          },
+          "core_crypto_supply_price_control": {
+            "observations": 100,
+            "mean": -0.00637455338562341,
+            "up_5pct": 0.3,
+            "down_5pct": 0.39
+          }
+        },
+        "8": {
+          "core_crypto_supply_price_gap": {
+            "observations": 100,
+            "mean": 0.004545920591693171,
+            "up_5pct": 0.34,
+            "down_5pct": 0.35
+          },
+          "core_crypto_supply_momentum": {
+            "observations": 100,
+            "mean": 0.01627091919114948,
+            "up_5pct": 0.35,
+            "down_5pct": 0.36
+          },
+          "core_crypto_supply_price_control": {
+            "observations": 100,
+            "mean": -0.004982501653688761,
+            "up_5pct": 0.3,
+            "down_5pct": 0.38
+          }
+        }
+      }
+    },
+    "2025": {
+      "matched_dates": [
+        "2025-01-06T00:00:00+00:00",
+        "2025-01-13T00:00:00+00:00",
+        "2025-01-20T00:00:00+00:00",
+        "2025-01-27T00:00:00+00:00",
+        "2025-02-03T00:00:00+00:00",
+        "2025-02-10T00:00:00+00:00",
+        "2025-02-17T00:00:00+00:00",
+        "2025-02-24T00:00:00+00:00",
+        "2025-03-03T00:00:00+00:00",
+        "2025-03-10T00:00:00+00:00",
+        "2025-03-17T00:00:00+00:00",
+        "2025-03-24T00:00:00+00:00",
+        "2025-03-31T00:00:00+00:00",
+        "2025-04-07T00:00:00+00:00",
+        "2025-04-14T00:00:00+00:00",
+        "2025-04-21T00:00:00+00:00",
+        "2025-04-28T00:00:00+00:00",
+        "2025-05-05T00:00:00+00:00",
+        "2025-05-12T00:00:00+00:00",
+        "2025-05-19T00:00:00+00:00",
+        "2025-05-26T00:00:00+00:00",
+        "2025-06-02T00:00:00+00:00",
+        "2025-06-09T00:00:00+00:00",
+        "2025-06-16T00:00:00+00:00",
+        "2025-06-23T00:00:00+00:00",
+        "2025-06-30T00:00:00+00:00",
+        "2025-07-07T00:00:00+00:00",
+        "2025-07-14T00:00:00+00:00",
+        "2025-07-21T00:00:00+00:00",
+        "2025-07-28T00:00:00+00:00",
+        "2025-08-04T00:00:00+00:00",
+        "2025-08-11T00:00:00+00:00",
+        "2025-08-18T00:00:00+00:00",
+        "2025-08-25T00:00:00+00:00",
+        "2025-09-01T00:00:00+00:00",
+        "2025-09-08T00:00:00+00:00",
+        "2025-09-15T00:00:00+00:00",
+        "2025-09-22T00:00:00+00:00",
+        "2025-09-29T00:00:00+00:00",
+        "2025-10-06T00:00:00+00:00",
+        "2025-10-13T00:00:00+00:00",
+        "2025-10-20T00:00:00+00:00",
+        "2025-10-27T00:00:00+00:00",
+        "2025-11-03T00:00:00+00:00",
+        "2025-11-10T00:00:00+00:00",
+        "2025-11-17T00:00:00+00:00",
+        "2025-11-24T00:00:00+00:00",
+        "2025-12-01T00:00:00+00:00",
+        "2025-12-08T00:00:00+00:00",
+        "2025-12-15T00:00:00+00:00",
+        "2025-12-22T00:00:00+00:00"
+      ],
+      "by_cost": {
+        "15": {
+          "core_crypto_supply_price_gap": {
+            "observations": 102,
+            "mean": -0.013803715405824325,
+            "up_5pct": 0.2647058823529412,
+            "down_5pct": 0.43137254901960786
+          },
+          "core_crypto_supply_momentum": {
+            "observations": 102,
+            "mean": -0.0037653681893838296,
+            "up_5pct": 0.27450980392156865,
+            "down_5pct": 0.4411764705882353
+          },
+          "core_crypto_supply_price_control": {
+            "observations": 102,
+            "mean": -0.008902314537350445,
+            "up_5pct": 0.2549019607843137,
+            "down_5pct": 0.4117647058823529
+          }
+        },
+        "8": {
+          "core_crypto_supply_price_gap": {
+            "observations": 102,
+            "mean": -0.012422071798895231,
+            "up_5pct": 0.2647058823529412,
+            "down_5pct": 0.4215686274509804
+          },
+          "core_crypto_supply_momentum": {
+            "observations": 102,
+            "mean": -0.0023696610349922312,
+            "up_5pct": 0.27450980392156865,
+            "down_5pct": 0.4411764705882353
+          },
+          "core_crypto_supply_price_control": {
+            "observations": 102,
+            "mean": -0.007513804154222017,
+            "up_5pct": 0.2549019607843137,
+            "down_5pct": 0.4019607843137255
+          }
+        }
+      }
+    },
+    "2026": {
+      "matched_dates": [
+        "2026-01-05T00:00:00+00:00",
+        "2026-01-12T00:00:00+00:00",
+        "2026-01-19T00:00:00+00:00",
+        "2026-01-26T00:00:00+00:00",
+        "2026-02-02T00:00:00+00:00",
+        "2026-02-09T00:00:00+00:00",
+        "2026-02-16T00:00:00+00:00",
+        "2026-02-23T00:00:00+00:00",
+        "2026-03-02T00:00:00+00:00",
+        "2026-03-09T00:00:00+00:00",
+        "2026-03-16T00:00:00+00:00",
+        "2026-03-23T00:00:00+00:00",
+        "2026-03-30T00:00:00+00:00",
+        "2026-04-06T00:00:00+00:00",
+        "2026-04-13T00:00:00+00:00",
+        "2026-04-20T00:00:00+00:00",
+        "2026-04-27T00:00:00+00:00",
+        "2026-05-04T00:00:00+00:00",
+        "2026-05-11T00:00:00+00:00",
+        "2026-05-18T00:00:00+00:00",
+        "2026-05-25T00:00:00+00:00",
+        "2026-06-01T00:00:00+00:00",
+        "2026-06-08T00:00:00+00:00",
+        "2026-06-15T00:00:00+00:00",
+        "2026-06-22T00:00:00+00:00",
+        "2026-06-29T00:00:00+00:00",
+        "2026-07-06T00:00:00+00:00",
+        "2026-07-13T00:00:00+00:00",
+        "2026-07-20T00:00:00+00:00",
+        "2026-07-27T00:00:00+00:00",
+        "2026-08-03T00:00:00+00:00",
+        "2026-08-10T00:00:00+00:00",
+        "2026-08-17T00:00:00+00:00",
+        "2026-08-24T00:00:00+00:00",
+        "2026-08-31T00:00:00+00:00",
+        "2026-09-07T00:00:00+00:00",
+        "2026-09-14T00:00:00+00:00",
+        "2026-09-21T00:00:00+00:00",
+        "2026-09-28T00:00:00+00:00",
+        "2026-10-05T00:00:00+00:00",
+        "2026-10-12T00:00:00+00:00",
+        "2026-10-19T00:00:00+00:00",
+        "2026-10-26T00:00:00+00:00",
+        "2026-11-02T00:00:00+00:00"
+      ],
+      "by_cost": {
+        "15": {
+          "core_crypto_supply_price_gap": {
+            "observations": 88,
+            "mean": -0.005821841871602224,
+            "up_5pct": 0.20454545454545456,
+            "down_5pct": 0.36363636363636365
+          },
+          "core_crypto_supply_momentum": {
+            "observations": 88,
+            "mean": -0.01596915360968695,
+            "up_5pct": 0.19318181818181818,
+            "down_5pct": 0.45454545454545453
+          },
+          "core_crypto_supply_price_control": {
+            "observations": 88,
+            "mean": -0.0009894719667037455,
+            "up_5pct": 0.25,
+            "down_5pct": 0.3522727272727273
+          }
+        },
+        "8": {
+          "core_crypto_supply_price_gap": {
+            "observations": 88,
+            "mean": -0.004429015800581395,
+            "up_5pct": 0.2159090909090909,
+            "down_5pct": 0.36363636363636365
+          },
+          "core_crypto_supply_momentum": {
+            "observations": 88,
+            "mean": -0.014590543743502271,
+            "up_5pct": 0.19318181818181818,
+            "down_5pct": 0.45454545454545453
+          },
+          "core_crypto_supply_price_control": {
+            "observations": 88,
+            "mean": 0.0004101241693535492,
+            "up_5pct": 0.26136363636363635,
+            "down_5pct": 0.3409090909090909
+          }
+        }
+      }
+    },
+    "full": {
+      "matched_dates": [
+        "2024-01-01T00:00:00+00:00",
+        "2024-01-08T00:00:00+00:00",
+        "2024-01-15T00:00:00+00:00",
+        "2024-01-22T00:00:00+00:00",
+        "2024-01-29T00:00:00+00:00",
+        "2024-02-05T00:00:00+00:00",
+        "2024-02-12T00:00:00+00:00",
+        "2024-02-26T00:00:00+00:00",
+        "2024-03-04T00:00:00+00:00",
+        "2024-03-18T00:00:00+00:00",
+        "2024-03-25T00:00:00+00:00",
+        "2024-04-01T00:00:00+00:00",
+        "2024-04-08T00:00:00+00:00",
+        "2024-04-15T00:00:00+00:00",
+        "2024-04-22T00:00:00+00:00",
+        "2024-04-29T00:00:00+00:00",
+        "2024-05-06T00:00:00+00:00",
+        "2024-05-13T00:00:00+00:00",
+        "2024-05-20T00:00:00+00:00",
+        "2024-05-27T00:00:00+00:00",
+        "2024-06-03T00:00:00+00:00",
+        "2024-06-10T00:00:00+00:00",
+        "2024-06-17T00:00:00+00:00",
+        "2024-06-24T00:00:00+00:00",
+        "2024-07-01T00:00:00+00:00",
+        "2024-07-08T00:00:00+00:00",
+        "2024-07-15T00:00:00+00:00",
+        "2024-07-22T00:00:00+00:00",
+        "2024-07-29T00:00:00+00:00",
+        "2024-08-05T00:00:00+00:00",
+        "2024-08-12T00:00:00+00:00",
+        "2024-08-19T00:00:00+00:00",
+        "2024-08-26T00:00:00+00:00",
+        "2024-09-02T00:00:00+00:00",
+        "2024-09-09T00:00:00+00:00",
+        "2024-09-16T00:00:00+00:00",
+        "2024-09-23T00:00:00+00:00",
+        "2024-09-30T00:00:00+00:00",
+        "2024-10-07T00:00:00+00:00",
+        "2024-10-14T00:00:00+00:00",
+        "2024-10-21T00:00:00+00:00",
+        "2024-10-28T00:00:00+00:00",
+        "2024-11-04T00:00:00+00:00",
+        "2024-11-11T00:00:00+00:00",
+        "2024-11-18T00:00:00+00:00",
+        "2024-11-25T00:00:00+00:00",
+        "2024-12-02T00:00:00+00:00",
+        "2024-12-09T00:00:00+00:00",
+        "2024-12-16T00:00:00+00:00",
+        "2024-12-23T00:00:00+00:00",
+        "2025-01-06T00:00:00+00:00",
+        "2025-01-13T00:00:00+00:00",
+        "2025-01-20T00:00:00+00:00",
+        "2025-01-27T00:00:00+00:00",
+        "2025-02-03T00:00:00+00:00",
+        "2025-02-10T00:00:00+00:00",
+        "2025-02-17T00:00:00+00:00",
+        "2025-02-24T00:00:00+00:00",
+        "2025-03-03T00:00:00+00:00",
+        "2025-03-10T00:00:00+00:00",
+        "2025-03-17T00:00:00+00:00",
+        "2025-03-24T00:00:00+00:00",
+        "2025-03-31T00:00:00+00:00",
+        "2025-04-07T00:00:00+00:00",
+        "2025-04-14T00:00:00+00:00",
+        "2025-04-21T00:00:00+00:00",
+        "2025-04-28T00:00:00+00:00",
+        "2025-05-05T00:00:00+00:00",
+        "2025-05-12T00:00:00+00:00",
+        "2025-05-19T00:00:00+00:00",
+        "2025-05-26T00:00:00+00:00",
+        "2025-06-02T00:00:00+00:00",
+        "2025-06-09T00:00:00+00:00",
+        "2025-06-16T00:00:00+00:00",
+        "2025-06-23T00:00:00+00:00",
+        "2025-06-30T00:00:00+00:00",
+        "2025-07-07T00:00:00+00:00",
+        "2025-07-14T00:00:00+00:00",
+        "2025-07-21T00:00:00+00:00",
+        "2025-07-28T00:00:00+00:00",
+        "2025-08-04T00:00:00+00:00",
+        "2025-08-11T00:00:00+00:00",
+        "2025-08-18T00:00:00+00:00",
+        "2025-08-25T00:00:00+00:00",
+        "2025-09-01T00:00:00+00:00",
+        "2025-09-08T00:00:00+00:00",
+        "2025-09-15T00:00:00+00:00",
+        "2025-09-22T00:00:00+00:00",
+        "2025-09-29T00:00:00+00:00",
+        "2025-10-06T00:00:00+00:00",
+        "2025-10-13T00:00:00+00:00",
+        "2025-10-20T00:00:00+00:00",
+        "2025-10-27T00:00:00+00:00",
+        "2025-11-03T00:00:00+00:00",
+        "2025-11-10T00:00:00+00:00",
+        "2025-11-17T00:00:00+00:00",
+        "2025-11-24T00:00:00+00:00",
+        "2025-12-01T00:00:00+00:00",
+        "2025-12-08T00:00:00+00:00",
+        "2025-12-15T00:00:00+00:00",
+        "2025-12-22T00:00:00+00:00",
+        "2026-01-05T00:00:00+00:00",
+        "2026-01-12T00:00:00+00:00",
+        "2026-01-19T00:00:00+00:00",
+        "2026-01-26T00:00:00+00:00",
+        "2026-02-02T00:00:00+00:00",
+        "2026-02-09T00:00:00+00:00",
+        "2026-02-16T00:00:00+00:00",
+        "2026-02-23T00:00:00+00:00",
+        "2026-03-02T00:00:00+00:00",
+        "2026-03-09T00:00:00+00:00",
+        "2026-03-16T00:00:00+00:00",
+        "2026-03-23T00:00:00+00:00",
+        "2026-03-30T00:00:00+00:00",
+        "2026-04-06T00:00:00+00:00",
+        "2026-04-13T00:00:00+00:00",
+        "2026-04-20T00:00:00+00:00",
+        "2026-04-27T00:00:00+00:00",
+        "2026-05-04T00:00:00+00:00",
+        "2026-05-11T00:00:00+00:00",
+        "2026-05-18T00:00:00+00:00",
+        "2026-05-25T00:00:00+00:00",
+        "2026-06-01T00:00:00+00:00",
+        "2026-06-08T00:00:00+00:00",
+        "2026-06-15T00:00:00+00:00",
+        "2026-06-22T00:00:00+00:00",
+        "2026-06-29T00:00:00+00:00",
+        "2026-07-06T00:00:00+00:00",
+        "2026-07-13T00:00:00+00:00",
+        "2026-07-20T00:00:00+00:00",
+        "2026-07-27T00:00:00+00:00",
+        "2026-08-03T00:00:00+00:00",
+        "2026-08-10T00:00:00+00:00",
+        "2026-08-17T00:00:00+00:00",
+        "2026-08-24T00:00:00+00:00",
+        "2026-08-31T00:00:00+00:00",
+        "2026-09-07T00:00:00+00:00",
+        "2026-09-14T00:00:00+00:00",
+        "2026-09-21T00:00:00+00:00",
+        "2026-09-28T00:00:00+00:00",
+        "2026-10-05T00:00:00+00:00",
+        "2026-10-12T00:00:00+00:00",
+        "2026-10-19T00:00:00+00:00",
+        "2026-10-26T00:00:00+00:00",
+        "2026-11-02T00:00:00+00:00"
+      ],
+      "by_cost": {
+        "15": {
+          "core_crypto_supply_price_gap": {
+            "observations": 290,
+            "mean": -0.005538783509310101,
+            "up_5pct": 0.2689655172413793,
+            "down_5pct": 0.38620689655172413
+          },
+          "core_crypto_supply_momentum": {
+            "observations": 290,
+            "mean": -0.0010497921660472457,
+            "up_5pct": 0.27586206896551724,
+            "down_5pct": 0.4206896551724138
+          },
+          "core_crypto_supply_price_control": {
+            "observations": 290,
+            "mean": -0.005629534325662126,
+            "up_5pct": 0.2689655172413793,
+            "down_5pct": 0.38620689655172413
+          }
+        },
+        "8": {
+          "core_crypto_supply_price_gap": {
+            "observations": 290,
+            "mean": -0.004145560878514343,
+            "up_5pct": 0.27586206896551724,
+            "down_5pct": 0.3793103448275862
+          },
+          "core_crypto_supply_momentum": {
+            "observations": 290,
+            "mean": 0.0003497194624742758,
+            "up_5pct": 0.27586206896551724,
+            "down_5pct": 0.41724137931034483
+          },
+          "core_crypto_supply_price_control": {
+            "observations": 290,
+            "mean": -0.004236438835160034,
+            "up_5pct": 0.27241379310344827,
+            "down_5pct": 0.3758620689655172
+          }
+        }
+      }
+    }
+  },
+  "coverage": {
+    "2024": {
+      "candidate_calendar_weeks": 52,
+      "qualified_weeks": 50,
+      "available_names": [
+        "ADA/USDT:USDT",
+        "ALGO/USDT:USDT",
+        "APT/USDT:USDT",
+        "AVAX/USDT:USDT",
+        "EGLD/USDT:USDT",
+        "ETH/USDT:USDT",
+        "HBAR/USDT:USDT",
+        "INJ/USDT:USDT",
+        "KAVA/USDT:USDT",
+        "NEAR/USDT:USDT",
+        "SEI/USDT:USDT",
+        "SOL/USDT:USDT",
+        "STRK/USDT:USDT",
+        "SUI/USDT:USDT",
+        "TRX/USDT:USDT",
+        "XTZ/USDT:USDT"
+      ],
+      "comparison_end_utc": "2024-12-31T23:55:00+00:00",
+      "market_data_vintage": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2024/normalized-receipts.json",
+        "sha256": "33ea3deeea6abe13b0ccc82d31cdc247669ad6476111a4168f4502269f572954"
+      }
+    },
+    "2025": {
+      "candidate_calendar_weeks": 51,
+      "qualified_weeks": 51,
+      "available_names": [
+        "ADA/USDT:USDT",
+        "ALGO/USDT:USDT",
+        "APT/USDT:USDT",
+        "AVAX/USDT:USDT",
+        "EGLD/USDT:USDT",
+        "ETH/USDT:USDT",
+        "HBAR/USDT:USDT",
+        "INJ/USDT:USDT",
+        "KAVA/USDT:USDT",
+        "NEAR/USDT:USDT",
+        "SEI/USDT:USDT",
+        "SOL/USDT:USDT",
+        "STRK/USDT:USDT",
+        "SUI/USDT:USDT",
+        "TRX/USDT:USDT",
+        "XTZ/USDT:USDT"
+      ],
+      "comparison_end_utc": "2025-12-31T23:55:00+00:00",
+      "market_data_vintage": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_extended_windows_20261126_v1/annual_2025/normalized-receipts.json",
+        "sha256": "e05abb3ec6d76ba5dc56b3c79b8ce3646ba1728791c313b9650e967045891bbb"
+      }
+    },
+    "2026": {
+      "candidate_calendar_weeks": 44,
+      "qualified_weeks": 44,
+      "available_names": [
+        "ADA/USDT:USDT",
+        "ALGO/USDT:USDT",
+        "APT/USDT:USDT",
+        "AVAX/USDT:USDT",
+        "EGLD/USDT:USDT",
+        "ETH/USDT:USDT",
+        "HBAR/USDT:USDT",
+        "INJ/USDT:USDT",
+        "KAVA/USDT:USDT",
+        "NEAR/USDT:USDT",
+        "SEI/USDT:USDT",
+        "SOL/USDT:USDT",
+        "STRK/USDT:USDT",
+        "SUI/USDT:USDT",
+        "TRX/USDT:USDT",
+        "XTZ/USDT:USDT"
+      ],
+      "comparison_end_utc": "2026-11-09T05:00:00+00:00",
+      "market_data_vintage": {
+        "path": "/Users/chrise/GitHub/freqtrade/user_data/crypto_quant/nfi80_historical_universe_20261109_v001/data-receipts.json",
+        "sha256": "7d274bb76e4d6244c121cf551b353f15684563e83690fa5570daec19dbb92b8b"
+      }
+    }
+  },
+  "gates": {
+    "matched_weeks_each_year": true,
+    "native_ok": true,
+    "full_ic": false,
+    "full_ir": false,
+    "full_positive_share": false,
+    "positive_ic_each_year": false,
+    "15bp_tail": false,
+    "8bp_tail": false
+  },
+  "predictive_pass": false,
+  "wallet_admitted": false,
+  "native_factor_analysis_runs": 12,
+  "orders_enabled": false
+}

@@ -1,0 +1,291 @@
+{
+  "native_factor_analysis_calls": 9,
+  "registry": {
+    "loaded": 3,
+    "failed": 0,
+    "errors": []
+  },
+  "diagnostics": {
+    "core_crypto_forecast_direction": {
+      "full": {
+        "status": "ok",
+        "ic_mean": 0.093254,
+        "ic_std": 0.207337,
+        "ir": 0.4498,
+        "ic_positive_ratio": 0.6505,
+        "ic_count": 495,
+        "n_groups": 5,
+        "long_short_spread": 0.4938,
+        "group_final_equity": {
+          "Group_1": 0.1842,
+          "Group_2": 0.3754,
+          "Group_3": 0.4574,
+          "Group_4": 0.4272,
+          "Group_5": 0.678
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/diagnostics/core_crypto_forecast_direction/full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2025": {
+        "status": "ok",
+        "ic_mean": 0.089927,
+        "ic_std": 0.254668,
+        "ir": 0.3531,
+        "ic_positive_ratio": 0.5879,
+        "ic_count": 182,
+        "n_groups": 5,
+        "long_short_spread": 0.1459,
+        "group_final_equity": {
+          "Group_1": 0.5754,
+          "Group_2": 0.6212,
+          "Group_3": 0.5448,
+          "Group_4": 0.5706,
+          "Group_5": 0.7214
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/diagnostics/core_crypto_forecast_direction/2025",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2026": {
+        "status": "ok",
+        "ic_mean": 0.095643,
+        "ic_std": 0.174881,
+        "ir": 0.5469,
+        "ic_positive_ratio": 0.6881,
+        "ic_count": 311,
+        "n_groups": 5,
+        "long_short_spread": 0.6058,
+        "group_final_equity": {
+          "Group_1": 0.3143,
+          "Group_2": 0.5973,
+          "Group_3": 0.7961,
+          "Group_4": 0.7321,
+          "Group_5": 0.9202
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/diagnostics/core_crypto_forecast_direction/2026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    },
+    "core_crypto_forecast_mean": {
+      "full": {
+        "status": "ok",
+        "ic_mean": 0.018152,
+        "ic_std": 0.179217,
+        "ir": 0.1013,
+        "ic_positive_ratio": 0.5455,
+        "ic_count": 495,
+        "n_groups": 5,
+        "long_short_spread": 0.0263,
+        "group_final_equity": {
+          "Group_1": 0.3092,
+          "Group_2": 0.346,
+          "Group_3": 0.4627,
+          "Group_4": 0.5658,
+          "Group_5": 0.3355
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/diagnostics/core_crypto_forecast_mean/full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2025": {
+        "status": "ok",
+        "ic_mean": -0.016084,
+        "ic_std": 0.193847,
+        "ir": -0.083,
+        "ic_positive_ratio": 0.4725,
+        "ic_count": 182,
+        "n_groups": 5,
+        "long_short_spread": 0.0035,
+        "group_final_equity": {
+          "Group_1": 0.5823,
+          "Group_2": 0.616,
+          "Group_3": 0.5862,
+          "Group_4": 0.6628,
+          "Group_5": 0.5857
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/diagnostics/core_crypto_forecast_mean/2025",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2026": {
+        "status": "ok",
+        "ic_mean": 0.03913,
+        "ic_std": 0.167219,
+        "ir": 0.234,
+        "ic_positive_ratio": 0.5916,
+        "ic_count": 311,
+        "n_groups": 5,
+        "long_short_spread": 0.0584,
+        "group_final_equity": {
+          "Group_1": 0.5016,
+          "Group_2": 0.5598,
+          "Group_3": 0.7717,
+          "Group_4": 0.8359,
+          "Group_5": 0.56
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/diagnostics/core_crypto_forecast_mean/2026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    },
+    "core_crypto_tail_decomposition": {
+      "full": {
+        "status": "ok",
+        "ic_mean": 0.091839,
+        "ic_std": 0.205823,
+        "ir": 0.4462,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 495,
+        "n_groups": 5,
+        "long_short_spread": 0.4153,
+        "group_final_equity": {
+          "Group_1": 0.2112,
+          "Group_2": 0.2713,
+          "Group_3": 0.5531,
+          "Group_4": 0.4616,
+          "Group_5": 0.6265
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/diagnostics/core_crypto_tail_decomposition/full",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2025": {
+        "status": "ok",
+        "ic_mean": 0.088426,
+        "ic_std": 0.245132,
+        "ir": 0.3607,
+        "ic_positive_ratio": 0.6374,
+        "ic_count": 182,
+        "n_groups": 5,
+        "long_short_spread": 0.0972,
+        "group_final_equity": {
+          "Group_1": 0.6245,
+          "Group_2": 0.5123,
+          "Group_3": 0.6409,
+          "Group_4": 0.5405,
+          "Group_5": 0.7217
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/diagnostics/core_crypto_tail_decomposition/2025",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "2026": {
+        "status": "ok",
+        "ic_mean": 0.093925,
+        "ic_std": 0.180028,
+        "ir": 0.5217,
+        "ic_positive_ratio": 0.6817,
+        "ic_count": 311,
+        "n_groups": 5,
+        "long_short_spread": 0.4978,
+        "group_final_equity": {
+          "Group_1": 0.3366,
+          "Group_2": 0.512,
+          "Group_3": 0.8412,
+          "Group_4": 0.8348,
+          "Group_5": 0.8344
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/crypto_tail_decomposition_20261126_v1/diagnostics/core_crypto_tail_decomposition/2026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      }
+    }
+  },
+  "tail": {
+    "full": {
+      "matched_dates": 144,
+      "core_crypto_forecast_direction": {
+        "labels": 1152,
+        "up_5pct": 0.06076388888888889,
+        "down_5pct": 0.09288194444444445,
+        "p10": -0.0477783452585396,
+        "median": -0.005080111539992327,
+        "p90": 0.03603395056384611,
+        "top_five_fraction_of_positive_labels": 0.06090713916161269
+      },
+      "core_crypto_tail_decomposition": {
+        "labels": 1152,
+        "up_5pct": 0.07552083333333333,
+        "down_5pct": 0.109375,
+        "p10": -0.0515517532631309,
+        "median": -0.005004277612174146,
+        "p90": 0.04227270055089535,
+        "top_five_fraction_of_positive_labels": 0.07460681097535656
+      }
+    },
+    "2025": {
+      "matched_dates": 122,
+      "core_crypto_forecast_direction": {
+        "labels": 976,
+        "up_5pct": 0.06864754098360656,
+        "down_5pct": 0.09221311475409837,
+        "p10": -0.04681903037824747,
+        "median": -0.005004277612174146,
+        "p90": 0.03813119910169971,
+        "top_five_fraction_of_positive_labels": 0.06236378967314167
+      },
+      "core_crypto_tail_decomposition": {
+        "labels": 976,
+        "up_5pct": 0.08196721311475409,
+        "down_5pct": 0.10450819672131148,
+        "p10": -0.050892828099131204,
+        "median": -0.004686536338418423,
+        "p90": 0.04369173216840605,
+        "top_five_fraction_of_positive_labels": 0.08363928034101137
+      }
+    },
+    "2026": {
+      "matched_dates": 22,
+      "core_crypto_forecast_direction": {
+        "labels": 176,
+        "up_5pct": 0.017045454545454544,
+        "down_5pct": 0.09659090909090909,
+        "p10": -0.0486668078735219,
+        "median": -0.005228890814398368,
+        "p90": 0.02413279515556732,
+        "top_five_fraction_of_positive_labels": 0.2865161986766506
+      },
+      "core_crypto_tail_decomposition": {
+        "labels": 176,
+        "up_5pct": 0.03977272727272727,
+        "down_5pct": 0.13636363636363635,
+        "p10": -0.06066806716337608,
+        "median": -0.00755102551642961,
+        "p90": 0.03270022810687134,
+        "top_five_fraction_of_positive_labels": 0.2551191687924476
+      }
+    }
+  },
+  "advance": false,
+  "account_runs": 0,
+  "orders_enabled": false
+}
