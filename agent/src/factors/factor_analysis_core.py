@@ -1,5 +1,6 @@
 """Pure IC/IR + layered backtest math shared by factor_analysis_tool and alpha_bench_tool."""
 
+import math
 import pandas as pd
 
 _MIN_VALID_PER_DATE = 5
@@ -48,7 +49,7 @@ def compute_ic_series(factor_df: pd.DataFrame, return_df: pd.DataFrame) -> pd.Se
 
 
 def compute_group_equity(
-    factor_df: pd.DataFrame, return_df: pd.DataFrame, n_groups: int
+    factor_df: pd.DataFrame, return_df: pd.DataFrame, n_groups: int, *, group_values=None
 ) -> pd.DataFrame:
     """Layered backtest: rank by factor value daily, hold equal-weight, compute cumulative NAV.
 
@@ -56,6 +57,7 @@ def compute_group_equity(
         factor_df: Factor values; index=date, columns=codes.
         return_df: Returns; index=date, columns=codes.
         n_groups: Number of quantile groups.
+        group_values: Optional declared values instead of quantile buckets.
 
     Returns:
         DataFrame with index=date and columns Group_1 ... Group_N holding cumulative NAV.
@@ -63,6 +65,14 @@ def compute_group_equity(
     if n_groups < 1:
         # qcut/cut reject non-positive bins; range(n_groups) is also empty for <=0
         raise ValueError(f"n_groups must be >= 1, got {n_groups}")
+    if group_values is not None:
+        if (not isinstance(group_values, list) or len(group_values) != n_groups
+                or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in group_values)
+                or group_values != sorted(set(group_values))):
+            raise ValueError("group_values must be unique increasing finite values matching n_groups")
+        observed = set(factor_df.stack().tolist())
+        if not observed.issubset(set(group_values)):
+            raise ValueError("Factor contains values outside declared group_values")
 
     common_dates = sorted(factor_df.index.intersection(return_df.index))
     common_codes = factor_df.columns.intersection(return_df.columns)
@@ -80,6 +90,14 @@ def compute_group_equity(
         r = return_df.loc[date].dropna()
         shared = f.index.intersection(r.index)
         if len(shared) < n_groups:
+            continue
+        if group_values is not None:
+            members = [shared[f[shared].eq(value)] for value in group_values]
+            if any(len(group) == 0 for group in members):
+                continue
+            valid_dates.append(date)
+            for g, group in enumerate(members):
+                group_returns[f"Group_{g+1}"].append(r[group].mean())
             continue
         valid_dates.append(date)
         ranked = f[shared].rank(method="first")

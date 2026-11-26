@@ -67,6 +67,13 @@ def test_wrapper_signature_matches_registered_tool() -> None:
     assert wrapper_required == set(spec["required"])
 
 
+def test_wrapper_forwards_declared_discrete_groups(monkeypatch):
+    rec = _RecordingRegistry()
+    monkeypatch.setattr(mcp_server, "_get_registry", lambda: rec)
+    _fa(factor_csv="f.csv", return_csv="r.csv", output_dir="out", n_groups=2, group_values=[0., 1.])
+    assert rec.calls[0][1]["group_values"] == [0., 1.]
+
+
 def _write_synthetic_csvs(tmp_path) -> tuple[str, str]:
     """Build minimal factor/return CSVs (6 codes x 12 days, perfectly ranked)."""
     dates = pd.date_range("2026-01-01", periods=12, freq="D")
