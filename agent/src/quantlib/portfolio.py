@@ -1,4 +1,4 @@
-"""Portfolio allocation algorithms: Hierarchical Risk Parity (HRP), Inverse Variance, and Equal Risk Contribution.
+"""Portfolio allocation: HRP, inverse variance and long-only efficient frontier.
 
 Implements Marcos López de Prado's (2016) Hierarchical Risk Parity algorithm:
   1. Tree clustering (hierarchical correlation distance clustering)
@@ -16,6 +16,10 @@ __all__ = [
     "inverse_variance_weights",
     "hierarchical_risk_parity",
     "quasi_diagonalize",
+    "compounded_sample_moments",
+    "long_only_frontier",
+    "expanding_log_moments",
+    "long_only_log_growth",
 ]
 
 
@@ -196,3 +200,169 @@ def hierarchical_risk_parity(
     if is_df:
         return pd.Series(weights, index=labels, name="weight")
     return weights
+
+
+def compounded_sample_moments(returns: pd.DataFrame, frequency: int = 252):
+    """Pinned PyPortfolioOpt geometric mean/sample covariance, complete rows.
+
+    This estimates future moments from observed returns; it is not an account
+    return or certified forecast. The input owner must admit timing and units.
+    """
+    if (not isinstance(returns,pd.DataFrame)or len(returns)<2 or returns.shape[1]<1
+            or not returns.columns.is_unique or not returns.index.is_unique
+            or not returns.index.is_monotonic_increasing
+            or type(frequency)is not int or frequency<1):
+        raise ValueError('Ordered complete returns and positive frequency required')
+    values=returns.to_numpy(dtype=float)
+    if not np.isfinite(values).all()or np.any(values<=-1):
+        raise ValueError('Finite joint simple returns greater than minus one required')
+    mu=(1+returns.astype(float)).prod()**(frequency/len(returns))-1
+    cov=returns.astype(float).cov(ddof=1)*frequency
+    if not np.isfinite(mu).all()or not np.isfinite(cov.to_numpy()).all():
+        raise ValueError('Nonfinite annualized moments')
+    return mu,cov
+
+
+def long_only_frontier(cov: pd.DataFrame, expected_returns: pd.Series | None = None,
+                       *, objective: str = 'max_sharpe', risk_free_rate: float = 0.0):
+    """Native long-only max-Sharpe or min-variance QP, plus KKT certificate.
+
+    Same convex objectives/bounds as pinned PyPortfolioOpt1.6.0, without
+    extra objectives,shorts or regularization. NNLS solves the equivalent
+    .5*y'C*y-a'y over y>=0; normalizing y gives the original portfolio.
+    Cholesky requires positive-definite covariance: singular/indefinite inputs
+    stay unsupported rather than receiving a data-dependent ridge or fallback.
+    Returns (label-aligned weights,diagnostics); no holdings/account simulation.
+    """
+    from scipy.optimize import nnls
+    if (not isinstance(cov,pd.DataFrame)or cov.empty or cov.shape[0]!=cov.shape[1]
+            or not cov.index.is_unique or not cov.columns.is_unique
+            or set(cov.index)!=set(cov.columns)):
+        raise ValueError('Square uniquely labeled covariance required')
+    labels=cov.columns;matrix=cov.loc[labels,labels].to_numpy(dtype=float)
+    if (not np.isfinite(matrix).all()or np.any(np.diag(matrix)<=0)
+            or not np.allclose(matrix,matrix.T,rtol=1e-12,atol=0)):
+        raise ValueError('Finite symmetric positive-variance covariance required')
+    scale=float(np.diag(matrix).max());normalized=matrix/scale
+    try:root=np.linalg.cholesky(normalized)
+    except np.linalg.LinAlgError as error:raise ValueError('Positive-definite covariance required;no silent repair')from error
+    if objective not in{'max_sharpe','min_volatility'}:
+        raise ValueError('Supported objective is max_sharpe or min_volatility')
+    if (isinstance(risk_free_rate, (bool, np.bool_))
+            or not isinstance(risk_free_rate, (int, float, np.integer, np.floating))
+            or not np.isfinite(risk_free_rate)):
+        raise ValueError('Finite scalar risk-free rate required')
+    if objective=='max_sharpe':
+        if(not isinstance(expected_returns,pd.Series)or not expected_returns.index.is_unique
+            or set(expected_returns.index)!=set(labels)):
+            raise ValueError('Exact expected-return labels required')
+        mu=expected_returns.reindex(labels).to_numpy(dtype=float)
+        if not np.isfinite(mu).all():raise ValueError('Finite expected returns required')
+        excess=mu-float(risk_free_rate)
+        if excess.max()<=0:raise ValueError('At least one expected return must exceed risk-free rate')
+        linear=excess/np.abs(excess).max()
+    else:linear=np.ones(len(labels))
+    # root.T.T @ root.T = normalized and root @ rhs = linear.
+    # Lawson-Hanson NNLS solves the source-convex problem's KKT system.
+    y,residual=nnls(root.T,np.linalg.solve(root,linear),maxiter=max(100,30*len(labels)))
+    if not np.isfinite(y).all()or y.sum()<=0:
+        raise ValueError('No admitted positive frontier solution')
+    gradient=normalized@y-linear;active=y>0
+    violation=max(float(np.max(np.abs(gradient[active]))),
+                  float(max(0.,-gradient[~active].min()))if (~active).any()else 0.)
+    kkt=violation/max(1.,float(np.abs(normalized@y).max()),float(np.abs(linear).max()))
+    if not np.isfinite(kkt)or kkt>1e-9:raise ValueError('Frontier solver failed KKT optimality certificate')
+    weights=y/y.sum()
+    if np.any(weights<0)or np.any(weights>1)or abs(weights.sum()-1)>1e-12:
+        raise ValueError('Invalid long-only normalized frontier weights')
+    diagnostics=dict(objective=objective,solver='scipy.optimize.nnls/equivalent convexQP',
+        kkt_relative_error=kkt,positive_definite=True,active_assets=int(active.sum()),assets=len(labels),
+        annual_variance=float(weights@matrix@weights),risk_free_rate=float(risk_free_rate),
+        bound_lower=0.,bound_upper=1.,source_round16_not_applied=True,nnls_residual_norm=float(residual))
+    return pd.Series(weights,index=labels,name='weight'),diagnostics
+
+
+def expanding_log_moments(log_returns: pd.DataFrame, min_observations: int = 50):
+    """Mature Kelly finite branch: daily log means/sample pairwise covariance.
+
+    No annualization,synthetic initial zero,missing covariance fill or asset
+    deletion. All selected assets must meet source50/variance1e-8 admission.
+    """
+    if (not isinstance(log_returns, pd.DataFrame) or log_returns.empty
+            or not log_returns.index.is_unique or not log_returns.index.is_monotonic_increasing
+            or not log_returns.columns.is_unique or type(min_observations) is not int
+            or min_observations < 2):
+        raise ValueError('Ordered log-return panel and valid minimum required')
+    values = log_returns.to_numpy(dtype=float)
+    if np.isinf(values).any():
+        raise ValueError('Finite observed log returns or explicit NaN required')
+    if (log_returns.count() < min_observations).any():
+        raise ValueError('Insufficient observed source log history')
+    mu = log_returns.mean()
+    covariance = log_returns.cov(min_periods=min_observations, ddof=1)
+    if not np.isfinite(mu).all() or not np.isfinite(covariance.to_numpy()).all():
+        raise ValueError('Complete finite selected moment matrix required;no missing-zero repair')
+    if (np.diag(covariance) < 1e-8).any():
+        raise ValueError('Source minimum variance not met;no selected-asset deletion')
+    return mu, covariance
+
+
+def long_only_log_growth(expected_log_returns: pd.Series, covariance: pd.DataFrame):
+    """Pinned Kelly long_only/r0/q1/reg0/fraction1,unit-sum source QP.
+
+    Minimize w'Cw-mu'w subject to w>=0,sum(w)=1. Source calls its equality
+    parameter max_leverage;this is not the exact sample log-wealth objective.
+    Positive-definite finite branch only,no covariance/ridge/fill fallback.
+    """
+    from scipy.optimize import nnls, brentq
+    if (not isinstance(covariance, pd.DataFrame) or covariance.empty
+            or covariance.shape[0] != covariance.shape[1]
+            or not covariance.index.is_unique or not covariance.columns.is_unique
+            or set(covariance.index) != set(covariance.columns)
+            or not isinstance(expected_log_returns, pd.Series)
+            or not expected_log_returns.index.is_unique
+            or set(expected_log_returns.index) != set(covariance.columns)):
+        raise ValueError('Exact unique selected mean/covariance labels required')
+    labels = covariance.columns
+    c = covariance.loc[labels, labels].to_numpy(dtype=float)
+    mu = expected_log_returns.reindex(labels).to_numpy(dtype=float)
+    if (not np.isfinite(c).all() or not np.isfinite(mu).all()
+            or not np.allclose(c, c.T, rtol=1e-12, atol=0)
+            or (np.diag(c) < 1e-8).any()):
+        raise ValueError('Finite symmetric source-variance moments required')
+    scale = max(float(np.abs(mu).max()), float(np.abs(c).max()))
+    a, m = c / scale, mu / scale
+    try:
+        root = np.linalg.cholesky(a)
+    except np.linalg.LinAlgError as exc:
+        raise ValueError('Positive-definite selected covariance required;no silent repair') from exc
+    def solution(multiplier):
+        rhs = np.linalg.solve(root, (m - multiplier) / 2)
+        return nnls(root.T, rhs, maxiter=max(100, 30 * len(labels)))[0]
+    upper = float(m.max())
+    lower = float(m.min() - 2 * np.abs(a).sum(axis=1).max() - 1.)
+    if solution(lower).sum() < 1:
+        raise ValueError('Source QP multiplier bracket failed')
+    multiplier = brentq(lambda v: float(solution(v).sum() - 1.), lower, upper,
+                         xtol=5e-15, rtol=1e-14)
+    preliminary = solution(multiplier)
+    active = preliminary > 0
+    support = np.flatnonzero(active)
+    kkt_matrix = np.block([[2 * a[np.ix_(support, support)], np.ones((len(support), 1))],
+                           [np.ones((1, len(support))), np.zeros((1, 1))]])
+    exact = np.linalg.solve(kkt_matrix, np.r_[m[support], 1.])
+    weights = np.zeros(len(labels))
+    weights[support] = exact[:-1]
+    gradient = 2 * a @ weights - m + exact[-1]
+    error = max(float(np.abs(gradient[active]).max()),
+                float(max(0., -gradient[~active].min())) if (~active).any() else 0.)
+    if (not np.isfinite(weights).all() or (weights < 0).any()
+            or abs(weights.sum() - 1.) > 1e-12 or error > 1e-9):
+        raise ValueError('Source log-growth QP failed mass/bound/KKT certificate')
+    diagnostic = dict(method='Kelly source log-moment quadratic approximation',
+        objective=float(weights @ c @ weights - mu @ weights),
+        kkt_relative_error=error, active_assets=int((weights > 0).sum()),
+        source_sum_equality=1., source_r=0., source_q=1., source_reg=0., source_fraction=1.,
+        solver='NNLS multiplier root plus active equality KKT refinement',
+        positive_definite=True, estimated_moments_are_not_account_profit=True)
+    return pd.Series(weights, index=labels, name='weight'), diagnostic

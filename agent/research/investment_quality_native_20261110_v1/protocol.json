@@ -1,0 +1,115 @@
+{
+  "version": "investment_quality_native_20261110_v1",
+  "frozen_before_results": true,
+  "new_campaign_outcomes_seen": 0,
+  "factor_ids": [
+    "core_momentum_252_21",
+    "fund_gross_profitability",
+    "fund_asset_growth"
+  ],
+  "components": {
+    "momentum": [
+      "core_momentum_252_21"
+    ],
+    "quality2": [
+      "core_momentum_252_21",
+      "fund_gross_profitability"
+    ],
+    "investment3": [
+      "core_momentum_252_21",
+      "fund_gross_profitability",
+      "fund_asset_growth"
+    ]
+  },
+  "policies": {
+    "momentum": "Native 12-1 momentum on common fundamental/price eligibility",
+    "quality2": "Equal percentile ranks of native momentum and positive gross profitability",
+    "investment3": "Equal percentile ranks of native momentum, gross profitability and inverse asset growth",
+    "benchmark": "SPY one-stock native funded ETF control"
+  },
+  "directions": {
+    "core_momentum_252_21": 1,
+    "fund_gross_profitability": 1,
+    "fund_asset_growth": 1
+  },
+  "markets": {
+    "US": {
+      "start": "2023-04-03",
+      "end": "2026-09-30",
+      "replay_split": "2025-01-01",
+      "top_k": 10,
+      "budget": 1.0,
+      "benchmark": "SPY.US",
+      "policies": [
+        "momentum",
+        "quality2",
+        "investment3",
+        "benchmark"
+      ]
+    }
+  },
+  "policy_overrides": {
+    "benchmark": {
+      "top_k": 1,
+      "budget": 1.0
+    }
+  },
+  "horizons": [
+    5,
+    21,
+    63
+  ],
+  "native_account_horizons": [
+    21,
+    63
+  ],
+  "costs": [
+    "standard",
+    "stress"
+  ],
+  "fundamental_contract": {
+    "source": "Previously archived SEC annual_records and same-accession companyfacts",
+    "observation": "Monthly snapshots at archived asof clocks; whole UNKNOWN snapshot invalidates prior row",
+    "annual_availability": "Owning archived filing-index audit accepted timestamp plus1h; historical API delivery not certified",
+    "age_days": 550,
+    "snapshot_age_days": 45,
+    "comparatives": "Current and prior assets from the same filing; exact adjacent annual endpoints",
+    "gross_profit": "Revenue minus COGS from same filing/year/USD; direct reported GP accepted if no derived path; conflicts remain unknown",
+    "financials": "Exclude frozen 2022 GICS Financials, a local adaptation of source SIC exclusion",
+    "share_classes": "Exclude all multiple-class issuers before economics, across every stock policy"
+  },
+  "combination": "native quantlib.combine_factors(method=equal,standardize=False) on common-mask percentile ranks; weights not learned",
+  "predictive_gate": {
+    "label_horizon": 21,
+    "splits": [
+      "train",
+      "replay"
+    ],
+    "minimum_ic_count": 12,
+    "ic_mean": 0.03,
+    "ir": 0.5,
+    "positive_ratio": 0.55
+  },
+  "historical_strategy_gate": {
+    "maximum_absolute_drawdown": 0.35,
+    "positive_total_return": true,
+    "cagr_above_benchmark_both_costs": true,
+    "cagr_above_momentum_both_costs": true,
+    "replay_return_above_benchmark_both_costs": true
+  },
+  "evaluation": "Each rebalance horizon is a separate comparable cohort; predictive label horizons are distinct from holding/rebalance intervals. All fixed explanatory accounts attempted even when factor diagnostics fail; no promotion on diagnostics alone.",
+  "research_sources": [
+    "https://github.com/OpenSourceAP/CrossSection/blob/9f053398c4995651d822e90d81526d0644c6f3e5/Signals/pyCode/Predictors/AssetGrowth.py",
+    "https://github.com/OpenSourceAP/CrossSection/blob/9f053398c4995651d822e90d81526d0644c6f3e5/Signals/pyCode/Predictors/GP.py"
+  ],
+  "limitations": [
+    "Local implementation using native Registry fields, not Compustat/CRSP source reproduction",
+    "Fixed 2022 cohort, incomplete security/lifecycle and historical API-vintage certification",
+    "Monthly archive is deliberately slower than complete filing-event data; no reconstruction of missing intervening filings",
+    "All previous failures and search multiplicity retained; no sign, window or weight rescue",
+    "US unknown claims zero except known WBA locked capital; zero contingent rights mark is an explicit scenario",
+    "Source income-statement/sector differences are recorded; financial coverage is not security admission",
+    "No independent OOS or paper/live eligibility; no orders or service changes",
+    "HK lacks same-contract annual financial inputs, remains outside this fundamental cohort; existing HK studies retained"
+  ]
+}

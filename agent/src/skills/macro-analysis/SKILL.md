@@ -6,6 +6,54 @@ category: analysis
 
 # Macroeconomic Analysis
 
+## Local source Markov-regime inputs
+
+`backtest.loaders.markov_regime_inputs` and `src.quantlib.markov_regime` own
+completed756close/755return, two-state statsmodels MarkovRegression endpoint
+classification. Only the last posterior of a past-only window is eligible;
+full-window smoothed labels cannot describe earlier trade decisions. Native
+admission checks source state0 really has lower fitted variance, convergence
+and valid probabilities. Unknown fits are not replaced by a risk-off default.
+See the loader `.md` for numerical-ceiling, source/stock-account, publication
+and adjusted-history limitations. This common market state requires no invented
+cross-sectional IC or new Registry factor to enter a supported SignalEngine.
+
+## Local extension: original BLS releases and macro state
+
+`backtest.loaders.bls_releases.parse_bls_release` reads the embargo clock and
+economic reference period from original CPI/employment releases. CPI annual
+Table A values must agree with the annual narrative. National unemployment
+must agree with the first unemployment-rate row of Table A-1; a change in
+**percentage points** must never be accepted as the unemployment-rate level.
+Reader retrieval/metadata dates are not original release clocks.
+
+`macro_release_snapshots` uses the latest admitted period/version available at
+each actual exchange close, with an exact calendar-month comparison. Missing
+periods are not compressed. An old-period revision cannot become a new current
+reading or reset the economic reading's age. Unknown/stale states stay explicit.
+
+`bls_macro_state_repair_native_20261112_v1` uses original first-release values
+with a conditional one-hour processing delay and a three-calendar-month change.
+This is a local inflation/labor proxy, not the GDP-based Merrill clock, the
+Sahm indicator or a consensus-surprise series. Later seasonal revisions are not
+silently substituted. The initial study's unemployment level/change parsing
+error and its source-quality rejection remain in
+`bls_macro_state_native_20261112_v1`; repair does not retune its frozen policies.
+
+## Local data-contract extension: historical FRED snapshots
+
+`get_macro_series(as_of_date="YYYY-MM-DD")` pins both FRED real-time query
+bounds and retains each response row's `realtime_start`/`realtime_end`. Missing
+or inconsistent historical bounds reject instead of becoming an unverified
+historical snapshot. The default current-data response remains compatible.
+This requires a configured FRED key; mocked contract tests are not a live fetch.
+
+Observation dates describe economic periods, not publication timestamps. A
+date-level FRED snapshot still needs an admitted release calendar and a
+conservative availability clock before joining a historical trading decision.
+Initial official releases, revisions and market-consensus forecasts are distinct
+inputs. An action/change signal cannot be called a surprise without the latter.
+
 ## Overview
 
 Interprets macroeconomic data and central-bank policy, identifies the current economic-cycle stage, and derives major-asset allocation direction. Covers the three major economies of China (PBOC), the United States (Fed), and Europe (ECB).

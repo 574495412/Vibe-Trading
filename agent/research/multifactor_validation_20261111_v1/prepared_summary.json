@@ -1,0 +1,22 @@
+{
+  "source_runs": {
+    "QQQ": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_a2b87183eb06",
+    "MTUM": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_a08c80e1b789",
+    "QUAL_MTUM": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_0f0c03d895a9"
+  },
+  "all_reference_financial_settings_match": true,
+  "symbols": [
+    "MTUM.US",
+    "QQQ.US",
+    "QUAL.US"
+  ],
+  "native_dividend_events": 47,
+  "observations": {
+    "QQQ.US": 878,
+    "MTUM.US": 878,
+    "QUAL.US": 878
+  },
+  "first_decision": "2023-03-31",
+  "evaluation_start": "2023-04-03",
+  "monthly_executions": 42
+}

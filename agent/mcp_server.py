@@ -897,6 +897,7 @@ def factor_analysis(
     return_csv: str,
     output_dir: str,
     n_groups: int = 5,
+    group_values: list[float] | None = None,
 ) -> str:
     """Compute factor IC/IR analysis and layered backtest from prepared CSVs.
 
@@ -908,8 +909,10 @@ def factor_analysis(
         return_csv: Path to returns CSV (same structure as factor_csv).
         output_dir: Directory for output files (ic_series.csv, ic_summary.json, group_equity.csv).
         n_groups: Number of quantile groups (default 5).
+        group_values: Optional increasing discrete values, one per group.
     """
     registry = _get_registry()
+    options = {"group_values": group_values} if group_values is not None else {}
     return registry.execute(
         "factor_analysis",
         {
@@ -917,6 +920,7 @@ def factor_analysis(
             "return_csv": return_csv,
             "output_dir": output_dir,
             "n_groups": n_groups,
+            **options,
         },
     )
 

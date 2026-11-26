@@ -1,0 +1,174 @@
+Title: Employment Situation News Release - 2021 M13 Results
+
+URL Source: https://www.bls.gov/news.release/archives/empsit_01072022.htm
+
+Markdown Content:
+Skip to Content
+ 
+
+An official website of the United States government Here is how you know
+
+ United States Department of Labor
+U.S. BUREAU OF LABOR STATISTICS
+Release Calendar | Subscribe
+HOME 
+SUBJECTS 
+DATA TOOLS 
+PUBLICATIONS 
+ECONOMIC RELEASES 
+CLASSROOM 
+BETA 
+Economic News Release
+PRINT:
+CPS 
+CES 
+Employment Situation News Release
+Transmission of material in this news release is embargoed until		USDL-22-0015
+8:30 a.m. (ET) Friday, January 7, 2022
+
+Technical information: 
+ Household data:	(202) 691-6378  *  cpsinfo@bls.gov  *  www.bls.gov/cps
+ Establishment data:	(202) 691-6555  *  cesinfo@bls.gov  *  www.bls.gov/ces
+
+Media contact:		(202) 691-5902  *  PressOffice@bls.gov
+
+
+			  THE EMPLOYMENT SITUATION -- DECEMBER 2021
+
+
+Total nonfarm payroll employment rose by 199,000 in December, and the unemployment rate
+declined to 3.9 percent, the U.S. Bureau of Labor Statistics reported today. Employment
+continued to trend up in leisure and hospitality, in professional and business services,
+in manufacturing, in construction, and in transportation and warehousing.
+
+This news release presents statistics from two monthly surveys. The household survey
+measures labor force status, including unemployment, by demographic characteristics. The
+establishment survey measures nonfarm employment, hours, and earnings by industry. For
+more information about the concepts and statistical methodology used in these two surveys,
+see the Technical Note.
+
+ _______________________________________________________________________________________
+|											|
+|                 Revision of Seasonally Adjusted Household Survey Data                 |
+|											|
+| Seasonally adjusted household survey data have been revised using updated seasonal 	|
+| adjustment factors, a procedure done at the end of each calendar year. Seasonally 	|
+| adjusted estimates back to January 2017 were subject to revision. The unemployment 	|
+| rates for January 2021 through November 2021 (as originally published and as revised) |
+| appear in table A at the end of this news release, along with additional information	|
+| about the revisions.									|
+|_______________________________________________________________________________________|
+
+
+Household Survey Data
+
+The unemployment rate declined by 0.3 percentage point to 3.9 percent in December, and the
+number of unemployed persons decreased by 483,000 to 6.3 million. Over the year, these 
+measures are down by 2.8 percentage points and 4.5 million, respectively. In February 2020,
+prior to the coronavirus (COVID-19) pandemic, the unemployment rate was 3.5 percent, and 
+unemployed persons numbered 5.7 million. (See table A-1. See the box note at the end of 
+this news release for more information about how the household survey and its measures were
+affected by the coronavirus pandemic.)
+
+Among the major worker groups, the unemployment rates for adult men (3.6 percent), adult
+women (3.6 percent), and Whites (3.2 percent) declined in December. The jobless rates for 
+teenagers (10.9 percent), Blacks (7.1 percent), Asians (3.8 percent), and Hispanics (4.9 
+percent) showed little or no change over the month. (See tables A-1, A-2, and A-3.)
+
+Among the unemployed, the number of permanent job losers, at 1.7 million in December, 
+declined by 202,000 over the month and is down by 1.8 million over the year. The number of
+persons on temporary layoff was little changed at 812,000 in December but is down by 2.3
+million over the year. The number of permanent job losers in December is 408,000 higher 
+than in February 2020, while the number on temporary layoff has essentially returned to 
+its February 2020 level. (See table A-11.)
+
+The number of long-term unemployed (those jobless for 27 weeks or more) declined by 
+185,000 to 2.0 million in December. This measure is down from 4.0 million a year earlier 
+but is 887,000 higher than in February 2020. The long-term unemployed accounted for 31.7 
+percent of the total unemployed in December. (See table A-12.)
+
+The labor force participation rate was unchanged at 61.9 percent in December but remains 
+1.5 percentage points lower than in February 2020. The employment-population ratio 
+increased by 0.2 percentage point to 59.5 percent in December but is 1.7 percentage points
+below its February 2020 level. Over the year, these measures have increased by 0.4 
+percentage point and 2.1 percentage points, respectively. (See table A-1.)
+
+The number of persons employed part time for economic reasons, at 3.9 million in December,
+decreased by 337,000 over the month. The over-the-year decline of 2.2 million brings this
+measure to 461,000 below its February 2020 level. These individuals, who would have 
+preferred full-time employment, were working part time because their hours had been 
+reduced or they were unable to find full-time jobs. (See table A-8.)
+
+The number of persons not in the labor force who currently want a job was little changed at
+5.7 million in December. This measure decreased by 1.6 million over the year but is 717,000
+higher than in February 2020. These individuals were not counted as unemployed because they
+were not actively looking for work during the 4 weeks preceding the survey or were 
+unavailable to take a job. (See table A-1.)
+
+Among those not in the labor force who wanted a job, the number of persons marginally 
+attached to the labor force was essentially unchanged at 1.6 million in December. These 
+individuals wanted and were available for work and had looked for a job sometime in the 
+prior 12 months but had not looked for work in the 4 weeks preceding the survey. The number
+of discouraged workers, a subset of the marginally attached who believed that no jobs were
+available for them, was also essentially unchanged over the month, at 463,000. (See Summary
+table A.)
+
+Household Survey Supplemental Data
+
+I
+[Intermediate sections omitted in this test excerpt]
+Table A-1. Employment status of the civilian population by sex and age
+[Numbers in thousands]
+Employment status, sex, and age	Not seasonally adjusted	Seasonally adjusted(1)
+Dec.
+2020	Nov.
+2021	Dec.
+2021	Dec.
+2020	Aug.
+2021	Sept.
+2021	Oct.
+2021	Nov.
+2021	Dec.
+2021
+
+
+TOTAL
+
+	
+
+
+Civilian noninstitutional population
+
+	261,230	262,029	262,136	261,230	261,611	261,766	261,908	262,029	262,136
+
+
+Civilian labor force
+
+	160,017	162,099	161,696	160,671	161,505	161,471	161,610	162,126	162,294
+
+
+Participation rate
+
+	61.3	61.9	61.7	61.5	61.7	61.7	61.7	61.9	61.9
+
+
+Employed
+
+	149,613	155,797	155,732	149,883	153,167	153,806	154,234	155,324	155,975
+
+
+Employment-population ratio
+
+	57.3	59.5	59.4	57.4	58.5	58.8	58.9	59.3	59.5
+
+
+Unemployed
+
+	10,404	6,302	5,964	10,789	8,339	7,666	7,375	6,802	6,319
+
+
+Unemployment rate
+
+	6.5	3.9	3.7	6.7	5.2	4.7	4.6	4.2	3.9
+
+

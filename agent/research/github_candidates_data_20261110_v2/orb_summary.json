@@ -1,0 +1,41 @@
+{
+  "source_reproduction": false,
+  "period": [
+    "2026-09-01",
+    "2026-09-30"
+  ],
+  "accounts": [
+    {
+      "key": "US_ORB_MINUTE_standard",
+      "cost": "standard",
+      "verified": true,
+      "total_return": 0.002552656353999927,
+      "absolute_profit": 25.526563539999188,
+      "max_drawdown": -0.001943822301892717,
+      "closed_trades": 4,
+      "fill_count": 8,
+      "fees": 11.74004646,
+      "equity_rows": 8190,
+      "all_sessions_end_flat": true,
+      "native_dropped_invalid_bars": 18,
+      "performance_qualified": false,
+      "reason": "One month, four trades, conditional minute and market-open fill adaptation; no source seconds or limit queues"
+    },
+    {
+      "key": "US_ORB_MINUTE_stress",
+      "cost": "stress",
+      "verified": true,
+      "total_return": 0.0009873374160001003,
+      "absolute_profit": 9.873374160000822,
+      "max_drawdown": -0.0029003253057248157,
+      "closed_trades": 4,
+      "fill_count": 8,
+      "fees": 23.47984584,
+      "equity_rows": 8190,
+      "all_sessions_end_flat": true,
+      "native_dropped_invalid_bars": 18,
+      "performance_qualified": false,
+      "reason": "One month, four trades, conditional minute and market-open fill adaptation; no source seconds or limit queues"
+    }
+  ]
+}

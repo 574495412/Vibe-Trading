@@ -1,5 +1,5 @@
 # Adapted from microsoft/qlib@d5379c520f66a39953bad76234a7019a72796fd0:qlib/contrib/data/handler.py
-# (Apache-2.0). Copyright (c) Microsoft Corporation.
+# (MIT). Copyright (c) Microsoft Corporation.
 # ============================================================
 # 中文名称: 上分位数 5日
 # 简要说明: quantile_0.8(close, 5) / close，5日80%分位价格与当前收盘价的比率。

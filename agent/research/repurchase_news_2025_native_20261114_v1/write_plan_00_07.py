@@ -1,0 +1,10 @@
+from write_plan import write,row
+write('review_plan_00_07.json',[
+ row(0,'In December 2024, the Board of Directors','without notice at any time.',change='additional',note='15badditionalapprovedDecember2024butexactdayunknown;17.1bremainingnotincrement. SourcefilingJan2025notapprovalday.'),
+ row(1,'On January 22, 2025, M&T Bank Corporation','incorporated herein by reference.',change='replacement',note='4breplacesold3b;explicitJan22terminationdatesoldprogram,notnewapproval/start. Announcementnotexactboardday.'),
+ row(2,'On January 24, 2025, the Company announced that its Board of Directors had authorized an additional','through privately negotiated transactions, or otherwise.',change='additional',note='Additional10bcommon;announcementnotboardapprovalday;dividendexcluded.'),
+ row(3,'On January 29, 2025, ServiceNow announced','and other considerations.',change='increase',note='3bincreaseofexisting1.5bauthorization,266mremainingseparate. Commonstockscopewithinprogramnoobligationclause;announcementnotapprovaldate.'),
+ row(4,'On January 30, 2025, the Company’s Board of Directors','at any time without notice.',change='additional',scope='issuer_share_program_unspecified',date='2025-01-30',date_text='January 30, 2025',note='New1.5binadditiontoold1b;271moldremainingnotnewincrement. Startsafteroldfullyused;exactstartunknown.Commonstockonlyinprice/dividendnotauthorizedclass.'),
+ row(5,'On February 4, 2025, the Company also announced an additional','share repurchase program.',change='additional',scope='issuer_share_program_unspecified',state='unresolved',note='Additional3bprogramannouncedbutnarrowprimaryparagraphdoesnotconfirmboardapproval/authorizationorclass;nearbydividendboard/commonClassAlanguagenotborrowed.Noattachmentdownloadornewpositiveinference.'),
+ row(6,'On February 4, 2025, we announced','at any time.',change='additional',note='Additional300mcommon;separatesourcefilingnotduplicatedbyamount;noexactapprovalday.'),
+ row(7,'The Company’s Board of Directors authorized a $750 million increase','without prior notice.',change='increase',note='750mincreaseincrementalto588mremaining;immediateeffectivenessdisclosed,exactapprovaldayunknown.')])

@@ -1,0 +1,199 @@
+"""Execute matched cash accounts using the owning native tool lifecycle."""
+
+import argparse
+from copy import deepcopy
+import importlib.util
+import sqlite3
+import ast
+from dataclasses import asdict
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import time
+
+from common import HERE, ROOT, read, save, sha
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--prepared", required=True)
+    parser.add_argument("--batch", required=True)
+    parser.add_argument("--markets", nargs="+", default=["US"])
+    args = parser.parse_args()
+    prep_dir = HERE / "runtime" / args.prepared
+    prep = read(prep_dir / "prepared.json")
+    protocol = read(prep_dir / "protocol.json")
+    assert sha(HERE / "protocol.json") == prep["protocol_sha256"]
+    for path, digest in prep["source_and_input_hashes"].items():
+        assert sha(path) == digest, path
+    out = HERE / "runtime" / args.batch
+    out.mkdir(parents=True, exist_ok=False)
+    os.environ.update(
+        VIBE_TRADING_HOME=str(out), VIBE_TRADING_HYPOTHESES_PATH=str(out / "hypotheses.json"),
+        VIBE_TRADING_STRATEGY_STORE_DB_PATH=str(out / "strategy_store.db"),
+        VIBE_TRADING_ALLOWED_RUN_ROOTS=str(out), VIBE_TRADING_ALLOWED_FILE_ROOTS=str(HERE),
+        VIBE_TRADING_DATA_CACHE="false", MPLCONFIGDIR=str(out / "matplotlib"),
+    )
+    sys.path.insert(0, str(ROOT / "agent"))
+    from src.config.accessor import get_env_config, reset_env_config
+    reset_env_config()
+    assert Path(get_env_config().paths.vibe_trading_strategy_store_db_path) == out / "strategy_store.db"
+    assert Path(get_env_config().paths.vibe_trading_hypotheses_path) == out / "hypotheses.json"
+    from src.tools.hypothesis_tool import CreateHypothesisTool
+    from src.tools.sdm_register_tool import SdmRegisterTool
+    from src.tools.sdm_status_tool import SdmStatusTool
+    from src.tools.autopilot_tool import GenerateBacktestConfigTool, ScaffoldSignalEngineTool, LinkAutopilotBacktestTool
+    from src.tools.backtest_tool import run_backtest
+    from src.strategy_store._shared import get_store
+
+    assert get_store().db_path.resolve() == (out / "strategy_store.db").resolve(), "Research database isolation failed"
+    save(out / "isolation_preflight.json", {"store": str(get_store().db_path), "hypotheses": str(out / "hypotheses.json"),
+                                            "passed": True, "config_reset_before_tools": True})
+
+    source_paths = [ROOT / "agent/backtest/engines/contingent_merger.py"] + [ROOT / p for p in [
+        "agent/backtest/engines/base.py", "agent/backtest/engines/global_equity.py",
+        "agent/backtest/engines/us_cash_account.py",
+        "agent/backtest/engines/corporate_action_inputs.py", "agent/backtest/loaders/local_loader.py",
+        "agent/backtest/runner.py", "agent/src/core/runner.py", "agent/src/tools/backtest_tool.py",
+        "agent/src/tools/autopilot_tool.py",
+    ]] + [HERE / "signal_engine.py", HERE / "audit_cash.py", Path(__file__)]
+    source_hashes = {str(p): sha(p) for p in source_paths}
+    save(out / "protocol.json", protocol)
+    save(out / "batch_manifest.json", {"prepared": str(prep_dir), "prepared_sha256": sha(prep_dir / "prepared.json"),
+                                      "source_hashes": source_hashes, "markets": args.markets})
+    receipts, accounts = [], []
+    immutable_prices, storage_links = {}, []
+
+    def call(tool, **kwargs):
+        result = json.loads(tool.execute(**kwargs))
+        receipts.append({"tool": tool.name, "arguments": kwargs, "result": result})
+        save(out / "tool_receipts.json", receipts)
+        if result.get("status") != "ok":
+            raise RuntimeError(result)
+        return result
+
+    save(out / 'factor_registration.json', {'factors': [], 'note': 'Passive ETF benchmark accounts; no new factor validity claim'})
+
+    audit_owner = HERE / 'audit_cash.py'
+    audit_spec = importlib.util.spec_from_file_location('per_account_audit', audit_owner)
+    audit_module = importlib.util.module_from_spec(audit_spec)
+    audit_spec.loader.exec_module(audit_module)
+    immediate_audits = []
+    template = (HERE / "signal_engine.py").read_text()
+    for market in args.markets:
+        rules = protocol["markets"][market]
+        prepared = prep["markets"][market]
+        assert sha(prepared["bridge"]) == prepared["bridge_sha256"]
+        assert sha(prepared["base_config"]) == prepared["base_config_sha256"]
+        for path, digest in prepared["input_hashes"].items():
+            assert sha(path) == digest, path
+        base = read(prepared["base_config"])
+        for horizon in protocol["native_account_horizons"]:
+            for policy in rules["policies"]:
+                policy_rules = {**rules, **protocol.get("policy_overrides", {}).get(policy, {})}
+                for cost in ("standard", "stress"):
+                    for claim in protocol["claim_scenarios"]:
+                        key = f"{market}_{horizon}_{policy}_{cost}_{claim}"
+                        began = time.monotonic()
+                        row = {"key": key, "market": market, "horizon": horizon, "policy": policy, "cost": cost, "claim": claim}
+                        print("START", key, flush=True)
+                        try:
+                            h = call(CreateHypothesisTool(), title=key, status="testing", universe=f"equity_{market.lower()}",
+                                     thesis="Fixed stronger ETF benchmarks, same capital/window/calendar/cost/settlement as the revalidated multifactor reference; prior historical summaries are known.",
+                                     signal_definition=protocol["policies"][policy], data_sources=["local"],
+                                     skills=["factor-research", "strategy-dev-manager"],
+                                     invalidation_notes="Previously observed fixed cohort; no independent OOS or deployment qualification.")["hypothesis"]
+                            hid = h["hypothesis_id"]
+                            row["hypothesis_id"] = hid
+                            g = call(GenerateBacktestConfigTool(), hypothesis_id=hid, start_date=base["start_date"], end_date=base["end_date"])
+                            run = Path(g["run_dir"])
+                            row["run_dir"] = str(run)
+                            call(ScaffoldSignalEngineTool(), hypothesis_id=hid, run_dir=str(run))
+                            signal = template
+                            for name, value in {"SCORE_FIELD": f"score_{horizon}_{policy}", "DECISION_FIELD": f"decision_{horizon}",
+                                                "TOP_K": policy_rules["top_k"], "BUDGET": policy_rules["budget"], "POLICY": policy}.items():
+                                signal = re.sub(rf"(?m)^{name} = .+$", f"{name} = {value!r}", signal)
+                            ast.parse(signal)
+                            signal_file = run / "code/signal_engine.py"
+                            signal_file.write_text(signal)
+                            artifact = call(SdmRegisterTool(), artifact_type="strategy", name=key, hypothesis_id=hid,
+                                            universe=f"equity_{market.lower()}", source_url=protocol["research_sources"][0],
+                                            signal_definition=protocol["policies"][policy],
+                                            entry_rules=f"Original month-end decisions, prior close signal, next open",
+                                            exit_rules="Rebalance, corporate actions, terminal liquidation",
+                                            position_sizing=f"Top {policy_rules['top_k']}, budget {policy_rules['budget']}, native cash and lot constraints",
+                                            signal_engine_path=str(signal_file), developer="Local Vibe social-source multifactor research",
+                                            model_version=HERE.name, artifact_version=sha(signal_file),
+                                            intended_use="Historical research only", limitations="; ".join(protocol["limitations"]))["artifact"]
+                            row["artifact_id"] = artifact["id"]
+                            cfg = dict(base)
+                            cfg.update(artifact_id=artifact["id"], bench_type="initial",
+                                       rebalance_mask=prepared["calendars"][str(horizon)]["executions"])
+                            prefix = market.lower()
+                            cfg[prefix + "_unknown_cash_claim_value"] = claim
+                            for event in cfg.get("us_corporate_actions", []):
+                                if event.get("us_contingent_merger_contract"):
+                                    event["right_scenario_mark"] = 3 if claim == "zero_right_ceiling" else 0
+                            scale = 1 if cost == "standard" else 2
+                            cfg["slippage_" + prefix] = base["slippage_" + prefix] * scale
+                            if market == "US":
+                                cfg.update(us_commission=base["us_commission"] * scale, us_minimum_fee=base["us_minimum_fee"] * scale)
+                            else:
+                                cfg.update(hk_all_in_fee_bps=base["hk_all_in_fee_bps"] * scale, hk_minimum_fee=base["hk_minimum_fee"] * scale)
+                            save(run / "config.json", cfg)
+                            bridge = run / "data_bridge.yaml"
+                            bridge.write_bytes(Path(prepared["bridge"]).read_bytes())
+                            os.environ["VIBE_TRADING_LOCAL_DATA_CONFIG"] = str(bridge)
+                            save(run / "research_provenance.json", {
+                                "protocol_sha256": prep["protocol_sha256"], "prepared_sha256": sha(prep_dir / "prepared.json"),
+                                "config_sha256": sha(run / "config.json"), "signal_sha256": sha(signal_file),
+                                "bridge_sha256": sha(bridge), "source_hashes": source_hashes, "case": dict(row),
+                            })
+                            result = json.loads(run_backtest(str(run)))
+                            save(run / "backtest_tool_receipt.json", result)
+                            row.update(status=result.get("status"), bench=result.get("bench_record"), error=result.get("error"))
+                            if result.get("status") == "ok":
+                                call(LinkAutopilotBacktestTool(), hypothesis_id=hid, run_dir=str(run), notes="Historical frozen investment/quality multifactor pilot")
+                            benches = [asdict(b) for b in get_store().get_bench_history(artifact["id"])]
+                            save(run / "bench_readback.json", benches)
+                            row["bench_rows"] = len(benches)
+                            call(SdmStatusTool(), action="detail", artifact_id=artifact["id"])
+                            if result.get("status") != "ok":
+                                call(SdmStatusTool(), action="disable", artifact_id=artifact["id"], reason="Incomplete native run; return evidence UNKNOWN")
+                        except Exception as exc:
+                            row.update(status="error", error=str(exc))
+                        row["elapsed_seconds"] = round(time.monotonic() - began, 3)
+                        accounts.append(row)
+                        save(out / "accounts.json", accounts)
+                        if row["status"] == "ok":
+                            audit_protocol = deepcopy(protocol)
+                            audit_protocol['markets'][market].update(protocol.get('policy_overrides', {}).get(policy, {}))
+                            with sqlite3.connect((out / 'strategy_store.db').as_uri() + '?mode=ro', uri=True) as db:
+                                db.row_factory = sqlite3.Row
+                                audited = audit_module.audit_account(row, prepared, audit_protocol, db)
+                            immediate_audits.append(audited)
+                            save(out / 'per_account_audits.json', immediate_audits)
+                            print('ACCOUNT_AUDIT_PASSED', key, flush=True)
+                            for path in sorted((Path(row["run_dir"]) / "artifacts").glob("ohlcv_*.csv")):
+                                digest = sha(path)
+                                if digest in immutable_prices:
+                                    canonical = immutable_prices[digest]
+                                    temp = path.with_suffix(".dedup-tmp")
+                                    assert not temp.exists()
+                                    os.link(canonical, temp)
+                                    assert sha(temp) == digest
+                                    os.replace(temp, path)
+                                    storage_links.append({"file": str(path), "canonical": str(canonical), "sha256": digest})
+                                else:
+                                    immutable_prices[digest] = path
+                            save(out / "storage_deduplication.json", {"links": storage_links, "byte_content_unchanged": True})
+                        print("DONE", key, row["status"], row.get("bench"), "seconds", row["elapsed_seconds"], flush=True)
+    assert source_hashes == {str(p): sha(p) for p in source_paths}, "Source drift during batch"
+    save(out / "completion.json", {"attempts": len(accounts), "tool_success": sum(x["status"] == "ok" for x in accounts),
+                                    "orders_submitted": 0, "services_changed": 0, "source_drift": False})
+
+
+if __name__ == "__main__":
+    main()

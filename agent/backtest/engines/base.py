@@ -9,6 +9,7 @@ market rule enforcement → metrics → artifacts.
 from __future__ import annotations
 
 import importlib
+from copy import deepcopy
 import json
 import logging
 import math
@@ -247,6 +248,7 @@ def _align(
     signal_map: Dict[str, pd.Series],
     codes: List[str],
     optimizer: Optional[Callable] = None,
+    target_panel: Optional[pd.DataFrame] = None,
 ) -> tuple:
     """Build aligned date index, close matrix, target-position matrix, return matrix.
 
@@ -258,6 +260,9 @@ def _align(
         signal_map: code -> signal Series.
         codes: Valid instrument codes.
         optimizer: Optional weight optimiser ``(ret, pos, dates) -> pos``.
+        target_panel: Optional complete cross-sectional targets on the union
+            session calendar. Shift once on that calendar, with no symbol-level
+            stale-signal fill. Restricted to one market and no optimiser.
 
     Returns:
         (dates, close_df, close_val_df, positions_df, returns_df). ``close_df``
@@ -284,6 +289,23 @@ def _align(
 
     n_dates = len(dates)
     n_codes = len(codes)
+
+    if target_panel is not None:
+        from backtest.engines._market_hooks import _detect_market
+
+        if optimizer is not None or len({_detect_market(c.strip().upper()) for c in codes}) != 1:
+            raise ValueError("generate_target_panel requires one market without a weight optimizer")
+        if (
+            not isinstance(target_panel, pd.DataFrame)
+            or not target_panel.index.is_unique or not target_panel.columns.is_unique
+            or not target_panel.index.equals(dates) or set(target_panel.columns) != set(codes)
+        ):
+            raise ValueError("generate_target_panel must have exact union-session dates and signal symbols")
+        values = target_panel.to_numpy(dtype=float)
+        if not np.isfinite(values).all() or np.abs(values).max(initial=0) > 1.0:
+            raise ValueError("generate_target_panel requires finite weights in [-1, 1]")
+        if (np.abs(values).sum(axis=1) > 1.0 + 1e-9).any():
+            raise ValueError("generate_target_panel gross weights exceed one")
 
     # Use int64 view for O(log n) searchsorted lookups
     dates_i8 = dates.values.view("i8")
@@ -351,6 +373,12 @@ def _align(
     # copy-returning nan_to_num (not in-place) so the fill never writes a
     # read-only destination.
     pos_arr = np.nan_to_num(_tmp.ffill(limit=ffill_limit).values, nan=0.0)
+    if target_panel is not None:
+        # A delisted/halted instrument has no later own-calendar bars on which
+        # generate() could place an explicit zero. A complete panel carries
+        # that zero without prolonging its previous weight or renormalizing the
+        # remaining names against a stale extra constituent.
+        pos_arr = target_panel.reindex(columns=codes).shift(1).fillna(0.0).to_numpy(dtype=float)
 
     # Construct DataFrames for return
     close = pd.DataFrame(close_arr, index=dates, columns=codes)
@@ -518,6 +546,10 @@ class BaseEngine(ABC):
 
     def __init__(self, config: dict):
         self.config = config
+        if type(config.get('research_selector_state_trace', False)) is not bool:
+            raise ValueError('research_selector_state_trace must be boolean')
+        self.research_selector_state_trace = config.get('research_selector_state_trace', False)
+        self.selector_state_snapshots = []
         self.initial_capital: float = config.get("initial_cash", 1_000_000)
         self.default_leverage: float = config.get("leverage", 1.0)
         self.position_adjustment = str(config.get("position_adjustment", "hold")).lower()
@@ -599,6 +631,14 @@ class BaseEngine(ABC):
         """
         return fitted
 
+    def prepare_target_rebalance_session(
+        self, timestamp, data_map, codes, equity, *, scheduled, stopped, terminal,
+    ):
+        """Optional market hook for bounded pending intents; default is inert."""
+
+    def after_rebalance_open_orders(self, wanted, filled, target_weights, timestamp):
+        """Observe native priced/funded buy deltas after their basket commits."""
+
     def projected_reduction_buying_power(
         self, reductions: list, timestamp: pd.Timestamp,
     ) -> float:
@@ -631,6 +671,10 @@ class BaseEngine(ABC):
         Positions it refuses stay open and are valued, not traded.
         """
         return True
+
+    def valuation_open_for_symbol(self, symbol, timestamp, bar):
+        """Observed open for valuation; markets may suppress nontrade placeholders."""
+        return self.valuation_open(bar)
 
     # ── Market rule interface (subclass must implement) ──
 
@@ -789,6 +833,21 @@ class BaseEngine(ABC):
     ) -> bool:
         """Run pre-execution hooks; return True to stop after this snapshot."""
         return False
+
+    def prepare_rebalance_scores(self, scores, timestamp):
+        """Execution-policy hook over already lagged scores, before selection."""
+        return scores
+
+    def funded_rebalance_state_extras(self, timestamp):
+        """Detached market-specific funded-state metadata; default unchanged."""
+        return {}
+
+    def configure_cash_day_orders(self, planner, dates, data_map, codes):
+        if planner is not None:
+            raise ValueError("This market engine does not support cash day orders")
+
+    def validate_rebalance_selection(self, selected, timestamp):
+        """Allow execution policies to reject inadmissible selected targets."""
 
     def after_rebalance_bar(
         self,
@@ -1006,8 +1065,33 @@ class BaseEngine(ABC):
 
         # 3. Pre-compute target weights (with optimizer)
         opt_fn = _load_optimizer(config)
+        target_generator = getattr(signal_engine, "generate_target_panel", None)
+        if target_generator is not None and not callable(target_generator):
+            raise ValueError("generate_target_panel must be callable")
+        target_panel = target_generator(data_map) if target_generator is not None else None
+        if target_generator is not None and not isinstance(target_panel, pd.DataFrame):
+            raise ValueError("generate_target_panel must return a pandas DataFrame")
+        rebalance_selector = getattr(signal_engine, "select_rebalance_targets", None)
+        timed_selector = getattr(signal_engine, "select_rebalance_targets_at", None)
+        state_selector = getattr(signal_engine, "select_rebalance_targets_from_state", None)
+        if timed_selector is not None:
+            if not callable(timed_selector) or target_generator is not None:
+                raise ValueError("select_rebalance_targets_at requires a callable without a target panel")
+            rebalance_selector = timed_selector
+        if state_selector is not None:
+            if not callable(state_selector) or target_generator is not None:
+                raise ValueError("select_rebalance_targets_from_state requires a callable without a target panel")
+            rebalance_selector = state_selector
+        if getattr(self, "requires_rebalance_selector", False) and (
+            rebalance_selector is None or target_generator is not None
+        ):
+            raise ValueError("this execution policy requires an actual-holdings rebalance selector")
+        if rebalance_selector is not None and (
+            not callable(rebalance_selector) or self.position_adjustment != "rebalance" or opt_fn is not None
+        ):
+            raise ValueError("select_rebalance_targets requires rebalance mode without a weight optimizer")
         dates, close_df, close_val_df, target_pos, ret_df = _align(
-            data_map, signal_map, valid_codes, optimizer=opt_fn,
+            data_map, signal_map, valid_codes, optimizer=opt_fn, target_panel=target_panel,
         )
 
         # Sync codes after _align may have dropped all-NaN symbols
@@ -1026,8 +1110,21 @@ class BaseEngine(ABC):
             target_pos = target_pos.iloc[warmup_end:]
             ret_df = ret_df.iloc[warmup_end:]
 
+        day_planner = getattr(signal_engine, "plan_cash_day_orders", None)
+        if getattr(self, "us_cash_day_orders", False) and (rebalance_selector is not None or opt_fn is not None or target_generator is not None):
+            raise ValueError("Cash day orders cannot mix target/selector/optimizer execution")
+        self.configure_cash_day_orders(day_planner, dates, data_map, valid_codes)
+
         # 4. Bar-by-bar execution
-        self._execute_bars(dates, data_map, close_df, target_pos, valid_codes, close_val_df=close_val_df)
+        if rebalance_selector is None:
+            self._execute_bars(dates, data_map, close_df, target_pos, valid_codes, close_val_df=close_val_df)
+        else:
+            target_pos = self._execute_bars(
+                dates, data_map, close_df, target_pos, valid_codes,
+                close_val_df=close_val_df, rebalance_selector=rebalance_selector,
+                selector_uses_timestamp=timed_selector is not None,
+                selector_uses_state=state_selector is not None,
+            )
         actual_pos = self._actual_positions_frame(valid_codes)
 
         # 5. Build output series
@@ -1097,6 +1194,7 @@ class BaseEngine(ABC):
             bench_ret,
             actual_pos,
             turnover_series=realized_turnover,
+            fills=self.fill_records,
         )
         m.update(benchmark_metadata)
         if "benchmark_return" in benchmark_metadata:
@@ -1260,6 +1358,9 @@ class BaseEngine(ABC):
 
     # ── Execution loop ──
 
+    def _resolve_execution_dates(self, dates: pd.DatetimeIndex) -> frozenset[pd.Timestamp] | None:
+        return resolve_rebalance_dates(self.rebalance_mask, dates)
+
     def _execute_bars(
         self,
         dates: pd.DatetimeIndex,
@@ -1268,8 +1369,20 @@ class BaseEngine(ABC):
         target_pos: pd.DataFrame,
         codes: List[str],
         close_val_df: Optional[pd.DataFrame] = None,
-    ) -> None:
-        """Bar-by-bar execution with market rule enforcement."""
+        *,
+        rebalance_selector: Optional[Callable[..., dict[str, float]]] = None,
+        selector_uses_timestamp: bool = False,
+        selector_uses_state: bool = False,
+        continuing: bool = False,
+    ) -> pd.DataFrame | None:
+        """Execute bars with lagged scores and actual pre-order holdings.
+
+        ``continuing=True`` preserves the final observed book and pending cash
+        intents for a replay owner; it never creates a research terminal close.
+        The default retains legacy finite-backtest behavior.
+        """
+        if not isinstance(continuing, bool):
+            raise ValueError("continuing must be boolean")
         # Pre-extract numpy arrays for O(1) indexed access instead of DataFrame.at[]
         # Explicit column reindex ensures array column order matches codes parameter,
         # regardless of DataFrame internal column ordering (which may be alphabetical).
@@ -1284,20 +1397,26 @@ class BaseEngine(ABC):
         self._val_arr = _val_arr
         self._code_to_col = _code_to_col
         self.actual_position_snapshots = []
-        execution_dates = resolve_rebalance_dates(self.rebalance_mask, dates)
+        self.selector_state_snapshots = []
+        execution_dates = self._resolve_execution_dates(dates)
         self.rebalance_bars_executed = 0
+        selected_targets: dict[pd.Timestamp, dict[str, float]] = {}
 
         for i, ts in enumerate(dates):
             self._bar_idx = i
             self._bar_ts = ts
 
             stop_run = self.before_rebalance_bar(ts, data_map, codes)
-            execute_targets = execution_dates is None or ts in execution_dates
+            execute_targets = (execution_dates is None or ts in execution_dates) and not getattr(self, "us_cash_day_orders", False)
 
             # a. Value the book at prices observable when orders execute.
             # Rebalances happen at the bar open, so using close_df[ts] here
             # would let the yet-unknown decision-bar close affect order size.
             equity = self._calc_open_equity(data_map, close_df, ts)
+            self.prepare_target_rebalance_session(
+                ts, data_map, codes, equity, scheduled=execute_targets,
+                stopped=bool(stop_run), terminal=not continuing and i == len(dates) - 1,
+            )
             target_weights: Dict[str, Optional[float]] = {}
             for c in codes:
                 try:
@@ -1313,6 +1432,46 @@ class BaseEngine(ABC):
 
             if self.position_adjustment == "rebalance":
                 if execute_targets and not stop_run:
+                    if rebalance_selector is not None:
+                        scores = dict(zip(codes, _target_arr[i].tolist(), strict=True))
+                        scores = self.prepare_rebalance_scores(scores, ts)
+                        held = frozenset(c for c, pos in self.positions.items() if pos.size > 1e-9)
+                        if selector_uses_state:
+                            # A detached snapshot of funded native positions
+                            # and currently observed opens, never this bar's
+                            # close or a mutable handle to engine accounting.
+                            opens = {c: float(data_map[c].loc[ts, "open"])
+                                     for c in codes if ts in data_map[c].index}
+                            state = {"equity": float(equity), "available_cash": float(self.available_cash(ts)),
+                                     "initial_cash": float(self.initial_capital), "opens": opens,
+                                     "positions": {c: {"size": float(p.size), "direction": int(p.direction),
+                                                       "entry_price": float(p.entry_price), "leverage": float(p.leverage)}
+                                                   for c, p in self.positions.items()}}
+                            extras = self.funded_rebalance_state_extras(ts)
+                            if not isinstance(extras, dict) or extras.keys() & state.keys():
+                                raise ValueError("Funded state extras must not replace native account fields")
+                            state.update(extras)
+                            trace_state = deepcopy(state) if self.research_selector_state_trace else None
+                            selected = rebalance_selector(scores, state, ts)
+                        else:
+                            selected = (
+                                rebalance_selector(scores, held, ts)
+                                if selector_uses_timestamp else rebalance_selector(scores, held)
+                            )
+                        if (
+                            not isinstance(selected, dict) or not selected.keys() <= scores.keys()
+                            or not all(math.isfinite(w) for w in selected.values())
+                            or sum(abs(w) for w in selected.values()) > 1.0 + 1e-9
+                        ):
+                            raise ValueError("select_rebalance_targets returned invalid target weights")
+                        self.validate_rebalance_selection(selected, ts)
+                        if selector_uses_state and self.research_selector_state_trace:
+                            trace_state['opens'] = {s: p if math.isfinite(p) else None
+                                                    for s, p in trace_state['opens'].items()}
+                            self.selector_state_snapshots.append({
+                                'timestamp': str(ts), 'state': trace_state, 'selected': dict(selected)})
+                        target_weights = {c: selected.get(c, 0.0) for c in codes}
+                        selected_targets[ts] = target_weights
                     self._execute_target_rebalance(
                         target_weights, data_map, ts, equity, codes
                     )
@@ -1453,7 +1612,7 @@ class BaseEngine(ABC):
                 break
 
         # f. Force close all remaining positions
-        if len(dates) > 0:
+        if len(dates) > 0 and not continuing:
             _last_row = min(self._bar_idx, len(dates) - 1)
             last_ts = dates[_last_row]
             self.unliquidated_positions = []
@@ -1512,6 +1671,10 @@ class BaseEngine(ABC):
         self._close_arr = None
         self._val_arr = None
         self._code_to_col = None
+        if rebalance_selector is not None:
+            requested = pd.DataFrame.from_dict(selected_targets, orient="index", columns=codes)
+            return requested.reindex(dates).ffill().fillna(0.0)
+        return None
 
     def _calc_open_equity(
         self,
@@ -1542,7 +1705,7 @@ class BaseEngine(ABC):
             )
             frame = data_map.get(sym)
             if frame is not None and ts in frame.index:
-                open_price = self.valuation_open(frame.loc[ts])
+                open_price = self.valuation_open_for_symbol(sym, ts, frame.loc[ts])
                 if (
                     pd.notna(open_price)
                     and float(open_price) > 0
@@ -1885,6 +2048,8 @@ class BaseEngine(ABC):
             elif self.can_execute(symbol, 0, bar):
                 reductions.append(self._plan_reduction(before, target_size, price))
 
+        reductions, opens = self.constrain_rebalance_orders(reductions, opens, ts)
+        wanted_opens = list(opens)
         projected_capital = (
             self.available_cash(ts)
             + self.projected_reduction_buying_power(reductions, ts)
@@ -1923,6 +2088,16 @@ class BaseEngine(ABC):
                 self._execute_position_increase(order, ts)
             else:
                 self._execute_open_order(order, ts)
+        self.after_rebalance_open_orders(wanted_opens, opens, target_weights, ts)
+
+    def constrain_rebalance_orders(self, reductions, opens, timestamp):
+        """Market extension to constrain priced deltas before cash fitting.
+
+        Default leaves legacy baskets unchanged. Implementations must reprice
+        changed quantities using native margin/commission rules, never commit
+        fills here, and preserve any execution constraints through cash fitting.
+        """
+        return reductions, opens
 
     def _fit_rebalance_opens(
         self,
@@ -2090,7 +2265,8 @@ class BaseEngine(ABC):
             trading_fee=order.commission,
         )
 
-    def _execute_partial_reduction(self, order: _ReductionOrder, ts: pd.Timestamp) -> None:
+    def _execute_partial_reduction(self, order: _ReductionOrder, ts: pd.Timestamp,
+                                   *, reason: str = "target_rebalance") -> None:
         """Commit a same-direction closing delta."""
         before = self.positions[order.before.symbol]
         closed_size = before.size - order.target_size
@@ -2122,7 +2298,7 @@ class BaseEngine(ABC):
             leverage=before.leverage,
             pnl=order.realized_pnl,
             pnl_pct=pnl_pct,
-            exit_reason="target_rebalance",
+            exit_reason=reason,
             holding_bars=holding_bars,
             commission=entry_commission + order.exit_commission,
             entry_margin=order.released_margin,
@@ -2139,7 +2315,7 @@ class BaseEngine(ABC):
             fee=order.exit_commission,
             margin=exit_margin,
             leverage=before.leverage,
-            reason="target_rebalance",
+            reason=reason,
             holding_bars=holding_bars,
         )
         self.after_position_adjustment(
@@ -2408,6 +2584,9 @@ class BaseEngine(ABC):
         target_out = target_pos.copy()
         target_out.index.name = "timestamp"
         target_out.to_csv(out / "target_positions.csv")
+        if self.research_selector_state_trace:
+            (out / 'selector_state_trace.json').write_text(
+                json.dumps(self.selector_state_snapshots, allow_nan=False), encoding='utf-8')
 
         # Trades (compatible format): two rows per round trip, entry then exit.
         # The entry row is the opening fill as executed. A TradeRecord's
@@ -2445,6 +2624,8 @@ class BaseEngine(ABC):
                 "qty": round(t.size, 6),
                 "reason": t.exit_reason,
                 "pnl": round(t.pnl, 4),
+                "commission": t.commission,
+                "net_pnl": t.pnl - t.commission,
                 "holding_days": hold_days,
                 "holding_bars": t.holding_bars,
                 "return_pct": round(t.pnl_pct, 2),
@@ -2454,8 +2635,14 @@ class BaseEngine(ABC):
         trade_cols = [
             "timestamp", "code", "side", "price", "qty", "reason", "pnl",
             "holding_days", "holding_bars", "return_pct", "event",
+            "commission", "net_pnl",
         ]
         pd.DataFrame(trade_rows or [], columns=trade_cols).to_csv(out / "trades.csv", index=False)
+
+        from backtest.campaigns import campaign_report
+        (out / "campaigns.json").write_text(json.dumps(
+            campaign_report(self.trades, self.fill_records), indent=2, allow_nan=False,
+        ))
 
         # Immutable execution evidence. JSONL keeps each delta self-contained
         # and avoids treating this append-only audit trail as mutable position

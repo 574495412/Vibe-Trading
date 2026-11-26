@@ -29,6 +29,7 @@ dicts/lists so a downstream loader can map them into the project's OHLCV frame.
 from __future__ import annotations
 
 import logging
+import math
 import threading
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -163,6 +164,7 @@ def get_chart(
     period1: Optional[int] = None,
     period2: Optional[int] = None,
     range_: Optional[str] = None,
+    price_basis: str = "dividend_adjusted",
 ) -> List[Dict[str, Any]]:
     """Fetch OHLCV bars from the v8 chart endpoint as ascending rows.
 
@@ -178,6 +180,9 @@ def get_chart(
         period1: Inclusive start as epoch seconds, or ``None``.
         period2: Exclusive end as epoch seconds, or ``None``.
         range_: Relative range string; takes precedence over period1/period2.
+        price_basis: Local opt-in ``provider_quote`` preserves the provider's
+            quote OHLC without applying adjclose/close. Those quotes can already
+            be split-normalized; this does not establish nominal trading units.
 
     Returns:
         ``(rows, currency)`` where ``rows`` is an ascending list of
@@ -192,6 +197,7 @@ def get_chart(
         ValueError: If Yahoo reports an error for the symbol or the payload is
             structurally unusable.
     """
+    _validate_price_basis(price_basis)
     yahoo_symbol = map_symbol(symbol)
     # events=div,splits makes Yahoo return the adjclose series next to the
     # quote series, which is what lets us reach a dividend-adjusted caliber.
@@ -210,13 +216,20 @@ def get_chart(
         min_interval=_min_interval(),
         params=params,
     )
-    return _parse_chart(payload, yahoo_symbol)
+    if price_basis == "dividend_adjusted":
+        return _parse_chart(payload, yahoo_symbol)
+    return _parse_chart(payload, yahoo_symbol, price_basis=price_basis)
 
 
 _GBP_PENCE_CURRENCY = "GBp"
 
 
-def _parse_chart(payload: Any, yahoo_symbol: str) -> Tuple[List[Dict[str, Any]], str]:
+def _validate_price_basis(price_basis):
+    if not isinstance(price_basis, str) or price_basis not in {"dividend_adjusted", "provider_quote"}:
+        raise ValueError("Yahoo price_basis must be dividend_adjusted or provider_quote")
+
+
+def _parse_chart(payload: Any, yahoo_symbol: str, *, price_basis: str = "dividend_adjusted") -> Tuple[List[Dict[str, Any]], str]:
     """Convert a v8 chart payload into ascending OHLCV row dicts.
 
     Returns:
@@ -224,6 +237,7 @@ def _parse_chart(payload: Any, yahoo_symbol: str) -> Tuple[List[Dict[str, Any]],
         currency declared in the chart meta (for example ``"GBp"``, ``"GBP"``,
         or ``"USD"`` for different LSE lines).
     """
+    _validate_price_basis(price_basis)
     chart = (payload or {}).get("chart") or {}
     error = chart.get("error")
     if error:
@@ -255,7 +269,21 @@ def _parse_chart(payload: Any, yahoo_symbol: str) -> Tuple[List[Dict[str, Any]],
         # A non-trading slot leaves OHLC null; skip rather than emit a NaN bar.
         if any(values[field] is None for field in ("open", "high", "low", "close")):
             continue
-        ratio = _adjust_ratio(_at(adjclose_series, index), values["close"])
+        ratio = (_adjust_ratio(_at(adjclose_series, index), values["close"])
+                 if price_basis == "dividend_adjusted" else None)
+        if price_basis == "provider_quote":
+            # Missing volume must not become an invented zero in _rows_to_frame.
+            prices = [_to_float(values[field]) for field in ("open", "high", "low", "close")]
+            if any(isinstance(values[f], bool) for f in ("open", "high", "low", "close")) or any(
+                p is None or not math.isfinite(p) or p <= 0 for p in prices
+            ):
+                raise ValueError("Provider-quote OHLC must be finite and positive")
+            op, hi, lo, cl = prices
+            if hi < max(op, lo, cl) or lo > min(op, hi, cl):
+                raise ValueError("Provider-quote OHLC ordering is invalid")
+            volume = _to_float(values["volume"])
+            if isinstance(values["volume"], bool) or volume is None or not math.isfinite(volume) or volume < 0:
+                raise ValueError("Provider-quote bars require finite nonnegative observed volume")
         row: Dict[str, Any] = {"trade_date": ts}
         for field in _QUOTE_FIELDS:
             value = _to_float(values[field])

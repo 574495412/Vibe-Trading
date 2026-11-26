@@ -1,0 +1,10 @@
+{
+  "actual_sqlite_bench": true,
+  "hashes": true,
+  "independent_target_cash_fill_nav": true,
+  "equity_rows": 18312,
+  "fills": 3334,
+  "target_cells": 3653304,
+  "maximum_nav_error": 1.1641532182693481e-10,
+  "maximum_cash_error": 1.0186340659856796e-10
+}

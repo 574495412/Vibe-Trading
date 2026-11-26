@@ -1,0 +1,99 @@
+{
+  "status": "RESEARCH_STAGE_COMPLETE_ALL_NEW_CANDIDATES_REJECTED",
+  "completed_at_utc": "2026-11-05T17:27:31.153864+00:00",
+  "user_facing_date": "2026-11-06 Asia/Shanghai",
+  "goal_completed": "Frozen two-candidate research, full candidate screening, retained incomplete control, independent audit and explicit rejection decision delivered",
+  "economic_goal_achieved": false,
+  "new_candidates": 2,
+  "new_candidates_rejected": 2,
+  "distinct_scenarios": 40,
+  "attempts_across_versions": 80,
+  "complete_attempts": 64,
+  "partial_attempts": 16,
+  "final_complete_scenarios": 36,
+  "final_unknown_controls": [
+    "equal_common across both costs and both unresolved-claim assumptions: PARA2025-08-07"
+  ],
+  "verification": {
+    "daily_states": 69240,
+    "fills": 21861,
+    "cash_nav_difference_usd": "0",
+    "behavior_tests_passed": 6,
+    "metric_checks_complete_accounts": 64
+  },
+  "official_registration": "official_registration_summary.json",
+  "source_integrity": "source_manifest.json",
+  "files_sha256": {
+    ".gitignore": "6f91dcce56ab000a9c1adf80ed32681621610bbcbb633a25968f9dbde91338a6",
+    "NEXT_RESEARCH_GOAL.md": "f9a0590ababa5afd6b86f4c1070db375810e243307834f3b1b8b643ba5761523",
+    "README.md": "988e3c5aeef8474c838d66e00fb6fe89b458932b8050efd3c73ebc4c334358f0",
+    "RESEARCH_GOAL.md": "a4afdebdc6c855fdbc21daf0aeccd2b1ed5407f300f68bf7c51a068046b64772",
+    "WORK_LOG.md": "e634ecb2c125349d59cdeb860135968e225c750a65a67a0ed2a4c2caa4b766d1",
+    "analyze.py": "84bcdb047e899da9009f7b43ea7c4e9344c48391b90fd458af97a2501efee67c",
+    "ctlt_completion_protocol.json": "e2e79cdba0a0ec0c00255365f3aca5372e1fea0c42432637c473b7be5cd0c663",
+    "formation_summary.json": "72edfe20da22747e8c27fefc1dad02597fbe75f911d6b5566a0910687735e021",
+    "funding_diagnostics.json": "a9f5166383bfb259bc56d66b81f5f237b72dda3c605fd08d10f4834759fd890c",
+    "official_registration_summary.json": "13fa2b21abe9d91c449c6e6647e47a36fb553000ae0987e14c8bac1051cb5729",
+    "prepare.py": "780ce7ca4a8915b4e5a7f92547fde71c279a8c005f1a2bb64fb2a78fd9c2c4b9",
+    "protocol.json": "098a7751046e935bec05a2b90717c8a29d8a4556278ae129caf6493c868b38ff",
+    "register_official.py": "af8405dad0fb38820f147b8714cd5c44f33eb97f843966906028fd7f61a70a5f",
+    "results_summary.json": "32f09d1141fb110c33db21655ad677227819c368fb0c5040f9860d001c6f7e25",
+    "run.py": "f417753c1b62f3d8b07cc3e5bae186354569a4fd79595e3d16a0a8bea23b64b1",
+    "run_v1.py": "041e7afa3207f986f5c9eea97a114c92514fd5e3a8073a1360dedb988e189708",
+    "screen_engine.py": "25472e676db1b2319386d9db319500647537f978c4bb5f3ec7cff5743fb70146",
+    "source_manifest.json": "37fc90fc98da0b40a25ce2fac4333858340b583709b4c0d2c65b61f41b2ecff9",
+    "test_execution.py": "6e582d3e05411db52f767760f7385686c983946908da37e473bf7173254856f1",
+    "test_formation.py": "28c4c201785c9ff17c50dfac5e6ef704ce4c7038175cf673cabf4f2a76cfb86d",
+    "verification_summary.json": "44bbe07387d55818256f9cf84b11b663a362dba00e1d3cfaf2f63e6a33930c2a",
+    "verify_accounts.py": "5a2c441666a18b249fed8851bb3bd66ebf2dde1c2d66a6c87f5f18c1a6ecfdec",
+    "verify_formation.py": "77fa3868416fb573ae78fd130fcd846314c5dde37e640a550eb60a52a1c5c681"
+  },
+  "raw_batches": {
+    "v1": {
+      "summary.json": "9a67a20287713a390e99548a79c7246bd8f2790aa6f30ab28f9e338368d5cbfa",
+      "pre_run_seal.json": "a6b9aa4a93af99b233c74268f12008420f830be9757b58e2a1e9d28d2adb92a8",
+      "independent_audit/verification.json": "ce72a834a864f192cffbd5f1abff6f134fa085da888a39fb2ce7d0eda19fc108"
+    },
+    "v2_ctlt": {
+      "summary.json": "7f41c3067092e1021690f84a083fa9c6445f503c5334f727299a7630d30256cf",
+      "pre_run_seal.json": "557d956dbe5454b1ba282112cf8ad7058b9463dbb87582aa9e437ea036f75bd6",
+      "independent_audit/verification.json": "6e1d192e980c48616e0092804883858aa5752a175e35b11e8b33e8b6ffbd7410"
+    }
+  },
+  "latest_paper_service_safe_snapshot": [
+    {
+      "alive": true,
+      "broker_verified": true,
+      "capital_usd": "10000",
+      "checked_at_utc": "2026-11-05T17:23:05.749104+00:00",
+      "execution_enabled": true,
+      "first_execution_session": "2026-12-01",
+      "id": "longbridge-paper-10000",
+      "notification_accepted": true,
+      "phase": "WAIT_MONTH_END",
+      "positions": {
+        "MTUM.US": "0",
+        "QUAL.US": "0"
+      },
+      "strategy_fill_quantity": "0",
+      "strategy_orders": "0"
+    }
+  ],
+  "protected_release_rechecked": {
+    "paper_execution_enabled": true,
+    "protected_source_count": 4,
+    "protected_source_hashes_match": true,
+    "real_orders_enabled": false,
+    "sha256": "3d16b37afa290eaffd475e7c4ba39cfe596ab0bbd28fce841e72f1fe312fe5ac"
+  },
+  "real_orders_submitted": 0,
+  "new_paper_accounts_started": 0,
+  "original_running_service_modified": false,
+  "independent_new_oos": false,
+  "native_execution_parity_completed": false,
+  "future_profitability_proven": false,
+  "next_research_plan": "NEXT_RESEARCH_GOAL.md; not executed by this stage",
+  "git_current_commit": "31f0253a2dc32c0f46cae2fbd2408deea7d4db3e",
+  "committed_or_pushed_by_this_task": false,
+  "storage": "Raw captures, formations, ledgers and isolated runtime are local ignored files; code and sanitized summaries are allowlisted."
+}

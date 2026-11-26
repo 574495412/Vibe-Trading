@@ -1,0 +1,1567 @@
+{
+  "protocol_sha256": "37dbdc8607b28da4b097067665eb4eb6ae3517c6088ddb37c1d5df5148477ea2",
+  "results": [
+    {
+      "cost": "standard",
+      "benchmark": "SPY",
+      "primary": true,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 6,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.20132323900670157,
+        "cagr_spread": 0.19947586542660173,
+        "annualized_log_excess": 0.15361921422408661,
+        "positive_resample_fraction": 0.997394,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.0483486806227045,
+            "cagr_spread_upper": 0.39839354661932463,
+            "annualized_log_excess_lower": 0.03950100980967587,
+            "annualized_log_excess_upper": 0.2846989668751303,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": 0.0031959840263174875,
+            "cagr_spread_upper": 0.4938948824019657,
+            "annualized_log_excess_lower": 0.002662846791912174,
+            "annualized_log_excess_upper": 0.3414389732577112,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.03244935579198189,
+            "cagr_spread_upper": 0.585908380843429,
+            "annualized_log_excess_lower": -0.02740081749922807,
+            "annualized_log_excess_upper": 0.39193744406308645,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.06039807130239614,
+            "cagr_spread_upper": 0.6587275849790181,
+            "annualized_log_excess_lower": -0.050612040670681854,
+            "annualized_log_excess_upper": 0.436899639804516,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "standard",
+      "benchmark": "SPY",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 3,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.20132323900670157,
+        "cagr_spread": 0.19947586542660173,
+        "annualized_log_excess": 0.15361921422408661,
+        "positive_resample_fraction": 0.995688,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.04279688552197118,
+            "cagr_spread_upper": 0.3960095498637221,
+            "annualized_log_excess_lower": 0.03571137995148028,
+            "annualized_log_excess_upper": 0.2802980354957299,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.006851545510346927,
+            "cagr_spread_upper": 0.48608734772556556,
+            "annualized_log_excess_lower": -0.005843070193091275,
+            "annualized_log_excess_upper": 0.3329411937890298,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.04571919005191379,
+            "cagr_spread_upper": 0.5716127701044037,
+            "annualized_log_excess_lower": -0.04042716123335541,
+            "annualized_log_excess_upper": 0.3789028702094528,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.07466617859466318,
+            "cagr_spread_upper": 0.6429335492736112,
+            "annualized_log_excess_lower": -0.06847278084277476,
+            "annualized_log_excess_upper": 0.41674656264053217,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "standard",
+      "benchmark": "SPY",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 12,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.20132323900670157,
+        "cagr_spread": 0.19947586542660173,
+        "annualized_log_excess": 0.15361921422408661,
+        "positive_resample_fraction": 0.999898,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.06734634519905758,
+            "cagr_spread_upper": 0.37993439381183336,
+            "annualized_log_excess_lower": 0.05438325570621133,
+            "annualized_log_excess_upper": 0.2758637200117427,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": 0.0335717552811343,
+            "cagr_spread_upper": 0.46297365684402403,
+            "annualized_log_excess_lower": 0.027327568725654734,
+            "annualized_log_excess_upper": 0.32784800649077467,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": 0.00960520615287011,
+            "cagr_spread_upper": 0.5366365537905096,
+            "annualized_log_excess_lower": 0.007872367993352645,
+            "annualized_log_excess_upper": 0.3721384993710406,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.010106542835958382,
+            "cagr_spread_upper": 0.5924468174377859,
+            "annualized_log_excess_lower": -0.008311959104741416,
+            "annualized_log_excess_upper": 0.4017992274738915,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "standard",
+      "benchmark": "QQQ",
+      "primary": true,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 6,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.2728564334848911,
+        "cagr_spread": 0.12794267094841222,
+        "annualized_log_excess": 0.0957793275439264,
+        "positive_resample_fraction": 0.955013,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": -0.01808622843279481,
+            "cagr_spread_upper": 0.2976476470959047,
+            "annualized_log_excess_lower": -0.014221163012039082,
+            "annualized_log_excess_upper": 0.20911423374102675,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.06848267193376043,
+            "cagr_spread_upper": 0.37360314996008737,
+            "annualized_log_excess_lower": -0.054619821152955626,
+            "annualized_log_excess_upper": 0.2533936470300949,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.10750163423453711,
+            "cagr_spread_upper": 0.44448634418635713,
+            "annualized_log_excess_lower": -0.08678271474985334,
+            "annualized_log_excess_upper": 0.2910106802788807,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.13845636143671938,
+            "cagr_spread_upper": 0.5022820040612124,
+            "annualized_log_excess_lower": -0.1136068612809392,
+            "annualized_log_excess_upper": 0.3217172947856253,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "standard",
+      "benchmark": "QQQ",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 3,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.2728564334848911,
+        "cagr_spread": 0.12794267094841222,
+        "annualized_log_excess": 0.0957793275439264,
+        "positive_resample_fraction": 0.927934,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": -0.039632716336461364,
+            "cagr_spread_upper": 0.3161260308130774,
+            "annualized_log_excess_lower": -0.030393775834164305,
+            "annualized_log_excess_upper": 0.22998223818757463,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.09773484770336507,
+            "cagr_spread_upper": 0.39566257869955107,
+            "annualized_log_excess_lower": -0.0748264649822565,
+            "annualized_log_excess_upper": 0.2842530854088445,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.14628692977716126,
+            "cagr_spread_upper": 0.46755331741791134,
+            "annualized_log_excess_lower": -0.11292836491769905,
+            "annualized_log_excess_upper": 0.332206885480827,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.18070075713063835,
+            "cagr_spread_upper": 0.5205868415554429,
+            "annualized_log_excess_lower": -0.13879363310838275,
+            "annualized_log_excess_upper": 0.3732618356043088,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "standard",
+      "benchmark": "QQQ",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 12,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.2728564334848911,
+        "cagr_spread": 0.12794267094841222,
+        "annualized_log_excess": 0.0957793275439264,
+        "positive_resample_fraction": 0.981038,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.005946230494099591,
+            "cagr_spread_upper": 0.28041895282842666,
+            "annualized_log_excess_lower": 0.00464960850082568,
+            "annualized_log_excess_upper": 0.19899873749454344,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.032291164738288,
+            "cagr_spread_upper": 0.34906344115758736,
+            "annualized_log_excess_lower": -0.025298947860701623,
+            "annualized_log_excess_upper": 0.24229938764118752,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.06270060686415402,
+            "cagr_spread_upper": 0.4106000380405581,
+            "annualized_log_excess_lower": -0.049001989613584755,
+            "annualized_log_excess_upper": 0.27982381598118117,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.07886644446259444,
+            "cagr_spread_upper": 0.45740305434466183,
+            "annualized_log_excess_lower": -0.06186824411743134,
+            "annualized_log_excess_upper": 0.30548261311994174,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "standard",
+      "benchmark": "MTUM",
+      "primary": true,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 6,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.26795853934084884,
+        "cagr_spread": 0.13284056509245445,
+        "annualized_log_excess": 0.0996347048643969,
+        "positive_resample_fraction": 0.965485,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": -0.008606101610584477,
+            "cagr_spread_upper": 0.30021175248946697,
+            "annualized_log_excess_lower": -0.006609011080303656,
+            "annualized_log_excess_upper": 0.22003710595279824,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.05274345692916046,
+            "cagr_spread_upper": 0.3715679395857274,
+            "annualized_log_excess_lower": -0.04054015824319008,
+            "annualized_log_excess_upper": 0.2703794184770864,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.08738494422947891,
+            "cagr_spread_upper": 0.4330311964121807,
+            "annualized_log_excess_lower": -0.06618502465118897,
+            "annualized_log_excess_upper": 0.31485025286370144,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.11439939699997265,
+            "cagr_spread_upper": 0.48330955760182,
+            "annualized_log_excess_lower": -0.08612530189547267,
+            "annualized_log_excess_upper": 0.3550691937489884,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "standard",
+      "benchmark": "MTUM",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 3,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.26795853934084884,
+        "cagr_spread": 0.13284056509245445,
+        "annualized_log_excess": 0.0996347048643969,
+        "positive_resample_fraction": 0.948597,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": -0.023632189816320214,
+            "cagr_spread_upper": 0.3104745822187886,
+            "annualized_log_excess_lower": -0.01781660547472185,
+            "annualized_log_excess_upper": 0.23029249519829292,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.07636514099410387,
+            "cagr_spread_upper": 0.3863401133141311,
+            "annualized_log_excess_lower": -0.05721788573175547,
+            "annualized_log_excess_upper": 0.28541548419220525,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.12105769987683695,
+            "cagr_spread_upper": 0.452709670440456,
+            "annualized_log_excess_lower": -0.08862530833906422,
+            "annualized_log_excess_upper": 0.3346558790720219,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.16366929890999063,
+            "cagr_spread_upper": 0.5077352306814152,
+            "annualized_log_excess_lower": -0.11659171861804268,
+            "annualized_log_excess_upper": 0.3764783104116123,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "standard",
+      "benchmark": "MTUM",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 12,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.26795853934084884,
+        "cagr_spread": 0.13284056509245445,
+        "annualized_log_excess": 0.0996347048643969,
+        "positive_resample_fraction": 0.973901,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": -0.0010121207384226616,
+            "cagr_spread_upper": 0.30098516630780753,
+            "annualized_log_excess_lower": -0.0007674336414721629,
+            "annualized_log_excess_upper": 0.2162992320779202,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.04157475425276019,
+            "cagr_spread_upper": 0.3760560124798097,
+            "annualized_log_excess_lower": -0.03202520311829713,
+            "annualized_log_excess_upper": 0.2634568430710757,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.07450688918645743,
+            "cagr_spread_upper": 0.44081040606672894,
+            "annualized_log_excess_lower": -0.05776727555646499,
+            "annualized_log_excess_upper": 0.3015478725481229,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.09979676320557275,
+            "cagr_spread_upper": 0.4887818307944485,
+            "annualized_log_excess_lower": -0.07720656524566065,
+            "annualized_log_excess_upper": 0.32751279557449214,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "standard",
+      "benchmark": "QUAL_MTUM",
+      "primary": true,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 6,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.2285696850708158,
+        "cagr_spread": 0.1722294193624875,
+        "annualized_log_excess": 0.13119222758939567,
+        "positive_resample_fraction": 0.995145,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.034684664287826975,
+            "cagr_spread_upper": 0.33948249872491804,
+            "annualized_log_excess_lower": 0.027815599321391788,
+            "annualized_log_excess_upper": 0.24055441787388201,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.0074173233860239385,
+            "cagr_spread_upper": 0.41258875821766894,
+            "annualized_log_excess_lower": -0.006009998976331094,
+            "annualized_log_excess_upper": 0.2824821720256055,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.038484440421217785,
+            "cagr_spread_upper": 0.48084597957879616,
+            "annualized_log_excess_lower": -0.03130553979072243,
+            "annualized_log_excess_upper": 0.31725869286535946,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.05868059015942102,
+            "cagr_spread_upper": 0.5437303464559164,
+            "annualized_log_excess_lower": -0.0481734517825571,
+            "annualized_log_excess_upper": 0.34285878714479956,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "standard",
+      "benchmark": "QUAL_MTUM",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 3,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.2285696850708158,
+        "cagr_spread": 0.1722294193624875,
+        "annualized_log_excess": 0.13119222758939567,
+        "positive_resample_fraction": 0.993801,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.03152612596121949,
+            "cagr_spread_upper": 0.3443092950534473,
+            "annualized_log_excess_lower": 0.02593662674322007,
+            "annualized_log_excess_upper": 0.24557123735019504,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.01260969876815516,
+            "cagr_spread_upper": 0.420073691876231,
+            "annualized_log_excess_lower": -0.010773645762451723,
+            "annualized_log_excess_upper": 0.29358661628846916,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.046353790445734636,
+            "cagr_spread_upper": 0.4870467509780967,
+            "annualized_log_excess_lower": -0.041500662975831014,
+            "annualized_log_excess_upper": 0.3348633061821422,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.07492018658329934,
+            "cagr_spread_upper": 0.5451555775163887,
+            "annualized_log_excess_lower": -0.06942977674830918,
+            "annualized_log_excess_upper": 0.3705109760923307,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "standard",
+      "benchmark": "QUAL_MTUM",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 12,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.4007991044333033,
+        "benchmark_cagr": 0.2285696850708158,
+        "cagr_spread": 0.1722294193624875,
+        "annualized_log_excess": 0.13119222758939567,
+        "positive_resample_fraction": 0.996668,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.04100506782504412,
+            "cagr_spread_upper": 0.3377810425026157,
+            "annualized_log_excess_lower": 0.03232519279871009,
+            "annualized_log_excess_upper": 0.24263769986112052,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.0013462497300334008,
+            "cagr_spread_upper": 0.4128558988664205,
+            "annualized_log_excess_lower": -0.0010420289319393948,
+            "annualized_log_excess_upper": 0.2882860734250526,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.03442299035789999,
+            "cagr_spread_upper": 0.4765077420327732,
+            "annualized_log_excess_lower": -0.02697175939652226,
+            "annualized_log_excess_upper": 0.32524814105378774,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.057472611488884696,
+            "cagr_spread_upper": 0.527636231704065,
+            "annualized_log_excess_lower": -0.0455893690370083,
+            "annualized_log_excess_upper": 0.35091965583595436,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "SPY",
+      "primary": true,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 6,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.19928272941954328,
+        "cagr_spread": 0.17788318184325397,
+        "annualized_log_excess": 0.13830404736939703,
+        "positive_resample_fraction": 0.994711,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.034637668704444645,
+            "cagr_spread_upper": 0.36229979430895526,
+            "annualized_log_excess_lower": 0.028505751721709868,
+            "annualized_log_excess_upper": 0.26296954473301204,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.009668122637162104,
+            "cagr_spread_upper": 0.450236334815468,
+            "annualized_log_excess_lower": -0.007998697261826266,
+            "annualized_log_excess_upper": 0.31696658160755287,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.04541731520757533,
+            "cagr_spread_upper": 0.5361600645342064,
+            "annualized_log_excess_lower": -0.03844069470566443,
+            "annualized_log_excess_upper": 0.3660709104322507,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.07418234486553736,
+            "cagr_spread_upper": 0.6077362540383731,
+            "annualized_log_excess_lower": -0.06319718320911986,
+            "annualized_log_excess_upper": 0.4067934764250838,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "SPY",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 3,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.19928272941954328,
+        "cagr_spread": 0.17788318184325397,
+        "annualized_log_excess": 0.13830404736939703,
+        "positive_resample_fraction": 0.991784,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.0276770159713684,
+            "cagr_spread_upper": 0.36392460658118125,
+            "annualized_log_excess_lower": 0.023207901150226078,
+            "annualized_log_excess_upper": 0.2620937579285327,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.020186914692013013,
+            "cagr_spread_upper": 0.44752902334453687,
+            "annualized_log_excess_lower": -0.01732450109134049,
+            "annualized_log_excess_upper": 0.3137370869052019,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.058334902922558336,
+            "cagr_spread_upper": 0.5276939562376596,
+            "annualized_log_excess_lower": -0.05117396235811469,
+            "annualized_log_excess_upper": 0.35834714538352974,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.08622718099695854,
+            "cagr_spread_upper": 0.5923897247760164,
+            "annualized_log_excess_lower": -0.07761896632955738,
+            "annualized_log_excess_upper": 0.39875933523917945,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "SPY",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 12,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.19928272941954328,
+        "cagr_spread": 0.17788318184325397,
+        "annualized_log_excess": 0.13830404736939703,
+        "positive_resample_fraction": 0.999663,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.055402185341299814,
+            "cagr_spread_upper": 0.3429473217904076,
+            "annualized_log_excess_lower": 0.044938882857333114,
+            "annualized_log_excess_upper": 0.25330535434300555,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": 0.022949580549836784,
+            "cagr_spread_upper": 0.41873588522329586,
+            "annualized_log_excess_lower": 0.018828672643786924,
+            "annualized_log_excess_upper": 0.30225223683090996,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.0001937927386421734,
+            "cagr_spread_upper": 0.48554067921965804,
+            "annualized_log_excess_lower": -0.0001630478910159586,
+            "annualized_log_excess_upper": 0.34393541794845406,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.01971531045501814,
+            "cagr_spread_upper": 0.5395583899487394,
+            "annualized_log_excess_lower": -0.016172751685448704,
+            "annualized_log_excess_upper": 0.37261536352645136,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "QQQ",
+      "primary": true,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 6,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.27079537939653864,
+        "cagr_spread": 0.10637053186625861,
+        "annualized_log_excess": 0.08038471254399163,
+        "positive_resample_fraction": 0.929654,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": -0.03272629216194766,
+            "cagr_spread_upper": 0.2636751815779289,
+            "annualized_log_excess_lower": -0.025822311136626898,
+            "annualized_log_excess_upper": 0.18838324263990758,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.08207965623842953,
+            "cagr_spread_upper": 0.33255847614056555,
+            "annualized_log_excess_lower": -0.06571912216185954,
+            "annualized_log_excess_upper": 0.23010089223931493,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.12032276870965049,
+            "cagr_spread_upper": 0.39559727646315873,
+            "annualized_log_excess_lower": -0.09765618745412724,
+            "annualized_log_excess_upper": 0.2658546278451058,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.15070284270779105,
+            "cagr_spread_upper": 0.44752599851541586,
+            "annualized_log_excess_lower": -0.1238872183091084,
+            "annualized_log_excess_upper": 0.29475722077668826,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "QQQ",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 3,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.27079537939653864,
+        "cagr_spread": 0.10637053186625861,
+        "annualized_log_excess": 0.08038471254399163,
+        "positive_resample_fraction": 0.889032,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": -0.05811858491411001,
+            "cagr_spread_upper": 0.28987967154636296,
+            "annualized_log_excess_lower": -0.04458118616773938,
+            "annualized_log_excess_upper": 0.21473923721307409,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.11543375541499865,
+            "cagr_spread_upper": 0.36746625728513965,
+            "annualized_log_excess_lower": -0.08847512449239606,
+            "annualized_log_excess_upper": 0.26984463033051964,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.16307904483135718,
+            "cagr_spread_upper": 0.4369790955417772,
+            "annualized_log_excess_lower": -0.12547827657011754,
+            "annualized_log_excess_upper": 0.31837119081237386,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.19733008050336112,
+            "cagr_spread_upper": 0.48823562210658916,
+            "annualized_log_excess_lower": -0.15018504207696962,
+            "annualized_log_excess_upper": 0.36047044968712916,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "QQQ",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 12,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.27079537939653864,
+        "cagr_spread": 0.10637053186625861,
+        "annualized_log_excess": 0.08038471254399163,
+        "positive_resample_fraction": 0.964677,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": -0.007376092690690431,
+            "cagr_spread_upper": 0.245771043283686,
+            "annualized_log_excess_lower": -0.005741671920456527,
+            "annualized_log_excess_upper": 0.1774533208182098,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.043699798602349404,
+            "cagr_spread_upper": 0.30791553437506486,
+            "annualized_log_excess_lower": -0.03447850829179359,
+            "annualized_log_excess_upper": 0.21774490201236726,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.07293596304895933,
+            "cagr_spread_upper": 0.36339414654324326,
+            "annualized_log_excess_lower": -0.0576957510971237,
+            "annualized_log_excess_upper": 0.2531256684317002,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.08744832979506556,
+            "cagr_spread_upper": 0.40233027347275807,
+            "annualized_log_excess_lower": -0.0699463078746552,
+            "annualized_log_excess_upper": 0.27696740578168616,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "MTUM",
+      "primary": true,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 6,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.26378309452675114,
+        "cagr_spread": 0.11338281673604611,
+        "annualized_log_excess": 0.08591802140262851,
+        "positive_resample_fraction": 0.947838,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": -0.019432236713461587,
+            "cagr_spread_upper": 0.27051770882739357,
+            "annualized_log_excess_lower": -0.014972291680739463,
+            "annualized_log_excess_upper": 0.2025757244893517,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.06031997441514764,
+            "cagr_spread_upper": 0.337329747510018,
+            "annualized_log_excess_lower": -0.046522153192131994,
+            "annualized_log_excess_upper": 0.25202537053016405,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.09232673706015379,
+            "cagr_spread_upper": 0.3963623240380886,
+            "annualized_log_excess_lower": -0.07081672929631588,
+            "annualized_log_excess_upper": 0.29621239610898303,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.11658484120906545,
+            "cagr_spread_upper": 0.44603911705055826,
+            "annualized_log_excess_lower": -0.08875525653254539,
+            "annualized_log_excess_upper": 0.334901495019076,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "MTUM",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 3,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.26378309452675114,
+        "cagr_spread": 0.11338281673604611,
+        "annualized_log_excess": 0.08591802140262851,
+        "positive_resample_fraction": 0.917829,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": -0.041453307794362904,
+            "cagr_spread_upper": 0.2865943708039107,
+            "annualized_log_excess_lower": -0.03128002868276633,
+            "annualized_log_excess_upper": 0.21588819528099343,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.09599395196778171,
+            "cagr_spread_upper": 0.3601357217713063,
+            "annualized_log_excess_lower": -0.07107259170411746,
+            "annualized_log_excess_upper": 0.2711259570944961,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.1463224007185084,
+            "cagr_spread_upper": 0.4253353893009503,
+            "annualized_log_excess_lower": -0.10261919881408858,
+            "annualized_log_excess_upper": 0.3191100560369694,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.19488764558002805,
+            "cagr_spread_upper": 0.4775289033812569,
+            "annualized_log_excess_lower": -0.13164694137110405,
+            "annualized_log_excess_upper": 0.35895165458974954,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "MTUM",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 12,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.26378309452675114,
+        "cagr_spread": 0.11338281673604611,
+        "annualized_log_excess": 0.08591802140262851,
+        "positive_resample_fraction": 0.959829,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": -0.01060484586246821,
+            "cagr_spread_upper": 0.26775516273133537,
+            "annualized_log_excess_lower": -0.008155131232490625,
+            "annualized_log_excess_upper": 0.1961417550257298,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.04814565287213674,
+            "cagr_spread_upper": 0.33706047818068524,
+            "annualized_log_excess_lower": -0.03729062634929997,
+            "annualized_log_excess_upper": 0.24096545513670004,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.07913827008158197,
+            "cagr_spread_upper": 0.39491035573444755,
+            "annualized_log_excess_lower": -0.06203478345137265,
+            "annualized_log_excess_upper": 0.2781093183220763,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.10321293606057547,
+            "cagr_spread_upper": 0.4421736690505829,
+            "annualized_log_excess_lower": -0.07966462781157126,
+            "annualized_log_excess_upper": 0.3037258922328745,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "QUAL_MTUM",
+      "primary": true,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 6,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.22374382487193417,
+        "cagr_spread": 0.15342208639086308,
+        "annualized_log_excess": 0.11811283119061396,
+        "positive_resample_fraction": 0.992017,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.02417240978312957,
+            "cagr_spread_upper": 0.30789130713818536,
+            "annualized_log_excess_lower": 0.019499845441712044,
+            "annualized_log_excess_upper": 0.22229245803422873,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.01603955650478858,
+            "cagr_spread_upper": 0.37438675012078293,
+            "annualized_log_excess_lower": -0.013108972573602001,
+            "annualized_log_excess_upper": 0.26218281426329887,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.04580955437332278,
+            "cagr_spread_upper": 0.4353246655670209,
+            "annualized_log_excess_lower": -0.037709295166496036,
+            "annualized_log_excess_upper": 0.2950355001608748,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.06540830469517077,
+            "cagr_spread_upper": 0.4919745702599254,
+            "annualized_log_excess_lower": -0.054020749246044636,
+            "annualized_log_excess_upper": 0.3201203267604216,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "QUAL_MTUM",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 3,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.22374382487193417,
+        "cagr_spread": 0.15342208639086308,
+        "annualized_log_excess": 0.11811283119061396,
+        "positive_resample_fraction": 0.988816,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.01825782251681867,
+            "cagr_spread_upper": 0.31811008325036916,
+            "annualized_log_excess_lower": 0.015085849775881004,
+            "annualized_log_excess_upper": 0.23132729939089092,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.023640622334383906,
+            "cagr_spread_upper": 0.39040347276579,
+            "annualized_log_excess_lower": -0.020258040596660025,
+            "annualized_log_excess_upper": 0.2792833678906886,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.05547705219659796,
+            "cagr_spread_upper": 0.45372069855795105,
+            "annualized_log_excess_lower": -0.049532759191765904,
+            "annualized_log_excess_upper": 0.32126833599455534,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.08158453787849429,
+            "cagr_spread_upper": 0.5111677657801086,
+            "annualized_log_excess_lower": -0.07486410590593925,
+            "annualized_log_excess_upper": 0.3549352773446775,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    },
+    {
+      "cost": "stress",
+      "benchmark": "QUAL_MTUM",
+      "primary": false,
+      "result": {
+        "method": "paired_circular_block_percentile",
+        "observations": 42,
+        "block_length": 12,
+        "n_bootstrap": 1000000,
+        "seed": 20261111,
+        "annualization": 12.022335423197493,
+        "confidence": 0.95,
+        "candidate_cagr": 0.37716591126279725,
+        "benchmark_cagr": 0.22374382487193417,
+        "cagr_spread": 0.15342208639086308,
+        "annualized_log_excess": 0.11811283119061396,
+        "positive_resample_fraction": 0.994893,
+        "intervals": [
+          {
+            "family_size": 1,
+            "tail_probability": 0.025000000000000022,
+            "expected_tail_draws": 25000.000000000022,
+            "cagr_spread_lower": 0.031321054902478974,
+            "cagr_spread_upper": 0.3052289862700502,
+            "annualized_log_excess_lower": 0.024765080616782446,
+            "annualized_log_excess_upper": 0.22314929606325842,
+            "positive_lower_bound": true
+          },
+          {
+            "family_size": 8,
+            "tail_probability": 0.0031250000000000028,
+            "expected_tail_draws": 3125.0000000000027,
+            "cagr_spread_lower": -0.00892953084124588,
+            "cagr_spread_upper": 0.3741186378254529,
+            "annualized_log_excess_lower": -0.007044283017643273,
+            "annualized_log_excess_upper": 0.26629720146489483,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 80,
+            "tail_probability": 0.0003125000000000003,
+            "expected_tail_draws": 312.5000000000003,
+            "cagr_spread_lower": -0.040454481246189396,
+            "cagr_spread_upper": 0.43383391848066366,
+            "annualized_log_excess_lower": -0.03198001676961559,
+            "annualized_log_excess_upper": 0.30145044726372655,
+            "positive_lower_bound": false
+          },
+          {
+            "family_size": 800,
+            "tail_probability": 3.125000000000003e-05,
+            "expected_tail_draws": 31.25000000000003,
+            "cagr_spread_lower": -0.06393339538160633,
+            "cagr_spread_upper": 0.48163890405825693,
+            "annualized_log_excess_lower": -0.050668410535576594,
+            "annualized_log_excess_upper": 0.3270096762957731,
+            "positive_lower_bound": false
+          }
+        ],
+        "complete_historical_search_correction": false,
+        "independent_oos": false,
+        "interpretation": "Uncertainty of observed paired account paths; resample fraction is not a p-value or probability of future profit"
+      }
+    }
+  ],
+  "primary_family_gate": false,
+  "primary_comparisons": 8,
+  "historical_search_corrected": false,
+  "prior_trial_count_status": "UNKNOWN_COMPLETE_SEARCH; family80/800 are prespecified sensitivities, not estimated effective trial counts",
+  "independent_oos": false,
+  "source_and_owner_hashes": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/acceleration_filing_revalidation_20261111_v1/results.json": "363928207219285ae6a928737dd7822ccad2d971bfabfd2b07c8a664c7b5fd5e",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/results.json": "565a348a0fb977172afca2dc786bea61912a48f4f96dbbe65ee3088ffa3bc51a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/protocol.json": "37dbdc8607b28da4b097067665eb4eb6ae3517c6088ddb37c1d5df5148477ea2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/backtest/validation.py": "b63cf3ce194ec0caa0750d430f539374809c67dc4ac0062eadde200ab6cbc516",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/backtest/paired_validation.py": "8da6f28476d629db67856f4b2393970d7f66241dee7d46f1b994839979526211",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/acceleration_filing_revalidation_20261111_v1/runtime/accounts_v1/runs/autopilot_12762afa1df3/artifacts/equity.csv": "64474d922eefc93f58782e370a9cf45f89e159d5687e3e8d4b25306fc19219d4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/acceleration_filing_revalidation_20261111_v1/runtime/accounts_v1/runs/autopilot_a185cbc2d951/artifacts/equity.csv": "8e8e2133832dd43d5782fef9a99a9478d3f0a804238814d0e6feb65d49cb69a1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_8195cd820de7/artifacts/equity.csv": "fe76103748caab31ef0938c0bcd7843e138d0050a537a2602f1cc7018e08c0d2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_72fd02cf6dc3/artifacts/equity.csv": "d0e59476d63a7702e7d27ee44eed487f9143c115481dc72a7354a3edbbb3fd8c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_e318389efa7e/artifacts/equity.csv": "7b05611253b8f9ac166cf6c074acdecad181b185ee8542f0f06ed1a270965278",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/acceleration_filing_revalidation_20261111_v1/runtime/accounts_v1/runs/autopilot_471f07768d9a/artifacts/equity.csv": "c81bd734a8bed98fe1b2396857f61c147e587af38e3e246dd6625d5ac53529d0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/acceleration_filing_revalidation_20261111_v1/runtime/accounts_v1/runs/autopilot_a2b1b11cb2eb/artifacts/equity.csv": "3b8ad8c7f3ab518cd6de7290b1faeea63b5b87c8ff6cb6d65cdc91eead15c747",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_3fda2e32e22e/artifacts/equity.csv": "661b8f066a614fb98ed6b87a9b79de590d03dad38fbd3e9591716d8087e02541",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_9b6994e85c8f/artifacts/equity.csv": "38836dcc86daa9283044a3ec31061c6eee4237a906ba732feec3fe924bbf54e9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_c9346ec792c6/artifacts/equity.csv": "72a1484d717a6853ad6dda95ba8e6bead41a5e82d214f611f13c9e0cd1123e2b"
+  },
+  "monthly_returns": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/uncertainty_v1/monthly_native_returns.csv",
+  "monthly_returns_sha256": "163be70c490edbd28fe97ace24cee3c819c31475f601bffd8d69c9384443754b",
+  "orders_submitted": 0,
+  "broader_goal_complete": false
+}

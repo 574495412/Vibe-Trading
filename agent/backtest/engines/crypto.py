@@ -446,7 +446,7 @@ class CryptoEngine(BaseEngine):
         )
         self._risk_after_atomic_mutation(timestamp)
 
-    def _execute_bars(self, dates, data_map, close_df, target_pos, codes, close_val_df=None) -> None:
+    def _execute_bars(self, dates, data_map, close_df, target_pos, codes, close_val_df=None, *, rebalance_selector=None):
         if self.perpetual_strict:
             try:
                 close_df = pd.DataFrame(
@@ -455,9 +455,12 @@ class CryptoEngine(BaseEngine):
             except KeyError as exc:
                 raise ValueError(f"missing strict mark-close data: {exc}") from exc
             close_val_df = close_df.ffill()
-        super()._execute_bars(dates, data_map, close_df, target_pos, codes, close_val_df=close_val_df)
+        targets = super()._execute_bars(
+            dates, data_map, close_df, target_pos, codes, close_val_df=close_val_df, rebalance_selector=rebalance_selector
+        )
         if self.perpetual_strict and self.terminal_status == "active":
             self.terminal_status = "completed"
+        return targets
 
     def _reject_unfunded_atomic_order(
         self, order, timestamp: pd.Timestamp, action: str

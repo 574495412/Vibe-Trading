@@ -85,6 +85,16 @@ class SdmRegisterTool(BaseTool):
                 "items": {"type": "string"},
                 "description": "Required data columns (factor only)",
             },
+            "decay_horizon": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 512,
+                "default": 20,
+                "description": (
+                    "Declared factor decay horizon, aligned with Registry metadata. "
+                    "Does not set label endpoints, holding periods or rebalancing."
+                ),
+            },
             "signal_definition": {
                 "type": "string",
                 "description": "Signal logic description (strategy only)",
@@ -208,6 +218,10 @@ class SdmRegisterTool(BaseTool):
             columns_raw = kwargs.get("columns_required")
             columns_required = tuple(columns_raw) if columns_raw else ()
 
+            decay_horizon = kwargs.get("decay_horizon", 20)
+            if type(decay_horizon) is not int or not 0 <= decay_horizon <= 512:
+                raise ValueError("decay_horizon must be an integer between 0 and 512")
+
             artifact = Artifact(
                 id="",
                 type=artifact_type,
@@ -218,6 +232,7 @@ class SdmRegisterTool(BaseTool):
                 formula_latex=kwargs.get("formula_latex"),
                 theme=theme,
                 columns_required=columns_required,
+                decay_horizon=decay_horizon,
                 signal_definition=kwargs.get("signal_definition"),
                 entry_rules=_rules_text(kwargs.get("entry_rules")),
                 exit_rules=_rules_text(kwargs.get("exit_rules")),

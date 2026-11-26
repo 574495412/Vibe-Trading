@@ -1,0 +1,75 @@
+{
+  "version": "acceleration_filing_revalidation_20261111_v1",
+  "purpose": "Current-contract revalidation of the strongest previously observed multifactor reference, no weight or threshold search",
+  "frozen_before_new_account_results": true,
+  "prior_results_seen": true,
+  "factor_ids": [
+    "core_momentum_252_21",
+    "core_momentum_acceleration_231_21",
+    "core_filing_response_excess_return"
+  ],
+  "policies": {
+    "momentum": "12-1 momentum percentile, monthly actual-held TopK dropout",
+    "acceleration": "2/3 momentum percentile +1/3 acceleration percentile",
+    "filing": "1/2 momentum percentile +1/2 filing-response percentile; missing event falls back to momentum",
+    "combined": "1/2 acceleration price arm +1/2 filing-response percentile; missing event falls back to entire price arm",
+    "benchmark": "SPY funded native account on identical calendar"
+  },
+  "markets": {
+    "US": {
+      "start": "2023-04-03",
+      "end": "2026-09-30",
+      "replay_split": "2025-01-01",
+      "top_k": 10,
+      "budget": 1.0,
+      "policies": [
+        "momentum",
+        "acceleration",
+        "filing",
+        "combined",
+        "benchmark"
+      ]
+    }
+  },
+  "policy_overrides": {
+    "benchmark": {
+      "top_k": 1,
+      "budget": 1.0
+    }
+  },
+  "native_account_horizons": [
+    "monthly"
+  ],
+  "claim_scenarios": [
+    "gross",
+    "zero"
+  ],
+  "costs": [
+    "standard",
+    "stress"
+  ],
+  "replacement_limit": 1,
+  "calendar": "Exact original 42 month-end decisions, next XNYS open; no conversion into fixed21-session rebalance",
+  "events": "Original frozen item2.02 event manifest, accepted+1h, complete four-session response window; within90d at decision; BLK/XOM audited succession retained",
+  "prediction": "Original frozen monthly forward labels, already-observed historical diagnostic; same inputs checked, all/train/replay native factor_analysis; full-pool IR gate remains distinct from concentrated net-account evidence",
+  "economic_gate": {
+    "cagr_above_spy_both_costs": true,
+    "maximum_daily_close_drawdown": 0.35,
+    "combined_above_both_enhancement_arms_both_costs": true,
+    "combined_lower_drawdown_than_both_arms_both_costs": true
+  },
+  "classification": "Strong historical account is a research reference, not independently validated alpha, paper approval, or a new discovery; all prior failures and selection multiplicity count",
+  "research_sources": [
+    "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/qlib/contrib/strategy/signal_strategy.py",
+    "https://www.nber.org/papers/w20984"
+  ],
+  "limitations": [
+    "Candidate selected from previously observed historical winners, not fresh OOS",
+    "Fixed2022 cohort495, incomplete vintage/identity/delisting certification",
+    "Current source-unit reconstructed volume, no stock-level capacity proof",
+    "US unknown-date claims gross/zero valuations are scenarios; locked known WBA capital and zero contingent rights mark remain explicit",
+    "Local factor combinations, event-window contracts and dropout sizing; not Qlib or cited paper return reproduction",
+    "No orders, deployment, paper account creation, or running-service changes",
+    "Existing forward-paper files and release controls are outside this isolated historical revalidation"
+  ]
+}

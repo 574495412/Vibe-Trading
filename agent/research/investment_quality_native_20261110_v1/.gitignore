@@ -1,0 +1,10 @@
+runtime/
+__pycache__/
+*.log
+!protocol.json
+!sources.json
+!screen_summary.json
+!results.json
+!verification.json
+!completion.json
+!group_evaluation.json

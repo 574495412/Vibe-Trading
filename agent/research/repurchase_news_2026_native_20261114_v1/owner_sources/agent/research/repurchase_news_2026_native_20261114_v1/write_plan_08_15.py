@@ -1,0 +1,10 @@
+from write_plan import write,row
+write('review_plan_08_15.json',[
+ row(8,'On February 18, 2026, the Board approved an increase','as of the date hereof.',change='increase',date='2026-02-18',date_text='February 18, 2026',note='4bincreasefromold1bto5btotal;allavailableasofsource,notexecuted;boardFeb18vsFeb23.'),
+ row(9,'On February 25, 2026, Synopsys also announced','at their sole discretion.',change='increase',note='Replenishesexistingprogramto2bauthorization,not2bincrement;announcementnotexactboarddate.'),
+ row(10,'On February 25, 2026, the Board of Directors of Xylem','in the Company’s discretion.',change='new',date='2026-02-25',date_text='February 25, 2026',note='New1.5bcommonprogramapproved;noexpiry,notcertifiedbuying.'),
+ row(11,'On March 5, 2026, the Board of Directors','expire on August 15, 2026.',change='additional',date='2026-03-05',date_text='March 5, 2026',note='Additional200mpartialreplenishment;old1.45breportedcompletionnotnewexecutedamount. Aug15expiryonly.'),
+ row(12,'Also, on March 11, 2026, the Board approved','at the Company’s discretion.',change='additional',date='2026-03-11',date_text='March 11, 2026',note='7badditionalto2025programwith3.94bremaining;dividendlevelnotbuybackeffectiveness.'),
+ row(13,'On March 13, 2026, Tyler Technologies, Inc.','under our credit facility.',change='not_current',date='2026-02-03',date_text='February 3, 2026',state='historical_authorization_execution',note='200m10b5-1planunderFeb3old1bauthorization;734.4mremainingnotnewcap. ExactoldapprovaldaybecomesknowninMarchsourceonly;do notbackfillFebruary4review.March16plancommencementnotnewauthorizationstart.'),
+ row(14,'On March 30, 2026, M&T Bank Corporation','authorized by the Board of Directors in January 2025.',change='replacement',note='5breplacesandterminatesold4b;announcementnotexactapprovalday.'),
+ row(15,'On April 15, 2026, the Board replenished','general market and economic conditions.',change='increase',scope='ordinary_equity',date='2026-04-15',date_text='April 15, 2026',note='Replenishedto500mtotal,notspecifiedincrement. OrdinarysharesnotcommonorCDI;approvalexplicit.')])

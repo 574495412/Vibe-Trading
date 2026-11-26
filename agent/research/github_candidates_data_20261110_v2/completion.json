@@ -1,0 +1,35 @@
+{
+  "daily_primary_native_accounts": 16,
+  "daily_completed_and_verified": 16,
+  "factor_analysis_calls": {
+    "alpha158": 135,
+    "alpha101": 27
+  },
+  "pairs_predeclared": 5,
+  "pairs_relationship_admitted": 0,
+  "minute_source_bars": 101366,
+  "minute_adaptation_accounts": 2,
+  "minute_accounts_verified": 2,
+  "default_off_native_parity_accounts": 2,
+  "actual_SQLite_benches_by_primary_batch": {
+    "accounts_v2": 16,
+    "orb_accounts_v1": 2,
+    "default_parity_v1": 2
+  },
+  "previous_attempts_preserved": "accounts_v1: 16 attempts, 12 completed, 4 UNKNOWN AMCR failures; accounts_v2 repairs action/data without changing portfolio rules",
+  "tests": "195 passed in 8.84s",
+  "all_five_directions_fully_validated": false,
+  "full_source_ORB_reproduction": false,
+  "independent_oos": false,
+  "production_eligible": false,
+  "orders_submitted": 0,
+  "services_changed": 0,
+  "remaining_scope": [
+    "Long-period original second/limit-order ORB reproduction",
+    "Historical quote/trade HFT data and native event fill model",
+    "Independent forward validation",
+    "Source-vintage, actual payment/custody and market capacity certification"
+  ],
+  "result_sha256": "452706beec06fec34bfd824a1ec4f463af037d8a0270ff136648d4d21e07c5a2",
+  "orb_verification_sha256": "95e46cff9f9b13c2dca449d5640a7c6baeee500b924448d72478137a1b397a1c"
+}

@@ -1,7 +1,10 @@
 """Frequency-independent cross-sectional residualization and factor PCA.
 
-Each panel row is one observation time and each column is an asset. Rows are
-never pooled, resampled or filled across time. The caller must supply exposures
+For cross-sectional factor helpers,each row is one observation time and each
+column is an asset. Those helpers never pool,resample or fill across time.
+The separate price_pca_residuals helper fits one explicitly supplied historical
+price window;its caller owns the decision clock and source admission.
+The caller must supply exposures
 and classifications known at that observation time; alignment alone cannot
 verify their publication dates. No returns or labels are used for selection.
 """
@@ -17,7 +20,52 @@ import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
 
-__all__ = ["neutralize_factor", "pca_factors"]
+__all__ = ["neutralize_factor", "pca_factors", "price_pca_residuals"]
+
+
+@dataclass
+class PricePCAResidualResult:
+    """Completed-window log-price PCA/OLS diagnostics,not tradable weights."""
+    centered_log_prices: pd.DataFrame
+    factors: np.ndarray
+    loadings: np.ndarray
+    coefficients: np.ndarray
+    residuals: pd.DataFrame
+    zscores: pd.Series
+    explained_variance_ratio: np.ndarray
+
+
+def price_pca_residuals(prices: pd.DataFrame, *, n_components: int = 3) -> PricePCAResidualResult:
+    """Native adaptation of pinned QuantConnect's PCA price-deviation formula.
+
+    Column-centered log levels,unstandardized covariance PCA,OLS with constant
+    and the first3PCs,then last residual standardized by sample SD(ddof1).
+    Input must already be one complete historical window;never fill gaps or
+    fit across future prices. This is distinct from factor cross-section PCA.
+    """
+    _check_panel(prices,'historical prices')
+    _positive_int(n_components,'n_components')
+    # Equivalent DataFrame slices can have different memory layouts. Keep one
+    # reduction order before centering/SVD so future-prefix refits are stable.
+    value=np.ascontiguousarray(prices.to_numpy(dtype=float))
+    if (not np.isfinite(value).all() or (value<=0).any()
+            or min(value.shape)<=n_components+1):
+        raise ValueError('Complete positive price window with residual degrees of freedom required')
+    transformed=np.log(value);transformed-=transformed.mean(axis=0)
+    model=PCA(n_components=n_components,svd_solver='full').fit(transformed)
+    factors=transformed@model.components_.T
+    design=np.column_stack([np.ones(len(prices)),factors])
+    coefficients=np.linalg.pinv(design,rcond=1e-15)@transformed
+    residuals=transformed-design@coefficients
+    sd=residuals.std(axis=0,ddof=1)
+    # Numerical-zero residuals are unidentified,not fabricated price signals.
+    floor=64*np.finfo(float).eps*np.maximum(1.,np.max(np.abs(transformed),axis=0))
+    z=np.divide(residuals[-1]-residuals.mean(axis=0),sd,
+                out=np.full(len(prices.columns),np.nan),where=sd>floor)
+    frame=lambda x:pd.DataFrame(x,index=prices.index,columns=prices.columns)
+    return PricePCAResidualResult(frame(transformed),factors,model.components_,coefficients,
+                                 frame(residuals),pd.Series(z,index=prices.columns),
+                                 model.explained_variance_ratio_)
 
 
 @dataclass

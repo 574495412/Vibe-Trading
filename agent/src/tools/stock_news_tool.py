@@ -82,7 +82,8 @@ def _suffix_of(code: str) -> str:
 
 def _bare_query(code: str) -> str:
     """Strip any exchange suffix to the bare code used as a news search term."""
-    return code.strip().split(".", 1)[0].strip()
+    symbol, separator, _ = code.strip().rpartition(".")
+    return symbol if separator else code.strip()
 
 
 def _snippet(text: Any) -> str:
@@ -137,7 +138,8 @@ def _em_article(raw: dict[str, Any]) -> dict[str, Any]:
         raw: A single article dict from ``result.cmsArticleWebOld``.
 
     Returns:
-        A flat ``{title, url, source, published, snippet}`` record.
+        Legacy fields plus timezone-aware ``published_at``, provider article ID
+        and related tickers. Provider tags are not issuer-relevance validation.
     """
     return {
         "title": _snippet(raw.get("title")),
@@ -207,9 +209,12 @@ def _yahoo_article(raw: dict[str, Any]) -> dict[str, Any]:
         A flat ``{title, url, source, published, snippet}`` record.
     """
     published = None
+    published_at = None
     try:
         timestamp = float(raw.get("providerPublishTime"))
-        published = datetime.fromtimestamp(timestamp, tz=timezone.utc).strftime(
+        instant = datetime.fromtimestamp(timestamp, tz=timezone.utc)
+        published_at = instant.isoformat()
+        published = instant.strftime(
             "%Y-%m-%d %H:%M:%S"
         )
     except (TypeError, ValueError, OSError, OverflowError):
@@ -220,6 +225,12 @@ def _yahoo_article(raw: dict[str, Any]) -> dict[str, Any]:
         "source": raw.get("publisher"),
         "published": published,
         "snippet": _snippet(raw.get("summary")),
+        "published_at": published_at,
+        "provider_article_id": raw.get("uuid") if isinstance(raw.get("uuid"), str) else None,
+        "related_tickers": list(dict.fromkeys(
+            value.strip().upper() for value in raw.get("relatedTickers", [])
+            if isinstance(value, str) and value.strip()
+        )) if isinstance(raw.get("relatedTickers"), list) else [],
     }
 
 
@@ -354,10 +365,9 @@ class StockNewsTool(BaseTool):
         if suffix in _EM_SUFFIXES:
             return self._stock_via_eastmoney(code, query, limit)
         if suffix in _YAHOO_SUFFIXES:
-            # A bare B3 code (PETR4) is ambiguous on Yahoo search; its own
-            # spelling (PETR4.SA) is the listing.
-            if suffix == "SA":
-                query = code.upper()
+            # Reuse the owning provider mapping for HK digits, US share
+            # classes and B3 listing identities.
+            query = yahoo_client.map_symbol(code)
             return self._stock_via_yahoo(code, query, limit)
         return self._error(
             f"unsupported market for code {code!r}; expected suffix in "
@@ -403,6 +413,8 @@ class StockNewsTool(BaseTool):
         Returns:
             ``{"ok": true, "market": ..., "source": ..., "data": ...}`` as JSON.
         """
+        data = {**data, "retrieved_at": datetime.now(timezone.utc).isoformat(),
+                "historical_archive": False, "coverage_complete": False}
         return json.dumps(
             {"ok": True, "market": market, "source": source, "data": data},
             ensure_ascii=False,

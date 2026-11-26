@@ -1,0 +1,6 @@
+Ardia, Guidotti and Kroencke (2024), Journal of Financial Economics161,103916.
+Author implementation eguidotti/bidask2.1.0, commit1caba55d63ebab6c855536be51c43bdfc48d2dec.
+edge.py is an unchanged copy of python/bidask/edge.py; code MIT, copyright2024 Emanuele Guidotti.
+https://doi.org/10.1016/j.jfineco.2024.103916
+The ten-row test fixture derives from pseudocode/ohlc.csv at the same commit; data CC BY4.0.
+Native input validation,complete-window policy,factors and portfolio blends are local research extensions.

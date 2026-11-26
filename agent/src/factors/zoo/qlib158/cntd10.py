@@ -1,5 +1,5 @@
 # Adapted from microsoft/qlib@d5379c520f66a39953bad76234a7019a72796fd0:qlib/contrib/data/handler.py
-# (Apache-2.0). Copyright (c) Microsoft Corporation.
+# (MIT). Copyright (c) Microsoft Corporation.
 # ============================================================
 # 中文名称: 涨跌天数差 10日
 # 简要说明: CNTP_10 - CNTN_10，10日内上涨天数与下跌天数之差。

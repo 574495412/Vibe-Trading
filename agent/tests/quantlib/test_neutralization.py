@@ -383,6 +383,7 @@ def test_quantlib_tool_lists_calls_and_serializes_both_transforms():
     assert {item["name"] for item in listing["functions"]} == {
         "neutralize_factor",
         "pca_factors",
+        "price_pca_residuals",
     }
     signal, controls = sample(n_rows=1)
     encoded = {name: envelope(frame) for name, frame in controls.items()}

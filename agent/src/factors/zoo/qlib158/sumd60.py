@@ -1,5 +1,5 @@
 # Adapted from microsoft/qlib@d5379c520f66a39953bad76234a7019a72796fd0:qlib/contrib/data/handler.py
-# (Apache-2.0). Copyright (c) Microsoft Corporation.
+# (MIT). Copyright (c) Microsoft Corporation.
 # ============================================================
 # 中文名称: 涨跌差 60日
 # 简要说明: SUMP_60 - SUMN_60，60日内上涨强度与下跌强度的差值。

@@ -10,6 +10,12 @@ API format (JSONP)::
 
 Like Eastmoney, Sina rate-limits by source IP, so every request routes through
 the shared per-host throttle in :mod:`backtest.loaders._http`.
+
+Local extension: ``DataLoader(history_backend="compressed_raw")`` reads Sina's
+static raw-history endpoint with the reviewed installed AKShare decoder and
+canonical OHLC filtering. Its cache namespace is separate. The default JSONP
+path and its historical normalization remain unchanged; neither path is a
+corporate-action or permanent-security-identity certification.
 """
 
 from __future__ import annotations
@@ -22,7 +28,7 @@ from typing import Dict, List, Optional
 import pandas as pd
 
 from backtest.loaders._http import resolve_min_interval, throttled_get
-from backtest.loaders.base import cached_loader_fetch, validate_date_range
+from backtest.loaders.base import cached_loader_fetch, validate_date_range, validate_ohlc
 from backtest.loaders.registry import register
 
 logger = logging.getLogger(__name__)
@@ -127,8 +133,10 @@ class DataLoader:
     markets = {"us_equity"}
     requires_auth = False
 
-    def __init__(self) -> None:
-        pass
+    def __init__(self, *, history_backend: str = "jsonp") -> None:
+        if history_backend not in {"jsonp", "compressed_raw"}:
+            raise ValueError("Sina history backend must be jsonp or compressed_raw")
+        self.history_backend = history_backend
 
     def is_available(self) -> bool:
         """Always available — uses plain throttled HTTP, no credentials."""
@@ -166,7 +174,7 @@ class DataLoader:
         for code in codes:
             try:
                 df = cached_loader_fetch(
-                    source=self.name,
+                    source=self.name if self.history_backend == "jsonp" else "sina_compressed_raw_v1",
                     symbol=code,
                     timeframe=interval,
                     start_date=start_date,
@@ -188,6 +196,20 @@ class DataLoader:
             return None
 
         symbol = _to_sina_symbol(code)
+        if self.history_backend == "compressed_raw":
+            from backtest.loaders.sina_compressed import compressed_to_frame
+
+            if not re.fullmatch(r"[A-Z0-9.][A-Z0-9.^_-]{0,31}", symbol):
+                raise ValueError("Unsupported compressed-history ticker")
+            response = throttled_get(
+                "https://finance.sina.com.cn/staticdata/us/" + symbol,
+                host_key=_HOST_KEY,
+                min_interval=resolve_min_interval(_MIN_INTERVAL_ENV, _DEFAULT_MIN_INTERVAL),
+                headers={"Referer": "https://stock.finance.sina.com.cn/"},
+            )
+            response.raise_for_status()
+            frame = compressed_to_frame(response.text, start_date, end_date)
+            return None if frame is None else validate_ohlc(frame)
         response = throttled_get(
             _BASE_URL,
             host_key=_HOST_KEY,

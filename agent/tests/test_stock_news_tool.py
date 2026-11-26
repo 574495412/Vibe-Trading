@@ -173,6 +173,9 @@ class TestExecuteSuccess:
             "url": "https://example.com/apple-products",
             "source": "Reuters",
             "published": "2024-01-01 00:00:00",
+            "published_at": "2024-01-01T00:00:00+00:00",
+            "provider_article_id": None,
+            "related_tickers": ["AAPL"],
             "snippet": ("Apple announced a new product lineup. " * 30)[:280].rstrip()
             + "…",
         }
@@ -184,7 +187,7 @@ class TestExecuteSuccess:
         ) as srch:
             out = json.loads(tool.execute(code="00700.HK"))
 
-        srch.assert_called_once_with("00700", 20)
+        srch.assert_called_once_with("0700.HK", 20)
         assert out["ok"] is True
         assert out["market"] == "hk"
         assert out["source"] == "yahoo"

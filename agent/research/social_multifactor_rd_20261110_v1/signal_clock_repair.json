@@ -1,0 +1,30 @@
+{
+  "changes": [
+    {
+      "market": "US",
+      "previous": {
+        "start_date": "2023-04-03",
+        "evaluation_start_date": "2023-04-03"
+      },
+      "load_start": "2023-03-31",
+      "evaluation_start": "2023-04-03",
+      "first_decision": "2023-03-31",
+      "first_execution": "2023-04-03"
+    },
+    {
+      "market": "HK",
+      "previous": {
+        "start_date": "2021-01-04",
+        "evaluation_start_date": "2025-08-01"
+      },
+      "load_start": "2020-12-31",
+      "evaluation_start": "2021-01-04",
+      "first_decision": "2020-12-31",
+      "first_execution": "2021-01-04"
+    }
+  ],
+  "primary_batch": "accounts_v3",
+  "economic_rules_changed": false,
+  "prior_accounts_excluded": 24,
+  "required_verification": "Every account: first/last NAV, independent complete target timing, cash/fills/NAV and actual bench"
+}

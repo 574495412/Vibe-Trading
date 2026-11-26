@@ -1,0 +1,10 @@
+from write_plan import write,row
+write('review_plan_24_31.json',[
+ row(24,'On May 2, 2025, the Company’s board of directors authorized','to acquire any of its common stock.',date='2025-05-02',date_text='May 2, 2025',note='1.5bcommonprogram;May2approvalvsMay6release;priorcomparisonunstated.'),
+ row(25,'On May 8, 2025, the board of directors of Cadence approved','without prior notice.',change='additional',date='2025-05-08',date_text='May 8, 2025',note='1.5badditionalunderexistingprogram;approvalnotannualstockholdervoteborrowing.'),
+ row(26,'The Board of Directors of Vertex Pharmaceuticals Incorporated','of the Company’s common stock.',change='additional',note='Additional4bprogram;firstsentenceonlyselectedcommonclass;775moldremaining/4.775bcombineddescribedlaterbutnotparsed.May16balanceasofnotapprovalday.'),
+ row(27,'On May 21, 2025, the board of directors of Seagate','without prior notice.',date='2025-05-21',date_text='May 21, 2025',note='Sourcecallscommonstockexplicitly;5btotalunderexistingprogram,nospecifiedincrementornew/replacementcomparison.Do notinventordinaryclassorapprovalMay22.'),
+ row(28,'On May 22, 2025, the Board of Directors of the Company authorized','without notice at any time.',change='additional',date='2025-05-22',date_text='May 22, 2025',note='1.1badditional;May22approvalvsMay29filing;officertransitionMay23notborrowed.'),
+ row(29,'6. Authorization of the Board to repurchase','226,555,840 1,185,156 400,367 —',scope='ordinary_equity',state='unresolved',note='Shareholderauthoritytoboard,notconfirmednewboardprogram/cap;retainsameunknownpolicyas2022-2024.'),
+ row(30,'On June 13, 2025, Fifth Third’s Board of Directors authorized','for repurchase by Fifth Third.',change='replacement',date='2025-06-13',date_text='June 13, 2025',note='100millionsharesreplacesoldwith11.8millionsharesremaining;notdollaramount;approvalJune13notJune16release.'),
+ row(31,'The Company continues to be authorized','prevailing market conditions.',change='not_current',state='historical_authorization_execution',note='ReaffirmsApril2024existingprogram;noJulynewauthorization. SCBdates/proposedcapitalruleelsewherenotbuybackdatesorfinalpolicyaction.')])

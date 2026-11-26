@@ -23,6 +23,10 @@ import pandas as pd
 from backtest.metrics import effective_bars_per_year, period_returns
 from backtest.models import TradeRecord
 
+# Local paired time-series extension. Existing IID Sharpe/bootstrap defaults
+# stay unchanged; callers opt in with already verified native account returns.
+from backtest.paired_validation import paired_block_bootstrap
+
 
 # ─── Monte Carlo Permutation Test ───
 

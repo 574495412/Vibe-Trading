@@ -1,0 +1,1862 @@
+{
+  "annual_factor_input_coverage": {
+    "counts": {
+      "C": 21048,
+      "D": 18816,
+      "F": 14074,
+      "G": 7894,
+      "I": 21749,
+      "O": 16753,
+      "Q": 18842,
+      "S": 16983
+    },
+    "denominator": 22500
+  },
+  "annual_rank_dependence_medians": {
+    "C__D": 0.03825973047176414,
+    "C__F": 0.3215156474294743,
+    "C__G": 0.18161486446602965,
+    "C__O": 0.18693531068610822,
+    "C__S": 0.3337871927236703,
+    "F__D": 0.6412260099028267,
+    "F__G": 0.7202474429529284,
+    "F__O": 0.7785835933374933,
+    "F__S": 0.8555102020851727,
+    "G__D": 0.6512057536330675,
+    "G__O": 0.697024293130074,
+    "I__C": -0.19278084376059237,
+    "I__D": -0.21291640107196882,
+    "I__F": -0.06515931176757843,
+    "I__G": -0.09071621367145817,
+    "I__O": -0.24841811640350897,
+    "I__S": -0.13376393169990394,
+    "O__D": 0.8199467643940743,
+    "Q__C": 0.2186420168245235,
+    "Q__D": 0.831810867095797,
+    "Q__F": 0.7949656864370256,
+    "Q__G": 0.7078746457122657,
+    "Q__I": -0.2602608012963939,
+    "Q__O": 0.9540694766905685,
+    "Q__S": 0.8372603006246553,
+    "S__D": 0.6904113908963128,
+    "S__G": 0.6441090555014606,
+    "S__O": 0.8257927310303448
+  },
+  "audit_at_utc": "2026-11-05T16:37:52.413158+00:00",
+  "cash_yield_outcomes": [
+    {
+      "SPY_metrics": {
+        "average_gross": 0.9972654055390493,
+        "cagr": 0.20928325718064444,
+        "calendar_returns": {
+          "2023": 0.2443308716677821,
+          "2024": 0.2435214745139771,
+          "2025": 0.17273575885396464,
+          "2026": 0.12398735614856315
+        },
+        "final_equity": "203962.70320020922",
+        "holdout_return": 0.31814016505514653,
+        "max_drawdown": 0.18775036055214822,
+        "peak_gross": 0.9997651563626135,
+        "total_return": 1.039627032002092
+      },
+      "candidate": "cash_yield_quality_blend",
+      "cost": "normal",
+      "full_return_gap_percentage_points": -56.00398399997086,
+      "gates": {
+        "all_required_controls_complete": true,
+        "full_return_beats_SPY": false,
+        "full_return_beats_target_gross_SPY": false,
+        "maximum_drawdown_within35percent": true,
+        "no_known_required_control_dominates": true,
+        "positive_historical_holdout_excess": false
+      },
+      "metrics": {
+        "average_gross": 0.8707284082418415,
+        "cagr": 0.11009582083167269,
+        "calendar_returns": {
+          "2023": 0.12386483962618189,
+          "2024": 0.056762281472092946,
+          "2025": 0.11204076526383466,
+          "2026": 0.12028486067594213
+        },
+        "final_equity": "147958.71920023832",
+        "holdout_return": 0.245802433779563,
+        "max_drawdown": 0.18937917246253755,
+        "peak_gross": 0.9662666143908168,
+        "total_return": 0.4795871920023833
+      }
+    },
+    {
+      "SPY_metrics": {
+        "average_gross": 0.9972654055390493,
+        "cagr": 0.20928325718064444,
+        "calendar_returns": {
+          "2023": 0.2443308716677821,
+          "2024": 0.2435214745139771,
+          "2025": 0.17273575885396464,
+          "2026": 0.12398735614856315
+        },
+        "final_equity": "203962.70320020922",
+        "holdout_return": 0.31814016505514653,
+        "max_drawdown": 0.18775036055214822,
+        "peak_gross": 0.9997651563626135,
+        "total_return": 1.039627032002092
+      },
+      "candidate": "cash_yield_trend_confirmation",
+      "cost": "normal",
+      "full_return_gap_percentage_points": -71.26066204062693,
+      "gates": {
+        "all_required_controls_complete": true,
+        "full_return_beats_SPY": false,
+        "full_return_beats_target_gross_SPY": false,
+        "maximum_drawdown_within35percent": true,
+        "no_known_required_control_dominates": true,
+        "positive_historical_holdout_excess": false
+      },
+      "metrics": {
+        "average_gross": 0.7835310284086332,
+        "cagr": 0.0783503571366777,
+        "calendar_returns": {
+          "2023": 0.022085665462754367,
+          "2024": 0.14202361724088441,
+          "2025": 0.044166003517618124,
+          "2026": 0.08879388024142876
+        },
+        "final_equity": "132702.04115958227",
+        "holdout_return": 0.13688155458613283,
+        "max_drawdown": 0.19613136915146967,
+        "peak_gross": 0.9571407524385397,
+        "total_return": 0.3270204115958226
+      }
+    },
+    {
+      "SPY_metrics": {
+        "average_gross": 0.9974332344790102,
+        "cagr": 0.20800387811719423,
+        "calendar_returns": {
+          "2023": 0.23937970027002753,
+          "2024": 0.24352595783781172,
+          "2025": 0.17273947726326644,
+          "2026": 0.12399833817832095
+        },
+        "final_equity": "203154.5005575221",
+        "holdout_return": 0.3181572235600243,
+        "max_drawdown": 0.18779692613899124,
+        "peak_gross": 0.9999481503849666,
+        "total_return": 1.0315450055752207
+      },
+      "candidate": "cash_yield_quality_blend",
+      "cost": "double",
+      "full_return_gap_percentage_points": -60.63758461838891,
+      "gates": {
+        "all_required_controls_complete": true,
+        "full_return_beats_SPY": false,
+        "full_return_beats_target_gross_SPY": false,
+        "maximum_drawdown_within35percent": true,
+        "no_known_required_control_dominates": true,
+        "positive_historical_holdout_excess": false
+      },
+      "metrics": {
+        "average_gross": 0.8707235073909283,
+        "cagr": 0.09906071563822705,
+        "calendar_returns": {
+          "2023": 0.10948619726891629,
+          "2024": 0.04622368342023098,
+          "2025": 0.10274729826071338,
+          "2026": 0.11338140211685022
+        },
+        "final_equity": "142516.91593913315",
+        "holdout_return": 0.22777833311808138,
+        "max_drawdown": 0.1897003404660964,
+        "peak_gross": 0.9697287444879626,
+        "total_return": 0.4251691593913316
+      }
+    },
+    {
+      "SPY_metrics": {
+        "average_gross": 0.9974332344790102,
+        "cagr": 0.20800387811719423,
+        "calendar_returns": {
+          "2023": 0.23937970027002753,
+          "2024": 0.24352595783781172,
+          "2025": 0.17273947726326644,
+          "2026": 0.12399833817832095
+        },
+        "final_equity": "203154.5005575221",
+        "holdout_return": 0.3181572235600243,
+        "max_drawdown": 0.18779692613899124,
+        "peak_gross": 0.9999481503849666,
+        "total_return": 1.0315450055752207
+      },
+      "candidate": "cash_yield_trend_confirmation",
+      "cost": "double",
+      "full_return_gap_percentage_points": -79.79986500796672,
+      "gates": {
+        "all_required_controls_complete": true,
+        "full_return_beats_SPY": false,
+        "full_return_beats_target_gross_SPY": false,
+        "maximum_drawdown_within35percent": true,
+        "no_known_required_control_dominates": true,
+        "positive_historical_holdout_excess": false
+      },
+      "metrics": {
+        "average_gross": 0.7826245616464603,
+        "cagr": 0.05755407202403595,
+        "calendar_returns": {
+          "2023": -0.002103645056382275,
+          "2024": 0.11888248069134844,
+          "2025": 0.025914367208633937,
+          "2026": 0.07689770794546247
+        },
+        "final_equity": "123354.63554955536",
+        "holdout_return": 0.10480483059529733,
+        "max_drawdown": 0.20286159685956118,
+        "peak_gross": 0.9607637613361958,
+        "total_return": 0.23354635549555347
+      }
+    }
+  ],
+  "cash_yield_sensitivity": [
+    {
+      "candidate": "cash_yield_quality_blend",
+      "cost": "normal",
+      "failure": null,
+      "not_a_bound_on_all_delivery_and_reinvestment_paths": true,
+      "standard_minus_zero_claim_percentage_points": 5.3010086836316805,
+      "standard_return": 0.4795871920023833,
+      "status": "COMPLETE_MODELED_SCREEN",
+      "zero_claim_full_return_beats_SPY": false,
+      "zero_claim_return": 0.4265771051660665
+    },
+    {
+      "candidate": "cash_yield_trend_confirmation",
+      "cost": "normal",
+      "failure": null,
+      "not_a_bound_on_all_delivery_and_reinvestment_paths": true,
+      "standard_minus_zero_claim_percentage_points": 7.140983812859503,
+      "standard_return": 0.3270204115958226,
+      "status": "COMPLETE_MODELED_SCREEN",
+      "zero_claim_full_return_beats_SPY": false,
+      "zero_claim_return": 0.2556105734672276
+    },
+    {
+      "candidate": "cash_yield_quality_blend",
+      "cost": "double",
+      "failure": null,
+      "not_a_bound_on_all_delivery_and_reinvestment_paths": true,
+      "standard_minus_zero_claim_percentage_points": 5.621630367287889,
+      "standard_return": 0.4251691593913316,
+      "status": "COMPLETE_MODELED_SCREEN",
+      "zero_claim_full_return_beats_SPY": false,
+      "zero_claim_return": 0.3689528557184527
+    },
+    {
+      "candidate": "cash_yield_trend_confirmation",
+      "cost": "double",
+      "failure": null,
+      "not_a_bound_on_all_delivery_and_reinvestment_paths": true,
+      "standard_minus_zero_claim_percentage_points": 6.669509817561936,
+      "standard_return": 0.23354635549555347,
+      "status": "COMPLETE_MODELED_SCREEN",
+      "zero_claim_full_return_beats_SPY": false,
+      "zero_claim_return": 0.1668512573199341
+    }
+  ],
+  "etf_comparisons": [
+    {
+      "average_gross_delta_pp": -3.338043272674718,
+      "cagr_delta_pp": 0.5070922598067629,
+      "cumulative_return_delta_pp": 22.657372111447582,
+      "drawdown_delta_pp": 0.10938846031702809,
+      "left": "quality_momentum",
+      "right": "SPY_monthly"
+    },
+    {
+      "average_gross_delta_pp": 1.8574972589017524,
+      "cagr_delta_pp": -1.1292131300794317,
+      "cumulative_return_delta_pp": -54.530875773648546,
+      "drawdown_delta_pp": -0.15577434402334056,
+      "left": "quality_momentum",
+      "right": "MTUM_monthly"
+    },
+    {
+      "average_gross_delta_pp": -0.9955226613824752,
+      "cagr_delta_pp": -0.6939034717395431,
+      "cumulative_return_delta_pp": -27.245145150337358,
+      "drawdown_delta_pp": -1.329528557823223,
+      "left": "inverse_vol_four",
+      "right": "equal_four"
+    },
+    {
+      "average_gross_delta_pp": -9.32843525779824,
+      "cagr_delta_pp": -3.613973626010658,
+      "cumulative_return_delta_pp": -108.72126466820605,
+      "drawdown_delta_pp": -2.620400541695389,
+      "left": "absolute_relative_momentum_two",
+      "right": "relative_momentum_two"
+    }
+  ],
+  "etf_primary_curve_recalculation": [
+    {
+      "cagr": 0.13492248670419316,
+      "curve_rows": 2953,
+      "label": "base__quality_momentum",
+      "max_close_drawdown": 0.3391487601964992,
+      "maximum_cash_plus_marked_positions_plus_receivables_nav_error_usd": "0",
+      "return": 3.42193309781892,
+      "summary_comparison_tolerance": 1e-12
+    },
+    {
+      "cagr": 0.12985156410612553,
+      "curve_rows": 2953,
+      "label": "base__SPY_monthly",
+      "max_close_drawdown": 0.3380548755933289,
+      "maximum_cash_plus_marked_positions_plus_receivables_nav_error_usd": "0",
+      "return": 3.1953593767044444,
+      "summary_comparison_tolerance": 1e-12
+    },
+    {
+      "cagr": 0.18757356161179417,
+      "curve_rows": 2953,
+      "label": "base__QQQ_monthly",
+      "max_close_drawdown": 0.3522980305287951,
+      "maximum_cash_plus_marked_positions_plus_receivables_nav_error_usd": "0",
+      "return": 6.532414008665574,
+      "summary_comparison_tolerance": 1e-12
+    },
+    {
+      "cagr": 0.12287739328474312,
+      "curve_rows": 2953,
+      "label": "base__QUAL_monthly",
+      "max_close_drawdown": 0.3405026660337003,
+      "maximum_cash_plus_marked_positions_plus_receivables_nav_error_usd": "0",
+      "return": 2.9010774548099243,
+      "summary_comparison_tolerance": 1e-12
+    },
+    {
+      "cagr": 0.14621461800498747,
+      "curve_rows": 2953,
+      "label": "base__MTUM_monthly",
+      "max_close_drawdown": 0.3407065036367326,
+      "maximum_cash_plus_marked_positions_plus_receivables_nav_error_usd": "0",
+      "return": 3.967241855555406,
+      "summary_comparison_tolerance": 1e-12
+    },
+    {
+      "cagr": 0.1340662321457644,
+      "curve_rows": 2953,
+      "label": "double__quality_momentum",
+      "max_close_drawdown": 0.3394130602555063,
+      "maximum_cash_plus_marked_positions_plus_receivables_nav_error_usd": "0",
+      "return": 3.3829060994141145,
+      "summary_comparison_tolerance": 1e-12
+    },
+    {
+      "cagr": 0.12941038032430963,
+      "curve_rows": 2953,
+      "label": "double__SPY_monthly",
+      "max_close_drawdown": 0.3381384821303054,
+      "maximum_cash_plus_marked_positions_plus_receivables_nav_error_usd": "0",
+      "return": 3.1761580001524927,
+      "summary_comparison_tolerance": 1e-12
+    },
+    {
+      "cagr": 0.1871113249610563,
+      "curve_rows": 2953,
+      "label": "double__QQQ_monthly",
+      "max_close_drawdown": 0.3522807241348011,
+      "maximum_cash_plus_marked_positions_plus_receivables_nav_error_usd": "0",
+      "return": 6.498049826968004,
+      "summary_comparison_tolerance": 1e-12
+    },
+    {
+      "cagr": 0.12246313140079246,
+      "curve_rows": 2953,
+      "label": "double__QUAL_monthly",
+      "max_close_drawdown": 0.340450959520825,
+      "maximum_cash_plus_marked_positions_plus_receivables_nav_error_usd": "0",
+      "return": 2.8842063888709935,
+      "summary_comparison_tolerance": 1e-12
+    },
+    {
+      "cagr": 0.14581467283068728,
+      "curve_rows": 2953,
+      "label": "double__MTUM_monthly",
+      "max_close_drawdown": 0.34067283179892144,
+      "maximum_cash_plus_marked_positions_plus_receivables_nav_error_usd": "0",
+      "return": 3.946922412975245,
+      "summary_comparison_tolerance": 1e-12
+    }
+  ],
+  "etf_same_contract_summaries": [
+    {
+      "average_gross": 0.7425787631606995,
+      "block_returns": {
+        "2015_2018": 0.1441389796912489,
+        "2019_2022": 0.19093427478427905,
+        "2023_2026Sep": 0.6773840548355115
+      },
+      "cagr": 0.0729129923904861,
+      "capacity_binding_orders": 72,
+      "cash_limited_orders": 108,
+      "cost": "base",
+      "end_nav": 228559.39956937777,
+      "fees": 15511.376886254724,
+      "fills": 279,
+      "max_close_drawdown": 0.20476587006973068,
+      "name": "absolute_relative_momentum_two",
+      "return": 1.2855939956937776,
+      "sessions": 2953,
+      "slippage": 5164.644885837557,
+      "turnover_initial_capital": 51.64732800788547
+    },
+    {
+      "average_gross": 0.9549009044935975,
+      "block_returns": {
+        "2015_2018": 0.3254561361905137,
+        "2019_2022": 0.501880039159682,
+        "2023_2026Sep": 0.8111963418284054
+      },
+      "cagr": 0.11537022141520659,
+      "capacity_binding_orders": 30,
+      "cash_limited_orders": 189,
+      "cost": "base",
+      "end_nav": 360550.529494617,
+      "fees": 3375.330204306747,
+      "fills": 489,
+      "max_close_drawdown": 0.33472204383206017,
+      "name": "inverse_vol_four",
+      "return": 2.60550529494617,
+      "sessions": 2953,
+      "slippage": 1113.023908470154,
+      "turnover_initial_capital": 11.131427859406891
+    },
+    {
+      "average_gross": 0.9643864571302594,
+      "block_returns": {
+        "2015_2018": 0.36565726752328054,
+        "2019_2022": 0.5288505966831414,
+        "2023_2026Sep": 1.1178997558463353
+      },
+      "cagr": 0.13492248670419316,
+      "capacity_binding_orders": 12,
+      "cash_limited_orders": 101,
+      "cost": "base",
+      "end_nav": 442193.309781892,
+      "fees": 1133.9246356971285,
+      "fills": 259,
+      "max_close_drawdown": 0.3391487601964992,
+      "name": "quality_momentum",
+      "return": 3.42193309781892,
+      "sessions": 2953,
+      "slippage": 368.7244400367736,
+      "turnover_initial_capital": 3.688413040979805
+    },
+    {
+      "average_gross": 0.8358631157386819,
+      "block_returns": {
+        "2015_2018": 0.23068367294317804,
+        "2019_2022": 0.505792487108659,
+        "2023_2026Sep": 0.8200355858649453
+      },
+      "cagr": 0.10905272865059268,
+      "capacity_binding_orders": 88,
+      "cash_limited_orders": 124,
+      "cost": "base",
+      "end_nav": 337280.6642375838,
+      "fees": 17401.18836830316,
+      "fills": 320,
+      "max_close_drawdown": 0.23096987548668457,
+      "name": "relative_momentum_two",
+      "return": 2.372806642375838,
+      "sessions": 2953,
+      "slippage": 5792.9078625450165,
+      "turnover_initial_capital": 57.92996338282886
+    },
+    {
+      "average_gross": 0.9648561311074223,
+      "block_returns": {
+        "2015_2018": 0.34112543684840935,
+        "2019_2022": 0.4699016132730127,
+        "2023_2026Sep": 0.967185408849436
+      },
+      "cagr": 0.12230925613260202,
+      "capacity_binding_orders": 29,
+      "cash_limited_orders": 156,
+      "cost": "base",
+      "end_nav": 387795.6746449544,
+      "fees": 1423.613585635864,
+      "fills": 487,
+      "max_close_drawdown": 0.3480173294102924,
+      "name": "equal_four",
+      "return": 2.8779567464495437,
+      "sessions": 2953,
+      "slippage": 443.7715390663148,
+      "turnover_initial_capital": 4.438933001664924
+    },
+    {
+      "average_gross": 0.741177643144655,
+      "block_returns": {
+        "2015_2018": 0.07717854374490063,
+        "2019_2022": 0.03642257093964729,
+        "2023_2026Sep": 0.6112373904780306
+      },
+      "cagr": 0.051256910854214244,
+      "capacity_binding_orders": 74,
+      "cash_limited_orders": 106,
+      "cost": "double",
+      "end_nav": 179880.50083982578,
+      "fees": 27425.823286537172,
+      "fills": 281,
+      "max_close_drawdown": 0.23973657018503136,
+      "name": "absolute_relative_momentum_two",
+      "return": 0.7988050083982579,
+      "sessions": 2953,
+      "slippage": 9130.32265945435,
+      "turnover_initial_capital": 45.653040954310164
+    },
+    {
+      "average_gross": 0.9549390587760761,
+      "block_returns": {
+        "2015_2018": 0.31251590769343784,
+        "2019_2022": 0.49043975929296324,
+        "2023_2026Sep": 0.7971326874278659
+      },
+      "cagr": 0.11297481357112638,
+      "capacity_binding_orders": 30,
+      "cash_limited_orders": 189,
+      "cost": "double",
+      "end_nav": 351559.74972569715,
+      "fees": 6630.392541955151,
+      "fills": 483,
+      "max_close_drawdown": 0.33509416899279176,
+      "name": "inverse_vol_four",
+      "return": 2.5155974972569717,
+      "sessions": 2953,
+      "slippage": 2187.9122369537367,
+      "turnover_initial_capital": 10.941841137179255
+    },
+    {
+      "average_gross": 0.9644121187340695,
+      "block_returns": {
+        "2015_2018": 0.35881462752472704,
+        "2019_2022": 0.5256594433663055,
+        "2023_2026Sep": 1.1141916410814794
+      },
+      "cagr": 0.1340662321457644,
+      "capacity_binding_orders": 12,
+      "cash_limited_orders": 99,
+      "cost": "double",
+      "end_nav": 438290.6099414115,
+      "fees": 2257.7140508948683,
+      "fills": 257,
+      "max_close_drawdown": 0.3394130602555063,
+      "name": "quality_momentum",
+      "return": 3.3829060994141145,
+      "sessions": 2953,
+      "slippage": 731.7608601684569,
+      "turnover_initial_capital": 3.661109187066346
+    },
+    {
+      "average_gross": 0.8419292836253426,
+      "block_returns": {
+        "2015_2018": 0.17999481044501953,
+        "2019_2022": 0.4138817975377418,
+        "2023_2026Sep": 0.7402428741414797
+      },
+      "cagr": 0.09499136131550046,
+      "capacity_binding_orders": 85,
+      "cash_limited_orders": 143,
+      "cost": "double",
+      "end_nav": 290337.45443030004,
+      "fees": 31401.407988396368,
+      "fills": 312,
+      "max_close_drawdown": 0.25552869510163656,
+      "name": "relative_momentum_two",
+      "return": 1.9033745443030003,
+      "sessions": 2953,
+      "slippage": 10453.501555282593,
+      "turnover_initial_capital": 52.268895181670366
+    },
+    {
+      "average_gross": 0.9649646514286432,
+      "block_returns": {
+        "2015_2018": 0.3337420485824656,
+        "2019_2022": 0.4654894090472983,
+        "2023_2026Sep": 0.9617574073092625
+      },
+      "cagr": 0.12123101189630447,
+      "capacity_binding_orders": 29,
+      "cash_limited_orders": 155,
+      "cost": "double",
+      "end_nav": 383442.1301029341,
+      "fees": 2820.8646512067407,
+      "fills": 482,
+      "max_close_drawdown": 0.34802396434476157,
+      "name": "equal_four",
+      "return": 2.834421301029341,
+      "sessions": 2953,
+      "slippage": 877.5257780990605,
+      "turnover_initial_capital": 4.390017853100204
+    },
+    {
+      "average_gross": 0.9716061058308834,
+      "block_returns": {
+        "2015_2018": 0.25484477560202246,
+        "2019_2022": 0.550916265898163,
+        "2023_2026Sep": 1.004500714849775
+      },
+      "cagr": 0.12287739328474312,
+      "capacity_binding_orders": 7,
+      "cash_limited_orders": 7,
+      "cost": "base",
+      "end_nav": 390107.7454809924,
+      "fees": 363.0735217832947,
+      "fills": 53,
+      "max_close_drawdown": 0.3405026660337003,
+      "name": "QUAL_monthly",
+      "return": 2.9010774548099243,
+      "sessions": 2953,
+      "slippage": 120.63011231613156,
+      "turnover_initial_capital": 1.2075074242844774
+    },
+    {
+      "average_gross": 0.9458114845412419,
+      "block_returns": {
+        "2015_2018": 0.4780405134648462,
+        "2019_2022": 0.507542258525203,
+        "2023_2026Sep": 1.2292535820017134
+      },
+      "cagr": 0.14621461800498747,
+      "capacity_binding_orders": 11,
+      "cash_limited_orders": 6,
+      "cost": "base",
+      "end_nav": 496724.1855555406,
+      "fees": 358.367795688919,
+      "fills": 55,
+      "max_close_drawdown": 0.3407065036367326,
+      "name": "MTUM_monthly",
+      "return": 3.9672418555554056,
+      "sessions": 2953,
+      "slippage": 117.48290895843506,
+      "turnover_initial_capital": 1.1760039186739348
+    },
+    {
+      "average_gross": 0.9922618642043818,
+      "block_returns": {
+        "2015_2018": 0.35708710431927404,
+        "2019_2022": 0.44456692628507755,
+        "2023_2026Sep": 0.4107443302012159
+      },
+      "cagr": 0.09046939656717634,
+      "capacity_binding_orders": 2,
+      "cash_limited_orders": 9,
+      "cost": "base",
+      "end_nav": 276562.76245213917,
+      "fees": 376.07921192992404,
+      "fills": 51,
+      "max_close_drawdown": 0.3309758466744045,
+      "name": "USMV_monthly",
+      "return": 1.7656276245213918,
+      "sessions": 2953,
+      "slippage": 124.63808179855347,
+      "turnover_initial_capital": 1.2476271988035195
+    },
+    {
+      "average_gross": 0.8636974243506061,
+      "block_returns": {
+        "2015_2018": 0.15373409706306607,
+        "2019_2022": 0.3578090961589988,
+        "2023_2026Sep": 1.3165016110158447
+      },
+      "cagr": 0.11598500946968393,
+      "capacity_binding_orders": 25,
+      "cash_limited_orders": 5,
+      "cost": "base",
+      "end_nav": 362891.7108032695,
+      "fees": 386.0894407652589,
+      "fills": 59,
+      "max_close_drawdown": 0.3947044405860366,
+      "name": "VLUE_monthly",
+      "return": 2.628917108032695,
+      "sessions": 2953,
+      "slippage": 127.62928100585938,
+      "turnover_initial_capital": 1.2775691028686522
+    },
+    {
+      "average_gross": 0.9717282237594888,
+      "block_returns": {
+        "2015_2018": 0.24976856956459925,
+        "2019_2022": 0.550664676998194,
+        "2023_2026Sep": 1.0042634457483186
+      },
+      "cagr": 0.12246313140079246,
+      "capacity_binding_orders": 7,
+      "cash_limited_orders": 6,
+      "cost": "double",
+      "end_nav": 388420.63888709934,
+      "fees": 724.2524875453186,
+      "fills": 53,
+      "max_close_drawdown": 0.34045095952082494,
+      "name": "QUAL_monthly",
+      "return": 2.8842063888709935,
+      "sessions": 2953,
+      "slippage": 240.3839646072387,
+      "turnover_initial_capital": 1.2043236626822666
+    },
+    {
+      "average_gross": 0.9458204278468771,
+      "block_returns": {
+        "2015_2018": 0.4723217777477249,
+        "2019_2022": 0.5074419865402042,
+        "2023_2026Sep": 1.228906011697224
+      },
+      "cagr": 0.14581467283068728,
+      "capacity_binding_orders": 11,
+      "cash_limited_orders": 8,
+      "cost": "double",
+      "end_nav": 494692.2412975245,
+      "fees": 711.6787660276487,
+      "fills": 54,
+      "max_close_drawdown": 0.3406728317989214,
+      "name": "MTUM_monthly",
+      "return": 3.946922412975245,
+      "sessions": 2953,
+      "slippage": 233.4999379119872,
+      "turnover_initial_capital": 1.169834688939057
+    },
+    {
+      "average_gross": 0.992272204473215,
+      "block_returns": {
+        "2015_2018": 0.35155874980690216,
+        "2019_2022": 0.444350714145038,
+        "2023_2026Sep": 0.41053251053405115
+      },
+      "cagr": 0.09006265886575049,
+      "capacity_binding_orders": 2,
+      "cash_limited_orders": 7,
+      "cost": "double",
+      "end_nav": 275353.55591885373,
+      "fees": 749.307626652176,
+      "fills": 51,
+      "max_close_drawdown": 0.33095299521720156,
+      "name": "USMV_monthly",
+      "return": 1.753535559188537,
+      "sessions": 2953,
+      "slippage": 248.14632357788088,
+      "turnover_initial_capital": 1.2432130811251836
+    },
+    {
+      "average_gross": 0.8637619705325551,
+      "block_returns": {
+        "2015_2018": 0.14937229802088026,
+        "2019_2022": 0.35770330635259673,
+        "2023_2026Sep": 1.3157592644992269
+      },
+      "cagr": 0.11558733902010898,
+      "capacity_binding_orders": 25,
+      "cash_limited_orders": 9,
+      "cost": "double",
+      "end_nav": 361375.7545059612,
+      "fees": 770.6847788529205,
+      "fills": 60,
+      "max_close_drawdown": 0.3945447175704607,
+      "name": "VLUE_monthly",
+      "return": 2.613757545059612,
+      "sessions": 2953,
+      "slippage": 254.27176195526127,
+      "turnover_initial_capital": 1.2739015273958585
+    },
+    {
+      "average_gross": 0.9977668898570066,
+      "block_returns": {
+        "2015_2018": 0.274356280165307,
+        "2019_2022": 0.5991243308325807,
+        "2023_2026Sep": 1.058714265755761
+      },
+      "cagr": 0.12985156410612553,
+      "capacity_binding_orders": 0,
+      "cash_limited_orders": 47,
+      "cost": "base",
+      "end_nav": 419535.93767044443,
+      "fees": 373.09153396658314,
+      "fills": 47,
+      "max_close_drawdown": 0.3380548755933289,
+      "name": "SPY_monthly",
+      "return": 3.1953593767044444,
+      "sessions": 2953,
+      "slippage": 123.69929241943362,
+      "turnover_initial_capital": 1.23822991711853
+    },
+    {
+      "average_gross": 0.9989901143762032,
+      "block_returns": {
+        "2015_2018": 0.5202705787890956,
+        "2019_2022": 0.7582415830689082,
+        "2023_2026Sep": 1.817959483015136
+      },
+      "cagr": 0.18757356161179417,
+      "capacity_binding_orders": 0,
+      "cash_limited_orders": 34,
+      "cost": "base",
+      "end_nav": 753241.4008665575,
+      "fees": 352.2720831757735,
+      "fills": 47,
+      "max_close_drawdown": 0.35229803052879505,
+      "name": "QQQ_monthly",
+      "return": 6.532414008665575,
+      "sessions": 2953,
+      "slippage": 114.47408196258547,
+      "turnover_initial_capital": 1.14588556044548
+    },
+    {
+      "average_gross": 0.9976421666382522,
+      "block_returns": {
+        "2015_2018": 0.26911338466333845,
+        "2019_2022": 0.5993324019735231,
+        "2023_2026Sep": 1.0574901318772683
+      },
+      "cagr": 0.12941038032430963,
+      "capacity_binding_orders": 0,
+      "cash_limited_orders": 49,
+      "cost": "double",
+      "end_nav": 417615.8000152493,
+      "fees": 741.0401200113525,
+      "fills": 49,
+      "max_close_drawdown": 0.3381384821303055,
+      "name": "SPY_monthly",
+      "return": 3.176158000152493,
+      "sessions": 2953,
+      "slippage": 245.46494476318358,
+      "turnover_initial_capital": 1.2297793732635498
+    },
+    {
+      "average_gross": 0.9989889040356293,
+      "block_returns": {
+        "2015_2018": 0.5140277765554042,
+        "2019_2022": 0.7574804489403064,
+        "2023_2026Sep": 1.817889617110581
+      },
+      "cagr": 0.1871113249610563,
+      "capacity_binding_orders": 0,
+      "cash_limited_orders": 36,
+      "cost": "double",
+      "end_nav": 749804.9826968004,
+      "fees": 700.3245328676759,
+      "fills": 46,
+      "max_close_drawdown": 0.35228072413480116,
+      "name": "QQQ_monthly",
+      "return": 6.498049826968003,
+      "sessions": 2953,
+      "slippage": 227.3625439300537,
+      "turnover_initial_capital": 1.1390863450895694
+    }
+  ],
+  "etf_statistical_comparisons": {
+    "base": {
+      "QQQ_gross_fractional_exdate_reinvestment": {
+        "annualized_log_excess": -0.04822640944888241,
+        "four_candidate_bonferroni_lower": -0.098166166031992,
+        "return_difference": -3.3592334344100356
+      },
+      "QQQ_net30_fractional_exdate_reinvestment": {
+        "annualized_log_excess": -0.04598923998359573,
+        "four_candidate_bonferroni_lower": -0.09583123768422573,
+        "return_difference": -3.1578951959556805
+      },
+      "SPY_gross_fractional_exdate_reinvestment": {
+        "annualized_log_excess": -0.0012776086418161091,
+        "four_candidate_bonferroni_lower": -0.034019608718880816,
+        "return_difference": -0.0667003259435721
+      },
+      "SPY_net30_fractional_exdate_reinvestment": {
+        "annualized_log_excess": 0.003694057829082607,
+        "four_candidate_bonferroni_lower": -0.029676928319115746,
+        "return_difference": 0.18733236746758805
+      },
+      "base__QQQ_monthly": {
+        "annualized_log_excess": -0.045453753130096676,
+        "four_candidate_bonferroni_lower": -0.09532953970464482,
+        "return_difference": -3.110480910846655
+      },
+      "base__SPY_monthly": {
+        "annualized_log_excess": 0.004488548289844237,
+        "four_candidate_bonferroni_lower": -0.028976730524021017,
+        "return_difference": 0.22657372111447563
+      }
+    },
+    "double": {
+      "QQQ_gross_fractional_exdate_reinvestment": {
+        "annualized_log_excess": -0.04898291767609269,
+        "four_candidate_bonferroni_lower": -0.09883304790204665,
+        "return_difference": -3.398260432814841
+      },
+      "QQQ_net30_fractional_exdate_reinvestment": {
+        "annualized_log_excess": -0.04674574821080601,
+        "four_candidate_bonferroni_lower": -0.0964558713047688,
+        "return_difference": -3.1969221943604857
+      },
+      "SPY_gross_fractional_exdate_reinvestment": {
+        "annualized_log_excess": -0.002034116869026384,
+        "four_candidate_bonferroni_lower": -0.03496440059003905,
+        "return_difference": -0.1057273243483773
+      },
+      "SPY_net30_fractional_exdate_reinvestment": {
+        "annualized_log_excess": 0.002937549601872332,
+        "four_candidate_bonferroni_lower": -0.030649665992820017,
+        "return_difference": 0.14830536906278285
+      },
+      "double__QQQ_monthly": {
+        "annualized_log_excess": -0.04582004859452442,
+        "four_candidate_bonferroni_lower": -0.09584149473571299,
+        "return_difference": -3.115143727553889
+      },
+      "double__SPY_monthly": {
+        "annualized_log_excess": 0.004123507851241531,
+        "four_candidate_bonferroni_lower": -0.029539782195614324,
+        "return_difference": 0.20674809926162183
+      }
+    }
+  },
+  "evidence_scope": "Read-only existing research; primary ETF account curves independently recomputed; no new economic backtest in this audit. Private snapshot uses explicit safe fields only.",
+  "execution_comparisons": [
+    {
+      "SPY_gap_percentage_points": -53.76319718636742,
+      "assumption_case": "standard",
+      "cost": "normal",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "day",
+      "failure": null,
+      "fees_usd": "6136.63061899570653740955140",
+      "fill_count": 1633,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.8082680713992868,
+        "cagr": 0.11455333289588632,
+        "calendar_returns": {
+          "2023": 0.0979124207032267,
+          "2024": 0.07681248993452461,
+          "2025": 0.057850924254360114,
+          "2026": 0.2009813184965692
+        },
+        "final_equity": "150199.50601384178",
+        "holdout_return": 0.2704591977838158,
+        "max_drawdown": 0.14497837193779006,
+        "peak_gross": 0.9315551175310002,
+        "total_return": 0.5019950601384178
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.039627032002092,
+      "session_count": 939,
+      "slippage_usd": "1981.71913226031493974280",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "momentum_quality",
+      "traded_notional_usd": "1981788.42131217404008365680"
+    },
+    {
+      "SPY_gap_percentage_points": -54.35672355324974,
+      "assumption_case": "standard",
+      "cost": "normal",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "day",
+      "failure": null,
+      "fees_usd": "6092.72287468058006178270435",
+      "fill_count": 1619,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.8063256687845168,
+        "cagr": 0.11337742768184977,
+        "calendar_returns": {
+          "2023": 0.08833023313277644,
+          "2024": 0.0848222147114468,
+          "2025": 0.07120440983472465,
+          "2026": 0.1829253443041603
+        },
+        "final_equity": "149605.97964695946",
+        "holdout_return": 0.26715484532387657,
+        "max_drawdown": 0.1399012461840392,
+        "peak_gross": 0.9303992803654464,
+        "total_return": 0.4960597964695945
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.039627032002092,
+      "session_count": 939,
+      "slippage_usd": "1971.19801109481811486185",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "risk_adjusted_momentum_quality",
+      "traded_notional_usd": "1971260.40034511291466525745"
+    },
+    {
+      "SPY_gap_percentage_points": -87.44743495914378,
+      "assumption_case": "standard",
+      "cost": "normal",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "day",
+      "failure": null,
+      "fees_usd": "7175.791846531449701510369213969846477769",
+      "fill_count": 2148,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.7592748605067494,
+        "cagr": 0.041593000087080334,
+        "calendar_returns": {
+          "2023": 0.0031988702398757507,
+          "2024": 0.09367293036904933,
+          "2025": 0.005039115143985029,
+          "2026": 0.056635937655123314
+        },
+        "final_equity": "116515.26824106541",
+        "holdout_return": 0.06196044781024024,
+        "max_drawdown": 0.0967676851049597,
+        "peak_gross": 0.9432754325368419,
+        "total_return": 0.16515268241065417
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.039627032002092,
+      "session_count": 939,
+      "slippage_usd": "2321.42636563704737512891194116912841289",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "momentum_low_risk",
+      "traded_notional_usd": "2321498.361391672335796856983165150243134"
+    },
+    {
+      "SPY_gap_percentage_points": 0.0,
+      "assumption_case": "standard",
+      "cost": "normal",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "day",
+      "failure": null,
+      "fees_usd": "310.43010628390502967225",
+      "fill_count": 8,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.9972654055390493,
+        "cagr": 0.20928325718064444,
+        "calendar_returns": {
+          "2023": 0.2443308716677821,
+          "2024": 0.2435214745139771,
+          "2025": 0.17273575885396464,
+          "2026": 0.12398735614856315
+        },
+        "final_equity": "203962.70320020922",
+        "holdout_return": 0.31814016505514653,
+        "max_drawdown": 0.18775036055214822,
+        "peak_gross": 0.9997651563626135,
+        "total_return": 1.039627032002092
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.039627032002092,
+      "session_count": 939,
+      "slippage_usd": "103.37332876586914075",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "SPY_full_monthly",
+      "traded_notional_usd": "103476.70209463500989075"
+    },
+    {
+      "SPY_gap_percentage_points": 74.07509469795257,
+      "assumption_case": "standard",
+      "cost": "normal",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "day",
+      "failure": null,
+      "fees_usd": "305.4488479503174107404",
+      "fill_count": 6,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.9986082586098506,
+        "cagr": 0.3134110842358133,
+        "calendar_returns": {
+          "2023": 0.5246833039357879,
+          "2024": 0.2532856750461705,
+          "2025": 0.20571320564090767,
+          "2026": 0.20678555268592502
+        },
+        "final_equity": "278037.79789816175",
+        "holdout_return": 0.45503727725008103,
+        "max_drawdown": 0.22745510155687942,
+        "peak_gross": 0.9999963779536049,
+        "total_return": 1.7803779789816176
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.039627032002092,
+      "session_count": 939,
+      "slippage_usd": "101.7036577453613374",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "QQQ_full_monthly",
+      "traded_notional_usd": "101805.3614031066987374"
+    },
+    {
+      "SPY_gap_percentage_points": -43.897647663112174,
+      "assumption_case": "standard",
+      "cost": "zero",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "day",
+      "failure": null,
+      "fees_usd": "0",
+      "fill_count": 1644,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.8097306387254973,
+        "cagr": 0.13510888162550372,
+        "calendar_returns": {
+          "2023": 0.12401710724197379,
+          "2024": 0.09546254809445065,
+          "2025": 0.07727838378214269,
+          "2026": 0.2126609554036547
+        },
+        "final_equity": "160856.1965973507",
+        "holdout_return": 0.30637343411295803,
+        "max_drawdown": 0.13667318526919203,
+        "peak_gross": 0.9282142839293587,
+        "total_return": 0.6085619659735071
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.0475384426046288,
+      "session_count": 939,
+      "slippage_usd": "0E-17",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "momentum_quality",
+      "traded_notional_usd": "2056096.54705949401619585"
+    },
+    {
+      "SPY_gap_percentage_points": -44.78108730385741,
+      "assumption_case": "standard",
+      "cost": "zero",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "day",
+      "failure": null,
+      "fees_usd": "0",
+      "fill_count": 1622,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.8028302111914164,
+        "cagr": 0.1334434653291614,
+        "calendar_returns": {
+          "2023": 0.11281605304033215,
+          "2024": 0.10356892770143489,
+          "2025": 0.09173303769853813,
+          "2026": 0.19318210297941096
+        },
+        "final_equity": "159972.75695660547",
+        "holdout_return": 0.3026363218132424,
+        "max_drawdown": 0.13280348237763007,
+        "peak_gross": 0.9270687468990608,
+        "total_return": 0.5997275695660547
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.0475384426046288,
+      "session_count": 939,
+      "slippage_usd": "0E-17",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "risk_adjusted_momentum_quality",
+      "traded_notional_usd": "2036558.94906489562902285"
+    },
+    {
+      "SPY_gap_percentage_points": -77.43957995332332,
+      "assumption_case": "standard",
+      "cost": "zero",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "day",
+      "failure": null,
+      "fees_usd": "0",
+      "fill_count": 2190,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.7583031573584812,
+        "cagr": 0.06649994624147793,
+        "calendar_returns": {
+          "2023": 0.029552492008180664,
+          "2024": 0.11680116181062838,
+          "2025": 0.030248971786191126,
+          "2026": 0.07475759743235288
+        },
+        "final_equity": "127314.26430713957",
+        "holdout_return": 0.10726790967407895,
+        "max_drawdown": 0.08770466783699393,
+        "peak_gross": 0.9397891648876286,
+        "total_return": 0.2731426430713957
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.0475384426046288,
+      "session_count": 939,
+      "slippage_usd": "0E-32",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "momentum_low_risk",
+      "traded_notional_usd": "2433596.90602866840525461427441345214306"
+    },
+    {
+      "SPY_gap_percentage_points": 0.0,
+      "assumption_case": "standard",
+      "cost": "zero",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "day",
+      "failure": null,
+      "fees_usd": "0",
+      "fill_count": 9,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.9974842565088582,
+        "cagr": 0.21053203185248703,
+        "calendar_returns": {
+          "2023": 0.24930681315162095,
+          "2024": 0.24351214698104773,
+          "2025": 0.17251020748379986,
+          "2026": 0.12407759557987386
+        },
+        "final_equity": "204753.84426046288",
+        "holdout_return": 0.3179924548212487,
+        "max_drawdown": 0.18801211192595768,
+        "peak_gross": 0.9999296947594243,
+        "total_return": 1.0475384426046288
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.0475384426046288,
+      "session_count": 939,
+      "slippage_usd": "0E-14",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "SPY_full_monthly",
+      "traded_notional_usd": "104542.35873413085945"
+    },
+    {
+      "SPY_gap_percentage_points": 74.28242596753324,
+      "assumption_case": "standard",
+      "cost": "zero",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "day",
+      "failure": null,
+      "fees_usd": "0",
+      "fill_count": 5,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.9981305893042944,
+        "cagr": 0.3146669159077471,
+        "calendar_returns": {
+          "2023": 0.5312248517338674,
+          "2024": 0.25320071444758074,
+          "2025": 0.20514185691493614,
+          "2026": 0.20659878805423038
+        },
+        "final_equity": "279036.2702279961",
+        "holdout_return": 0.45412270398698684,
+        "max_drawdown": 0.22770314507323042,
+        "peak_gross": 0.9997098576030292,
+        "total_return": 1.7903627022799613
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.0475384426046288,
+      "session_count": 939,
+      "slippage_usd": "0E-13",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "QQQ_full_monthly",
+      "traded_notional_usd": "101862.0776977539156"
+    },
+    {
+      "SPY_gap_percentage_points": -54.09367497833664,
+      "assumption_case": "standard",
+      "cost": "normal",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "settlement_completion",
+      "failure": null,
+      "fees_usd": "7743.27010048807726591082535",
+      "fill_count": 2382,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.8997070882337054,
+        "cagr": 0.11385706958411146,
+        "calendar_returns": {
+          "2023": 0.09988026882359224,
+          "2024": 0.08201816951253194,
+          "2025": 0.06514535039892033,
+          "2026": 0.18212042634698178
+        },
+        "final_equity": "149847.86597488786",
+        "holdout_return": 0.25913007573507696,
+        "max_drawdown": 0.15424974565228966,
+        "peak_gross": 0.9611324941386763,
+        "total_return": 0.4984786597488786
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.039415409532245,
+      "session_count": 939,
+      "slippage_usd": "2461.87711285124206411845",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "momentum_quality",
+      "traded_notional_usd": "2461962.52284345319998029245"
+    },
+    {
+      "SPY_gap_percentage_points": -54.96510500116183,
+      "assumption_case": "standard",
+      "cost": "normal",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "settlement_completion",
+      "failure": null,
+      "fees_usd": "7752.68678674882874800210375",
+      "fill_count": 2344,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.8993093221811025,
+        "cagr": 0.11212641919488853,
+        "calendar_returns": {
+          "2023": 0.08382560674674178,
+          "2024": 0.0997271668774391,
+          "2025": 0.07292903724914246,
+          "2026": 0.16493641170544127
+        },
+        "final_equity": "148976.43595206266",
+        "holdout_return": 0.24989410266758982,
+        "max_drawdown": 0.1493177680046316,
+        "peak_gross": 0.9600164219033922,
+        "total_return": 0.4897643595206267
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.039415409532245,
+      "session_count": 939,
+      "slippage_usd": "2465.79351593630981366775",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "risk_adjusted_momentum_quality",
+      "traded_notional_usd": "2465880.94264027026288441225"
+    },
+    {
+      "SPY_gap_percentage_points": -81.70958348630857,
+      "assumption_case": "standard",
+      "cost": "normal",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "settlement_completion",
+      "failure": null,
+      "fees_usd": "10066.35990437723293891387253818146329488",
+      "fill_count": 2792,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.9149730875101786,
+        "cagr": 0.054979371918585374,
+        "calendar_returns": {
+          "2023": 0.02037466188870063,
+          "2024": 0.14576912439177492,
+          "2025": 0.0027518369571173373,
+          "2026": 0.04264033070109963
+        },
+        "final_equity": "122231.95746691593",
+        "holdout_return": 0.045509506896104,
+        "max_drawdown": 0.11027911316802363,
+        "peak_gross": 0.9752391262043744,
+        "total_return": 0.2223195746691593
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.039415409532245,
+      "session_count": 939,
+      "slippage_usd": "3205.14372273918708901376072019002277889",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "momentum_low_risk",
+      "traded_notional_usd": "3205232.939719433906883010401124129631106"
+    },
+    {
+      "SPY_gap_percentage_points": 0.0,
+      "assumption_case": "standard",
+      "cost": "normal",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "settlement_completion",
+      "failure": null,
+      "fees_usd": "310.49695309323120154725",
+      "fill_count": 8,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.9973958552038444,
+        "cagr": 0.20924980493777534,
+        "calendar_returns": {
+          "2023": 0.2443308716677821,
+          "2024": 0.2435214745139771,
+          "2025": 0.17259899459610928,
+          "2026": 0.12400181722078396
+        },
+        "final_equity": "203941.5409532245",
+        "holdout_return": 0.31800340079729095,
+        "max_drawdown": 0.1878811557982063,
+        "peak_gross": 0.9999081411314059,
+        "total_return": 1.039415409532245
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.039415409532245,
+      "session_count": 939,
+      "slippage_usd": "103.39558877563476575",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "SPY_full_monthly",
+      "traded_notional_usd": "103498.98436441040051575"
+    },
+    {
+      "SPY_gap_percentage_points": 74.09625694493727,
+      "assumption_case": "standard",
+      "cost": "normal",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "settlement_completion",
+      "failure": null,
+      "fees_usd": "305.4488479503174107404",
+      "fill_count": 6,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.9986082586098506,
+        "cagr": 0.3134110842358133,
+        "calendar_returns": {
+          "2023": 0.5246833039357879,
+          "2024": 0.2532856750461705,
+          "2025": 0.20571320564090767,
+          "2026": 0.20678555268592502
+        },
+        "final_equity": "278037.79789816175",
+        "holdout_return": 0.45503727725008103,
+        "max_drawdown": 0.22745510155687942,
+        "peak_gross": 0.9999963779536049,
+        "total_return": 1.7803779789816176
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.039415409532245,
+      "session_count": 939,
+      "slippage_usd": "101.7036577453613374",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "QQQ_full_monthly",
+      "traded_notional_usd": "101805.3614031066987374"
+    },
+    {
+      "SPY_gap_percentage_points": -41.97785685444726,
+      "assumption_case": "standard",
+      "cost": "zero",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "settlement_completion",
+      "failure": null,
+      "fees_usd": "0",
+      "fill_count": 2391,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.9002572483773268,
+        "cagr": 0.13870497949860172,
+        "calendar_returns": {
+          "2023": 0.12870324461688232,
+          "2024": 0.10185213181200581,
+          "2025": 0.08958300573325184,
+          "2026": 0.2012320963455323
+        },
+        "final_equity": "162775.98740601563",
+        "holdout_return": 0.3088420781194201,
+        "max_drawdown": 0.14679797444302778,
+        "peak_gross": 0.957379699793152,
+        "total_return": 0.6277598740601562
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.0475384426046288,
+      "session_count": 939,
+      "slippage_usd": "0E-17",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "momentum_quality",
+      "traded_notional_usd": "2569515.65247203063816935"
+    },
+    {
+      "SPY_gap_percentage_points": -40.464093196782834,
+      "assumption_case": "standard",
+      "cost": "zero",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "settlement_completion",
+      "failure": null,
+      "fees_usd": "0",
+      "fill_count": 2398,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.8986457486498236,
+        "cagr": 0.14151864847388884,
+        "calendar_returns": {
+          "2023": 0.11518769234660642,
+          "2024": 0.12426313980278048,
+          "2025": 0.10075244388264193,
+          "2026": 0.19043276960704225
+        },
+        "final_equity": "164289.75106368004",
+        "holdout_return": 0.3103717804229338,
+        "max_drawdown": 0.14056530907569653,
+        "peak_gross": 0.9576454021493014,
+        "total_return": 0.6428975106368005
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.0475384426046288,
+      "session_count": 939,
+      "slippage_usd": "0E-17",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "risk_adjusted_momentum_quality",
+      "traded_notional_usd": "2601293.74081024169887865"
+    },
+    {
+      "SPY_gap_percentage_points": -67.30753125445268,
+      "assumption_case": "standard",
+      "cost": "zero",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "settlement_completion",
+      "failure": null,
+      "fees_usd": "0",
+      "fill_count": 2817,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.9153992841080852,
+        "cagr": 0.08849663196772717,
+        "calendar_returns": {
+          "2023": 0.05546477263007277,
+          "2024": 0.17997703444114443,
+          "2025": 0.03452673377715154,
+          "2026": 0.06677806889396698
+        },
+        "final_equity": "137446.3130060102",
+        "holdout_return": 0.10361043127797265,
+        "max_drawdown": 0.09654569549705927,
+        "peak_gross": 0.9803971484573825,
+        "total_return": 0.374463130060102
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.0475384426046288,
+      "session_count": 939,
+      "slippage_usd": "0E-32",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "momentum_low_risk",
+      "traded_notional_usd": "3412175.83319194239357093365319274901567"
+    },
+    {
+      "SPY_gap_percentage_points": 0.0,
+      "assumption_case": "standard",
+      "cost": "zero",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "settlement_completion",
+      "failure": null,
+      "fees_usd": "0",
+      "fill_count": 9,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.9974842565088582,
+        "cagr": 0.21053203185248703,
+        "calendar_returns": {
+          "2023": 0.24930681315162095,
+          "2024": 0.24351214698104773,
+          "2025": 0.17251020748379986,
+          "2026": 0.12407759557987386
+        },
+        "final_equity": "204753.84426046288",
+        "holdout_return": 0.3179924548212487,
+        "max_drawdown": 0.18801211192595768,
+        "peak_gross": 0.9999296947594243,
+        "total_return": 1.0475384426046288
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.0475384426046288,
+      "session_count": 939,
+      "slippage_usd": "0E-14",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "SPY_full_monthly",
+      "traded_notional_usd": "104542.35873413085945"
+    },
+    {
+      "SPY_gap_percentage_points": 74.28242596753324,
+      "assumption_case": "standard",
+      "cost": "zero",
+      "direct_minor_sensitivity_usd": "0",
+      "execution_mode": "settlement_completion",
+      "failure": null,
+      "fees_usd": "0",
+      "fill_count": 5,
+      "full_window": true,
+      "last_complete_session": "2026-09-30",
+      "metrics": {
+        "average_gross": 0.9981305893042944,
+        "cagr": 0.3146669159077471,
+        "calendar_returns": {
+          "2023": 0.5312248517338674,
+          "2024": 0.25320071444758074,
+          "2025": 0.20514185691493614,
+          "2026": 0.20659878805423038
+        },
+        "final_equity": "279036.2702279961",
+        "holdout_return": 0.45412270398698684,
+        "max_drawdown": 0.22770314507323042,
+        "peak_gross": 0.9997098576030292,
+        "total_return": 1.7903627022799613
+      },
+      "native_parity_verified": false,
+      "orders_enabled": false,
+      "paper_admitted": false,
+      "same_contract_SPY_return": 1.0475384426046288,
+      "session_count": 939,
+      "slippage_usd": "0E-13",
+      "status": "COMPLETE_MODELED_SCREEN",
+      "strategy": "QQQ_full_monthly",
+      "traded_notional_usd": "101862.0776977539156"
+    }
+  ],
+  "execution_factorial_effects": [
+    {
+      "complete_orders_at_normal_cost_pp": -0.35164003895391716,
+      "complete_orders_at_zero_cost_pp": 1.9197908086649136,
+      "interaction_pp": 2.2714308476188307,
+      "remove_costs_at_day_execution_pp": 10.656690583508933,
+      "strategy": "momentum_quality",
+      "zero_cost_completion_SPY_gap_pp": -41.97785685444726
+    },
+    {
+      "complete_orders_at_normal_cost_pp": -0.6295436948967819,
+      "complete_orders_at_zero_cost_pp": 4.316994107074578,
+      "interaction_pp": 4.94653780197136,
+      "remove_costs_at_day_execution_pp": 10.366777309646011,
+      "strategy": "risk_adjusted_momentum_quality",
+      "zero_cost_completion_SPY_gap_pp": -40.46409319678284
+    },
+    {
+      "complete_orders_at_normal_cost_pp": 5.716689225850512,
+      "complete_orders_at_zero_cost_pp": 10.132048698870634,
+      "interaction_pp": 4.415359473020121,
+      "remove_costs_at_day_execution_pp": 10.79899606607415,
+      "strategy": "momentum_low_risk",
+      "zero_cost_completion_SPY_gap_pp": -67.30753125445268
+    },
+    {
+      "complete_orders_at_normal_cost_pp": -0.021162246984687272,
+      "complete_orders_at_zero_cost_pp": 0.0,
+      "interaction_pp": 0.021162246984687272,
+      "remove_costs_at_day_execution_pp": 0.7911410602536932,
+      "strategy": "SPY_full_monthly",
+      "zero_cost_completion_SPY_gap_pp": 0.0
+    },
+    {
+      "complete_orders_at_normal_cost_pp": 0.0,
+      "complete_orders_at_zero_cost_pp": 0.0,
+      "interaction_pp": 0.0,
+      "remove_costs_at_day_execution_pp": 0.9984723298343852,
+      "strategy": "QQQ_full_monthly",
+      "zero_cost_completion_SPY_gap_pp": 74.28242596753326
+    }
+  ],
+  "execution_release_safe_verification": {
+    "paper_execution_enabled": true,
+    "protected_source_count": 4,
+    "protected_source_hashes_match": true,
+    "real_orders_enabled": false,
+    "sha256": "3d16b37afa290eaffd475e7c4ba39cfe596ab0bbd28fce841e72f1fe312fe5ac"
+  },
+  "existing_files_modified_by_audit": 0,
+  "git_head": "6c7113eccd446e0626bb2dfdd276072049dbe909",
+  "orders_submitted_by_audit": 0,
+  "private_status_safe_snapshot": {
+    "checked_at_utc": "2026-11-05T16:37:18.362935+00:00",
+    "first_execution_session": "2026-12-01",
+    "orders_enabled": true,
+    "paper_environment_verified": true,
+    "real_orders_enabled": false,
+    "state": "WAIT_MONTH_END",
+    "strategy_capital_usd": "10000",
+    "strategy_fill_quantity": "0",
+    "strategy_orders": 0,
+    "strategy_positions": {
+      "MTUM.US": "0",
+      "QUAL.US": "0"
+    }
+  },
+  "quarterly_build": {
+    "built_at_utc": "2026-11-05T13:26:50.521775+00:00",
+    "counts": {
+      "EQ": 15658,
+      "SQ": 14225
+    },
+    "features_sha256": "44d10adf0420e661cd2cb4d37b573ced36de538cdf5d642dc68ef4d6d893bd2d",
+    "issuer_decision_denominator": 22500,
+    "new_factor_inputs": 2,
+    "new_portfolio_returns_computed": false,
+    "new_strategy_candidates": 0,
+    "orders_enabled": false,
+    "protocol_sha256": "24d1455702f239229a542c61e3025493a0e78120ea37c16cf608c0a63c472739"
+  },
+  "quarterly_common_range": [
+    63,
+    318
+  ],
+  "quarterly_rank_dependence_medians": {
+    "C__M12": 0.11591142235087333,
+    "EQ__C": 0.16453741040446837,
+    "EQ__M12": 0.28490538038077245,
+    "EQ__Q": 0.03676659383437998,
+    "EQ__SQ": 0.4082750692953671,
+    "Q__C": 0.23384450754126648,
+    "Q__M12": 0.035040976089842704,
+    "SQ__C": 0.18959586937825001,
+    "SQ__M12": 0.31543998597828826,
+    "SQ__Q": 0.16986944653690964
+  },
+  "quarterly_verification": {
+    "current_API_vintage_is_not_historical_API_snapshot": true,
+    "distinct_selected_filings_checked": 7858,
+    "features_sha256": "44d10adf0420e661cd2cb4d37b573ced36de538cdf5d642dc68ef4d6d893bd2d",
+    "independence": "Pandas metadata/window selection and exact fractions from raw SEC JSON; does not import builder, pair() or compute().",
+    "issuer_decision_clocks_checked": 22410,
+    "linked_factor_values_or_unknowns_checked": 44820,
+    "new_portfolio_returns_computed": false,
+    "orders_enabled": false,
+    "original_quarterly_filing_html_values_authenticated": false,
+    "protocol_sha256": "24d1455702f239229a542c61e3025493a0e78120ea37c16cf608c0a63c472739",
+    "source_files_hash_checked": 1239,
+    "status": "PASS_INDEPENDENT_RAW_SEC_QUARTER_SELECTION_AND_FACTOR_ARITHMETIC",
+    "unlinked_factor_unknowns_checked": 180,
+    "verification_code_sha256": "deca0a67b86f582ee3ce98fc39af932e280bb63395a43680242540bc741e7f91",
+    "verified_at_utc": "2026-11-05T13:29:07.909379+00:00"
+  },
+  "service_api_snapshot": [
+    {
+      "alive": true,
+      "broker_verified": true,
+      "capital_usd": "10000",
+      "checked_at_utc": "2026-11-05T16:37:18.362935+00:00",
+      "execution_enabled": true,
+      "first_execution_session": "2026-12-01",
+      "id": "longbridge-paper-10000",
+      "notification_accepted": true,
+      "phase": "WAIT_MONTH_END",
+      "positions": {
+        "MTUM.US": "0",
+        "QUAL.US": "0"
+      },
+      "strategy_fill_quantity": "0",
+      "strategy_orders": 0
+    }
+  ],
+  "sources_sha256": {
+    "agent/research/broad_factor_inputs_20261105_v1/diagnostics.json": "85fe46a064b75fc36829ccca179d375c1fecc53fc3ecdb21722b98de75ac1441",
+    "agent/research/broad_price_units_20261105_v1/critical_cases.json": "b0cf8652f715dd9263020b37e1005f69d00e3d04ab29dd455122fd662168c097",
+    "agent/research/cash_yield_combinations_20261105_v1/evaluation.json": "bcd2877710e1a7a8d79115f37c1dbc4d350b1eba08ad02ba77974bd394a1a6c3",
+    "agent/research/execution_diagnostics_20261105_v1/evaluation.json": "d0ab9921a19203cae4166443f24e594b7f374a225d9b5c7001674b0e51500026",
+    "agent/research/factor_etf_combinations_20261105_v1/assessment.json": "888c54593fb9842e9f62f013d10a1848ef0ccb0375ae38de45186c2e90b5642e",
+    "agent/research/factor_etf_combinations_20261105_v1/benchmark_review.json": "097050a4f01d51d260aa4470c19d8abfb7fd3f3dfdac0ca70bf0d5f8acbc2829",
+    "agent/research/factor_etf_combinations_20261105_v1/data.json": "f23e08b78dd0c8ed5937f5a7f78fda39d5f7984f29c7600eb0672e7909423b8c",
+    "agent/research/factor_etf_combinations_20261105_v1/execution/base__MTUM_monthly/account.json": "3b379e15bfcabe5ff0aa476b29b97d977ffd160c1964f12019a8049ba7a773eb",
+    "agent/research/factor_etf_combinations_20261105_v1/execution/base__QQQ_monthly/account.json": "ae2c43ca0eafe0e6584b536a2b162ba64ad122b327d2812e708d5de95d8adb7d",
+    "agent/research/factor_etf_combinations_20261105_v1/execution/base__QUAL_monthly/account.json": "60c9a355b68ce6b241f9fd19d0401ededbd430aafa40e640aafe5a9fe8c78f76",
+    "agent/research/factor_etf_combinations_20261105_v1/execution/base__SPY_monthly/account.json": "a98d85f9fac662d4ab9092b724fcba857d75c3168056afae632c5e3860bcac4a",
+    "agent/research/factor_etf_combinations_20261105_v1/execution/base__quality_momentum/account.json": "cf2c3c817b835dbab562e8e7d8a22253cf1adede0f1c083100d9cc79822dfb28",
+    "agent/research/factor_etf_combinations_20261105_v1/execution/double__MTUM_monthly/account.json": "726fcf3aef6cc4e30012945f8e0ad9852babb63bae0d8cc31e3be584fcb6bc40",
+    "agent/research/factor_etf_combinations_20261105_v1/execution/double__QQQ_monthly/account.json": "0cbe5f7a5b8e9f4269c15fa4e5f0f510838abc63b996d4353ac91c24d8cfe8a3",
+    "agent/research/factor_etf_combinations_20261105_v1/execution/double__QUAL_monthly/account.json": "bec08e12699fbea116561dacb7e40097acea1efbb7acb5e2688572c49518108c",
+    "agent/research/factor_etf_combinations_20261105_v1/execution/double__SPY_monthly/account.json": "da02ca8187da6a8b5c8f7c503caa22776e557ef5d144454fd6ca7fc0302b76e9",
+    "agent/research/factor_etf_combinations_20261105_v1/execution/double__quality_momentum/account.json": "59e23f0e01688e2f612665282016acc67466c9650bc2e2b4d7257ae869e3930a",
+    "agent/research/quarterly_earnings_inputs_20261105_v1/build_receipt.json": "4c42673509cc360f6178303107da912bf6e4293817e5eab2482884a2947d14c1",
+    "agent/research/quarterly_earnings_inputs_20261105_v1/diagnostics.json": "c573c5f7fc5be05c621964a05b9b44873eaecacbc5626ec439a517671b26b229",
+    "agent/research/quarterly_earnings_inputs_20261105_v1/verification.json": "89c3c82e64ab708ccd016281673d9cf1352b9cbc02600420abcf8cc2b4bdd75c",
+    "agent/research/trend_component_completion_20261105_v1/evaluation.json": "1176986ae08e263290ad6f6c9a9482f1be582134924edb26db1ff382871232d8",
+    "agent/research/trend_structure_combinations_20261105_v1/evaluation.json": "c9fa2d940cce8ac35dc654a1d2d787f383f48235e4c5172d125af5f177a875f3"
+  },
+  "trend_component_increments": [
+    {
+      "combination": "momentum_quality",
+      "combination_minus_component_max_drawdown_pp": -7.1218700163788835,
+      "combination_minus_component_total_return_pp": -19.447499903432973,
+      "component": "M_only_common",
+      "cost": "normal",
+      "other_component_controls_still_incomplete": true
+    },
+    {
+      "combination": "momentum_low_risk",
+      "combination_minus_component_max_drawdown_pp": -11.94293869966192,
+      "combination_minus_component_total_return_pp": -53.13173767620933,
+      "component": "M_only_common",
+      "cost": "normal",
+      "other_component_controls_still_incomplete": true
+    },
+    {
+      "combination": "risk_adjusted_momentum_quality",
+      "combination_minus_component_max_drawdown_pp": -1.381330590420582,
+      "combination_minus_component_total_return_pp": 0.8114541165967548,
+      "component": "R_only_common",
+      "cost": "normal",
+      "other_component_controls_still_incomplete": true
+    },
+    {
+      "combination": "momentum_quality",
+      "combination_minus_component_max_drawdown_pp": -6.82902899717055,
+      "combination_minus_component_total_return_pp": -15.965168140698328,
+      "component": "M_only_common",
+      "cost": "double",
+      "other_component_controls_still_incomplete": true
+    },
+    {
+      "combination": "momentum_low_risk",
+      "combination_minus_component_max_drawdown_pp": -11.508983574996224,
+      "combination_minus_component_total_return_pp": -50.26398319929795,
+      "component": "M_only_common",
+      "cost": "double",
+      "other_component_controls_still_incomplete": true
+    },
+    {
+      "combination": "risk_adjusted_momentum_quality",
+      "combination_minus_component_max_drawdown_pp": -1.4913139451316892,
+      "combination_minus_component_total_return_pp": 4.657034008352734,
+      "component": "R_only_common",
+      "cost": "double",
+      "other_component_controls_still_incomplete": true
+    }
+  ],
+  "unresolved": [
+    "100k historical capital does not establish 10k integer-share economics.",
+    "Current paper cross-currency financing and charges differ from historical no-borrow USD ledger.",
+    "Historical dates already seen; slices cannot be renamed independent out-of-sample.",
+    "Original ETF definitions are issuer exposures, not local stock-level factor replications.",
+    "Fixed 2022 year-end historical members are not a rolling all-market point-in-time universe.",
+    "GEHC incomplete optional equal/cap proxy controls prevent full stock-selection-vs-benchmark attribution.",
+    "Latest quarterly CompanyFacts is not daily historical vintage or fully authenticated original HTML."
+  ],
+  "user_facing_date": "2026-11-06 Asia/Shanghai"
+}

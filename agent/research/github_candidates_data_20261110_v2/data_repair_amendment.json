@@ -1,0 +1,13 @@
+{
+  "original_protocol_sha256": "13ab1c7b6b727e9f5eee2d5f2dd6f1fcc655f32d3f3f1e5bfb1a8b0c585e4a32",
+  "frozen_restoration_protocol_sha256": "cf3cdbe2a8e4ab45cf8bfcb37cdc398fa6db1eafd2bacb3698bdb4fb075168f6",
+  "current_prepared_sha256": "32a9dde55c4b030797a94c2dc0aa2326d611439a9d9b931000306afc400b690c",
+  "frozen_signs_weights_costs_rebalance_unchanged": true,
+  "historical_limitation_superseded": "Missing 31 supplemental Yahoo labels was preliminary source coverage; final source is original frozen provider dataset mapped to unchanged 495-name cohort, preserving 6678 absent volume cells.",
+  "source_volume_positive_cells": 427437,
+  "corporate_actions_added": [
+    "WBA cash plus nontransferable right, locked absent payment proof",
+    "AMCR issuer-confirmed 1-for-5 reverse split with existing disclosed fractional cash model"
+  ],
+  "source_snapshots": "Native daily runs preceded funded-state interface extension; exact original BaseEngine bytes archived by digest, then two default-off native control accounts reproduced six financial files byte-for-byte."
+}

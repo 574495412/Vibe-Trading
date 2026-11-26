@@ -1,5 +1,5 @@
 # Adapted from microsoft/qlib@d5379c520f66a39953bad76234a7019a72796fd0:qlib/contrib/data/handler.py
-# (Apache-2.0). Copyright (c) Microsoft Corporation.
+# (MIT). Copyright (c) Microsoft Corporation.
 # ============================================================
 # 中文名称: 最大价 60日
 # 简要说明: ts_max(high, 60) / close，60日最高价与当前收盘价的比率。

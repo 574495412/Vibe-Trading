@@ -1,0 +1,77 @@
+{
+  "github": {
+    "repo": "stefan-jansen/machine-learning-for-trading",
+    "commit": "91c903e71c1d0f1b9015f18551fadbb60bcad132",
+    "role": "Inspect existing academic-characteristic implementation/data contracts; not an Amihud code port or paper return reproduction"
+  },
+  "formula_owner": "Amihud (2002); 22-day smoothing from NYU V-Lab, locally implemented",
+  "youtube": {
+    "url": "https://www.youtube.com/watch?v=Fqpgoitfxis",
+    "status": "search_metadata_only_direct_fetch_failed",
+    "author_transcript_substitute": "https://rationalreminder.ca/podcast/264",
+    "same_recording": false
+  },
+  "x": {
+    "url": "https://x.com/Robeco",
+    "status": "403_forbidden",
+    "posts_studied": 0
+  },
+  "douyin": {
+    "url": "https://jingxuan.douyin.com/m/video/7620389809084828964",
+    "author": "阿宽",
+    "published": "2026-03-23",
+    "status": "public_description_read_no_video_or_transcript",
+    "role": "Workflow idea only; no formulas or audited returns obtained"
+  },
+  "captures": [
+    {
+      "url": "https://raw.githubusercontent.com/stefan-jansen/machine-learning-for-trading/91c903e71c1d0f1b9015f18551fadbb60bcad132/04_fundamental_alternative_data/01_academic_characteristics.py",
+      "name": "github_characteristics.py",
+      "status": 200,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/sources_v1/github_characteristics.py",
+      "sha256": "80309fbb0ff2a2ab36cb81161f9f4eed0cbbcfa04282972c13f48f460bcfbce1",
+      "bytes": 29571
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stefan-jansen/machine-learning-for-trading/91c903e71c1d0f1b9015f18551fadbb60bcad132/04_fundamental_alternative_data/README.md",
+      "name": "github_README.md",
+      "status": 200,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/sources_v1/github_README.md",
+      "sha256": "3ceb07de4de04147ef28d06699797cdc5b86018173fa4eb13420c67c4cdcdb8d",
+      "bytes": 13786
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stefan-jansen/machine-learning-for-trading/91c903e71c1d0f1b9015f18551fadbb60bcad132/LICENSE",
+      "name": "github_LICENSE",
+      "status": 200,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/sources_v1/github_LICENSE",
+      "sha256": "0094a98ecda4424d88af9ab717659aaee3d721c2653ff638aaf8bafbc58ce8c3",
+      "bytes": 1075
+    },
+    {
+      "url": "https://vlab.stern.nyu.edu/docs/liquidity/ILLIQ-HIST",
+      "name": "vlab.html",
+      "status": 200,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/sources_v1/vlab.html",
+      "sha256": "f07ad4993cdd2673b069171246e1f03e133b27844892302ec576d26a4cf4f5f4",
+      "bytes": 211947
+    },
+    {
+      "url": "https://rationalreminder.ca/podcast/264",
+      "name": "author_interview.html",
+      "status": 200,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/sources_v1/author_interview.html",
+      "sha256": "883f22548a9941d15387cb3e0bc0633895e91d7b80e3318da6bbf71658b96fa1",
+      "bytes": 454777
+    },
+    {
+      "url": "https://w4.stern.nyu.edu/finance/docs/WP/2000/pdf/wpa00041.pdf",
+      "name": "amihud_2000.pdf",
+      "status": 200,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/sources_v1/amihud_2000.pdf",
+      "sha256": "786d7cd7d055789a696f3707e9efd8f5770cd159b5b8c031a28c6ff59025028b",
+      "bytes": 188058
+    }
+  ],
+  "social_return_claims_used_as_evidence": false
+}

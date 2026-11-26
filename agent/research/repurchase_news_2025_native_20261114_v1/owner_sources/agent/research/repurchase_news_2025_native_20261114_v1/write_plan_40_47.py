@@ -1,0 +1,10 @@
+from write_plan import write,row
+write('review_plan_40_47.json',[
+ row(40,'On August 4, 2025, the Company’s Board of Directors approved','without notice.',change='additional',date='2025-08-04',date_text='August 4, 2025',note='1badditionaltooldremaining;immediateeffectdisclosed;Aug4boarddayvsAug7filing.'),
+ row(41,'On August 18, 2025, the Board of Directors of Nordson','at any time.',change='additional',date='2025-08-18',date_text='August 18, 2025',note='500madditionalplus293mremaining=793mtotal;not793mincrement.'),
+ row(42,'On August 20, 2025, the board of directors','its current senior secured credit facilities.',change='increase',date='2025-08-20',date_text='August 20, 2025',note='2bincreaseexcludesoldSep2024remaining;old/newprogramsbothnotobligatory;sharebuybacklimitsretained.'),
+ row(43,"The Company's Board of Directors previously authorized a program",'price and economic and market conditions.',change='increase',note='20bincreaseannouncedSep3underAugust2022program;5.7bremainingJuly31notnewincrementorapprovalday.'),
+ row(44,'On September 9, 2025 , the Board of Directors','market and business conditions and other factors.',change='additional',date='2025-09-09',date_text='September 9, 2025',note='35millionsharesadditional,nodollars;preservespreviousauthorizations.BoarddateSep9notSep10filing.'),
+ row(45,'On September 10, 2025, the Company announced that its Board','on November 12, 2021.',change='replacement',note='3bnewreplacesexistingprogramreferenced2021;sourcewordingretainedwithoutassuminglater2024programstatusorreconcilingcapshindsight;announcementnotapprovalday.'),
+ row(46,'On September 10, 2025, the Board of Directors of Gartner','at the Company’s discretion.',change='additional',date='2025-09-10',date_text='September 10, 2025',note='1bincrementaltoold450mremaining;old6bceilingnotavailabilitysum;approvalSep10notSep12.'),
+ row(47,'On September 17, 2025, the Board of Directors of IDEX','at any time.',change='additional',date='2025-09-17',date_text='September 17, 2025',note='635madditionalto365mremaining=1btotal;approvalSep17notSep18release.')])

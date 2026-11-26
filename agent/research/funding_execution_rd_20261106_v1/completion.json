@@ -1,0 +1,138 @@
+{
+  "status": "RESEARCH_STAGE_COMPLETE_FUNDING_CANDIDATE_REJECTED",
+  "completed_at_utc": "2026-11-06T01:48:37.878803+00:00",
+  "user_facing_date": "2026-11-06 Asia/Shanghai",
+  "goal_completion": "All bounded research and rejection deliverables completed;economic improvement not achieved",
+  "economic_goal_achieved": false,
+  "requirements_audit": [
+    {
+      "requirement": "Freeze before new results",
+      "status": "PASS",
+      "evidence": "protocol.json; all six pre_run_seal timestamps and immutable98sourcehashes verified"
+    },
+    {
+      "requirement": "Unique allocation rule and fixed factor definitions",
+      "status": "PASS",
+      "evidence": "rounding.py; frozen formation hash;10452 independently checked monthly targets"
+    },
+    {
+      "requirement": "Paired same-capital/cost/claim/universe accounts",
+      "status": "PASS",
+      "evidence": "240 exact mode/name/cost/claim keys;results_summary.json"
+    },
+    {
+      "requirement": "Rounding,settlement,DAY,fees,receivables quantified",
+      "status": "PASS",
+      "evidence": "200 paired mode comparisons;diagnostics,year blocks and claim cases;README"
+    },
+    {
+      "requirement": "Preserve phase2 rejection and all failed attempts",
+      "status": "PASS",
+      "evidence": "23 prior source hashes unchanged;40 baseline exact matches;original verifier failure retained"
+    },
+    {
+      "requirement": "Unknown companies and incomplete controls retained",
+      "status": "PASS_WITH_EXPLICIT_UNKNOWN",
+      "evidence": "24 incomplete equal-common prefixes;MRO476sessions/PARA650sessions;metrics null"
+    },
+    {
+      "requirement": "Only expand factor if repeatable increment",
+      "status": "PASS_NO_EXPANSION",
+      "evidence": "EQ0/4,EQ_M12 3/4,M12 0/4;no factor added per gate"
+    },
+    {
+      "requirement": "Independent arithmetic,target,order,timing checks",
+      "status": "PASS",
+      "evidence": "verification_summary.json;217728states78566fills10452targets;4behavior tests"
+    },
+    {
+      "requirement": "Formal economic/execution admission",
+      "status": "NOT_ACHIEVED_NOT_PROMOTED",
+      "evidence": "Funding gate failed;factor returns belowSPY;equal controls incomplete;no native broker parity"
+    },
+    {
+      "requirement": "Complete research deliverables and explicit decision",
+      "status": "PASS",
+      "evidence": "README.md,WORK_LOG.md,protocol,results,verification,figure,official rejected registration"
+    },
+    {
+      "requirement": "Protect running service;no account/order action",
+      "status": "PASS",
+      "evidence": "Protected release hash equals phase2;4protectedsourcehashes match;read-only service snapshot;isolated rejected registration"
+    },
+    {
+      "requirement": "No future-profit or independent-OOS claim",
+      "status": "PASS",
+      "evidence": "Research completion distinguished from failed economic result;2023-2026 observed history identified"
+    }
+  ],
+  "candidate_rules": 1,
+  "scenarios": 240,
+  "complete_accounts": 216,
+  "incomplete_accounts": 24,
+  "new_factors": 0,
+  "new_paper_accounts": 0,
+  "real_orders_submitted": 0,
+  "daily_states_verified": 217728,
+  "fills_verified": 78566,
+  "target_decisions_verified": 10452,
+  "max_cash_nav_error_usd": "0",
+  "original_running_service_modified": false,
+  "latest_paper_service_safe_snapshot": [
+    {
+      "alive": true,
+      "broker_verified": true,
+      "capital_usd": "10000",
+      "checked_at_utc": "2026-11-06T01:44:42.654428+00:00",
+      "execution_enabled": true,
+      "first_execution_session": "2026-12-01",
+      "id": "longbridge-paper-10000",
+      "notification_accepted": true,
+      "phase": "WAIT_MONTH_END",
+      "positions": {
+        "MTUM.US": "0",
+        "QUAL.US": "0"
+      },
+      "strategy_fill_quantity": "0",
+      "strategy_orders": "0"
+    }
+  ],
+  "protected_release_rechecked": {
+    "paper_execution_enabled": true,
+    "protected_source_count": 4,
+    "protected_source_hashes_match": true,
+    "real_orders_enabled": false,
+    "sha256": "3d16b37afa290eaffd475e7c4ba39cfe596ab0bbd28fce841e72f1fe312fe5ac"
+  },
+  "files_sha256": {
+    ".gitignore": "f9de5f65f54151f72327534e251a511f1fd6cd98d0a418b93febfd7ff6e9b1db",
+    "README.md": "cce065015d45ceafd4ad15a78492aff4358412d577006faf1ffb388199c57ce8",
+    "RESEARCH_GOAL.md": "b20151cb6c917621614687473bdf3d5c3e1b6b04d5559b4bda9c71afd55ec11c",
+    "WORK_LOG.md": "f5a6df093ef3f2950593ca2ad0252c7f49a306f7b032d2921f38c0c6225e1b5f",
+    "analyze.py": "d1ecc9932d4f98877dde69c1f5b43d108caf656e99a846d6939754cb2f2d13de",
+    "engine.py": "5e7192588dcd353c64e8c796ef9450604abe9cf45230c6cfcaeffb37c12fa7c5",
+    "official_registration_summary.json": "b4752c3000c6fbf37f124187a02a79eb0a383835f540362ba9b4f59ac7a9eaa7",
+    "paired_return_changes.png": "a6eec1f97258928b146b1441e9fc0e4857ff91f6962cc4d2a9a66099defdb6fc",
+    "plot_results.py": "e106e1e252e9b60fb65f37c58ae56cff301fa957fcc4ac75bd1170ed39e37ce0",
+    "protocol.json": "ff6f567a11601e23d4a69b416310bd890c5badf78d71470b0f02fd7a9b543c97",
+    "register_official.py": "cbb9fa10346da2d889c391f6ce847c7238ad896e6e4d83c2061b44d07fd14221",
+    "results_summary.json": "ddcb0369ce63ba0e21c28e73885a284075c480aab2f19a3002a2ae1bedff1a45",
+    "rounding.py": "4b0c0fdfe0b3149e4aa8ad112f480a854f6b52fbb70ca1b915257fda53e214ae",
+    "run.py": "1ff5613bc078d1fd989d812be5de8e017d9d877b3358ef2c6cef458337b42324",
+    "source_manifest.json": "758cb21d436ff0cd31eac8f5331bff6e0b734f676f026abef673d7abae91c1a6",
+    "test_execution.py": "1b3f165e04f212fef77cd6a13d7d1038a290eae2fc63e0c77e57737ca8f20436",
+    "verification_summary.json": "339398ec7a510d9ab8f82b89942f8699a9dde42759fd5ff3f352af960ffb5813",
+    "verify_accounts.py": "309b4427be41d37a3942efe78c0258cf432c8b4ba97c7243aeb33d9f57f77ae1",
+    "verify_accounts_attempt1.py": "0a1400af25f3d20ec2789214458efa648df2f4ab4c45a946ba85c9f4431d96d0"
+  },
+  "git_current_commit": "31f0253a2dc32c0f46cae2fbd2408deea7d4db3e",
+  "committed_or_pushed_by_this_task": false,
+  "storage": "Source/contracts/sanitized JSON allowlisted;raw ledgers,failed audit outputs,isolated runtime and figure local;figure generation code retained",
+  "not_claimed": [
+    "All-common full control",
+    "Broker/native execution parity",
+    "New independent OOS",
+    "Future profitability",
+    "No other capital rule can work"
+  ]
+}

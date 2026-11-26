@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED_HISTORICAL_QUOTES_TRADES_AND_FILL_CONTRACT",
+  "available_sdk": "longbridge 5.3.0",
+  "capabilities_checked": [
+    "history_candlesticks_by_date",
+    "history_candlesticks_by_offset",
+    "depth",
+    "trades"
+  ],
+  "gap": "Candle history is available; depth/trades provide current/recent observations, not an admitted dated historical top-of-book/trade stream for the original strategy.",
+  "no_quote_history_fabricated_from_OHLC": true,
+  "native_HFT_accounts": 0,
+  "next_required_source": "Historical bid/ask price and size plus trades, exchange timestamps and order, feed/session specification, identity and use rights; native queue/latency/partial-fill execution contract",
+  "user_provider_question_pending": true,
+  "orders_submitted": 0
+}

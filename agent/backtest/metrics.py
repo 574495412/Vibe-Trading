@@ -6,12 +6,14 @@ Provides annualisation helpers, trade statistics, and full metric calculation.
 from __future__ import annotations
 
 import logging
+from dataclasses import replace
 from typing import Any, Dict, List, Optional
 
 import numpy as np
 import pandas as pd
 
 from backtest.models import FillRecord, TradeRecord
+from backtest.campaigns import campaign_report
 
 # ─── Annualisation factor mapping ───
 
@@ -351,6 +353,8 @@ def win_rate_and_stats(trades: List[TradeRecord]) -> Dict[str, Optional[float]]:
         avg_holding_bars, profit_factor. profit_loss_ratio and profit_factor
         are ``None`` when no trade lost, since both divide by the losses.
         Average holding bars includes valid zero-duration completed trades.
+        Calendar duration uses each TradeRecord's first entry and exit clock;
+        it is not quantity-weighted age after scale-ins or the number of bars.
     """
     if not trades:
         return {
@@ -358,6 +362,8 @@ def win_rate_and_stats(trades: List[TradeRecord]) -> Dict[str, Optional[float]]:
             "profit_loss_ratio": 0.0,
             "max_consecutive_loss": 0,
             "avg_holding_bars": 0.0,
+            "avg_holding_calendar_days": 0.0,
+            "holding_calendar_count": 0,
             "profit_factor": 0.0,
         }
 
@@ -390,6 +396,11 @@ def win_rate_and_stats(trades: List[TradeRecord]) -> Dict[str, Optional[float]]:
     # in the per-trade average. Keep excluding invalid negative durations.
     hold_bars = [t.holding_bars for t in trades if t.holding_bars >= 0]
     avg_holding = float(np.mean(hold_bars)) if hold_bars else 0.0
+    calendar_days = []
+    for trade in trades:
+        elapsed = (trade.exit_time - trade.entry_time) / pd.Timedelta(days=1)
+        if pd.notna(elapsed) and np.isfinite(elapsed) and elapsed >= 0:
+            calendar_days.append(float(elapsed))
 
     return {
         "win_rate": win_rate,
@@ -398,7 +409,31 @@ def win_rate_and_stats(trades: List[TradeRecord]) -> Dict[str, Optional[float]]:
         ),
         "max_consecutive_loss": max_consec,
         "avg_holding_bars": round(avg_holding, 1),
+        "avg_holding_calendar_days": (
+            round(float(np.mean(calendar_days)), 4) if calendar_days else None
+        ),
+        "holding_calendar_count": len(calendar_days),
         "profit_factor": round(profit_factor, 4) if profit_factor is not None else None,
+    }
+
+
+def net_trade_stats(trades: List[TradeRecord]) -> Dict[str, Optional[float]]:
+    """Completed native trade slices after their allocated entry/exit fees.
+
+    Execution prices already include modeled slippage. Dividends, funding,
+    financing and other account cash flows are not attributed to these slices;
+    account NAV remains the source of total investment performance. A partial
+    reduction is one completed slice, not a new independent round trip.
+    Legacy ``win_rate_and_stats`` intentionally retains its price-P&L meaning.
+    """
+    net_trades = [replace(trade, pnl=trade.pnl - trade.commission) for trade in trades]
+    stats = win_rate_and_stats(net_trades)
+    return {
+        "net_win_rate": stats["win_rate"] if trades else None,
+        "net_profit_loss_ratio": stats["profit_loss_ratio"] if trades else None,
+        "net_profit_factor": stats["profit_factor"] if trades else None,
+        "net_max_consecutive_loss": stats["max_consecutive_loss"],
+        "net_closed_trade_pnl": float(sum(trade.pnl for trade in net_trades)),
     }
 
 
@@ -568,12 +603,13 @@ def calc_metrics(
     bench_ret: Optional[pd.Series] = None,
     positions: Optional[pd.DataFrame] = None,
     turnover_series: Optional[pd.Series] = None,
+    fills: Optional[List[FillRecord]] = None,
 ) -> Dict[str, Any]:
     """Full set of performance metrics.
 
     Args:
         equity_curve: Equity time series (index=timestamp, values=equity).
-        trades: Completed round-trip trades.
+        trades: Native realized exit slices; partial reductions are not separate campaigns.
         initial_cash: Starting capital.
         bars_per_year: Bars per year for annualisation. None = auto-detect
             from equity curve dates (calendar-day method, for cross-market).
@@ -582,6 +618,8 @@ def calc_metrics(
             turnover fallback when ``turnover_series`` is not supplied.
         turnover_series: Actual per-bar execution turnover (optional). When
             supplied, it takes precedence over position-implied turnover.
+        fills: Actual native fills for additive complete-campaign statistics.
+            Missing evidence leaves campaign win rate unavailable.
 
     Returns:
         Metrics dictionary (compatible with daily_portfolio format).
@@ -715,10 +753,17 @@ def calc_metrics(
         "calmar": round(calmar, 4),
         "sortino": round(sortino, 4),
         "win_rate": trade_stats["win_rate"],
+        **net_trade_stats(trades),
+        **campaign_report(trades, fills)["metrics"],
         "profit_loss_ratio": trade_stats["profit_loss_ratio"],
         "profit_factor": trade_stats["profit_factor"],
         "max_consecutive_loss": trade_stats["max_consecutive_loss"],
         "avg_holding_days": trade_stats["avg_holding_bars"],
+        # Preserve the historical compatibility key above; expose its actual
+        # unit and a separately timestamp-derived duration for new consumers.
+        "avg_holding_bars": trade_stats["avg_holding_bars"],
+        "avg_holding_calendar_days": trade_stats["avg_holding_calendar_days"],
+        "holding_calendar_count": trade_stats["holding_calendar_count"],
         "trade_count": len(trades),
         "benchmark_return": round(bench_return, 6),
         "excess_return": round(excess, 6),
@@ -737,7 +782,11 @@ def _empty_metrics(initial_cash: float) -> Dict[str, Any]:
         "total_return": 0, "annual_return": 0, "max_drawdown": 0,
         "sharpe": 0, "calmar": 0, "sortino": 0,
         "win_rate": 0, "profit_loss_ratio": 0, "profit_factor": 0,
+        **net_trade_stats([]),
+        **campaign_report([], None)["metrics"],
         "max_consecutive_loss": 0, "avg_holding_days": 0, "trade_count": 0,
+        "avg_holding_bars": 0.0, "avg_holding_calendar_days": 0.0,
+        "holding_calendar_count": 0,
         "benchmark_return": 0, "excess_return": 0, "information_ratio": 0,
         "tracking_error": 0.0, "benchmark_beta": 0.0,
         "avg_turnover": 0.0, "total_turnover": 0.0,

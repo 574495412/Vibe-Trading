@@ -1,0 +1,11 @@
+# Native buy-stop engineering checkpoint
+
+Local native `cash_day_orders` now accepts prior-close `buy_stop` intents for the next master session. A touched trigger fills at max(open,trigger), then native adverse slippage and commission; whole-share intent, risk/cash budgets, settlement and available cash remain binding. Protection may be a fixed stop or a distance from the actual slipped fill. Opening sells, including gap-triggered sell stops, precede opening buys; intraday touches follow. Sale proceeds remain locked by the native account.
+
+Ambiguous same-bar intraday entry/protection defaults to rejection before cash commitment. An explicit prior-close `entry_then_stop` option records a conservative modeled chronology and both fills; daily OHLC cannot certify the actual path. Gap-open entry is unambiguous. Adding to an already-held campaign is still unsupported, as are Turtle per-unit pyramids/stops and correlation limits. This is a local extension, not upstream functionality or a complete source strategy.
+
+96 relevant checks pass:29new buy-stop cases,37existing day-order cases and30global-account regressions. Four actual hypothesis/config/SignalEngine/backtest/link lifecycles produced four actual SQLite initial benches, with all isolated artifacts disabled. Two are synthetic engineering fixtures, not alpha accounts. Independent verification checks16daily funded rows and12fills (maximum NAV error1.14e-13). The other two rerun unchanged full-window baseline standard/stress accounts; all seven principal financial files per account are byte-identical to the prior runs.
+
+Baseline actual-calendar net CAGR/DD remains34.40%/19.98% standard and32.88%/20.33% stress under the original2023-04-03–2026-09-30 USD10k unlevered whole-share price-only contract,0.3% commission with USD1minimum and0.1% slippage. The synthetic fixture returns are not strategy evidence. Zero new Turtle strategy accounts, factors or accepted alphas; the50%/25% goal remains incomplete. No orders, deployment or service changes.
+
+Evidence: `protocol.json`, `implementation_freeze.json`, `test_receipt.json`, `native_results.json`, `independent_verification.json`, actual isolated runtime artifacts and `evidence_manifest.json`.

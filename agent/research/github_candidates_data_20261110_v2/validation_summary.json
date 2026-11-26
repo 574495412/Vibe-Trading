@@ -1,0 +1,15 @@
+{
+  "source_hashes": true,
+  "actual_sqlite_bench": true,
+  "independent_target_cash_nav_fill_audit": true,
+  "equity_rows": 10498,
+  "fills": 5931,
+  "target_cells": 4421548,
+  "minute_accounts_verified": 2,
+  "minute_fills_verified": 16,
+  "minute_equity_rows": 16380,
+  "default_off_native_control_accounts": 2,
+  "identical_financial_files_per_control": 6,
+  "tests": "195 passed in 8.84s",
+  "all_registered_artifacts_disabled": true
+}

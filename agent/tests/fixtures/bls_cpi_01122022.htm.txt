@@ -1,0 +1,103 @@
+Title: Consumer Price Index News Release
+
+URL Source: https://www.bls.gov/news.release/archives/cpi_01122022.htm
+
+Markdown Content:
+Transmission of material in this release is embargoed until                                       
+ 8:30 a.m. (ET) January 12, 2022                USDL-22-0018
+
+ Technical information: (202) 691-7000  �  cpi_info@bls.gov  �  www.bls.gov/cpi
+ Media Contact:         (202) 691-5902  �  PressOffice@bls.gov 
+
+ CONSUMER PRICE INDEX � DECEMBER 2021
+
+ The Consumer Price Index for All Urban Consumers (CPI-U) increased 0.5 percent 
+ in December on a seasonally adjusted basis after rising 0.8 percent in November, 
+ the U.S. Bureau of Labor Statistics reported today. Over the last 12 months, 
+ the all items index increased 7.0 percent before seasonal adjustment.
+ 
+ Increases in the indexes for shelter and for used cars and trucks were the 
+ largest contributors to the seasonally adjusted all items increase. The food 
+ index also contributed, although it increased less than in recent months, 
+ rising 0.5 percent in December. The energy index declined in December, ending 
+ a long series of increases; it fell 0.4 percent as the indexes for gasoline 
+ and natural gas both decreased. 
+
+ The index for all items less food and energy rose 0.6 percent in December 
+ following a 0.5-percent increase in November. This was the sixth time in 
+ the last 9 months it has increased at least 0.5 percent. Along with the 
+ indexes for shelter and for used cars and trucks, the indexes for household 
+ furnishings and operations, apparel, new vehicles, and medical care all 
+ increased in December. As in November, the indexes for motor vehicle insurance 
+ and recreation were among the few to decline over the month.
+
+ The all items index rose 7.0 percent for the 12 months ending December, the 
+ largest 12-month increase since the period ending June 1982. The all items 
+ less food and energy index rose 5.5 percent, the largest 12-month change 
+ since the period ending February 1991. The energy index rose 29.3 percent 
+ over the last year, and the food index increased 6.3 percent. 
+
+ Table A. Percent changes in CPI for All Urban Consumers (CPI-U): U.S. city
+ average
+
+                                  Seasonally adjusted changes from
+                                          preceding month
+                                                                          Un-
+                                                                       adjusted
+                                                                        12-mos.
+                              June  July  Aug.  Sep.  Oct.  Nov.  Dec.   ended
+                              2021  2021  2021  2021  2021  2021  2021   Dec.
+                                                                         2021
+
+ All items..................    .9    .5    .3    .4    .9    .8    .5      7.0
+  Food......................    .8    .7    .4    .9    .9    .7    .5      6.3
+   Food at home.............    .8    .7    .4   1.2   1.0    .8    .4      6.5
+   Food away from home (1)..    .7    .8    .4    .5    .8    .6    .6      6.0
+  Energy....................   1.5   1.6   2.0   1.3   4.8   3.5   -.4     29.3
+   Energy commodities.......   2.6   2.3   2.7   1.3   6.2   5.9   -.6     48.9
+    Gasoline (all types)....   2.5   2.4   2.8   1.2   6.1   6.1   -.5     49.6
+    Fuel oil (1)............   2.9    .6  -2.1   3.9  12.3   3.5  -2.4     41.0
+   Energy services..........    .2    .8   1.1   1.2   3.0    .3   -.1     10.4
+    Electricity.............   -.3    .4   1.0    .8   1.8    .3    .3      6.3
+    Utility (piped) gas
+       service..............   1.7   2.2   1.6   2.7   6.6    .6  -1.2     24.1
+  All items less food and
+     energy.................    .9    .3    .1    .2    .6    .5    .6      5.5
+   Commodities less food and
+      energy commodities....   2.2    .5    .3    .2   1.0    .9   1.2     10.7
+    New vehicles............   2.0   1.7   1.2   1.3   1.4   1.1   1.0     11.8
+    Used cars and trucks....  10.5    .2  -1.5   -.7   2.5   2.5   3.5     37.3
+    Apparel.................    .7    .0    .4  -1.1    .0   1.3   1.7      5.8
+    Medical care
+       commodities (1)......   -.4    .2   -.2    .3    .6    .1    .0       .4
+   Services less energy
+      services..............    .4    .3    .0    .2    .4    .4    .3      3.7
+    Shelter.................    .5    .4    .2    .4    .5    .5    .4      4.1
+    Transportation services    1.5  -1.1  -2.3   -.5    .4    .7   -.3      4.2
+    Medical care services...    .0    .3    .3   -.1    .5    .3    .3      2.5
+
+   1 Not seasonally adjusted.
+
+ Food
+
+ The food index increased 0.5 percent in December following larger increases in 
+ each of the three previous months. The food at home index increased 0.4 percent 
+ in December after rising 0.8 percent in November. Five of the six major grocery 
+ store food group indexes increased in December. The index for fruits and 
+ vegetables increased the most, rising 0.9 percent over the month as the index 
+ for fresh fruits increased 1.8 percent. The index for nonalcoholic beverages rose 
+ 0.8 percent in December, and the index for dairy and related products increased 
+ 0.7 percent. The index for other food at home rose 0.6 percent, and the index 
+ for cereals and bakery products increased 0.4 percent over the month.
+
+ The index for meats, poultry, fish, and eggs declined in December, falling 0.4 
+ percent after rising at least 0.7 percent in each of the last 7 months. The 
+ indexes for beef (-2.0 percent) and pork (-0.8 percent) declined after recent 
+ sharp increases. 
+
+ The food away from home index rose 0.6 percent in December, the same increase 
+ as in November. The index for full service meals rose 0.8 percent, and the 
+ index for limited service meals advanced 0.6 percent over the month.
+
+ The food at home index rose 6.5 percent over the last 12 months; this compares 
+ to a 1.5-percent annual increase over the last 10 years. All of the six major 

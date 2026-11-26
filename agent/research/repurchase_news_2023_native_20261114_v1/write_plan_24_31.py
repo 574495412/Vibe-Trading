@@ -1,0 +1,10 @@
+from write_plan import write,row
+write('review_plan_24_31.json',[
+ row(24,'On May 24, 2023, the Company issued','at its sole discretion and without notice.',change='new',effective='2023-07-01',effective_text='July 1, 2023',note='New500mstartsJuly1uponoldexpiration;May24announcementnotapprovaldate;June2026expirationnotapproval/start.'),
+ row(25,'On May 26, 2023, the Board authorized','without notice at any time.',change='additional',date='2023-05-26',date_text='May 26, 2023',note='Explicitadditional1b,May26approvalvsMay31filing;noexecutedcash.'),
+ row(26,'On June 8, 2023, the Board replenished','general market and economic conditions.',change='increase',scope='ordinary_equity',date='2023-06-08',date_text='June 8, 2023',note='Replenishesexistingprogram to500mtotal,not500mincrement. Ordinaryclassnotcommonstock/CDI.'),
+ row(27,'On June 14, 2023, AutoZone','its ongoing share repurchase program.',change='additional',note='2b additionalcommon;pressreleasedate notboardapprovalday.'),
+ row(28,'Effective May 2022, Etsy’s Board','The May 2022 Stock Repurchase Program remains in effect.',change='additional',date='2023-06-14',date_text='June 14, 2023',note='New1b alongsideoldMay2022program explicitlystillactive;additionalnotreplacement.153mremaining distinctfromnew1b.'),
+ row(29,'The Company continues to be authorized','prevailing market conditions.',change='not_current',state='historical_authorization_execution',note='ReaffirmsJanuary2023existingprogram;no newauthorization. SCBOctober1effectivedateelsewhereisnotbuybackdate.'),
+ row(30,'On July 20, 2023, Bio-Rad','The New Share Repurchase Program supersedes the Company’s Prior Share Repurchase Program.',change='replacement',note='Explicitsupersedesprior;past650mcompletiondisclosedbutnotcertifiedexecutionshere. Announcementnotexactapprovalday.'),
+ row(31,'On July 26, 2023, we announced','at any time.',change='additional',note='Additional100mexclusivecommissions;announcementnotapprovalday;separateCMGOctoberdocnotdedupedbyamount.')])

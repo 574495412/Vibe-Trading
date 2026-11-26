@@ -1,5 +1,5 @@
 # Adapted from microsoft/qlib@d5379c520f66a39953bad76234a7019a72796fd0:qlib/contrib/data/handler.py
-# (Apache-2.0). Copyright (c) Microsoft Corporation.
+# (MIT). Copyright (c) Microsoft Corporation.
 # ============================================================
 # 中文名称: 残差 60日
 # 简要说明: Resi(close, 60) / close，最新收盘价相对60日线性回归拟合值的残差。

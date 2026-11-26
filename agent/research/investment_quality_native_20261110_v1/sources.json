@@ -1,0 +1,58 @@
+{
+  "github": {
+    "repo": "OpenSourceAP/CrossSection",
+    "commit": "9f053398c4995651d822e90d81526d0644c6f3e5",
+    "role": "Definition reference only; GPL code not copied or executed"
+  },
+  "formula_owners": [
+    "Cooper, Gulen, Schill (2008)",
+    "Novy-Marx (2013), NBER 2010 working version"
+  ],
+  "captures": [
+    {
+      "url": "https://raw.githubusercontent.com/OpenSourceAP/CrossSection/9f053398c4995651d822e90d81526d0644c6f3e5/Signals/pyCode/Predictors/AssetGrowth.py",
+      "name": "AssetGrowth.py",
+      "status": 200,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/sources_v1/AssetGrowth.py",
+      "sha256": "aeec1050ae1e44f446a27e67df47a44075ea558f258da7cb71c2b261fe2aa2c1",
+      "bytes": 2675
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenSourceAP/CrossSection/9f053398c4995651d822e90d81526d0644c6f3e5/Signals/pyCode/Predictors/GP.py",
+      "name": "GP.py",
+      "status": 200,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/sources_v1/GP.py",
+      "sha256": "6a05de4a5b6ddb47a320e1d95d6392e625bfca3b50091e698be9fd866a6c8576",
+      "bytes": 1363
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenSourceAP/CrossSection/9f053398c4995651d822e90d81526d0644c6f3e5/LICENSE",
+      "name": "LICENSE",
+      "status": 200,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/sources_v1/LICENSE",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "bytes": 18092
+    },
+    {
+      "url": "https://www.nber.org/system/files/working_papers/w15940/w15940.pdf",
+      "name": "novy_marx.pdf",
+      "status": 200,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/sources_v1/novy_marx.pdf",
+      "sha256": "8621e93f2f3e6f3efc6ea867a1923be35aa9c3b10e55a5df837acec794257021",
+      "bytes": 685136
+    }
+  ],
+  "native_components_reused": [
+    "fund_asset_growth",
+    "fund_gross_profitability",
+    "core_momentum_252_21"
+  ],
+  "social_sources": "Prior social_multifactor source catalog retained; no new posts or video claims in this batch",
+  "reproduction": false,
+  "local_adaptations": [
+    "Same SEC filing annual asset comparatives instead of Compustat monthly lag12",
+    "Monthly admitted filing snapshots, not complete daily filing events",
+    "Fixed 2022 GICS Financials exclusion instead of SIC6000-6999",
+    "Same-filing reported or revenue-minus-COGS gross profit; conflicts unknown"
+  ]
+}

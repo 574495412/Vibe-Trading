@@ -1,0 +1,10 @@
+from write_plan import write,row
+write('review_plan_40_47.json',[
+ row(40,'On October 29, 2024, we announced','at any time.',change='additional',note='Additional900mseparatefromFeb200m/July400m;noexactboardday.'),
+ row(41,'On October 28, 2024, the Board of Directors','other factors.',change='replacement',date='2024-10-28',date_text='October 28, 2024',note='Replacesandincorporatespriorremaining;1.5bprogramand1,905.4maggregatebothretainedverbatimnotnormalizedorparsed;donotsumfulloldcap.'),
+ row(42,'On October 30, 2024, the Company announced it has entered','December 31, 2024.',change='not_current',state='historical_authorization_execution',note='600mASRunderpreviouslyannouncedboardapprovedprogram;Oct31expectedsharesandfinalsettlementbyyearendnotconfirmednewapproval/executedshares.SaleAMD1.125bseparate.'),
+ row(43,'On November 1, 2024, the Company’s Board','at any time.',change='increase',date='2024-11-01',date_text='November 1, 2024',note='1btotalcapincreasesprioravailabilityby766m;not1bincrement;boarddayNov1vsNov4dividendannouncement.'),
+ row(44,'On November 13, 2024, the board','authorized by the Board in May 2022.',change='additional',date='2024-11-13',date_text='November 13, 2024',note='2bsupplementalto800mpriorremaining;upcomingASRintentandborrowingsnotcompletedbuybackorimmediatestart.'),
+ row(45,'On November 21, 2024, the Board approved','without notice.',change='increase',scope='issuer_share_program_unspecified',date='2024-11-21',date_text='November 21, 2024',note='5bincrement,prior4bcapand1.4bremainingdistinct;effectivelyimmediatedisclosed.Commonstockonlyinmarketpriceconditiondoesnotcertifyprogramclass.'),
+ row(46,'On December 4, 2024, the Board of Directors','does not have an expiration date.',change='increase',date='2024-12-04',date_text='December 4, 2024',note='15millionshareincreasevs19milliontotal;notdollarsnotexecutedquantity;Dec4approvalvsDec5filing.'),
+ row(47,'On December 5, 2024, CME Group announced','at any time.',note='3bClassAcommonauthorization;announcementdaynotexactapprovalday;priorcomparisonunstated.')])

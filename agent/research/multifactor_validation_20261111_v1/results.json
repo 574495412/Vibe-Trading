@@ -1,0 +1,889 @@
+{
+  "accounts": [
+    {
+      "key": "US_monthly_QQQ_standard_gross",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "QQQ",
+      "cost": "standard",
+      "claim": "gross",
+      "hypothesis_id": "hyp_6f69ded22139",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_5eb72a096a18",
+      "artifact_id": "art_d05cd6ccd314",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_d05cd6ccd314",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.492,
+      "complete": true,
+      "final_value": 23229.86359798819,
+      "total_return": 1.322986359798819,
+      "calendar_cagr": 0.2728564334848911,
+      "native_annual_return": 0.2740340179031162,
+      "max_drawdown": -0.2244099296724632,
+      "sharpe": 1.3316819551934775,
+      "fees": 98.4050677918396,
+      "modeled_slippage": 32.814740264892635,
+      "two_sided_notional": 32801.68926394653,
+      "average_gross_exposure": 0.9857355798908131,
+      "fill_count": 2,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 3.637978807091713e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 876.0,
+      "segments": {
+        "train": {
+          "total_return": 0.6078915726905672,
+          "max_drawdown": -0.13399669640341838
+        },
+        "replay": {
+          "total_return": 0.44474067732791656,
+          "max_drawdown": -0.2244099296724632
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    },
+    {
+      "key": "US_monthly_QQQ_standard_zero",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "QQQ",
+      "cost": "standard",
+      "claim": "zero",
+      "hypothesis_id": "hyp_412ff3158c7e",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_8195cd820de7",
+      "artifact_id": "art_dc8ecad1e1ef",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_dc8ecad1e1ef",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.045,
+      "complete": true,
+      "final_value": 23229.86359798819,
+      "total_return": 1.322986359798819,
+      "calendar_cagr": 0.2728564334848911,
+      "native_annual_return": 0.2740340179031162,
+      "max_drawdown": -0.2244099296724632,
+      "sharpe": 1.3316819551934775,
+      "fees": 98.4050677918396,
+      "modeled_slippage": 32.814740264892635,
+      "two_sided_notional": 32801.68926394653,
+      "average_gross_exposure": 0.9857355798908131,
+      "fill_count": 2,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 3.637978807091713e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 876.0,
+      "segments": {
+        "train": {
+          "total_return": 0.6078915726905672,
+          "max_drawdown": -0.13399669640341838
+        },
+        "replay": {
+          "total_return": 0.44474067732791656,
+          "max_drawdown": -0.2244099296724632
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    },
+    {
+      "key": "US_monthly_QQQ_stress_gross",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "QQQ",
+      "cost": "stress",
+      "claim": "gross",
+      "hypothesis_id": "hyp_b18a5974de27",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_9d43adae3daf",
+      "artifact_id": "art_bf02c5c02d5f",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_bf02c5c02d5f",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.061,
+      "complete": true,
+      "final_value": 23098.722095937133,
+      "total_return": 1.3098722095937134,
+      "calendar_cagr": 0.2707953793965385,
+      "native_annual_return": 0.27196315646945424,
+      "max_drawdown": -0.22493547736826125,
+      "sharpe": 1.3202109437309706,
+      "fees": 196.73182957800293,
+      "modeled_slippage": 65.62948052978527,
+      "two_sided_notional": 32788.63826300049,
+      "average_gross_exposure": 0.9883073819406372,
+      "fill_count": 2,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 3.637978807091713e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 876.0,
+      "segments": {
+        "train": {
+          "total_return": 0.6039299311441042,
+          "max_drawdown": -0.13433404036926166
+        },
+        "replay": {
+          "total_return": 0.4401328666184634,
+          "max_drawdown": -0.22493547736826125
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    },
+    {
+      "key": "US_monthly_QQQ_stress_zero",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "QQQ",
+      "cost": "stress",
+      "claim": "zero",
+      "hypothesis_id": "hyp_0a884caa5456",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_3fda2e32e22e",
+      "artifact_id": "art_cbae8ef384e8",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_cbae8ef384e8",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.058,
+      "complete": true,
+      "final_value": 23098.722095937133,
+      "total_return": 1.3098722095937134,
+      "calendar_cagr": 0.2707953793965385,
+      "native_annual_return": 0.27196315646945424,
+      "max_drawdown": -0.22493547736826125,
+      "sharpe": 1.3202109437309706,
+      "fees": 196.73182957800293,
+      "modeled_slippage": 65.62948052978527,
+      "two_sided_notional": 32788.63826300049,
+      "average_gross_exposure": 0.9883073819406372,
+      "fill_count": 2,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 3.637978807091713e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 876.0,
+      "segments": {
+        "train": {
+          "total_return": 0.6039299311441042,
+          "max_drawdown": -0.13433404036926166
+        },
+        "replay": {
+          "total_return": 0.4401328666184634,
+          "max_drawdown": -0.22493547736826125
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    },
+    {
+      "key": "US_monthly_MTUM_standard_gross",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "MTUM",
+      "cost": "standard",
+      "claim": "gross",
+      "hypothesis_id": "hyp_1c753b64ec44",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_ddf69aa210b5",
+      "artifact_id": "art_87b51b42fb0e",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_87b51b42fb0e",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.043,
+      "complete": true,
+      "final_value": 22919.08394444171,
+      "total_return": 1.291908394444171,
+      "calendar_cagr": 0.2679585393408488,
+      "native_annual_return": 0.2691128386164232,
+      "max_drawdown": -0.20747995632660887,
+      "sharpe": 1.215805219519349,
+      "fees": 100.0576452263794,
+      "modeled_slippage": 33.09376982116481,
+      "two_sided_notional": 33081.1666315155,
+      "average_gross_exposure": 0.9908787804571411,
+      "fill_count": 4,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 7.275957614183426e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 865.6,
+      "segments": {
+        "train": {
+          "total_return": 0.4862517543283267,
+          "max_drawdown": -0.12883775670677033
+        },
+        "replay": {
+          "total_return": 0.542072793367326,
+          "max_drawdown": -0.20747995632660887
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    },
+    {
+      "key": "US_monthly_MTUM_standard_zero",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "MTUM",
+      "cost": "standard",
+      "claim": "zero",
+      "hypothesis_id": "hyp_6ee2f8eb5c04",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_72fd02cf6dc3",
+      "artifact_id": "art_acee4b1afb43",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_acee4b1afb43",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.057,
+      "complete": true,
+      "final_value": 22919.08394444171,
+      "total_return": 1.291908394444171,
+      "calendar_cagr": 0.2679585393408488,
+      "native_annual_return": 0.2691128386164232,
+      "max_drawdown": -0.20747995632660887,
+      "sharpe": 1.215805219519349,
+      "fees": 100.0576452263794,
+      "modeled_slippage": 33.09376982116481,
+      "two_sided_notional": 33081.1666315155,
+      "average_gross_exposure": 0.9908787804571411,
+      "fill_count": 4,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 7.275957614183426e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 865.6,
+      "segments": {
+        "train": {
+          "total_return": 0.4862517543283267,
+          "max_drawdown": -0.12883775670677033
+        },
+        "replay": {
+          "total_return": 0.542072793367326,
+          "max_drawdown": -0.20747995632660887
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    },
+    {
+      "key": "US_monthly_MTUM_stress_gross",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "MTUM",
+      "cost": "stress",
+      "claim": "gross",
+      "hypothesis_id": "hyp_ec226e068ac9",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_568dadd5a386",
+      "artifact_id": "art_9b69b9fa6cf4",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_9b69b9fa6cf4",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.059,
+      "complete": true,
+      "final_value": 22656.497910086066,
+      "total_return": 1.2656497910086064,
+      "calendar_cagr": 0.2637830945267512,
+      "native_annual_return": 0.2649176007870031,
+      "max_drawdown": -0.20889048153856016,
+      "sharpe": 1.2029933348252688,
+      "fees": 196.13707007678224,
+      "modeled_slippage": 65.17949966430649,
+      "two_sided_notional": 32564.804772857664,
+      "average_gross_exposure": 0.9879254202401407,
+      "fill_count": 3,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 7.275957614183426e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 869.8,
+      "segments": {
+        "train": {
+          "total_return": 0.4755049550892334,
+          "max_drawdown": -0.127919928136617
+        },
+        "replay": {
+          "total_return": 0.5355080870410143,
+          "max_drawdown": -0.20889048153856016
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    },
+    {
+      "key": "US_monthly_MTUM_stress_zero",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "MTUM",
+      "cost": "stress",
+      "claim": "zero",
+      "hypothesis_id": "hyp_70b562e342b0",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_9b6994e85c8f",
+      "artifact_id": "art_d5a4bce9b8cb",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_d5a4bce9b8cb",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.067,
+      "complete": true,
+      "final_value": 22656.497910086066,
+      "total_return": 1.2656497910086064,
+      "calendar_cagr": 0.2637830945267512,
+      "native_annual_return": 0.2649176007870031,
+      "max_drawdown": -0.20889048153856016,
+      "sharpe": 1.2029933348252688,
+      "fees": 196.13707007678224,
+      "modeled_slippage": 65.17949966430649,
+      "two_sided_notional": 32564.804772857664,
+      "average_gross_exposure": 0.9879254202401407,
+      "fill_count": 3,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 7.275957614183426e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 869.8,
+      "segments": {
+        "train": {
+          "total_return": 0.4755049550892334,
+          "max_drawdown": -0.127919928136617
+        },
+        "replay": {
+          "total_return": 0.5355080870410143,
+          "max_drawdown": -0.20889048153856016
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    },
+    {
+      "key": "US_monthly_QUAL_MTUM_standard_gross",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "QUAL_MTUM",
+      "cost": "standard",
+      "claim": "gross",
+      "hypothesis_id": "hyp_014db24baaa4",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_8c5cc7c5c705",
+      "artifact_id": "art_3c06d4b88628",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_3c06d4b88628",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.128,
+      "complete": true,
+      "final_value": 20526.64490142444,
+      "total_return": 1.052664490142444,
+      "calendar_cagr": 0.22856968507081588,
+      "native_annual_return": 0.22953939863284956,
+      "max_drawdown": -0.19186528791893398,
+      "sharpe": 1.3109610893572867,
+      "fees": 119.98212967126466,
+      "modeled_slippage": 36.723510009764226,
+      "two_sided_notional": 36713.30575958252,
+      "average_gross_exposure": 0.9839366372820504,
+      "fill_count": 33,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 3.637978807091713e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 530.3,
+      "segments": {
+        "train": {
+          "total_return": 0.4666620706592375,
+          "max_drawdown": -0.10217973535621583
+        },
+        "replay": {
+          "total_return": 0.3995483562343771,
+          "max_drawdown": -0.19186528791893398
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    },
+    {
+      "key": "US_monthly_QUAL_MTUM_standard_zero",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "QUAL_MTUM",
+      "cost": "standard",
+      "claim": "zero",
+      "hypothesis_id": "hyp_aa9dbf71f375",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_e318389efa7e",
+      "artifact_id": "art_18a93056b6ff",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_18a93056b6ff",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.144,
+      "complete": true,
+      "final_value": 20526.64490142444,
+      "total_return": 1.052664490142444,
+      "calendar_cagr": 0.22856968507081588,
+      "native_annual_return": 0.22953939863284956,
+      "max_drawdown": -0.19186528791893398,
+      "sharpe": 1.3109610893572867,
+      "fees": 119.98212967126466,
+      "modeled_slippage": 36.723510009764226,
+      "two_sided_notional": 36713.30575958252,
+      "average_gross_exposure": 0.9839366372820504,
+      "fill_count": 33,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 3.637978807091713e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 530.3,
+      "segments": {
+        "train": {
+          "total_return": 0.4666620706592375,
+          "max_drawdown": -0.10217973535621583
+        },
+        "replay": {
+          "total_return": 0.3995483562343771,
+          "max_drawdown": -0.19186528791893398
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    },
+    {
+      "key": "US_monthly_QUAL_MTUM_stress_gross",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "QUAL_MTUM",
+      "cost": "stress",
+      "claim": "gross",
+      "hypothesis_id": "hyp_93a2d52d347f",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_0183036a30b7",
+      "artifact_id": "art_4a547c71d821",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_4a547c71d821",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.121,
+      "complete": true,
+      "final_value": 20246.343378898135,
+      "total_return": 1.0246343378898133,
+      "calendar_cagr": 0.2237438248719339,
+      "native_annual_return": 0.22469125458686157,
+      "max_drawdown": -0.192467658543806,
+      "sharpe": 1.2889072337712184,
+      "fees": 234.8136733633423,
+      "modeled_slippage": 72.85956008911101,
+      "two_sided_notional": 36409.62308413696,
+      "average_gross_exposure": 0.9822090448492479,
+      "fill_count": 28,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 3.637978807091713e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 495.2,
+      "segments": {
+        "train": {
+          "total_return": 0.4591536380186887,
+          "max_drawdown": -0.10089254612711418
+        },
+        "replay": {
+          "total_return": 0.3875402049087595,
+          "max_drawdown": -0.192467658543806
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    },
+    {
+      "key": "US_monthly_QUAL_MTUM_stress_zero",
+      "market": "US",
+      "horizon": "monthly",
+      "policy": "QUAL_MTUM",
+      "cost": "stress",
+      "claim": "zero",
+      "hypothesis_id": "hyp_5e0cc3f31d75",
+      "run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_c9346ec792c6",
+      "artifact_id": "art_5bb59304a3fa",
+      "status": "ok",
+      "bench": {
+        "status": "recorded",
+        "artifact_id": "art_5bb59304a3fa",
+        "bench_type": "initial"
+      },
+      "error": null,
+      "bench_rows": 1,
+      "elapsed_seconds": 3.147,
+      "complete": true,
+      "final_value": 20246.343378898135,
+      "total_return": 1.0246343378898133,
+      "calendar_cagr": 0.2237438248719339,
+      "native_annual_return": 0.22469125458686157,
+      "max_drawdown": -0.192467658543806,
+      "sharpe": 1.2889072337712184,
+      "fees": 234.8136733633423,
+      "modeled_slippage": 72.85956008911101,
+      "two_sided_notional": 36409.62308413696,
+      "average_gross_exposure": 0.9822090448492479,
+      "fill_count": 28,
+      "equity_rows": 877,
+      "target_cells_checked": 2631,
+      "max_target_error": 0.0,
+      "max_nav_error": 3.637978807091713e-12,
+      "max_cash_error": 0.0,
+      "hk_max_capacity_fraction_of_limit": null,
+      "average_closed_trade_holding_days": 495.2,
+      "segments": {
+        "train": {
+          "total_return": 0.4591536380186887,
+          "max_drawdown": -0.10089254612711418
+        },
+        "replay": {
+          "total_return": 0.3875402049087595,
+          "max_drawdown": -0.192467658543806
+        }
+      },
+      "independent_oos": false,
+      "deployment_qualified": false,
+      "timed_dividend_marks_verified": 0,
+      "contingent_merger_claims": [],
+      "remaining_unknown_right_realization": false
+    }
+  ],
+  "old_account_parity": [
+    {
+      "key": "US_monthly_QQQ_standard_gross",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_a2b87183eb06",
+      "maximum_account_error": 0.0
+    },
+    {
+      "key": "US_monthly_QQQ_standard_zero",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_7e59b3c104b7",
+      "maximum_account_error": 0.0
+    },
+    {
+      "key": "US_monthly_QQQ_stress_gross",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_b839d1e148af",
+      "maximum_account_error": 0.0
+    },
+    {
+      "key": "US_monthly_QQQ_stress_zero",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_984b1adf84d4",
+      "maximum_account_error": 0.0
+    },
+    {
+      "key": "US_monthly_MTUM_standard_gross",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_a08c80e1b789",
+      "maximum_account_error": 0.0
+    },
+    {
+      "key": "US_monthly_MTUM_standard_zero",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_83aa8f554dc2",
+      "maximum_account_error": 0.0
+    },
+    {
+      "key": "US_monthly_MTUM_stress_gross",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_a8464fba1560",
+      "maximum_account_error": 0.0
+    },
+    {
+      "key": "US_monthly_MTUM_stress_zero",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_3d77c3d536a1",
+      "maximum_account_error": 0.0
+    },
+    {
+      "key": "US_monthly_QUAL_MTUM_standard_gross",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_0f0c03d895a9",
+      "maximum_account_error": 0.0
+    },
+    {
+      "key": "US_monthly_QUAL_MTUM_standard_zero",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_557cae041053",
+      "maximum_account_error": 0.0
+    },
+    {
+      "key": "US_monthly_QUAL_MTUM_stress_gross",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_6648d38fe1bb",
+      "maximum_account_error": 0.0
+    },
+    {
+      "key": "US_monthly_QUAL_MTUM_stress_zero",
+      "old_run_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/conservative_native_20261106_v1/runtime/main_v1/runs/autopilot_86f8ee452cf8",
+      "maximum_account_error": 0.0
+    }
+  ],
+  "comparisons": [
+    {
+      "policy": "QQQ",
+      "cost": "standard",
+      "claim": "gross",
+      "candidate_cagr_increment": 0.12794267094841238,
+      "candidate_drawdown_improvement": -0.010056285025013545
+    },
+    {
+      "policy": "QQQ",
+      "cost": "standard",
+      "claim": "zero",
+      "candidate_cagr_increment": 0.12794267094841238,
+      "candidate_drawdown_improvement": -0.010056285025013545
+    },
+    {
+      "policy": "QQQ",
+      "cost": "stress",
+      "claim": "gross",
+      "candidate_cagr_increment": 0.10637053186625844,
+      "candidate_drawdown_improvement": -0.010418586777189098
+    },
+    {
+      "policy": "QQQ",
+      "cost": "stress",
+      "claim": "zero",
+      "candidate_cagr_increment": 0.10637053186625844,
+      "candidate_drawdown_improvement": -0.010418586777189098
+    },
+    {
+      "policy": "MTUM",
+      "cost": "standard",
+      "claim": "gross",
+      "candidate_cagr_increment": 0.13284056509245468,
+      "candidate_drawdown_improvement": -0.026986258370867877
+    },
+    {
+      "policy": "MTUM",
+      "cost": "standard",
+      "claim": "zero",
+      "candidate_cagr_increment": 0.13284056509245468,
+      "candidate_drawdown_improvement": -0.026986258370867877
+    },
+    {
+      "policy": "MTUM",
+      "cost": "stress",
+      "claim": "gross",
+      "candidate_cagr_increment": 0.11338281673604578,
+      "candidate_drawdown_improvement": -0.02646358260689019
+    },
+    {
+      "policy": "MTUM",
+      "cost": "stress",
+      "claim": "zero",
+      "candidate_cagr_increment": 0.11338281673604578,
+      "candidate_drawdown_improvement": -0.02646358260689019
+    },
+    {
+      "policy": "QUAL_MTUM",
+      "cost": "standard",
+      "claim": "gross",
+      "candidate_cagr_increment": 0.1722294193624876,
+      "candidate_drawdown_improvement": -0.04260092677854277
+    },
+    {
+      "policy": "QUAL_MTUM",
+      "cost": "standard",
+      "claim": "zero",
+      "candidate_cagr_increment": 0.1722294193624876,
+      "candidate_drawdown_improvement": -0.04260092677854277
+    },
+    {
+      "policy": "QUAL_MTUM",
+      "cost": "stress",
+      "claim": "gross",
+      "candidate_cagr_increment": 0.15342208639086308,
+      "candidate_drawdown_improvement": -0.04288640560164436
+    },
+    {
+      "policy": "QUAL_MTUM",
+      "cost": "stress",
+      "claim": "zero",
+      "candidate_cagr_increment": 0.15342208639086308,
+      "candidate_drawdown_improvement": -0.04288640560164436
+    }
+  ],
+  "financial_artifact_hashes": {
+    "US_monthly_QQQ_standard_gross": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_5eb72a096a18/artifacts/equity.csv": "fe76103748caab31ef0938c0bcd7843e138d0050a537a2602f1cc7018e08c0d2",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_5eb72a096a18/artifacts/fills.jsonl": "895a5e3e46f8cd0c9908a4a74ccfa2124d1fc177595e072efaf87df2ef5fd93a",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_5eb72a096a18/artifacts/target_positions.csv": "1fe362111b05793057c7222bd2d8940b605f51d9c315783eddee31a4794cb5c2",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_5eb72a096a18/artifacts/cash_account_journal.json": "44647456aa0c1d562b84f7f885c27244682de9f4a64ec94f0d3d9c5060943e00"
+    },
+    "US_monthly_QQQ_standard_zero": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_8195cd820de7/artifacts/equity.csv": "fe76103748caab31ef0938c0bcd7843e138d0050a537a2602f1cc7018e08c0d2",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_8195cd820de7/artifacts/fills.jsonl": "895a5e3e46f8cd0c9908a4a74ccfa2124d1fc177595e072efaf87df2ef5fd93a",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_8195cd820de7/artifacts/target_positions.csv": "1fe362111b05793057c7222bd2d8940b605f51d9c315783eddee31a4794cb5c2",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_8195cd820de7/artifacts/cash_account_journal.json": "44647456aa0c1d562b84f7f885c27244682de9f4a64ec94f0d3d9c5060943e00"
+    },
+    "US_monthly_QQQ_stress_gross": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_9d43adae3daf/artifacts/equity.csv": "661b8f066a614fb98ed6b87a9b79de590d03dad38fbd3e9591716d8087e02541",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_9d43adae3daf/artifacts/fills.jsonl": "7c6a978c54e7357c6e467bb0316487ad2b1d7d8149ae1c0b2463057f8029516d",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_9d43adae3daf/artifacts/target_positions.csv": "1fe362111b05793057c7222bd2d8940b605f51d9c315783eddee31a4794cb5c2",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_9d43adae3daf/artifacts/cash_account_journal.json": "ee311505828025038aa0627474db7376f1b49d9d866044f692b904a383fac9e9"
+    },
+    "US_monthly_QQQ_stress_zero": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_3fda2e32e22e/artifacts/equity.csv": "661b8f066a614fb98ed6b87a9b79de590d03dad38fbd3e9591716d8087e02541",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_3fda2e32e22e/artifacts/fills.jsonl": "7c6a978c54e7357c6e467bb0316487ad2b1d7d8149ae1c0b2463057f8029516d",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_3fda2e32e22e/artifacts/target_positions.csv": "1fe362111b05793057c7222bd2d8940b605f51d9c315783eddee31a4794cb5c2",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_3fda2e32e22e/artifacts/cash_account_journal.json": "ee311505828025038aa0627474db7376f1b49d9d866044f692b904a383fac9e9"
+    },
+    "US_monthly_MTUM_standard_gross": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_ddf69aa210b5/artifacts/equity.csv": "d0e59476d63a7702e7d27ee44eed487f9143c115481dc72a7354a3edbbb3fd8c",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_ddf69aa210b5/artifacts/fills.jsonl": "d4a7abd55e5e9f4958a9c0957c5559758c726b59e1b35cfb7769fef29f48c1a6",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_ddf69aa210b5/artifacts/target_positions.csv": "bd4af04eef8a26095a7402a8b96ac8503c5ffa4a013019c08b4b073051f7f68f",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_ddf69aa210b5/artifacts/cash_account_journal.json": "53618355296f85a54725ddc0757bc870e9e1f1b59ffc9a7813701c6e5b271904"
+    },
+    "US_monthly_MTUM_standard_zero": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_72fd02cf6dc3/artifacts/equity.csv": "d0e59476d63a7702e7d27ee44eed487f9143c115481dc72a7354a3edbbb3fd8c",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_72fd02cf6dc3/artifacts/fills.jsonl": "d4a7abd55e5e9f4958a9c0957c5559758c726b59e1b35cfb7769fef29f48c1a6",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_72fd02cf6dc3/artifacts/target_positions.csv": "bd4af04eef8a26095a7402a8b96ac8503c5ffa4a013019c08b4b073051f7f68f",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_72fd02cf6dc3/artifacts/cash_account_journal.json": "53618355296f85a54725ddc0757bc870e9e1f1b59ffc9a7813701c6e5b271904"
+    },
+    "US_monthly_MTUM_stress_gross": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_568dadd5a386/artifacts/equity.csv": "38836dcc86daa9283044a3ec31061c6eee4237a906ba732feec3fe924bbf54e9",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_568dadd5a386/artifacts/fills.jsonl": "d46415af34ba5dc35a3176d0b177ff0871729a96a614c3000d49e8f632b9ccef",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_568dadd5a386/artifacts/target_positions.csv": "bd4af04eef8a26095a7402a8b96ac8503c5ffa4a013019c08b4b073051f7f68f",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_568dadd5a386/artifacts/cash_account_journal.json": "455623ba01de1ba4b742779dc795e7795109c8cf084aca41081b7232e7b320c2"
+    },
+    "US_monthly_MTUM_stress_zero": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_9b6994e85c8f/artifacts/equity.csv": "38836dcc86daa9283044a3ec31061c6eee4237a906ba732feec3fe924bbf54e9",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_9b6994e85c8f/artifacts/fills.jsonl": "d46415af34ba5dc35a3176d0b177ff0871729a96a614c3000d49e8f632b9ccef",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_9b6994e85c8f/artifacts/target_positions.csv": "bd4af04eef8a26095a7402a8b96ac8503c5ffa4a013019c08b4b073051f7f68f",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_9b6994e85c8f/artifacts/cash_account_journal.json": "455623ba01de1ba4b742779dc795e7795109c8cf084aca41081b7232e7b320c2"
+    },
+    "US_monthly_QUAL_MTUM_standard_gross": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_8c5cc7c5c705/artifacts/equity.csv": "7b05611253b8f9ac166cf6c074acdecad181b185ee8542f0f06ed1a270965278",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_8c5cc7c5c705/artifacts/fills.jsonl": "3e09811eaa3127ecccf0821cb9998533c6b22d3cbacb2613a71914c9b08e489d",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_8c5cc7c5c705/artifacts/target_positions.csv": "36285a4c11b8210e49d53ff9031ae2d97bcb86cc6241a69071793f520c29c302",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_8c5cc7c5c705/artifacts/cash_account_journal.json": "19dca3b8e4a766d437b81be47b049a0396809d59caa4cb785bb71eeaf247b448"
+    },
+    "US_monthly_QUAL_MTUM_standard_zero": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_e318389efa7e/artifacts/equity.csv": "7b05611253b8f9ac166cf6c074acdecad181b185ee8542f0f06ed1a270965278",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_e318389efa7e/artifacts/fills.jsonl": "3e09811eaa3127ecccf0821cb9998533c6b22d3cbacb2613a71914c9b08e489d",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_e318389efa7e/artifacts/target_positions.csv": "36285a4c11b8210e49d53ff9031ae2d97bcb86cc6241a69071793f520c29c302",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_e318389efa7e/artifacts/cash_account_journal.json": "19dca3b8e4a766d437b81be47b049a0396809d59caa4cb785bb71eeaf247b448"
+    },
+    "US_monthly_QUAL_MTUM_stress_gross": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_0183036a30b7/artifacts/equity.csv": "72a1484d717a6853ad6dda95ba8e6bead41a5e82d214f611f13c9e0cd1123e2b",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_0183036a30b7/artifacts/fills.jsonl": "e4184d3b896dc4e032a92d9853c5afe7128c3301f6ba2bebda320a0028beaf96",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_0183036a30b7/artifacts/target_positions.csv": "36285a4c11b8210e49d53ff9031ae2d97bcb86cc6241a69071793f520c29c302",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_0183036a30b7/artifacts/cash_account_journal.json": "4c557db9975f3977ebc8a007bacc2cbc8e793a9baef186fc94949cb137221232"
+    },
+    "US_monthly_QUAL_MTUM_stress_zero": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_c9346ec792c6/artifacts/equity.csv": "72a1484d717a6853ad6dda95ba8e6bead41a5e82d214f611f13c9e0cd1123e2b",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_c9346ec792c6/artifacts/fills.jsonl": "e4184d3b896dc4e032a92d9853c5afe7128c3301f6ba2bebda320a0028beaf96",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_c9346ec792c6/artifacts/target_positions.csv": "36285a4c11b8210e49d53ff9031ae2d97bcb86cc6241a69071793f520c29c302",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/accounts_v1/runs/autopilot_c9346ec792c6/artifacts/cash_account_journal.json": "4c557db9975f3977ebc8a007bacc2cbc8e793a9baef186fc94949cb137221232"
+    }
+  },
+  "verification": {
+    "actual_sqlite_bench": true,
+    "source_hashes": true,
+    "native_account_audit": true,
+    "equity_rows": 10524,
+    "fills": 144,
+    "target_cells": 31572,
+    "maximum_nav_error": 7.275957614183426e-12,
+    "maximum_cash_error": 0.0
+  },
+  "verifier_sha256": "1ad78713abd60f942d9ac257a2b3859ba95f22f2e1419fb1976b7e1a9c7ad1e2",
+  "independent_oos": false,
+  "broader_goal_complete": false,
+  "orders_submitted": 0,
+  "services_changed": 0
+}

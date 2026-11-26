@@ -59,6 +59,32 @@ The pure `paper_trade_step` agent/MCP tool and `vibe-trading paper step payload.
 remain stateless and accept historical dates for reproducible research. Their
 orders mode requires a single date. Saved accounts enforce forward-only dates.
 
+## Local native next-open replay adapter
+
+`NativeNextOpenStep` in `native_next_open.py` is an opt-in local extension for
+the existing `PaperAccounts(path=..., step=...)` callable seam. It supports an
+admitted local US cash bundle with an explicit daily rebalance calendar and
+either native holdings-selector interface, including the timestamped variant.
+The default CLI/Web close matcher is unchanged.
+
+The adapter delegates every price, fill, fee, corporate action, settlement and
+cash-retry order to `GlobalEquityEngine`. Each advance reconstructs the bounded
+prefix in native `continuing=True` mode: no artificial terminal liquidation or
+terminal cancellation of still-live buy intents. Full-prefix reconstruction
+retains original campaign cost/entry fees and retry clocks across restarts.
+Raw/feature prefixes, used settlement dates, model hashes, native checkpoints,
+decisions and fills must match the committed history. An immutable bundle may
+be replaced by an admitted extension only when those prefix checks still pass;
+the fixed source universe and financial configuration cannot change.
+
+This is an execution replay interface, not prospective data admission, decision
+sealing, deployment approval or independent profitability evidence. Its result
+is explicitly labelled `native_execution_replay`. Profit-giveback guards,
+optimizers, target panels and other markets are not supported by this adapter.
+The persistent account's normal wall-clock/revision/atomic-commit guards still
+apply. Historical engineering rehearsals use a separate test ledger and clock;
+they must not be presented as forward paper performance.
+
 ## Strategy contract
 
 Place a Python file under `<runtime_root>/strategies/`. The `SignalEngine` class

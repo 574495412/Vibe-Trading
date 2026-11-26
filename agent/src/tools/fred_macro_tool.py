@@ -19,6 +19,8 @@ never hit un-throttled.
 from __future__ import annotations
 
 import json
+from datetime import date as calendar_date
+from math import isfinite
 import logging
 from typing import Any
 
@@ -97,6 +99,14 @@ class FredMacroTool(BaseTool):
                 ),
                 "default": _DEFAULT_LIMIT,
             },
+            "as_of_date": {
+                "type": "string",
+                "description": (
+                    "Optional historical YYYY-MM-DD snapshot. Pins both FRED "
+                    "realtime_start and realtime_end and retains response vintage "
+                    "bounds. Observation dates are not publication timestamps."
+                ),
+            },
         },
         "required": ["series_id"],
     }
@@ -153,6 +163,17 @@ class FredMacroTool(BaseTool):
         if end_date is not None:
             params["observation_end"] = end_date
 
+        as_of = kwargs.get("as_of_date")
+        if as_of is not None:
+            if not _strict_date(as_of):
+                return _error("as_of_date must be a valid YYYY-MM-DD date")
+            if end_date is not None and (not _strict_date(end_date) or end_date > as_of):
+                return _error("Historical observation end must not be after as_of_date")
+            if start_date is not None and (not _strict_date(start_date) or start_date > (end_date or as_of)):
+                return _error("Historical observation start must not be after the snapshot window")
+            params.update(realtime_start=as_of, realtime_end=as_of)
+            params["observation_end"] = end_date or as_of
+
         try:
             payload = throttled_get_json(
                 _OBSERVATIONS_URL,
@@ -167,6 +188,11 @@ class FredMacroTool(BaseTool):
             return _error(f"fred observations request failed: {exc}")
 
         observations = _parse_observations(payload)
+        if as_of is not None:
+            try:
+                observations = _parse_vintage_observations(payload, as_of)
+            except ValueError as exc:
+                return _error(str(exc))
         if not observations:
             return _error(f"no observations found for series '{series_id}'")
 
@@ -186,6 +212,9 @@ class FredMacroTool(BaseTool):
                 "truncated": truncated,
                 "limit": limit,
             }
+            if as_of is not None:
+                data.update(vintage_as_of=as_of, publication_timestamps_available=False,
+                            vintage_note="Date-level FRED snapshot; observation date is not the release/first-seen clock")
             if truncated:
                 reason = "result character budget" if count < min(limit, available) else "observation limit"
                 remedy = "narrow the date window"
@@ -229,6 +258,33 @@ def _parse_observations(payload: Any) -> list[dict]:
         if record is not None:
             out.append(record)
     return out
+
+
+def _strict_date(value: Any) -> bool:
+    if not isinstance(value, str) or len(value) != 10:
+        return False
+    try:
+        return calendar_date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
+
+
+def _parse_vintage_observations(payload: Any, as_of: str) -> list[dict]:
+    """Require explicit server vintage bounds for every historical observation."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("observations"), list):
+        raise ValueError("Historical FRED response has no observations array")
+    result = []
+    for row in payload["observations"]:
+        if not isinstance(row, dict) or not all(_strict_date(row.get(k)) for k in ("date", "realtime_start", "realtime_end")):
+            raise ValueError("Historical FRED response lacks valid observation/vintage dates")
+        start, end = row["realtime_start"], row["realtime_end"]
+        if not start <= as_of <= end or row["date"] > as_of:
+            raise ValueError("Historical FRED response lies outside the requested snapshot")
+        value = _to_number(row.get("value"))
+        if value is not None and not isfinite(value):
+            raise ValueError("Historical FRED response has a nonfinite value")
+        result.append(dict(date=row["date"], value=value, realtime_start=start, realtime_end=end))
+    return result
 
 
 def _normalize_observation(row: Any) -> dict | None:

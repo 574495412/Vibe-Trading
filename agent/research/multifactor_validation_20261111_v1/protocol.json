@@ -1,0 +1,100 @@
+{
+  "version": "multifactor_validation_20261111_v1",
+  "purpose": "Stronger native ETF controls and prespecified uncertainty for the previously revalidated reference",
+  "prior_reference_outcomes_seen": true,
+  "new_control_or_uncertainty_outcomes_seen": 0,
+  "reference_campaign": "acceleration_filing_revalidation_20261111_v1",
+  "markets": {
+    "US": {
+      "start": "2023-04-03",
+      "end": "2026-09-30",
+      "replay_split": "2025-01-01",
+      "top_k": 1,
+      "budget": 1.0,
+      "policies": [
+        "QQQ",
+        "MTUM",
+        "QUAL_MTUM"
+      ]
+    }
+  },
+  "policies": {
+    "QQQ": "Fixed QQQ 100%, original monthly calendar",
+    "MTUM": "Fixed MTUM100%, original monthly calendar",
+    "QUAL_MTUM": "Fixed QUAL50%/MTUM50%, original monthly calendar"
+  },
+  "allocations": {
+    "QQQ": {
+      "QQQ.US": 1.0
+    },
+    "MTUM": {
+      "MTUM.US": 1.0
+    },
+    "QUAL_MTUM": {
+      "QUAL.US": 0.5,
+      "MTUM.US": 0.5
+    }
+  },
+  "native_account_horizons": [
+    "monthly"
+  ],
+  "costs": [
+    "standard",
+    "stress"
+  ],
+  "claim_scenarios": [
+    "gross",
+    "zero"
+  ],
+  "uncertainty": {
+    "source": "Actual native monthly NAV log increments, initial capital seeded, terminal liquidation included",
+    "paired": true,
+    "method": "Circular moving-block bootstrap, same block indices for both paths",
+    "primary_block_months": 6,
+    "sensitivity_block_months": [
+      3,
+      12
+    ],
+    "n_bootstrap": 1000000,
+    "seed": 20261111,
+    "confidence": 0.95,
+    "primary_family_size": 8,
+    "family_sensitivity": [
+      80,
+      800
+    ],
+    "annualization": "N monthly increments / actual observed calendar years, matching native calendar CAGR point difference",
+    "primary_statistic": "Absolute candidate-minus-benchmark calendar CAGR spread",
+    "primary_comparisons": [
+      "SPY",
+      "QQQ",
+      "MTUM",
+      "QUAL_MTUM"
+    ],
+    "costs": [
+      "standard",
+      "stress"
+    ],
+    "gross_zero_duplicate_paths": "Verify identical paths, use zero once for statistics, do not count scenarios as independent trials",
+    "selection_adjustment": "Bonferroni percentile-tail sensitivity only; not a complete correction for the unknown entire research search",
+    "interpretation": "Bootstrap intervals estimate uncertainty of already observed native account returns; no new strategy/account simulation, no new OOS claim"
+  },
+  "limitations": [
+    "All strategies previously studied on observed history; wider search and prior winner-selection bias remain",
+    "Fixed2022 cohort for the reference, ETF universe distinct but same capital and economic contract",
+    "Archived source prices/dividends/settlement, additional personal taxes and live execution unverified",
+    "HK disclosure source probing is data preparation only until historical release timestamps and identities are authenticated",
+    "No orders, deployment, new broker paper account or changes to running services"
+  ],
+  "prior_control_summaries_seen": true,
+  "independent_oos": false,
+  "research_sources": [
+    "https://github.com/HKUDS/Vibe-Trading/blob/dbff8165f47401db4c3ec98acdf0577acdf87aa6/agent/src/skills/strategy-dev-manager/SKILL.md"
+  ],
+  "policy_overrides": {
+    "QUAL_MTUM": {
+      "top_k": 2,
+      "budget": 1.0
+    }
+  }
+}

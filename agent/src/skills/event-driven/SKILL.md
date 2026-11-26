@@ -5,6 +5,109 @@ category: strategy
 ---
 # Event-Driven Strategy
 
+## Local financial-dictionary excerpt uncertainty
+
+The native `earnings_uncertainty` loader validates a pre-window LM2014
+transcription and the original selected earnings issuer/excerpt/knowledge
+clock before counting uncertainty-word occurrences. It reuses existing source
+events and first64 eligible sentences; no new news coverage is implied.
+The research direction is a local hypothesis, not a source trading result or
+an LLM's interpretation. Missing source stays unknown, while zero requires
+an admitted excerpt containing no matching word. See the loader's `.md`.
+
+## Local source-explicit issuer policy links
+
+`backtest.loaders.issuer_policy_news.issuer_policy_news_at` validates exact
+source bytes, issuer consistency, evidence spans and available document/review
+versions. A newer unreviewed version invalidates its predecessor's association.
+This sparse input ledger assigns no sentiment or score, certifies no semantic
+inference or continuous news coverage, and never propagates a company policy
+to other sector names. See `backtest/loaders/issuer_policy_news.md` for its
+contract and the two-case SEC source/clock checkpoint. It is a local extension,
+not an upstream feature or a strategy backtest.
+
+## Local daily compatibility-feed experiment
+
+`backtest.loaders.gdelt_daily_news` owns the separate GKG1.0daily file contract.
+This feed groups articles into namesets and lacks65language live translation;
+do not label its rows individual2.1articles or mix its availability clocks with
+15minute batches. Whole-nameset tone is an average over source documents and
+does not establish relevance or sentiment for a mentioned issuer.
+
+The fixed2022legal-name feature experiment in
+`company_news_daily_native_20261112_v1` admitted41of42source snapshots for the
+original monthly decisions and retained one unknown source day. All8native
+funded accounts/initial benches completed with exact standard/stress baseline
+replicas;all three new score policies failed the50%/25% target. The rejected
+features are local source characteristics,not successful economic news signals.
+
+## Local extension: historical archives with exact clocks
+
+`backtest.loaders.historical_events.score_historical_events` accepts explicit
+`published_at` and `available_at` timezone-aware instants, stable event/version
+identities, source URLs and content hashes. It evaluates knowledge at actual
+venue closes, including early closes. Revisions supersede prior versions only
+after their own availability. Complete source coverage is declared separately;
+missing coverage stays unknown rather than becoming a zero-news signal.
+Market-wide and company source coverage cannot certify one another.
+
+`enrich_with_historical_events` supplies supported `event_score`, `event_count`
+and coverage columns for SignalEngine input preparation. This local historical
+contract complements the legacy RSS date schema. A current feed query alone
+cannot establish complete historical coverage or original article versions.
+Fixed current-model LLM sentiment labels may contain hindsight or model-memory
+bias; document model vintage/training boundaries before historical return use.
+
+`macro_news_native_20261112_v1` first freezes official FOMC action-direction
+events (publication plus a conditional one-hour processing delay) and tests a
+monthly risk gate through native funded accounts. Policy action is not policy
+surprise without contemporaneous expectations. Shared macro signals are not
+independent cross-sectional stock observations; use native event studies and
+funded portfolio checks rather than repeating one event across every stock.
+
+`macro_response_native_20261112_v1` additionally tests cross-stock strength
+after completed macro windows, using112 original BLS publications and30 FOMC
+statements. It is a local daily persistence hypothesis, not the literature's
+pre-FOMC drift, a consensus surprise measure or a historical NLP sentiment model.
+All8 native account benches completed; the frozen blend underperformed baseline.
+
+Historical company-news admission remains separate. The bounded GKG2.1 probes
+in `company_news_admission_20261112_v1` captured3439 article metadata rows across
+two files, with one404 batch. These are neither complete history nor3439
+issuer-matched news events. Correct organization fields are13/14 zero-based;
+the initial persons-field indexing error and corrected metadata are retained.
+Document-wide tone, unverified historical file availability and undated entity
+strings do not qualify as company sentiment. No such inputs entered accounts.
+
+## Local extension: GKG2.1 source admission
+
+`backtest.loaders.gdelt_news` validates selected original GKG web-article
+metadata, archive/record hashes and declared15minute coverage buckets. The
+provider's record ID can collide across different articles; retain that ID
+but use a hash of source URL and exact raw record bytes as the primary identity.
+Exact duplicate raw records merge once. Selected fields require strict UTF8;
+invalid bytes in unused XML/GCAM are counted without altering selected fields.
+No full-text or issuer-specific sentiment claim follows from these metadata.
+
+`match_dated_organizations` uses exact case/punctuation-normalized aliases with
+separate knowledge clocks and half-open validity intervals. Ambiguous aliases
+remain unresolved. Multiple-issuer mentions do not allocate document tone to
+individual stocks. Dated original-filer names are candidate evidence; a prior
+anchor alone cannot certify continuous name validity or article relevance.
+
+`company_news_day_native_20261112_v1` completed96/96 source buckets for one
+24hour probe at the first2023monthly decision. It retained217128 selected
+article records,including2675 rows whose provider IDs collide. Exact2022filer
+names yielded4246 candidate company mentions in3132 articles across308 symbols;
+829 articles mention multiple issuers. This is one source-window feasibility
+checkpoint,not complete account-window coverage or a validated news factor.
+The initial transport/parser failures and source corrections remain retained;
+all21 re-fetched archives matched their original hashes. No news-based account
+returns or sentiment model predictions were added.29 targeted tests passed.
+
+The native shared HTTP helper supports opt-in streaming for bounded source
+archive admission. Its default GET call contract remains unchanged.
+
 ## Purpose
 
 Uses event information such as news, announcements, and macro policy updates. The LLM analyzes sentiment and impact magnitude to generate event-driven trading signals. Event data is managed in CSV format, and technical signals are combined with event signals through weighted aggregation to form the final trading decision.

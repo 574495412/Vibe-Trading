@@ -1,0 +1,10 @@
+from write_plan import write,row
+write('review_plan_32_39.json',[
+ row(32,'On August 19, 2024, the Board of Directors','at any time.',change='new',date='2024-08-19',date_text='August 19, 2024',note='New500m;priorremainingzero,notnew500mexecuted;noexplicitreplacementclause.'),
+ row(33,"On August 27, 2024, HP's Board",'at HP’s discretion.',change='increase',date='2024-08-27',date_text='August 27, 2024',note='Increaseto10btotalinclusiveoldremaining;not10bincrement. ApprovalAug27vsAug28news.'),
+ row(34,"On September 5, 2024, the Company's Board",'its current senior secured credit facilities.',change='increase',date='2024-09-05',date_text='September 5, 2024',note='Existingprogramincreasedby2badditional,excludesoldremaining;retainsborrowinglimitsandBerkshireagreement,notexecutedcash.'),
+ row(35,'On September 12, 2024, U.S. Bancorp','terminated effective on September 12, 2024.',change='replacement',effective='2024-09-13',effective_text='September 13, 2024',note='New5bstartsSep13;oldterminatesSep12;announcementSep12notexplicitboardapprovalday.'),
+ row(36,'On September 12, 2024, the Board of Directors','at any time.',change='additional',date='2024-09-12',date_text='September 12, 2024',note='1.5badditionaltoold190mremaining;fiveyeartermnotexactstart;noexecutedquantity.'),
+ row(37,'On September 18, 2024, the Board approved','and other factors.',change='increase',date='2024-09-18',date_text='September 18, 2024',note='4bto6btotalincrease;2.57bcosthistoricallyreportednotparsedorcertifiedasthisauthorizationexecuted.'),
+ row(38,'During the third quarter of 2024, the Company repurchased','market conditions and other factors.',change='new',note='New500mafterold150mprogramfullyused;oldreportedpurchasesnotcurrentnewexecution.Noexactnewapprovalday;unrelatedWSOP500msaleproceedsnotbuybackcapacity.'),
+ row(39,'On October 25, 2024, the Board authorized','at any time.',change='additional',date='2024-10-25',date_text='October 25, 2024',note='1bincrementalto422.4munused;approvalOct25vsfilingOct28.')])

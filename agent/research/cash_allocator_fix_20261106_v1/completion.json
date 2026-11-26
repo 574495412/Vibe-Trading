@@ -1,0 +1,63 @@
+{
+  "status": "ALLOCATOR_FIX_VERIFIED_NOT_STRATEGY_ADMITTED",
+  "at_utc": "2026-11-06T02:14:11.254337+00:00",
+  "files_sha256": {
+    "run.py": "3d841299dd959d60979f33f8428cdc17bfe0e1e4b48fb10701435bf22c3aae4e",
+    "test_allocator.py": "6bcfb2e9689e92d2876293cbd843f8c9e3710e70bb24f7bbc53848287b8769f7",
+    "RESEARCH_GOAL.md": "f8eff2f4d2c076b97b29cc1f8a7d8693faee793228ad2d97a92547aa0b94b78a",
+    "rounding.py": "4b0c0fdfe0b3149e4aa8ad112f480a854f6b52fbb70ca1b915257fda53e214ae",
+    "README.md": "e36346e3fa91a3124fb0c109810a3583b9eb1f77126fec19a7d5cd3463fe2a44",
+    "engine.py": "3e1ff4155fa00fe53358e67187940c05f6585982cd924c65c5dbd1b424ec6c84",
+    "verification_summary.json": "98736430541953352df96077d865e6f4965349787075366d85f46ad482ed376c",
+    "protocol.json": "c16160c8fcbf24ede9be8561890823cb2d62ad9b5640f88755dfd340fb873488",
+    "results_summary.json": "30cfed5a175b842f302c54d3b20203201750c15e3534786ff16333627de00fd6",
+    "verify_accounts.py": "56933c5701d30485d20fa1d48ae169ed169ded6da306fcea56cb8d97bf3e1795",
+    "allocator.py": "7c95deca327ceed43de481aecb3405a0b68db5a84929a25a7317feee73e607f4"
+  },
+  "verification": {
+    "status": "PASS",
+    "daily_states": 72112,
+    "fills": 26721,
+    "target_decisions": 3460,
+    "max_cash_nav_error_usd": "0",
+    "full_account_cagr_checks": 72,
+    "behavior_tests": 3,
+    "seeded_random_budget_cases": 150,
+    "sockets_disabled_during_tests": true,
+    "source_hashes_checked": 104,
+    "prior_seals_unchanged": true,
+    "native_parity_claimed": false
+  },
+  "scenarios": 80,
+  "complete": 72,
+  "partial": 8,
+  "protected_release_rechecked": {
+    "sha256": "3d16b37afa290eaffd475e7c4ba39cfe596ab0bbd28fce841e72f1fe312fe5ac",
+    "paper_execution_enabled": true,
+    "real_orders_enabled": false,
+    "protected_source_count": 4,
+    "protected_source_hashes_match": true
+  },
+  "service_snapshot": [
+    {
+      "id": "longbridge-paper-10000",
+      "phase": "WAIT_MONTH_END",
+      "alive": true,
+      "execution_enabled": true,
+      "broker_verified": true,
+      "notification_accepted": true,
+      "capital_usd": "10000",
+      "checked_at_utc": "2026-11-06T02:13:06.653039+00:00",
+      "strategy_orders": "0",
+      "strategy_fill_quantity": "0",
+      "first_execution_session": "2026-12-01",
+      "positions": {
+        "QUAL.US": "0",
+        "MTUM.US": "0"
+      }
+    }
+  ],
+  "real_orders_submitted": 0,
+  "existing_service_modified": false,
+  "committed_or_pushed": false
+}

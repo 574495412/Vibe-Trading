@@ -1,0 +1,267 @@
+{
+  "at_utc": "2026-11-06T06:30:15.878632+00:00",
+  "branch": "codex/high-quality-factor-research",
+  "head": "31f0253a2dc32c0f46cae2fbd2408deea7d4db3e",
+  "dirty_tree": [
+    "M agent/backtest/engines/base.py",
+    " M agent/backtest/engines/global_equity.py",
+    " M agent/backtest/loaders/local_loader.py",
+    " M agent/research/return_risk_rd_20261106_v1/EVALUATION_PROTOCOL.md",
+    " M agent/src/core/runner.py",
+    " M agent/src/tools/backtest_tool.py",
+    " M agent/src/trading/longbridge_etf_paper.py",
+    " M agent/src/trading/longbridge_paper_execution.py",
+    " M agent/src/trading/longbridge_paper_runtime.py",
+    " M agent/tests/factors/test_core_registry.py",
+    " M agent/tests/test_backtest_records_bench.py",
+    " M agent/tests/test_local_loader.py",
+    " M agent/tests/test_longbridge_etf_paper.py",
+    "?? agent/backtest/engines/us_cash_account.py",
+    "?? agent/research/cash_allocator_fix_20261106_v1/",
+    "?? agent/research/earnings_factor_rd_20261106_v1/",
+    "?? agent/research/funding_execution_rd_20261106_v1/",
+    "?? agent/research/multisource_factor_rd_20261106_v1/",
+    "?? agent/research/native_factor_migration_20261106_v1/",
+    "?? agent/research/paper_factor_rd_20261106_v1/",
+    "?? agent/research/return_risk_rd_20261106_v1/.gitignore",
+    "?? agent/research/return_risk_rd_20261106_v1/OFFICIAL_REGISTRATION.md",
+    "?? agent/research/return_risk_rd_20261106_v1/README.md",
+    "?? agent/research/return_risk_rd_20261106_v1/RISK_RESEARCH.md",
+    "?? agent/research/return_risk_rd_20261106_v1/WORK_LOG.md",
+    "?? agent/research/return_risk_rd_20261106_v1/acceptance.json",
+    "?? agent/research/return_risk_rd_20261106_v1/analyze_results.py",
+    "?? agent/research/return_risk_rd_20261106_v1/audit_existing.py",
+    "?? agent/research/return_risk_rd_20261106_v1/baseline.py",
+    "?? agent/research/return_risk_rd_20261106_v1/baseline_protocol.json",
+    "?? agent/research/return_risk_rd_20261106_v1/baseline_report.md",
+    "?? agent/research/return_risk_rd_20261106_v1/baseline_v1.py",
+    "?? agent/research/return_risk_rd_20261106_v1/gap_evidence.json",
+    "?? agent/research/return_risk_rd_20261106_v1/metrics_diagnostics.json",
+    "?? agent/research/return_risk_rd_20261106_v1/official_registration_summary.json",
+    "?? agent/research/return_risk_rd_20261106_v1/register_official.py",
+    "?? agent/research/return_risk_rd_20261106_v1/results_summary.json",
+    "?? agent/research/return_risk_rd_20261106_v1/review.md",
+    "?? agent/research/return_risk_rd_20261106_v1/review_baseline.py",
+    "?? agent/research/return_risk_rd_20261106_v1/review_sell_fee_sensitivity_verification.json",
+    "?? agent/research/return_risk_rd_20261106_v1/review_verification_v1.json",
+    "?? agent/research/return_risk_rd_20261106_v1/review_verification_v2.json",
+    "?? agent/research/return_risk_rd_20261106_v1/risk_stress.json",
+    "?? agent/research/return_risk_rd_20261106_v1/risk_stress.py",
+    "?? agent/research/return_risk_rd_20261106_v1/sell_fee_sensitivity_comparison.json",
+    "?? agent/research/return_risk_rd_20261106_v1/sell_fee_sensitivity_protocol.json",
+    "?? agent/research/return_risk_rd_20261106_v1/source_audit.md",
+    "?? agent/research/return_risk_rd_20261106_v1/source_manifest.json",
+    "?? agent/research/return_risk_rd_20261106_v1/test_baseline.py",
+    "?? agent/research/return_risk_rd_20261106_v1/upstream/",
+    "?? agent/research/return_risk_rd_20261106_v1/verification_summary.json",
+    "?? agent/research/source_strategy_rd_20261106_v1/",
+    "?? agent/research/us_factor_promotion_20261104/snapshots/20261105T210515.548426Z/",
+    "?? agent/src/factors/zoo/core/clenow_momentum90.py",
+    "?? agent/src/factors/zoo/core/community_hqm.py",
+    "?? agent/src/factors/zoo/core/downside_beta12.py",
+    "?? agent/src/factors/zoo/core/earnings_common_rank.py",
+    "?? agent/src/factors/zoo/core/equity_fip_id.py",
+    "?? agent/src/factors/zoo/core/equity_fip_pret.py",
+    "?? agent/src/factors/zoo/core/equity_max_month.py",
+    "?? agent/src/factors/zoo/core/momentum_common_rank.py",
+    "?? agent/src/trading/longbridge_hk_paper.py",
+    "?? agent/tests/test_frozen_common_factor_ranks.py",
+    "?? agent/tests/test_longbridge_hk_paper.py",
+    "?? agent/tests/test_multisource_factors.py",
+    "?? agent/tests/test_paper_equity_factors.py",
+    "?? agent/tests/test_us_equity_execution_contract.py"
+  ],
+  "protected_services": [
+    {
+      "release_path": "/Users/chrise/.vibe-trading/longbridge-paper-10000/execution_release.json",
+      "release_sha256": "3001d0e8b4166b59e389cbbb1f25e8bd84fb0f23124a510b88ec7de5b419302f",
+      "status_path": "/Users/chrise/.vibe-trading/longbridge-paper-10000/status.json",
+      "status_snapshot": {
+        "checked_at_utc": "2026-11-06T06:29:12.792427+00:00",
+        "broker_authenticated": true,
+        "paper_environment_verified": true,
+        "server_paper_guard_enabled": true,
+        "state": "INITIAL_TARGET_READY_WAIT_OPEN",
+        "orders_enabled": true,
+        "real_orders_enabled": false,
+        "orders_submitted_by_service": 0,
+        "strategy_capital_usd": "10000",
+        "strategy": {
+          "MTUM.US": "0.5",
+          "QUAL.US": "0.5"
+        },
+        "first_decision_session": "2026-11-05",
+        "first_execution_session": "2026-11-06",
+        "execution_validation": "BROKER_PAPER_ROUND_TRIP_AND_RESTART_PASSED",
+        "strategy_return": null,
+        "cash_by_currency": [
+          {
+            "currency": "USD",
+            "available_cash": "-4.07",
+            "settling_cash": "-0.05",
+            "frozen_cash": "4.02"
+          },
+          {
+            "currency": "HKD",
+            "available_cash": "703095.69",
+            "settling_cash": "-24600.00",
+            "frozen_cash": "50.50"
+          }
+        ],
+        "existing_positions": [
+          {
+            "symbol": "3988.HK",
+            "quantity": "4000",
+            "available_quantity": "4000"
+          },
+          {
+            "symbol": "3690.HK",
+            "quantity": "900",
+            "available_quantity": "900"
+          }
+        ],
+        "broker_orders": [
+          {
+            "order_id": "1303239782121345025",
+            "symbol": "3988.HK",
+            "status": "OrderStatus.Filled"
+          }
+        ],
+        "today_orders_count": 1,
+        "today_executions_count": 1,
+        "usd_available_cash": "-4.07",
+        "broker_buy_limits": {
+          "MTUM.US": {
+            "cash_max_qty": "0",
+            "margin_max_qty": "3523"
+          },
+          "QUAL.US": {
+            "cash_max_qty": "0",
+            "margin_max_qty": "4025"
+          }
+        },
+        "indicative_prices": {
+          "MTUM.US": "62.600",
+          "QUAL.US": "54.790"
+        },
+        "quotes_received_at_utc": "2026-11-06T06:29:14.608370+00:00",
+        "execution_active": true,
+        "funding_mode": "USER_AUTHORIZED_PAPER_HKD_COLLATERAL_USD_TRADES",
+        "strategy_orders": 0,
+        "strategy_open_orders": 0,
+        "strategy_fill_quantity": "0",
+        "strategy_positions": {
+          "MTUM.US": "0",
+          "QUAL.US": "0"
+        },
+        "strategy_cash_usd": "10000",
+        "indicative_nav_usd": "10000.000",
+        "performance_status": "BROKER_FILLS_ONLY_FINANCING_AND_CORPORATE_CASH_REQUIRE_ATTRIBUTION",
+        "drawdown35_alert": false,
+        "service_pid": 66776,
+        "service_started_at_utc": "2026-11-06T06:04:44.618210+00:00",
+        "service_mode": "BROKER_PAPER_ETF",
+        "source_sha256": "cd942011b6f5740c4b84a9dfc79ee7c49169ba40e1c721bdb023fe64c427d34f",
+        "notification": {
+          "delivery_accepted": true,
+          "deduplicated": true
+        }
+      }
+    },
+    {
+      "release_path": "/Users/chrise/.vibe-trading/longbridge-paper-hk-100000/execution_release.json",
+      "release_sha256": "8c0cb2170c87df37cc6859373cbbf9fb7d122e598eec9f688f0cd9729c9fd5e6",
+      "status_path": "/Users/chrise/.vibe-trading/longbridge-paper-hk-100000/status.json",
+      "status_snapshot": {
+        "checked_at_utc": "2026-11-06T06:29:29.185386+00:00",
+        "state": "HK_TARGET_FILLED_OBSERVING",
+        "authenticated_paper": true,
+        "real_orders_enabled": false,
+        "capital_hkd": "100000",
+        "strategy_orders": 1,
+        "strategy_open_orders": 0,
+        "strategy_positions": {
+          "1.HK": "0",
+          "5.HK": "0",
+          "388.HK": "0",
+          "700.HK": "0",
+          "939.HK": "0",
+          "941.HK": "0",
+          "1299.HK": "0",
+          "1398.HK": "0",
+          "2318.HK": "0",
+          "3988.HK": "4000"
+        },
+        "strategy_cash_hkd": "75400.0000",
+        "targets": {
+          "2026-11-05": {
+            "created_at_utc": "2026-11-06T06:09:32.855513+00:00",
+            "decision_session": "2026-11-05",
+            "execution_session": "2026-11-06",
+            "initial_entry": true,
+            "source_path": "/Users/chrise/GitHub/Vibe-Trading/research/hk_factor_promotion_20261104/observations_live/20261105T090001.818882Z/observation.json",
+            "source_sha256": "49c1a2d9f82b554724c96b49e9c7b21b55fbacaa8cd693ba423ac0f95869b88b",
+            "quantities": {
+              "5.HK": "0",
+              "3988.HK": "4000",
+              "1.HK": "0"
+            },
+            "decision_prices": {
+              "5.HK": "141.1",
+              "3988.HK": "6.09",
+              "1.HK": "71.25"
+            },
+            "capacity": {
+              "5.HK": "21200",
+              "3988.HK": "298000",
+              "1.HK": "12500"
+            },
+            "weights": {
+              "0005.HK": 0.26666666666666666,
+              "3988.HK": 0.26666666666666666,
+              "0001.HK": 0.26666666666666666
+            }
+          }
+        },
+        "drawdown35_alert": false,
+        "native_source_fresh": true,
+        "initial_execution_session": "2026-11-06",
+        "performance_status": "BROKER_FILLS_ONLY_CASH_EVENTS_REQUIRE_ATTRIBUTION",
+        "service_pid": 67410
+      }
+    }
+  ],
+  "protected_files": [
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_etf_paper.py",
+      "sha256": "66650cafc513032d45690605e922ec39f71c1adee15530e729ab9dfbbef82438"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_paper_runtime.py",
+      "sha256": "cd942011b6f5740c4b84a9dfc79ee7c49169ba40e1c721bdb023fe64c427d34f"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_paper_execution.py",
+      "sha256": "a8fe494d2007f14bb15dd76b7d122d536bfa843b4fce00b584dbc557ea13e161"
+    },
+    {
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/src/trading/longbridge_hk_paper.py",
+      "sha256": "80b32e33592b1f0c404cd050a1e6949833766f75c996aa4d5804b2e70a9667ab"
+    },
+    {
+      "path": "/Users/chrise/Library/LaunchAgents/com.vibetrading.longbridge-paper-10000.plist",
+      "sha256": "8b9453f575a8704613a7bd3ae1093fd67b1c53765aacc41050b75345078b1d20"
+    },
+    {
+      "path": "/Users/chrise/Library/LaunchAgents/com.vibetrading.longbridge-paper-hk-100000.plist",
+      "sha256": "2103748e6320d025665047d062c152d689d6ddbf35e202611326cce834440d5c"
+    }
+  ],
+  "authorization": "isolated research only; no service changes or broker calls",
+  "prior_batches": [
+    "native_factor_migration_20261106_v1",
+    "paper_factor_rd_20261106_v1",
+    "multisource_factor_rd_20261106_v1",
+    "factor_etf_combinations_20261105_v1"
+  ]
+}

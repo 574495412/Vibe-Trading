@@ -1,0 +1,10 @@
+from write_plan import write,row
+write('review_plan_32_39.json',[
+ row(32,'On July 23, 2025, Bank of America Corporation','which will expire on August 1, 2025.',change='replacement',effective='2025-08-01',effective_text='August 1, 2025',note='40breplaces2024program;Aug1startdistinctfromcurrentunknownapprovalday.LaterfilingspecificJul24,2024oldboarddatecannotbackfillfrozen2024review.'),
+ row(33,'On July 23, 2025, we announced','at any time.',change='additional',note='Additional400mseparatefromApril400m;similaramountnotduplicatenews;noexactapprovalday.'),
+ row(34,'On July 22, 2025, The Board of Directors of Teledyne authorized','authorized by the Board of Directors.',change='replacement',date='2025-07-22',date_text='July 22, 2025',note='2bnewprogramsupersedesprioropenprograms;approvalJul22vsJul23release.'),
+ row(35,'The Company announced that its Board of Directors approved a new share repurchase program on July 24, 2025','may be suspended or discontinued at any time.',change='additional',date='2025-07-24',date_text='July 24, 2025',note='New500mplus0.2mremainingunder2022;bothexplicitlygroupedShareRepurchaseProgramsremainconcurrent;additionalnotreplacement.ApprovaldayexplicitwithonJuly24.'),
+ row(36,'Effective July 24, 2025, the Company’s Board of Directors authorized','other negotiated transactions.',change='additional',effective='2025-07-24',effective_text='July 24, 2025',note='913.1mnewplus586.9mremaining=1.5btotal;effectivedaynotboardapprovalday.'),
+ row(37,'On July 28, 2025, Northern Trust Corporation','has no expiration date.',change='new',note='New2.5bcommonauthorization;pressdaynotexactboarddate.'),
+ row(38,'On August 5, 2025, the Company announced that the Board authorized','cash provided by operating activities.',note='500m2025programwithnoexpiry;priorcomparisonnotstated,announcementnotboardday,fundingplannotactualcash.'),
+ row(39,'On August 6, 2025, Global Payments Inc.','September 30, 2025.',change='not_current',state='historical_authorization_execution',note='500mASRunderpreviousboardprogram;Aug8plannedinitialdeliveryandfuturefinalsettlementnotnewauthorizationorcompletedbuyback.')])

@@ -17,7 +17,7 @@ _compute_group_equity = compute_group_equity
 
 
 def run_factor_analysis(
-    factor_csv: str, return_csv: str, output_dir: str, n_groups: int = 5
+    factor_csv: str, return_csv: str, output_dir: str, n_groups: int = 5, group_values: list[float] | None = None
 ) -> str:
     """Run the full factor analysis pipeline: IC/IR + layered backtest.
 
@@ -26,6 +26,8 @@ def run_factor_analysis(
         return_csv: Path to returns CSV (same structure).
         output_dir: Directory for output files.
         n_groups: Number of quantile groups; default 5.
+        group_values: Optional increasing discrete values; each value defines
+            one group, and dates missing a group are excluded from group NAV.
 
     Returns:
         JSON-formatted analysis summary.
@@ -76,7 +78,10 @@ def run_factor_analysis(
         encoding="utf-8",
     )
 
-    equity_df = compute_group_equity(factor_df, return_df, n_groups)
+    try:
+        equity_df = compute_group_equity(factor_df, return_df, n_groups, group_values=group_values)
+    except ValueError as exc:
+        return json.dumps({"status": "error", "error": str(exc)}, ensure_ascii=False)
     if equity_df.empty:
         return json.dumps(
             {"status": "error", "error": "Layered backtest failed: insufficient valid cross-section dates"},
@@ -102,6 +107,8 @@ def run_factor_analysis(
         "output_dir": str(out_path),
         "files": ["ic_series.csv", "ic_summary.json", "group_equity.csv"],
     }
+    if group_values is not None:
+        result.update(grouping="declared_values", group_values=group_values, group_date_count=len(equity_df))
     return json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
 
 
@@ -126,6 +133,10 @@ class FactorAnalysisTool(BaseTool):
                 "description": "Number of quantile groups",
                 "default": 5,
             },
+            "group_values": {
+                "type": "array", "items": {"type": "number"},
+                "description": "Optional increasing discrete values, one per group; never split equal-valued cells across groups",
+            },
             "output_dir": {
                 "type": "string",
                 "description": "Output directory for results",
@@ -148,4 +159,5 @@ class FactorAnalysisTool(BaseTool):
             return_csv=kwargs["return_csv"],
             output_dir=kwargs["output_dir"],
             n_groups=kwargs.get("n_groups", 5),
+            group_values=kwargs.get("group_values"),
         )

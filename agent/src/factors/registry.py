@@ -35,7 +35,7 @@ from typing import Any, Literal
 
 import numpy as np
 import pandas as pd
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 from src.factors.base import Alpha
 
@@ -98,6 +98,11 @@ class AlphaMeta(BaseModel):
     formula_latex: str
     columns_required: list[PanelColumn]
     extras_required: list[str] = Field(default_factory=list)
+    # Presence and axes remain mandatory. Only explicitly declared nullable
+    # financial values or monthly volume may reach source-defined arithmetic.
+    # A monthly volume statistic can use24known months inside36 even when
+    # the current month is unknown. Daily volume and all prices stay strict.
+    nullable_columns: list[PanelColumn] = Field(default_factory=list)
     requires_sector: bool = False
     universe: list[Universe]
     frequency: list[str]
@@ -108,7 +113,7 @@ class AlphaMeta(BaseModel):
     stage: Literal["upstream", "research", "validated"] = "upstream"
     notes: str = ""
 
-    @field_validator("columns_required")
+    @field_validator("columns_required", "nullable_columns")
     @classmethod
     def validate_columns_required(cls, v: list[str]) -> list[str]:
         """Validate factor panel dependencies.
@@ -130,6 +135,16 @@ class AlphaMeta(BaseModel):
         """
         validate_columns_required(v)
         return v
+
+    @model_validator(mode="after")
+    def validate_nullable_dependencies(self):
+        declared = set(self.columns_required) | set(self.extras_required)
+        if (len(self.nullable_columns) != len(set(self.nullable_columns))
+                or any(c not in declared or not (c.startswith(("fund:", "val:"))
+                       or (c == "volume" and self.frequency == ["1M"]))
+                       for c in self.nullable_columns)):
+            raise ValueError("Nullable columns must be unique declared financial dependencies or monthly volume")
+        return self
 
 
 class SkipAlpha(Exception):
@@ -382,8 +397,9 @@ class Registry:
             if not result.index.equals(ref.index) or not result.columns.equals(ref.columns):
                 raise RegistryError(f"{alpha_id}: output must have identical index and columns")
 
-        # Enforce NaN contract: any bar where a declared dependency is missing
-        # must produce NaN in the output, regardless of the alpha's internal logic.
+        # Enforce the default NaN contract; explicitly nullable financial and
+        # monthly-volume dependencies retain presence/axis validation but permit source-defined
+        # fallback arithmetic. No existing alpha opts in implicitly.
         # The mask's shape reference is the first declared dependency, not a
         # hardcoded "close": 78 alphas declare columns_required without close,
         # and the mask must still run for them. Pre-checks above guarantee every
@@ -391,10 +407,13 @@ class Registry:
         ref = next((panel[c] for c in deps if c in panel), None)
         if ref is not None:
             mask = pd.DataFrame(True, index=ref.index, columns=ref.columns)
+            nullable = set(meta.get("nullable_columns", []))
             for col in meta.get("columns_required", []):
-                mask = mask & panel[col].notna()
+                if col not in nullable:
+                    mask = mask & panel[col].notna()
             for col in meta.get("extras_required", []):
-                mask = mask & panel[col].notna()
+                if col not in nullable:
+                    mask = mask & panel[col].notna()
             if meta.get("requires_sector"):
                 mask = mask & panel["sector"].notna()
             if isinstance(result, pd.DataFrame):

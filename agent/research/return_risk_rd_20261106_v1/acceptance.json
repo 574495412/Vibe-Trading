@@ -1,0 +1,117 @@
+{
+  "status": "PHASE_1_COMPLETE_WITH_NEGATIVE_CANDIDATES",
+  "completed_at_utc": "2026-11-05T16:54:32.902669+00:00",
+  "user_facing_date": "2026-11-06 Asia/Shanghai",
+  "goal_completion": "Research objective, gap audit, sources, frozen protocol, runnable source-rule replication and costed adaptation, risk ablation, sensitivity, verification and priorities delivered.",
+  "milestones": {
+    "M0_current_audit": "delivered",
+    "M1_sources": "delivered",
+    "M2_preregistration": "delivered",
+    "M3_first_reproduction": "delivered",
+    "M4_risk_and_handoff": "delivered"
+  },
+  "new_economic_candidates": 2,
+  "preregistered_accounts": 32,
+  "posthoc_single_execution_sensitivity_accounts": 32,
+  "new_candidates_admitted": 0,
+  "historical_screen_all_new_candidates_failed": true,
+  "behavior_tests": {
+    "new_baseline_and_sell_fee": 6,
+    "existing_native_forward_and_broker_guards": 24,
+    "total_passed": 30,
+    "socket_disabled": true
+  },
+  "independent_review": {
+    "daily_states": 188992,
+    "orders_including_zero_fill": 4904,
+    "original_fills": 2114,
+    "sensitivity_fills": 2091,
+    "cash_nav_replay_difference_usd": "0",
+    "review": "review.md"
+  },
+  "legacy_audit": {
+    "daily_states": 29530,
+    "input_sources_unchanged": 22
+  },
+  "official_research_registration": {
+    "candidates_rejected": 2,
+    "bench_success_records": 0,
+    "isolated_store": true,
+    "web_runtime_modified": false
+  },
+  "latest_paper_service_safe_snapshot": {
+    "alive": true,
+    "broker_verified": true,
+    "capital_usd": "10000",
+    "checked_at_utc": "2026-11-05T16:52:41.077404+00:00",
+    "execution_enabled": true,
+    "first_execution_session": "2026-12-01",
+    "id": "longbridge-paper-10000",
+    "notification_accepted": true,
+    "phase": "WAIT_MONTH_END",
+    "positions": {
+      "MTUM.US": "0",
+      "QUAL.US": "0"
+    },
+    "strategy_fill_quantity": "0",
+    "strategy_orders": "0"
+  },
+  "protected_release_rechecked": {
+    "paper_execution_enabled": true,
+    "protected_source_count": 4,
+    "protected_source_hashes_match": true,
+    "real_orders_enabled": false,
+    "sha256": "3d16b37afa290eaffd475e7c4ba39cfe596ab0bbd28fce841e72f1fe312fe5ac"
+  },
+  "real_orders_submitted": 0,
+  "new_paper_accounts_started": 0,
+  "original_running_service_modified": false,
+  "not_completed_or_claimed": [
+    "Full LEAN engine and original author P&L replication",
+    "New strategy broker/native execution parity",
+    "Financial factor F1/F2 returns",
+    "Future holdout outcomes",
+    "Positive forward P&L",
+    "Guaranteed future loss cap",
+    "Model-driven research chat acceptance"
+  ],
+  "historical_data_seen_before": true,
+  "independent_oos_verified": false,
+  "files_sha256": {
+    "EVALUATION_PROTOCOL.md": "97282f66172fdac415f8cc69d48c880e695aa80eeeb342d2fc91d473f6f8a215",
+    "OFFICIAL_REGISTRATION.md": "64b84313eeb5d6f704a33a5421023fda332ca158156974ce11321d0bc1ab79fa",
+    "README.md": "cc018edd50d7c9344dd4f4059d564151ef037b2e9200b57365bf7a43eb3e6987",
+    "RESEARCH_GOAL.md": "44fab1afc9585cd9a092b4f55026f3c2179ea08ca5d7ede7083bd87d31e16b15",
+    "RISK_RESEARCH.md": "07d7c808e4cfcb804486b6e1616ecae1d2d8d64270f1cf9fddcef8ccbed51e74",
+    "WORK_LOG.md": "58de97e03044fef8562c9ea59ae906cca599db217e5c20e69d031b326812d264",
+    "analyze_results.py": "ed2bf353d45d8992db5c3472129f70ba9842a4bc99e049d730be7dc15a6fa423",
+    "audit_existing.py": "669e81e76b636ccf90d4c9ec330cb7367f659dea37b672468eedb755e376d51f",
+    "baseline.py": "ed2e5ea4aa749fb3c2caff98cd9266c664e1f4041399dee3a118637c3420995f",
+    "baseline_protocol.json": "8a153b784be28c4cb514688da1b08f72d798960b066e1a463b1b32ad1e4a823a",
+    "baseline_report.md": "88d064913301370c9bcf2d9c5327635edca9d38bdd8b146888ad12691866b20b",
+    "baseline_v1.py": "5596d776d623a4fc14598dda75a4562646e66034ef1717235a66926edc80a464",
+    "gap_audit.md": "1ccb6261a894285930feba1b81683e1b9dc439c6e83c6e21a105de6e10e9f2ef",
+    "gap_evidence.json": "7370997840764f35dc2cdfe125364122a145838de2fdb10e70a5c244a3570d3c",
+    "metrics_diagnostics.json": "75b4d7b92003d9e0cad64d58cbb11c109f4eb713e7a1bdf2675608b0b5bf7df8",
+    "official_registration_summary.json": "fd1c4973f18a4132a9a8cc11f862702c37489373e8096b33e1dc3325688fd46e",
+    "register_official.py": "b8c2e7488b366b128a5f4be35b2c1079aac21ea8e06d58c92a216861c6ce3127",
+    "results_summary.json": "4cf4a526a1c6562a1f8ce973503dbc118a4f428111e49b64b705fe2ce81cdc82",
+    "review.md": "c2dc81c7c0d285c93eec2992d745dd8e6abf067f3196790a822750009875875e",
+    "review_baseline.py": "16773f21ad7cbad88eab5edaf691dc2d956576c126f88f02157a2a4c3703af90",
+    "review_sell_fee_sensitivity_verification.json": "2743626badb8cf9f9c85b218df1043a369cdd56d03b66334c0cbe0a97ffd718c",
+    "review_verification_v1.json": "4e1db220e4eaae58f9a606d2ab9dff81d17efb5868611e10178724d162f089f3",
+    "review_verification_v2.json": "da1f9a91bbf12928b271f23e9b647c0724bfd372a40e2a9905afa5016ca84fc6",
+    "risk_stress.json": "d71e90b6e8b241c6293a298dc70704e29acf27f8822383d84c2e2addcb21c876",
+    "risk_stress.py": "2267fb44568dc40b56d13e9b0beae4eb9f8ae53cc3496f557ae5220d5da8cf6e",
+    "sell_fee_sensitivity_comparison.json": "97d65c9e58e1e6eb28089df6fa634c558f1bdd1cd59629a500cdaeaa7ff01d12",
+    "sell_fee_sensitivity_protocol.json": "d2093c1583c2710ed479e95bd4a5c8fe471a675bba8398513cc5d362d979f2d5",
+    "source_audit.md": "83cb968eda38286670f5ab76482bc6a2de78d6026c2b2d71c2ab346aab8a9a31",
+    "source_manifest.json": "041af20016c1810ca46bf66b7ac4b4d585f00782d278e20627d13de9dbaec678",
+    "test_baseline.py": "a4f65043cc93dd516ce9abe2a542b0dc51aec4de4bf3623c548bbbea4aa53196",
+    "verification_summary.json": "4b51bd894839f44c6b0ba2ef4b17a87dee50da591e6d70a1e285c1e891119be2"
+  },
+  "git_start_commit": "6c7113ec",
+  "git_current_commit": "31f0253a2dc32c0f46cae2fbd2408deea7d4db3e",
+  "shared_workspace_note": "31f0253a appeared during work and was preserved; this task did not commit or push. Remaining deliverables are in working tree.",
+  "storage": "Source, license, contracts and sanitized summaries explicitly allowlisted; raw data, account ledgers, runtime stores and credentials not added to Git."
+}

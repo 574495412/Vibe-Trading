@@ -146,6 +146,7 @@ def throttled_get(
     params: dict[str, Any] | None = None,
     headers: dict[str, str] | None = None,
     timeout: float = 15.0,
+    stream: bool = False,
 ) -> requests.Response:
     """GET ``url`` after waiting out the per-host minimum interval.
 
@@ -170,7 +171,10 @@ def throttled_get(
         merged_headers.update(headers)
     _THROTTLE.wait(host_key, min_interval)
     session = _session_for(host_key)
-    return session.get(url, params=params, headers=merged_headers, timeout=timeout)
+    # Preserve the exact default call contract for existing transports. Source
+    # archive loaders may opt into streaming to enforce bounded body admission.
+    options = {"stream": True} if stream else {}
+    return session.get(url, params=params, headers=merged_headers, timeout=timeout, **options)
 
 
 def throttled_get_json(

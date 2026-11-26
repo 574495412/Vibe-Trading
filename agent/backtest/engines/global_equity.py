@@ -38,6 +38,9 @@ import pandas as pd
 
 from backtest.engines.base import BaseEngine
 from backtest.engines.us_cash_account import USCashAccountMixin
+from backtest.engines.equity_profit_guard import EquityProfitGuardMixin
+from backtest.engines.entry_feasibility import EntryFeasibilityMixin
+from backtest.engines.cash_day_orders import CashDayOrdersMixin
 
 logger = logging.getLogger(__name__)
 
@@ -59,7 +62,7 @@ def _hk_lot_key(symbol: Any) -> str:
     return f"{head.lstrip('0').zfill(4)}{sep}{tail}"
 
 
-class GlobalEquityEngine(USCashAccountMixin, BaseEngine):
+class GlobalEquityEngine(CashDayOrdersMixin, EntryFeasibilityMixin, EquityProfitGuardMixin, USCashAccountMixin, BaseEngine):
     """US / HK / Canada / UK equity engine selected by *market*.
 
     Config keys:
@@ -73,10 +76,20 @@ class GlobalEquityEngine(USCashAccountMixin, BaseEngine):
       - hk_commission: default 0.00015 (万1.5)
       - hk_levy: default 0.0000565 (SFC + FRC)
       - hk_settlement: default 0.00002 (CCASS)
+      - entry_feasibility: opt-in local HK cash entry planning before ranked
+        slot selection. Requires an actual-holdings selector, explicit lots and
+        entry_feasibility_slot_weight. Held names are exempt; native cash and
+        capacity fitting still apply after selection. Default False.
       - hk_lot_sizes: ``{symbol: board lot}``. HK board lots are set per
         issuer, so a flat 100 mis-sizes most names. Any HK symbol missing
         from the table falls back to 100 and is reported in the run metrics
         under ``lot_assumptions``, including runs with no table.
+      - hk_dividend_contract: default "legacy". "timed_v1" requires native HK
+        cash accounting and explicit timed dividend declarations, tax scenarios,
+        payment notices and final conversion evidence. Observed USD/CNY FX in
+        hk_dividend_fx_observations becomes usable strictly after known_date;
+        estimates stay locked until evidenced payment and conversion. This is
+        a local research contract, not broker receipt or custody validation.
       - slippage_ca: defaults to slippage_us
       - ca_commission: broker commission rate, default 0.0
       - slippage_uk: defaults to slippage_us
@@ -132,10 +145,25 @@ class GlobalEquityEngine(USCashAccountMixin, BaseEngine):
             raise ValueError("equity_max_previous_volume_fraction must be in (0, 1]")
         self._capacity_frames = {}
         self._capacity_used = {}
+        self.hk_capacity_execution = config.get("hk_capacity_execution", "strict")
+        if self.hk_capacity_execution not in {"strict", "partial"}:
+            raise ValueError("hk_capacity_execution must be strict or partial")
+        if self.hk_capacity_execution == "partial" and (
+            not self.hk_cash_account or market != "hk" or value is None
+            or self.position_adjustment != "rebalance"
+        ):
+            raise ValueError("partial capacity requires HK cash rebalance and a volume fraction")
+        self._capacity_decisions = []
         self.hk_lot_sizes: dict[str, int] = {
             _hk_lot_key(k): int(v)
             for k, v in (config.get("hk_lot_sizes") or {}).items()
         }
+        from backtest.engines.hk_lot_reductions import validate_reductions
+        self.hk_board_lot_reductions = validate_reductions(
+            config.get("hk_board_lot_reductions", []), self.hk_lot_sizes,
+            enabled=market == "hk" and self.hk_cash_account and self.hk_require_explicit_lots
+            and self.position_adjustment == "rebalance" and str(config.get("interval", "1D")).upper() == "1D",
+        )
         self.lot_assumptions: dict[str, int] = {}
         # Canada defaults. Commission varies by broker, so the model exposes a
         # rate instead of inventing an exchange-wide charge.
@@ -151,6 +179,10 @@ class GlobalEquityEngine(USCashAccountMixin, BaseEngine):
 
     def can_execute(self, symbol: str, direction: int, bar: pd.Series) -> bool:
         """Allow same-session trading in both directions for every market."""
+        if self.hk_cash_account and self._observed_halt(symbol, getattr(self, "_bar_ts", None)):
+            return False
+        if self.hk_capacity_execution == "partial" and float(bar.get("volume", 0)) <= 0:
+            return False
         if self.cash_account_enabled and (direction < 0 or symbol in self._terminated):
             return False
         pending = self._pending_child_sales.get(symbol)
@@ -161,6 +193,60 @@ class GlobalEquityEngine(USCashAccountMixin, BaseEngine):
     def before_rebalance_bar(self, timestamp, data_map, codes):
         self._capacity_frames = data_map
         return super().before_rebalance_bar(timestamp, data_map, codes)
+
+    def _partial_capacity_limit(self, symbol, timestamp):
+        """Prior union session volume only; a resumption cannot reuse old volume."""
+        frame = self._capacity_frames.get(symbol)
+        if frame is None or timestamp not in frame.index or "volume" not in frame:
+            raise ValueError(f"UNKNOWN_CAPACITY_DATA:{symbol}:{timestamp}")
+        previous = self._settlement_days[self._settlement_days < timestamp]
+        if not len(previous) or previous[-1] not in frame.index:
+            return 0.0
+        volume = float(frame.loc[previous[-1], "volume"])
+        current = float(frame.loc[timestamp, "volume"])
+        if not math.isfinite(volume) or not math.isfinite(current) or volume < 0 or current < 0:
+            raise ValueError(f"UNKNOWN_CAPACITY_VOLUME:{symbol}:{timestamp}")
+        return volume * self.equity_max_previous_volume_fraction if current > 0 else 0.0
+
+    def constrain_rebalance_orders(self, reductions, opens, timestamp):
+        reductions, opens = super().constrain_rebalance_orders(reductions, opens, timestamp)
+        if self.hk_capacity_execution != "partial":
+            return reductions, opens
+        clipped_reductions, clipped_opens = [], []
+        reserved = {}
+
+        def admitted(symbol, requested, side):
+            limit = self._partial_capacity_limit(symbol, timestamp)
+            used = self._capacity_used.get((symbol, timestamp), 0.0) + reserved.get(symbol, 0.0)
+            self._active_symbol = symbol
+            size = min(requested, self.round_size(max(0.0, limit - used), 1.0))
+            reserved[symbol] = reserved.get(symbol, 0.0) + size
+            self._capacity_decisions.append({"date": str(timestamp.date()), "symbol": symbol,
+                "side": side, "requested_quantity": requested, "admitted_quantity": size,
+                "unfilled_quantity": requested - size, "prior_session_limit": limit,
+                "retry": "cancel_day_order_recompute_at_next_scheduled_rebalance"})
+            return size
+
+        for order in reductions:
+            size = admitted(order.before.symbol, order.before.size - order.target_size, "sell")
+            if size > 0:
+                clipped_reductions.append(self._plan_reduction(order.before, order.before.size - size, order.price))
+        for order in opens:
+            size = admitted(order.symbol, order.size, "buy")
+            if size > 0:
+                clipped_opens.append(replace(order, size=size,
+                    margin=self._calc_margin(order.symbol, size, order.price, order.leverage),
+                    commission=self.calc_commission(size, order.price, order.direction, True)))
+        return clipped_reductions, clipped_opens
+
+    def can_liquidate_at_end(self, symbol, timestamp):
+        permitted = super().can_liquidate_at_end(symbol, timestamp)
+        if self.hk_capacity_execution == "partial":
+            limit = self._partial_capacity_limit(symbol, timestamp)
+            used = self._capacity_used.get((symbol, timestamp), 0.0)
+            if self.positions[symbol].size > limit - used + 1e-8:
+                raise ValueError(f"UNLIQUIDATED_TERMINAL_CAPACITY:{symbol}:{timestamp.date()}")
+        return permitted
 
     def _record_fill(self, **kwargs):
         """Fail the research run on unavailable volume or a capacity breach.
@@ -185,10 +271,19 @@ class GlobalEquityEngine(USCashAccountMixin, BaseEngine):
                 raise ValueError(f"UNKNOWN_CAPACITY_VOLUME:{symbol}:{timestamp}")
             key = (symbol, timestamp)
             used = self._capacity_used.get(key, 0.0) + abs(kwargs["signed_quantity"])
-            if used > previous * fraction + 1e-8:
+            limit = self._partial_capacity_limit(symbol, timestamp) if self.hk_capacity_execution == "partial" else previous * fraction
+            if used > limit + 1e-8:
                 raise ValueError(f"UNKNOWN_CAPACITY_LIMIT:{symbol}:{timestamp}:quantity={used}:limit={previous * fraction}")
             self._capacity_used[key] = used
         return super()._record_fill(**kwargs)
+
+    def _write_artifacts(self, run_dir, *args, **kwargs):
+        super()._write_artifacts(run_dir, *args, **kwargs)
+        if self.hk_capacity_execution == "partial":
+            import json
+            from pathlib import Path
+            (Path(run_dir) / "artifacts/capacity_decisions.json").write_text(
+                json.dumps(self._capacity_decisions, indent=2, allow_nan=False))
 
     def complete_open_allocation(self, wanted, fitted, available):
         """Spend feasible residual cash on existing long-only integer intents.
@@ -243,6 +338,9 @@ class GlobalEquityEngine(USCashAccountMixin, BaseEngine):
         key = _hk_lot_key(symbol) if symbol else "<no active symbol>"
         lot = self.hk_lot_sizes.get(key, 0)
         if lot > 0:
+            if self.hk_board_lot_reductions:
+                from backtest.engines.hk_lot_reductions import resolve_lot
+                return resolve_lot(symbol, lot, self.hk_board_lot_reductions, self._bar_ts)
             return lot
         if self.hk_require_explicit_lots:
             raise ValueError(f"missing explicit HK board lot: {symbol}")
@@ -258,14 +356,15 @@ class GlobalEquityEngine(USCashAccountMixin, BaseEngine):
 
     def _engine_diagnostics(self) -> dict[str, Any]:
         """Report every HK symbol this run sized on the default board lot."""
-        if not self.lot_assumptions:
-            return {}
-        return {
+        diagnostics = {
             "lot_assumptions": [
                 {"symbol": symbol, "field": "board_lot", "value": lot}
                 for symbol, lot in sorted(self.lot_assumptions.items())
             ]
-        }
+        } if self.lot_assumptions else {}
+        if self.hk_board_lot_reductions:
+            diagnostics["hk_board_lot_reductions"] = self.hk_board_lot_reductions
+        return diagnostics
 
     def round_size(self, raw_size: float, price: float) -> float:
         """US: fractional; HK: per-symbol board lots; Canada/UK: whole shares.
@@ -326,6 +425,10 @@ class GlobalEquityEngine(USCashAccountMixin, BaseEngine):
         # include both a notional rate and a per-fill minimum. Zero quantity
         # is not a trade and must not incur the minimum charge.
         if self.market == "us" and size > 0:
+            context = getattr(self, "_day_fee_context", None)
+            if context is not None and is_open:
+                reference = context["cost_reference_price"]
+                return max(size * reference * self.us_commission, self.us_minimum_fee) + size * (reference - price)
             return max(size * price * self.us_commission, self.us_minimum_fee)
         return 0.0
 

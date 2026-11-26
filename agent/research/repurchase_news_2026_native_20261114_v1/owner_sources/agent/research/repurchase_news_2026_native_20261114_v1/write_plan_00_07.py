@@ -1,0 +1,10 @@
+from write_plan import write,row
+write('review_plan_00_07.json',[
+ row(0,'On January 16, 2026, the Company announced that the Board approved a program','of the Company\'s common stock.',change='replacement',note='1breplaces2024authorization400m;Jan16announcementnotboardapprovalday,nearbydirectorappointmentdaynotborrowed.'),
+ row(1,'On January 27, 2026, the Company announced that its Board of Directors had authorized an additional','through privately negotiated transactions, or otherwise.',change='additional',note='Additional10bcommon;fullstartdisambiguatesdividend;announcementnotapprovalday.'),
+ row(2,'On January 28, 2026, ServiceNow announced','and other considerations.',change='additional',note='5badditionalto1.4bpriorremaining;commonclassinprogramnoobligationclause;announcementnotapprovalday.'),
+ row(3,'On February 4, 2026, Tyler Technologies, Inc.','all applicable laws and regulations in effect from time to time.',change='replacement',note='1bClassAcommonreplacesanypriorauthorization;effectiveimmediatelydisclosed,approvaldayunknown.'),
+ row(4,'On February 5, 2026, Simon Property Group','approximately $1.7 billion remained available.',change='replacement',note='New2breplacesold2bwith1.7bremaining;not3.7bnewcap;Feb2028expirynotstart;noexactapprovalday.'),
+ row(5,"On February 10, 2026, the Company issued a press release announcing that the Company's Board",'and increased the quarterly dividend from $0.80 to $0.86 per share.',change='additional',note='Additional1bcommon;dividenddatesnotbuybackdates;pressdate notboardapproval.'),
+ row(6,'On February 18, 2026, the Company announced that its Board','without prior notice.',change='increase_and_extension',note='Both2bincrease(to4btotal)ANDdurationextensionto2031areexplicit,notextensiononly. Immediatedisclosed;source2.6bremainingincludingincreaseasofDec2025retainedverbatim,nochronologyfixoramountparse.Approvaldayunknown.'),
+ row(7,'On February 18, 2026, Global Payments Inc.','March 30, 2026.',change='not_current',state='historical_authorization_execution',note='550mASRunderpreviousboardprogram;Feb20plannedinitialdeliveryandfinalMarch30notnewauthorizationorexecutioncertification.')])

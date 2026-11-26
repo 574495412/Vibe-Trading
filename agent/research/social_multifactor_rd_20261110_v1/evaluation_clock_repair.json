@@ -1,0 +1,22 @@
+{
+  "changes": [
+    {
+      "market": "US",
+      "previous_evaluation_start_date": "2023-04-03",
+      "corrected_evaluation_start_date": "2023-04-03"
+    },
+    {
+      "market": "HK",
+      "previous_evaluation_start_date": "2025-08-01",
+      "corrected_evaluation_start_date": "2021-01-04"
+    }
+  ],
+  "excluded_original_hk_accounts": 8,
+  "primary_accounts": {
+    "HK": "accounts_v2 with inputs_v4",
+    "US": "accounts_v1 with inputs_v3"
+  },
+  "economic_rules_changed": false,
+  "US_rerun_required": false,
+  "original_benches_preserved": true
+}

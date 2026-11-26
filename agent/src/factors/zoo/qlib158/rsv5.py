@@ -1,5 +1,5 @@
 # Adapted from microsoft/qlib@d5379c520f66a39953bad76234a7019a72796fd0:qlib/contrib/data/handler.py
-# (Apache-2.0). Copyright (c) Microsoft Corporation.
+# (MIT). Copyright (c) Microsoft Corporation.
 # ============================================================
 # 中文名称: 未成熟随机值 5日
 # 简要说明: (close - ts_min(low, 5)) / (ts_max(high, 5) - ts_min(low, 5))，KDJ指标中的RSV值。

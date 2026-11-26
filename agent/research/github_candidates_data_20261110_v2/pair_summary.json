@@ -1,0 +1,542 @@
+{
+  "pairs": [
+    {
+      "market": "US",
+      "y": "KO.US",
+      "x": "PEP.US",
+      "windows": {
+        "formation": {
+          "status": "ok",
+          "rows": 756,
+          "forward": {
+            "test_statistic": -3.189058807914968,
+            "p_value": 0.07177666773730709,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9110046445331346,
+              "5%": -3.344234817332573,
+              "10%": -3.050072255164247
+            }
+          },
+          "reverse": {
+            "test_statistic": -2.8794085297620344,
+            "p_value": 0.1417208892154913,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9110046445331346,
+              "5%": -3.344234817332573,
+              "10%": -3.050072255164247
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 0.3141214780338264,
+            "intercept": 7.228669621564052,
+            "spread_mean": 7.22866962156407,
+            "spread_std": 2.683058095397076,
+            "half_life": 34.21589900082919
+          },
+          "half_life": 34.215899000829204,
+          "both_direction_bonferroni_pass": false
+        },
+        "replay1": {
+          "status": "ok",
+          "rows": 502,
+          "forward": {
+            "test_statistic": -1.5067205200194973,
+            "p_value": 0.7586060248293962,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.918433653013335,
+              "5%": -3.348352991541866,
+              "10%": -3.052926305672089
+            }
+          },
+          "reverse": {
+            "test_statistic": -1.4094515529282672,
+            "p_value": 0.7942551507200835,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.918433653013335,
+              "5%": -3.348352991541866,
+              "10%": -3.052926305672089
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 0.07450072032590849,
+            "intercept": 49.03689733362819,
+            "spread_mean": 49.03689733362825,
+            "spread_std": 3.8836924434128144,
+            "half_life": 114.33519754669337
+          },
+          "half_life": 114.33519754669327,
+          "both_direction_bonferroni_pass": false
+        },
+        "replay2": {
+          "status": "ok",
+          "rows": 437,
+          "forward": {
+            "test_statistic": -1.3929502619469423,
+            "p_value": 0.7999194850465552,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9217354054793367,
+              "5%": -3.3501798832169007,
+              "10%": -3.054191831495665
+            }
+          },
+          "reverse": {
+            "test_statistic": -2.040710270811148,
+            "p_value": 0.507361921763556,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9217354054793367,
+              "5%": -3.3501798832169007,
+              "10%": -3.054191831495665
+            }
+          },
+          "hedge": {
+            "hedge_ratio": -0.025751840947863425,
+            "intercept": 77.76254501863448,
+            "spread_mean": 77.7625450186345,
+            "spread_std": 7.024701196285574,
+            "half_life": 80.76638852099394
+          },
+          "half_life": 80.76638852099391,
+          "both_direction_bonferroni_pass": false
+        }
+      },
+      "relationship_admitted": false
+    },
+    {
+      "market": "US",
+      "y": "XOM.US",
+      "x": "CVX.US",
+      "windows": {
+        "formation": {
+          "status": "ok",
+          "rows": 756,
+          "forward": {
+            "test_statistic": -2.976196277690734,
+            "p_value": 0.11597260575042162,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9110046445331346,
+              "5%": -3.344234817332573,
+              "10%": -3.050072255164247
+            }
+          },
+          "reverse": {
+            "test_statistic": -3.1428362433623067,
+            "p_value": 0.08001896917190676,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9110046445331346,
+              "5%": -3.344234817332573,
+              "10%": -3.050072255164247
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 0.6498630154852117,
+            "intercept": -11.412081807850214,
+            "spread_mean": -11.412081807850221,
+            "spread_std": 4.5015741924328045,
+            "half_life": 37.10669262376035
+          },
+          "half_life": 37.106692623760345,
+          "both_direction_bonferroni_pass": false
+        },
+        "replay1": {
+          "status": "ok",
+          "rows": 502,
+          "forward": {
+            "test_statistic": -2.481955404050884,
+            "p_value": 0.28708471034219285,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.918433653013335,
+              "5%": -3.348352991541866,
+              "10%": -3.052926305672089
+            }
+          },
+          "reverse": {
+            "test_statistic": -2.5906991757010864,
+            "p_value": 0.24059560285465198,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.918433653013335,
+              "5%": -3.348352991541866,
+              "10%": -3.052926305672089
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 0.2618445219478529,
+            "intercept": 70.05222502400966,
+            "spread_mean": 70.05222502400959,
+            "spread_std": 5.98261223685803,
+            "half_life": 31.84946533749231
+          },
+          "half_life": 31.849465337492298,
+          "both_direction_bonferroni_pass": false
+        },
+        "replay2": {
+          "status": "ok",
+          "rows": 437,
+          "forward": {
+            "test_statistic": -2.638460260411812,
+            "p_value": 0.22248791941888268,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9217354054793367,
+              "5%": -3.3501798832169007,
+              "10%": -3.054191831495665
+            }
+          },
+          "reverse": {
+            "test_statistic": -2.7084049500207086,
+            "p_value": 0.19657032283202885,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9217354054793367,
+              "5%": -3.3501798832169007,
+              "10%": -3.054191831495665
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 0.9565134927801826,
+            "intercept": -31.78783522155919,
+            "spread_mean": -31.787835221559604,
+            "spread_std": 5.324441875316481,
+            "half_life": 22.02804151541653
+          },
+          "half_life": 22.02804151541653,
+          "both_direction_bonferroni_pass": false
+        }
+      },
+      "relationship_admitted": false
+    },
+    {
+      "market": "US",
+      "y": "JPM.US",
+      "x": "BAC.US",
+      "windows": {
+        "formation": {
+          "status": "ok",
+          "rows": 756,
+          "forward": {
+            "test_statistic": -1.8370660640397207,
+            "p_value": 0.6115493557665325,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9110046445331346,
+              "5%": -3.344234817332573,
+              "10%": -3.050072255164247
+            }
+          },
+          "reverse": {
+            "test_statistic": -1.4833659450413883,
+            "p_value": 0.7675150982930804,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9110046445331346,
+              "5%": -3.344234817332573,
+              "10%": -3.050072255164247
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 2.9702509520801224,
+            "intercept": 27.212857851437988,
+            "spread_mean": 27.212857851438073,
+            "spread_std": 9.2054390672267,
+            "half_life": 97.03377571162217
+          },
+          "half_life": 97.03377571162213,
+          "both_direction_bonferroni_pass": false
+        },
+        "replay1": {
+          "status": "ok",
+          "rows": 502,
+          "forward": {
+            "test_statistic": -2.699396658955609,
+            "p_value": 0.19979573720070293,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.918433653013335,
+              "5%": -3.348352991541866,
+              "10%": -3.052926305672089
+            }
+          },
+          "reverse": {
+            "test_statistic": -2.717381814577947,
+            "p_value": 0.19338950686426787,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.918433653013335,
+              "5%": -3.348352991541866,
+              "10%": -3.052926305672089
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 5.64503461866194,
+            "intercept": -20.95004370122615,
+            "spread_mean": -20.950043701226214,
+            "spread_std": 12.970408532059105,
+            "half_life": 37.19563213023783
+          },
+          "half_life": 37.19563213023786,
+          "both_direction_bonferroni_pass": false
+        },
+        "replay2": {
+          "status": "ok",
+          "rows": 437,
+          "forward": {
+            "test_statistic": -4.008357637434778,
+            "p_value": 0.006986691634133362,
+            "is_cointegrated": true,
+            "critical_values": {
+              "1%": -3.9217354054793367,
+              "5%": -3.3501798832169007,
+              "10%": -3.054191831495665
+            }
+          },
+          "reverse": {
+            "test_statistic": -3.8467209793389454,
+            "p_value": 0.011731029088597468,
+            "is_cointegrated": true,
+            "critical_values": {
+              "1%": -3.9217354054793367,
+              "5%": -3.3501798832169007,
+              "10%": -3.054191831495665
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 5.1136570531552294,
+            "intercept": 38.77683423905842,
+            "spread_mean": 38.776834239058516,
+            "spread_std": 8.101463858365744,
+            "half_life": 10.496211716688268
+          },
+          "half_life": 10.496211716688267,
+          "both_direction_bonferroni_pass": false
+        }
+      },
+      "relationship_admitted": false
+    },
+    {
+      "market": "HK",
+      "y": "3988.HK",
+      "x": "1398.HK",
+      "windows": {
+        "formation": {
+          "status": "ok",
+          "rows": 741,
+          "forward": {
+            "test_statistic": -2.2806127805321172,
+            "p_value": 0.38326568249645554,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9113010902118335,
+              "5%": -3.3443993517165813,
+              "10%": -3.050186318480643
+            }
+          },
+          "reverse": {
+            "test_statistic": -1.546178480515484,
+            "p_value": 0.7430622018438879,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9113010902118335,
+              "5%": -3.3443993517165813,
+              "10%": -3.050186318480643
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 0.23820714099571116,
+            "intercept": 1.72898563414826,
+            "spread_mean": 1.728985634148266,
+            "spread_std": 0.15379211315768732,
+            "half_life": 45.369784844495165
+          },
+          "half_life": 45.36978484449515,
+          "both_direction_bonferroni_pass": false
+        },
+        "replay1": {
+          "status": "ok",
+          "rows": 489,
+          "forward": {
+            "test_statistic": -2.2264252314804582,
+            "p_value": 0.4107813539403028,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9190232026001075,
+              "5%": -3.348679347453641,
+              "10%": -3.0531524052674013
+            }
+          },
+          "reverse": {
+            "test_statistic": -2.4122197410095003,
+            "p_value": 0.3190894630925204,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.9190232026001075,
+              "5%": -3.348679347453641,
+              "10%": -3.0531524052674013
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 0.8908439501734975,
+            "intercept": -0.4990064034267405,
+            "spread_mean": -0.49900640342673885,
+            "spread_std": 0.15121122597578737,
+            "half_life": 37.79790600301016
+          },
+          "half_life": 37.79790600301019,
+          "both_direction_bonferroni_pass": false
+        },
+        "replay2": {
+          "status": "ok",
+          "rows": 430,
+          "forward": {
+            "test_statistic": -1.4484350036118288,
+            "p_value": 0.780429676081308,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.922151075792894,
+              "5%": -3.3504097306035066,
+              "10%": -3.0543510264017257
+            }
+          },
+          "reverse": {
+            "test_statistic": -1.9506851692214966,
+            "p_value": 0.5540978266652351,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.922151075792894,
+              "5%": -3.3504097306035066,
+              "10%": -3.0543510264017257
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 0.6448348132668409,
+            "intercept": 0.6857619125634962,
+            "spread_mean": 0.6857619125634924,
+            "spread_std": 0.19931291740470417,
+            "half_life": 51.38331251842177
+          },
+          "half_life": 51.383312518421796,
+          "both_direction_bonferroni_pass": false
+        }
+      },
+      "relationship_admitted": false
+    },
+    {
+      "market": "HK",
+      "y": "0939.HK",
+      "x": "1398.HK",
+      "windows": {
+        "formation": {
+          "status": "ok",
+          "rows": 741,
+          "forward": {
+            "test_statistic": -3.744678414637209,
+            "p_value": 0.01603780135382732,
+            "is_cointegrated": true,
+            "critical_values": {
+              "1%": -3.9113010902118335,
+              "5%": -3.3443993517165813,
+              "10%": -3.050186318480643
+            }
+          },
+          "reverse": {
+            "test_statistic": -4.068748729061354,
+            "p_value": 0.00571623906925639,
+            "is_cointegrated": true,
+            "critical_values": {
+              "1%": -3.9113010902118335,
+              "5%": -3.3443993517165813,
+              "10%": -3.050186318480643
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 1.0789543869428888,
+            "intercept": 0.6825020406804931,
+            "spread_mean": 0.682502040680498,
+            "spread_std": 0.1524606035432121,
+            "half_life": 12.988592690261118
+          },
+          "half_life": 12.988592690261113,
+          "both_direction_bonferroni_pass": false
+        },
+        "replay1": {
+          "status": "ok",
+          "rows": 489,
+          "forward": {
+            "test_statistic": -4.7838624970805625,
+            "p_value": 0.0004029078383577123,
+            "is_cointegrated": true,
+            "critical_values": {
+              "1%": -3.9190232026001075,
+              "5%": -3.348679347453641,
+              "10%": -3.0531524052674013
+            }
+          },
+          "reverse": {
+            "test_statistic": -4.981644267296223,
+            "p_value": 0.0001779219555506021,
+            "is_cointegrated": true,
+            "critical_values": {
+              "1%": -3.9190232026001075,
+              "5%": -3.348679347453641,
+              "10%": -3.0531524052674013
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 1.4752651175804519,
+            "intercept": -1.031800439898749,
+            "spread_mean": -1.031800439898748,
+            "spread_std": 0.10982699989770806,
+            "half_life": 7.326796670201175
+          },
+          "half_life": 7.326796670201175,
+          "both_direction_bonferroni_pass": true
+        },
+        "replay2": {
+          "status": "ok",
+          "rows": 430,
+          "forward": {
+            "test_statistic": -2.1571855458026024,
+            "p_value": 0.4465391705737967,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.922151075792894,
+              "5%": -3.3504097306035066,
+              "10%": -3.0543510264017257
+            }
+          },
+          "reverse": {
+            "test_statistic": -2.1712359639238548,
+            "p_value": 0.43924227358234597,
+            "is_cointegrated": false,
+            "critical_values": {
+              "1%": -3.922151075792894,
+              "5%": -3.3504097306035066,
+              "10%": -3.0543510264017257
+            }
+          },
+          "hedge": {
+            "hedge_ratio": 1.2659633607036112,
+            "intercept": -0.07926245630659068,
+            "spread_mean": -0.07926245630658861,
+            "spread_std": 0.24314181236069318,
+            "half_life": 25.88575529855992
+          },
+          "half_life": 25.88575529855992,
+          "both_direction_bonferroni_pass": false
+        }
+      },
+      "relationship_admitted": false
+    }
+  ],
+  "account_returns_computed": false,
+  "independent_oos": false,
+  "gate": "Five fixed pairs, 2020-2022 formation, 2023-2024 and 2025-2026-09 relationship windows; both-direction p<0.01 and predeclared stability/half-life constraints"
+}

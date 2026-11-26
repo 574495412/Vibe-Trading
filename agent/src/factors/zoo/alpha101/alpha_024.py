@@ -39,7 +39,7 @@ __alpha_meta__ = {
     'id': 'alpha101_024',
     'nickname': 'Kakushadze Alpha #24',
     'theme': ['momentum'],
-    'formula_latex': 'complex piecewise; see paper',
+    'formula_latex': r'delta(mean(close,100),100)/delay(close,100)<=0.05 ? -(close-ts_min(close,100)) : -delta(close,3)',
     'columns_required': ['close'],
     'extras_required': [],
     'requires_sector': False,
@@ -47,7 +47,7 @@ __alpha_meta__ = {
     'frequency': ['1D'],
     'decay_horizon': 5,
     'min_warmup_bars': 200,
-    'notes': 'Very long lookback (>= ~100 bars); produces NaN warmup on short panels which may trigger the >95% NaN registry guard.',
+    'notes': 'Requires200complete close observations for the piecewise condition. Native safe_div uses signed1e-12 denominator protection;formula metadata now describes existing arithmetic instead of a placeholder. Source price units/event support and historical availability require separate native admission. Short panels can trigger the>95%NaN Registry guard;no formula or direction changed.',
 }
 
 

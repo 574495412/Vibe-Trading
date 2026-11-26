@@ -178,6 +178,10 @@ def _source_file_revision(entry: dict[str, Any]) -> str:
 def _load_config() -> dict[str, Any] | None:
     # Isolated research must not replace the user's configured data bridge.
     path = Path(get_env_value("VIBE_TRADING_LOCAL_DATA_CONFIG", str(_CONFIG_PATH)))
+    return _load_config_file(path)
+
+
+def _load_config_file(path: Path) -> dict[str, Any] | None:
     if not path.exists():
         return None
     with open(path, "r", encoding="utf-8") as f:
@@ -289,13 +293,14 @@ class DataLoader:
     markets = {"us_equity", "a_share", "hk_equity", "crypto", "futures", "forex", "macro", "fund"}
     requires_auth = False
 
-    def __init__(self) -> None:
+    def __init__(self, *, config_path: str | Path | None = None) -> None:
+        self._config_path = Path(config_path).expanduser() if config_path is not None else None
         self._config: dict[str, Any] | None = None
         self._source_by_symbol: dict[str, dict[str, Any]] = {}
 
     def is_available(self) -> bool:
         """Return True when the YAML config file exists and has sources."""
-        config = _load_config()
+        config = _load_config() if self._config_path is None else _load_config_file(self._config_path)
         if config is None:
             return False
         sources = config.get("sources")
@@ -304,7 +309,7 @@ class DataLoader:
     def _ensure_config(self) -> None:
         if self._config is not None:
             return
-        self._config = _load_config() or {}
+        self._config = (_load_config() if self._config_path is None else _load_config_file(self._config_path)) or {}
         self._source_by_symbol = {}
         for entry in self._config.get("sources", []):
             symbol = entry.get("symbol", "").strip()

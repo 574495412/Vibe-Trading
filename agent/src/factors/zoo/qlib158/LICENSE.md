@@ -6,7 +6,7 @@ of the **Alpha158** feature set defined by Microsoft's
 catalogue and per-window combinations were taken from:
 
 - **Upstream repo:** https://github.com/microsoft/qlib
-- **Upstream license:** Apache License, Version 2.0
+- **Upstream license:** MIT License
 - **Pinned commit:** `d5379c520f66a39953bad76234a7019a72796fd0`
 - **Pinned path:** `qlib/contrib/data/handler.py` (class `Alpha158`) and
   `qlib/contrib/data/loader.py` (class `Alpha158DL`)
@@ -16,17 +16,16 @@ path, e.g.:
 
 ```
 # Adapted from microsoft/qlib@d5379c520f66a39953bad76234a7019a72796fd0:qlib/contrib/data/handler.py
-# (Apache-2.0). Copyright (c) Microsoft Corporation.
+# (MIT). Copyright (c) Microsoft Corporation.
 ```
 
 ## Scope of attribution
 
-Apache-2.0 §4 requires us to (a) provide a copy of the License (the upstream
-`LICENSE` is published at
-<https://github.com/microsoft/qlib/blob/main/LICENSE>), (b) note prominently
-that we modified the files, and (c) retain copyright / patent / trademark /
-attribution notices from the source. The headers above satisfy (b) and (c);
-this `LICENSE.md` plus the sibling `NOTICE` satisfy (a) and §4(d).
+The pinned upstream `LICENSE` is MIT, not Apache-2.0. A byte-for-byte copy
+is supplied in the sibling `LICENSE`. The previous Apache attribution was
+incorrect and was corrected after reading the pinned upstream file. Retain
+Microsoft copyright and the MIT permission notice when redistributing these
+adaptations. The sibling `NOTICE` records provenance and local modifications.
 
 ## What is "the work"?
 

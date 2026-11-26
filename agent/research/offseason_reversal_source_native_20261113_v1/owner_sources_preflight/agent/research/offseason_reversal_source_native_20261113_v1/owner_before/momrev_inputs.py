@@ -1,0 +1,46 @@
+"""Strict completed-calendar input contract for the monthly MomRev characteristic."""
+import numpy as np
+import pandas as pd
+
+from backtest.loaders.cboe_vix import _calendar
+
+
+def momrev_monthly_inputs(price, blocked, decisions, eligible):
+    calendar = _calendar(price.index)
+    if not price.columns.is_unique or price.empty:
+        raise ValueError("Unique nonempty price axes required")
+    if not blocked.index.equals(price.index) or not blocked.columns.equals(price.columns):
+        raise ValueError("Aligned event boundary panel required")
+    if blocked.isna().any().any() or not all(pd.api.types.is_bool_dtype(t) for t in blocked.dtypes):
+        raise ValueError("Known boolean nonordinary events required")
+    if not isinstance(decisions, pd.DatetimeIndex) or decisions.empty or not decisions.is_unique or not decisions.is_monotonic_increasing or not decisions.isin(price.index).all():
+        raise ValueError("Unique ordered observed decisions required")
+    if not eligible.index.equals(decisions) or not eligible.columns.equals(price.columns) or eligible.isna().any().any() or not all(pd.api.types.is_bool_dtype(t) for t in eligible.dtypes):
+        raise ValueError("Boolean as-of eligibility with aligned axes required")
+    months = pd.period_range(price.index[0].to_period("M"), price.index[-1].to_period("M"), freq="M")
+    monthly = pd.DataFrame(np.nan, index=months, columns=price.columns)
+    events = pd.DataFrame(False, index=months, columns=price.columns)
+    ends = {}
+    for month in months:
+        sessions = calendar.sessions_in_range(month.start_time, month.end_time.normalize())
+        ends[month] = sessions[-1]
+        values = price.reindex(sessions).to_numpy(dtype=float)
+        complete = np.isfinite(values).all(axis=0) & (values > 0).all(axis=0)
+        monthly.loc[month] = np.where(complete, values[-1], np.nan)
+        # Outside supplied history cannot certify an event-free complete month.
+        events.loc[month] = blocked.reindex(sessions, fill_value=True).any(axis=0)
+    periods = decisions.to_period("M")
+    if any(day != ends[month] for day, month in zip(decisions, periods, strict=True)):
+        raise ValueError("Actual complete exchange month-end decisions required")
+    returns = monthly.div(monthly.shift(1)).sub(1)
+    short = (1. + returns.shift(1)).rolling(5, min_periods=5).apply(np.prod, raw=True).sub(1)
+    old = (1. + returns.shift(13)).rolling(24, min_periods=24).apply(np.prod, raw=True).sub(1)
+    # This is a local identity/unit guard across the full37 prior calendar
+    # months, including the deliberately untraded gap between the two windows.
+    event_free = events.shift(1).rolling(37, min_periods=37).sum().eq(0)
+    def align(frame):
+        selected = frame.reindex(periods).copy(); selected.index = decisions
+        return selected
+    panel = dict(close=align(monthly), momrev_short_momentum=align(short),
+                 momrev_old_momentum=align(old), selection_eligible=eligible & align(event_free))
+    return dict(panel=panel, monthly_close=monthly, monthly_return=returns, event_free=event_free)

@@ -1,0 +1,57 @@
+{
+  "native_accounts": 16,
+  "actual_bench_rows": 16,
+  "predictive_diagnostics": 54,
+  "tests_passed": 62,
+  "all_research_artifacts_disabled": true,
+  "verification": {
+    "actual_sqlite_bench": true,
+    "source_hashes": true,
+    "independent_target_cash_fill_nav": true,
+    "equity_rows": 14032,
+    "fills": 3045,
+    "target_cells": 7058096,
+    "maximum_nav_error": 1.0913936421275139e-11,
+    "maximum_cash_error": 6.366462912410498e-12
+  },
+  "input_audit": {
+    "growth_values_checked": 18813,
+    "reported_gross_values_checked": 7555,
+    "new_gross_values_from_same_filing": 3816,
+    "stricter_growth_unknowns": 0,
+    "stricter_gross_unknowns": 223,
+    "maximum_ratio_error": 0.0,
+    "native_signal_clock_contract": true,
+    "legacy_account_returns_used": false,
+    "purpose": "Input-only arithmetic reconciliation, not independent trading returns",
+    "sources": {
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_factor_inputs_20261105_v1/features.json": "972e2bd7bf13fd3d4b163db691476c35b44f81da9f8a32db86995a0d6b95c83b",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/broad_factor_inputs_20261105_v1/protocol.json": "4b570b9a8c44dfd0528660ef013eb6fe07ce57d6d6a08a7c84a18831ff2ca425",
+      "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/audit_inputs.py": "650921066277652331d2fbd6a19daa9c3ad03247739e0b37cc9d7b31c0aa735a"
+    }
+  },
+  "files": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/capture_sources.py": "0b428a0cb1e5206b75b8c4589370c661f10bcb60ccf3ab0b072d59b7ead3b928",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/signal_engine.py": "fd1578980954c867715117c2d1aa27b18ba608e53dfe75fb42bd7ff69167d2fe",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/audit_inputs.py": "650921066277652331d2fbd6a19daa9c3ad03247739e0b37cc9d7b31c0aa735a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/run_native.py": "d5e1e612ea3ba8331458569ff5e6a2d178671041fe5aa10209a35ed5bcd03d97",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/common.py": "8979c630d160a5c9bd9b153a55e746043ca100585a3efa4df2d1d7d28230c453",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/verify.py": "56249c41e5450e7ef027e638e40c2054db350df524db527889c982d773bda373",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/report.py": "ae14ea8459d3acc58686178109b81c2ec2aaae6bcbc9d2c0ccab04152ad1cb92",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/prepare.py": "ef77db2f1a52e81d7368ee59f852cc2cb6b4d2f8baeff4c79b2da519033bbfe3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/protocol.json": "7ddd48c8906c412d758f549c0413d15ea801aa898fea4e21f80fd5901994335d",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/sources.json": "97e57172f6e61490aaa8591389a84e2f061d5d9518910a278cc1d45061f71b9b",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/source_study.md": "69b145c969ac890c09fd735d98532e453ee8ca016f5c96fa0b2d7c0e62d769d0",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/screen_summary.json": "9046831766f75b87f2690b8cb7c63e728a00d44b71a5604bdc1b9e5bc6463554",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/results.json": "3eaa82ecd513bcadad66946abf33844c3c297083b4da0ad66df46ffba7b00f25",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/group_evaluation.json": "554edc99d5d8d16180657bf905802a02bef8a74fd51e76a62bbcf2d97922cbbb",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/verification.json": "f4fdcdabcc7d63030c152efe60fa67c31dd92f897b9d164bc619207a11cc6c03",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/README.md": "dd99ecd32b07d853fde5fbe96168254639956a60fb25385244b194c7702387c9",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/backtest/loaders/annual_filing_inputs.py": "494719359ea6b216b01e2eb6424b52702754bb9f5035a631de47226bbbd8c0dd",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/tests/test_annual_filing_inputs.py": "62751315475fad9a78ac8298b3b2b7fb37f382700e651c2553d718b0fd2057b1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/src/skills/factor-research/SKILL.md": "8b9bf3e204a729f0d316bd384ddc67f63d887e6092d8414c96bbb5d296fe7ca5"
+  },
+  "broader_goal_complete": false,
+  "orders_submitted": 0,
+  "services_changed": 0
+}

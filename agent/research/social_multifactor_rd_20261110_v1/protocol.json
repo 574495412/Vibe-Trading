@@ -1,0 +1,114 @@
+{
+  "version": "social_multifactor_rd_20261110_v1",
+  "frozen_before_results": true,
+  "new_campaign_outcomes_seen": 0,
+  "factor_ids": [
+    "core_momentum_252_21",
+    "core_low_volatility_63",
+    "core_equity_amihud_22"
+  ],
+  "directions": {
+    "core_momentum_252_21": 1,
+    "core_low_volatility_63": 1,
+    "core_equity_amihud_22": 1
+  },
+  "policies": {
+    "momentum": "12-1 momentum on exactly the common three-factor eligibility",
+    "defensive2": "Equal percentile ranks of 12-1 momentum and negative 63-day volatility; common three-factor eligibility",
+    "liquidity3": "Equal percentile ranks of 12-1 momentum, negative 63-day volatility, positive 22-day Amihud illiquidity; all components required",
+    "benchmark": "Buy corresponding broad-market ETF, rebalance on identical dates, native cash/fees/terminal liquidation"
+  },
+  "components": {
+    "momentum": [
+      "core_momentum_252_21"
+    ],
+    "defensive2": [
+      "core_momentum_252_21",
+      "core_low_volatility_63"
+    ],
+    "liquidity3": [
+      "core_momentum_252_21",
+      "core_low_volatility_63",
+      "core_equity_amihud_22"
+    ]
+  },
+  "markets": {
+    "US": {
+      "start": "2023-04-03",
+      "end": "2026-09-30",
+      "replay_split": "2025-01-01",
+      "top_k": 10,
+      "budget": 1.0,
+      "benchmark": "SPY.US",
+      "policies": [
+        "momentum",
+        "defensive2",
+        "liquidity3",
+        "benchmark"
+      ]
+    },
+    "HK": {
+      "start": "2021-01-04",
+      "end": "2026-09-30",
+      "replay_split": "2024-01-01",
+      "top_k": 3,
+      "budget": 0.8,
+      "benchmark": "2800.HK",
+      "policies": [
+        "momentum",
+        "defensive2",
+        "liquidity3",
+        "benchmark"
+      ]
+    }
+  },
+  "policy_overrides": {
+    "benchmark": {
+      "top_k": 1,
+      "budget": 1.0
+    }
+  },
+  "horizons": [
+    5,
+    21,
+    63
+  ],
+  "native_account_horizons": [
+    21
+  ],
+  "costs": [
+    "standard",
+    "stress"
+  ],
+  "claim_valuation": "zero",
+  "combination": "native quantlib.combine_factors(method=equal, standardize=False) on common-mask percentile ranks; no learned weights; no sign search",
+  "descriptive_factor_gate": {
+    "minimum_ic_count": 12,
+    "ic_mean": 0.03,
+    "ir": 0.5,
+    "positive_ratio": 0.55
+  },
+  "historical_strategy_gate": {
+    "maximum_absolute_drawdown": 0.35,
+    "positive_total_return": true,
+    "cagr_above_benchmark_both_costs": true,
+    "cagr_above_momentum_both_costs": true,
+    "chronological_replay_return_above_benchmark_both_costs": true
+  },
+  "evaluation": "All candidates and controls are prespecified explanatory native accounts even if factor diagnostics fail; failed diagnostics prevent factor promotion. Known historical replay is not independent OOS.",
+  "research_sources": [
+    "https://vlab.stern.nyu.edu/docs/liquidity/ILLIQ-HIST",
+    "https://rationalreminder.ca/podcast/264"
+  ],
+  "limitations": [
+    "Fixed historical US495/HK10 stock pools; incomplete vintage/identity/delisting certification",
+    "US volume reconstructed from source price-unit factors; daily liquidity proxy is not a fill/capacity model",
+    "HK causal feature segmentation and unresolved native held-action failures retained",
+    "Positive illiquidity premium from literature is only a hypothesis; mixed-currency cross sections prohibited",
+    "No parameters/signs/weights changed based on results; search multiplicity includes all earlier campaigns",
+    "Unknown-date US cash claims zero except known WBA contractual capital locked until payment proof; rights mark zero",
+    "No independent OOS, paper eligibility or deployment inference; no orders or service changes",
+    "HK uses frozen issuer-date dividend/FX scenario, not verified broker cash receipt; tax sensitivities needed before any promotion",
+    "Social platform public text and author transcripts are learning sources, not audited performance evidence"
+  ]
+}

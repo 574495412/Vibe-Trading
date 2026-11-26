@@ -1,0 +1,10 @@
+from write_plan import write,row
+write('review_plan_08_15.json',[
+ row(8,'On February 6, 2025, the Company also announced that its Board','without prior notice.',change='new',note='New500mcommonprogram;Feb2028expirynotstart;retirementintentnotexecutedquantity. Announcementnotapprovalday.'),
+ row(9,"Additionally, AMETEK's Board of Directors approved",'approximately $590 million remained available.',change='replacement',scope='issuer_share_program_unspecified',note='1.25breplacesold1bwith590mremaining;commonstocknearbyonlydividendclass,notbuyback;noexactboarddate.'),
+ row(10,'The Company also announced that its Board of Directors authorized a $1.0 billion increase','the total amount authorized to $7.5 billion.',change='increase',scope='issuer_share_program_unspecified',note='1bincreaseto7.5btotal;commonstockonlynearbydividendnotauthorizedclass;noexactapprovaldate.'),
+ row(11,'On February 13, 2025, Global Payments Inc.','March 31, 2025.',change='not_current',state='historical_authorization_execution',note='250mASRunderpreviousboardprogram;Feb18plannedinitialdeliveryandfinalMarchsettlementnotnewauthorizationorcertifiedcompletedcash.'),
+ row(12,'In addition, on February 18, 2025, the Registrant announced','approximately $11.5 billion.',change='additional',note='10badditionalvs11.5btotalremaining;Feb18announcementnotexactboardapprovalday.'),
+ row(13,'On February 18, 2025, the Board of Directors authorized the repurchase','without prior notice.',change='replacement',date='2025-02-18',date_text='February 18, 2025',note='New1breplacesold800m;625mremainingcancelled,notincrement. Immediateeffectdisclosed.'),
+ row(14,'On February 24, 2025, the Board of Directors','the Company’s Board on February 24, 2025.',change='increase',date='2025-02-24',date_text='February 24, 2025',note='6.3btotalincludes0.3boldcapacity;2bASRunderthesameFeb24programexplicitlycommonstock,expected4.3bfollowingASRnotcompletedexecution.Dividenexpectationseparate.'),
+ row(15,'On March 13, 2025, KeyCorp','up to $1.0 billion of KeyCorp common shares.',note='Commonshareprogramauthorized;pressdate notexactboardday;priorcomparisonunstated.')])

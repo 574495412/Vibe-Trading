@@ -1,0 +1,14 @@
+runtime/
+__pycache__/
+*.log
+!protocol.json
+!completion.json
+!data_repair_amendment.json
+!hft_admission.json
+!daily_summary.json
+!orb_summary.json
+!pair_summary.json
+!alpha101_summary.json
+!validation_summary.json
+!daily_results.png
+!orb_results.png

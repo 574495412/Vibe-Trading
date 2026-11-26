@@ -1,0 +1,116 @@
+{
+  "version": "github_candidates_data_20261110_v2",
+  "purpose": "Same frozen Alpha158 hypotheses after supplemental volume, causal HK dividend inputs, native WBA entitlement integration",
+  "frozen_before_results": true,
+  "factor_ids": [
+    "qlib158_ma20",
+    "qlib158_std20",
+    "qlib158_vma20",
+    "core_momentum_252_21"
+  ],
+  "directions": {
+    "qlib158_ma20": -1,
+    "qlib158_std20": -1,
+    "qlib158_vma20": -1,
+    "core_momentum_252_21": 1
+  },
+  "policies": {
+    "price2": "Equal cross-sectional percentile ranks of negative MA20 and negative STD20",
+    "full3": "Equal ranks of negative MA20, negative STD20 and negative VMA20; all 20 volume observations must be positive",
+    "momentum": "Existing Registry core_momentum_252_21 baseline, identical common eligibility",
+    "momentum_volume": "12-1 native momentum baseline on exactly the full3 observable-volume eligibility, keeps missing original-cohort members explicit"
+  },
+  "markets": {
+    "US": {
+      "start": "2023-04-03",
+      "end": "2026-09-30",
+      "replay_split": "2025-01-01",
+      "top_k": 10,
+      "budget": 1.0,
+      "policies": [
+        "price2",
+        "full3",
+        "momentum",
+        "momentum_volume"
+      ],
+      "cohort": "Frozen 2022 cohort of 495 equities; fixed cohort limitation"
+    },
+    "HK": {
+      "start": "2025-08-01",
+      "end": "2026-09-30",
+      "replay_split": "2026-01-01",
+      "top_k": 3,
+      "budget": 0.8,
+      "policies": [
+        "price2",
+        "full3",
+        "momentum"
+      ],
+      "cohort": "Existing fixed ten-stock HK pool; not all HK equities"
+    }
+  },
+  "horizons": [
+    5,
+    21,
+    63
+  ],
+  "diagnostic_splits": [
+    "all",
+    "train",
+    "replay"
+  ],
+  "account_rebalance_sessions": 21,
+  "costs": [
+    "standard",
+    "stress"
+  ],
+  "claim_valuation": "zero",
+  "price_feature_contract": "US: legacy frozen total-return index, still not a fully vintage-certified stock database. HK: native causal cash reinvestment feature with source declaration/FX/payment clocks, support-segment masks.",
+  "combination_contract": "Fixed signs and equal percentile ranks, no supervised model and no parameter search; not Qlib benchmark strategy reproduction",
+  "evaluation": "Nonoverlapping forward labels for diagnostics; continuous native account for net economics; train/replay is already-observed chronological replay, not independent OOS",
+  "descriptive_factor_gate": {
+    "minimum_ic_count": 12,
+    "ic_mean": 0.03,
+    "ir": 0.5,
+    "positive_ratio": 0.55
+  },
+  "historical_strategy_gate": {
+    "minimum_sharpe": 0.5,
+    "maximum_absolute_drawdown": 0.3,
+    "positive_total_return": true,
+    "paired_cagr_above_momentum_both_costs": true
+  },
+  "limitations": [
+    "Previously observed frozen history; no independent OOS",
+    "Fixed cohort and incomplete delisting coverage",
+    "US equity volume missing/zero: full3 and executable capacity unverified",
+    "HK ten-stock pool and short window",
+    "Conservative zero valuation of unknown-date cash claims is a scenario, not known realized account economics",
+    "No orders, deployment or service changes",
+    "Daily accounts cannot certify Alpaca intraday limit orders, short borrow, dual-leg execution or quote queue fills",
+    "Supplemental Yahoo volume missing for 31 names; no alias inferred, no survivor-only substitution; compare observable and complete-price-only cohorts explicitly",
+    "Supplemental Yahoo OHLC are adjusted: never used as nominal execution prices",
+    "WBA known merger cash stays locked without payment proof; nontransferable rights retain explicit zero scenario and unknown realization",
+    "No long-history minute/tick data credential configured; ORB/HFT financial research cannot be marked complete"
+  ],
+  "research_sources": [
+    "https://github.com/microsoft/qlib/blob/d5379c520f66a39953bad76234a7019a72796fd0/qlib/contrib/data/loader.py"
+  ],
+  "native_account_horizons": [
+    21
+  ],
+  "new_source_account_outcomes_seen": 0,
+  "right_scenarios": {
+    "US_price2": [
+      "zero",
+      "contractual_ceiling_3_usd"
+    ],
+    "other_accounts": [
+      "zero"
+    ]
+  },
+  "US_comparison_groups": {
+    "price2": "momentum",
+    "full3": "momentum_volume"
+  }
+}

@@ -1,0 +1,3627 @@
+{
+  "prepared": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3",
+  "calls": 108,
+  "data_quality": {
+    "US": {
+      "assets": 495,
+      "feature_first": "2020-01-02",
+      "feature_last": "2026-09-30",
+      "account_start": "2023-04-03",
+      "account_end": "2026-09-30",
+      "sessions": 877,
+      "eligible_assets_min": 471,
+      "eligible_assets_median": 487.0,
+      "eligible_assets_max": 494,
+      "common_mask_all_three": true,
+      "rank_correlations": {
+        "core_low_volatility_63:core_momentum_252_21": 0.17346157139315949,
+        "core_equity_amihud_22:core_momentum_252_21": -0.27382900524397646,
+        "core_equity_amihud_22:core_low_volatility_63": -0.24730978043976398
+      },
+      "amihud_duplicate": false,
+      "maximum_nominal_quote_relative_error": 4.238566757165894e-16,
+      "benchmark_available": true,
+      "window_changed_from_prior_campaign": false
+    },
+    "HK": {
+      "assets": 10,
+      "feature_first": "2018-01-02",
+      "feature_last": "2026-09-30",
+      "account_start": "2021-01-04",
+      "account_end": "2026-09-30",
+      "sessions": 1412,
+      "eligible_assets_min": 9,
+      "eligible_assets_median": 10.0,
+      "eligible_assets_max": 10,
+      "common_mask_all_three": true,
+      "rank_correlations": {
+        "core_low_volatility_63:core_momentum_252_21": 0.1406417112299465,
+        "core_equity_amihud_22:core_momentum_252_21": -0.1232174688057041,
+        "core_equity_amihud_22:core_low_volatility_63": -0.05701871657754011
+      },
+      "amihud_duplicate": false,
+      "maximum_nominal_quote_relative_error": null,
+      "benchmark_available": true,
+      "window_changed_from_prior_campaign": true
+    }
+  },
+  "checks": [
+    {
+      "market": "US",
+      "source_formula_max_error": 0.0,
+      "prefix_causality": true
+    },
+    {
+      "market": "HK",
+      "source_formula_max_error": 0.0,
+      "prefix_causality": true
+    }
+  ],
+  "results": [
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.029103,
+        "ic_std": 0.208247,
+        "ir": 0.1398,
+        "ic_positive_ratio": 0.5714,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": 0.7728,
+        "group_final_equity": {
+          "Group_1": 1.3084,
+          "Group_2": 1.3917,
+          "Group_3": 1.4398,
+          "Group_4": 1.561,
+          "Group_5": 2.0812
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/all/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.249000902703301e-16,
+      "factor_sha256": "2c96148bad8e699ef42a9b771ff10a9280b832e01858a620ee3f5686e60555d0",
+      "return_sha256": "e7684414f8341fd1819e719c1683faaf9195cd25ad0aa7e19b0f3579b7d76161"
+    },
+    {
+      "market": "US",
+      "factor": "core_low_volatility_63",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.011567,
+        "ic_std": 0.244158,
+        "ir": -0.0474,
+        "ic_positive_ratio": 0.4914,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": -0.8511,
+        "group_final_equity": {
+          "Group_1": 2.0853,
+          "Group_2": 1.5532,
+          "Group_3": 1.6494,
+          "Group_4": 1.283,
+          "Group_5": 1.2342
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/all/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "e76dc86af33fddc27fd5a06abd48e465c08e56e6acdc50a0d92fb65b6de23f04",
+      "return_sha256": "e7684414f8341fd1819e719c1683faaf9195cd25ad0aa7e19b0f3579b7d76161"
+    },
+    {
+      "market": "US",
+      "factor": "core_equity_amihud_22",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.010483,
+        "ic_std": 0.139818,
+        "ir": -0.075,
+        "ic_positive_ratio": 0.4743,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": -0.2421,
+        "group_final_equity": {
+          "Group_1": 1.7143,
+          "Group_2": 1.5153,
+          "Group_3": 1.5191,
+          "Group_4": 1.4979,
+          "Group_5": 1.4722
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/all/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "08e3e48e76ced9b89634b7fb4dd64961dcca66ae42867911d14176ab4a33c459",
+      "return_sha256": "e7684414f8341fd1819e719c1683faaf9195cd25ad0aa7e19b0f3579b7d76161"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.029103,
+        "ic_std": 0.208247,
+        "ir": 0.1398,
+        "ic_positive_ratio": 0.5714,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": 0.7728,
+        "group_final_equity": {
+          "Group_1": 1.3084,
+          "Group_2": 1.3917,
+          "Group_3": 1.4398,
+          "Group_4": 1.561,
+          "Group_5": 2.0812
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/all/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.249000902703301e-16,
+      "factor_sha256": "2b16b63d1cd14ce9503fa47016e0483cabaea02c59578b047b937d2bbe9a49c2",
+      "return_sha256": "e7684414f8341fd1819e719c1683faaf9195cd25ad0aa7e19b0f3579b7d76161"
+    },
+    {
+      "market": "US",
+      "factor": "defensive2",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.012448,
+        "ic_std": 0.218392,
+        "ir": 0.057,
+        "ic_positive_ratio": 0.5486,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": -0.0507,
+        "group_final_equity": {
+          "Group_1": 1.5111,
+          "Group_2": 1.4458,
+          "Group_3": 1.8104,
+          "Group_4": 1.4756,
+          "Group_5": 1.4604
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/all/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "30fa49fb3758908e71f93f41ed1029ce24b1e04be9b07c13c58eb259cee83586",
+      "return_sha256": "e7684414f8341fd1819e719c1683faaf9195cd25ad0aa7e19b0f3579b7d76161"
+    },
+    {
+      "market": "US",
+      "factor": "liquidity3",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.004459,
+        "ic_std": 0.165206,
+        "ir": 0.027,
+        "ic_positive_ratio": 0.52,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": -0.2236,
+        "group_final_equity": {
+          "Group_1": 1.6924,
+          "Group_2": 1.6128,
+          "Group_3": 1.5201,
+          "Group_4": 1.4207,
+          "Group_5": 1.4688
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/all/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "d2be659cb892296215e9c8035329aafd256841c475367497a60f87bb2775fe08",
+      "return_sha256": "e7684414f8341fd1819e719c1683faaf9195cd25ad0aa7e19b0f3579b7d76161"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.027815,
+        "ic_std": 0.191276,
+        "ir": 0.1454,
+        "ic_positive_ratio": 0.5455,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": 0.2809,
+        "group_final_equity": {
+          "Group_1": 1.145,
+          "Group_2": 1.2432,
+          "Group_3": 1.1961,
+          "Group_4": 1.2502,
+          "Group_5": 1.4259
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/train/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "ee0b020f5c577efa53a4bfe5a0f78eb0b87c10dee89867ca3d4465c3f6466abf",
+      "return_sha256": "55482cfd22d57e64dcd7d059fb7f3744da22ee50a29717feab96e825766c0ecc"
+    },
+    {
+      "market": "US",
+      "factor": "core_low_volatility_63",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.007437,
+        "ic_std": 0.227302,
+        "ir": 0.0327,
+        "ic_positive_ratio": 0.5227,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": -0.0424,
+        "group_final_equity": {
+          "Group_1": 1.2483,
+          "Group_2": 1.2356,
+          "Group_3": 1.3167,
+          "Group_4": 1.2363,
+          "Group_5": 1.2058
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/train/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "de0b79e46e27f8b80e7b4ca066c24e83058184f3798225584e1d58802c353cd9",
+      "return_sha256": "55482cfd22d57e64dcd7d059fb7f3744da22ee50a29717feab96e825766c0ecc"
+    },
+    {
+      "market": "US",
+      "factor": "core_equity_amihud_22",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.008016,
+        "ic_std": 0.143424,
+        "ir": -0.0559,
+        "ic_positive_ratio": 0.4886,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": -0.1254,
+        "group_final_equity": {
+          "Group_1": 1.3368,
+          "Group_2": 1.1944,
+          "Group_3": 1.2524,
+          "Group_4": 1.259,
+          "Group_5": 1.2114
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/train/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "9e0586ee9142cd9b2bbfa7cd77655dd5ce9a0b92755eec4e764f304496f8e44c",
+      "return_sha256": "55482cfd22d57e64dcd7d059fb7f3744da22ee50a29717feab96e825766c0ecc"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.027815,
+        "ic_std": 0.191276,
+        "ir": 0.1454,
+        "ic_positive_ratio": 0.5455,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": 0.2809,
+        "group_final_equity": {
+          "Group_1": 1.145,
+          "Group_2": 1.2432,
+          "Group_3": 1.1961,
+          "Group_4": 1.2502,
+          "Group_5": 1.4259
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/train/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "60293beb5869cb7abdcda8b7c9760b127033a27589f13c8e2077f4bf413c2eaf",
+      "return_sha256": "55482cfd22d57e64dcd7d059fb7f3744da22ee50a29717feab96e825766c0ecc"
+    },
+    {
+      "market": "US",
+      "factor": "defensive2",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.02322,
+        "ic_std": 0.196511,
+        "ir": 0.1182,
+        "ic_positive_ratio": 0.5568,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": 0.118,
+        "group_final_equity": {
+          "Group_1": 1.1685,
+          "Group_2": 1.208,
+          "Group_3": 1.2904,
+          "Group_4": 1.2957,
+          "Group_5": 1.2865
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/train/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "59489613f529a674279e5c8c764d7cf4a0a1abcc338fc94cb2e9e11655b6f649",
+      "return_sha256": "55482cfd22d57e64dcd7d059fb7f3744da22ee50a29717feab96e825766c0ecc"
+    },
+    {
+      "market": "US",
+      "factor": "liquidity3",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.017142,
+        "ic_std": 0.146137,
+        "ir": 0.1173,
+        "ic_positive_ratio": 0.5114,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": 0.1152,
+        "group_final_equity": {
+          "Group_1": 1.1973,
+          "Group_2": 1.305,
+          "Group_3": 1.2266,
+          "Group_4": 1.2117,
+          "Group_5": 1.3125
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/train/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.3877787807814457e-16,
+      "factor_sha256": "b660d1e7e9d6dd53af5872bbec0240b73e791a04ba024afeaa0a9e8e3f97ede6",
+      "return_sha256": "55482cfd22d57e64dcd7d059fb7f3744da22ee50a29717feab96e825766c0ecc"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.028916,
+        "ic_std": 0.226116,
+        "ir": 0.1279,
+        "ic_positive_ratio": 0.593,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": 0.2915,
+        "group_final_equity": {
+          "Group_1": 1.1442,
+          "Group_2": 1.1164,
+          "Group_3": 1.2014,
+          "Group_4": 1.2526,
+          "Group_5": 1.4357
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/replay/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.249000902703301e-16,
+      "factor_sha256": "69994dbbd7e3a83f2ec03a9fb25dfdc46a184fcc585989dbc5d49b3cb3b1cb0c",
+      "return_sha256": "7dbd81517ce57403da638a54af675b02ebddf3d8df40f377ef88f68924b80636"
+    },
+    {
+      "market": "US",
+      "factor": "core_low_volatility_63",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.028125,
+        "ic_std": 0.260331,
+        "ir": -0.108,
+        "ic_positive_ratio": 0.4651,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": -0.6146,
+        "group_final_equity": {
+          "Group_1": 1.6445,
+          "Group_2": 1.2488,
+          "Group_3": 1.2434,
+          "Group_4": 1.045,
+          "Group_5": 1.0299
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/replay/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "ee06490803d97e0ef961620f48c3930b43a822fddcf2296d35988216bcb8a2b9",
+      "return_sha256": "7dbd81517ce57403da638a54af675b02ebddf3d8df40f377ef88f68924b80636"
+    },
+    {
+      "market": "US",
+      "factor": "core_equity_amihud_22",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.011884,
+        "ic_std": 0.13728,
+        "ir": -0.0866,
+        "ic_positive_ratio": 0.4651,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": -0.0546,
+        "group_final_equity": {
+          "Group_1": 1.2765,
+          "Group_2": 1.2555,
+          "Group_3": 1.2064,
+          "Group_4": 1.1877,
+          "Group_5": 1.2219
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/replay/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "52fdf025c5ed4021a764321352dac92854144c429a69bd1d4ef8fcf5d160b1ac",
+      "return_sha256": "7dbd81517ce57403da638a54af675b02ebddf3d8df40f377ef88f68924b80636"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.028916,
+        "ic_std": 0.226116,
+        "ir": 0.1279,
+        "ic_positive_ratio": 0.593,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": 0.2915,
+        "group_final_equity": {
+          "Group_1": 1.1442,
+          "Group_2": 1.1164,
+          "Group_3": 1.2014,
+          "Group_4": 1.2526,
+          "Group_5": 1.4357
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/replay/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.249000902703301e-16,
+      "factor_sha256": "f49cd3e61da137d1bc9fa0fd1efaf97679d1dd8c05796be295fe27d02231dea9",
+      "return_sha256": "7dbd81517ce57403da638a54af675b02ebddf3d8df40f377ef88f68924b80636"
+    },
+    {
+      "market": "US",
+      "factor": "defensive2",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.002519,
+        "ic_std": 0.240386,
+        "ir": 0.0105,
+        "ic_positive_ratio": 0.5465,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": -0.147,
+        "group_final_equity": {
+          "Group_1": 1.284,
+          "Group_2": 1.1941,
+          "Group_3": 1.3916,
+          "Group_4": 1.1381,
+          "Group_5": 1.1369
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/replay/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.3877787807814457e-16,
+      "factor_sha256": "f681b84934da63a061aaf17cde56a92d41be723667f1569f6f27a1265ae6f627",
+      "return_sha256": "7dbd81517ce57403da638a54af675b02ebddf3d8df40f377ef88f68924b80636"
+    },
+    {
+      "market": "US",
+      "factor": "liquidity3",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.007039,
+        "ic_std": 0.183088,
+        "ir": -0.0384,
+        "ic_positive_ratio": 0.5349,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": -0.2778,
+        "group_final_equity": {
+          "Group_1": 1.4001,
+          "Group_2": 1.2309,
+          "Group_3": 1.236,
+          "Group_4": 1.1685,
+          "Group_5": 1.1222
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/5/replay/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "112910b33ffdb448190eb781459da6d1eb92c34fae5400126f4a5a3f57733b87",
+      "return_sha256": "7dbd81517ce57403da638a54af675b02ebddf3d8df40f377ef88f68924b80636"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.030238,
+        "ic_std": 0.20647,
+        "ir": 0.1465,
+        "ic_positive_ratio": 0.5854,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": 0.4248,
+        "group_final_equity": {
+          "Group_1": 1.4689,
+          "Group_2": 1.3766,
+          "Group_3": 1.5685,
+          "Group_4": 1.6103,
+          "Group_5": 1.8938
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/all/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "978ba6baf40e76e71ab9bbe0c2ea60ae6fcd387b3d1cf0262e3109e1d43839ed",
+      "return_sha256": "dafea829228a95e1004772356e2f894c96c4faf77163105bbde66f278dcaecf0"
+    },
+    {
+      "market": "US",
+      "factor": "core_low_volatility_63",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.038561,
+        "ic_std": 0.238382,
+        "ir": -0.1618,
+        "ic_positive_ratio": 0.4146,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": -0.6409,
+        "group_final_equity": {
+          "Group_1": 1.984,
+          "Group_2": 1.6598,
+          "Group_3": 1.6322,
+          "Group_4": 1.3311,
+          "Group_5": 1.3432
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/all/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.3877787807814457e-16,
+      "factor_sha256": "b43c15aad1e9ae5ede168955868fc8f0ef528a7b7206d6bced1bac6439382a86",
+      "return_sha256": "dafea829228a95e1004772356e2f894c96c4faf77163105bbde66f278dcaecf0"
+    },
+    {
+      "market": "US",
+      "factor": "core_equity_amihud_22",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.018338,
+        "ic_std": 0.140639,
+        "ir": -0.1304,
+        "ic_positive_ratio": 0.3902,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": -0.1882,
+        "group_final_equity": {
+          "Group_1": 1.716,
+          "Group_2": 1.6031,
+          "Group_3": 1.6023,
+          "Group_4": 1.4636,
+          "Group_5": 1.5278
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/all/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "a0b04d654e164733326efc96e861a5cf1b2f54b1fc4a94354ada1c5967cc89af",
+      "return_sha256": "dafea829228a95e1004772356e2f894c96c4faf77163105bbde66f278dcaecf0"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.030238,
+        "ic_std": 0.20647,
+        "ir": 0.1465,
+        "ic_positive_ratio": 0.5854,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": 0.4248,
+        "group_final_equity": {
+          "Group_1": 1.4689,
+          "Group_2": 1.3766,
+          "Group_3": 1.5685,
+          "Group_4": 1.6103,
+          "Group_5": 1.8938
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/all/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "01d13cd9536f2890f72bb30c02278b55f399717894f665a00c9c71fd97870399",
+      "return_sha256": "dafea829228a95e1004772356e2f894c96c4faf77163105bbde66f278dcaecf0"
+    },
+    {
+      "market": "US",
+      "factor": "defensive2",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.001119,
+        "ic_std": 0.228883,
+        "ir": -0.0049,
+        "ic_positive_ratio": 0.561,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": -0.0284,
+        "group_final_equity": {
+          "Group_1": 1.6016,
+          "Group_2": 1.4972,
+          "Group_3": 1.803,
+          "Group_4": 1.426,
+          "Group_5": 1.5732
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/all/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "df91fc3d2e607b6b9328213f722cef14ce32968df710dc5673777e8bae193f50",
+      "return_sha256": "dafea829228a95e1004772356e2f894c96c4faf77163105bbde66f278dcaecf0"
+    },
+    {
+      "market": "US",
+      "factor": "liquidity3",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.017427,
+        "ic_std": 0.176266,
+        "ir": -0.0989,
+        "ic_positive_ratio": 0.4878,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": -0.3773,
+        "group_final_equity": {
+          "Group_1": 1.8174,
+          "Group_2": 1.567,
+          "Group_3": 1.5995,
+          "Group_4": 1.4964,
+          "Group_5": 1.4401
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/all/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.3877787807814457e-16,
+      "factor_sha256": "2a96781ec60c336d02d8788d0a92512c6fe5e9b53972748e3eb1f6dff663dfad",
+      "return_sha256": "dafea829228a95e1004772356e2f894c96c4faf77163105bbde66f278dcaecf0"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.050401,
+        "ic_std": 0.211556,
+        "ir": 0.2382,
+        "ic_positive_ratio": 0.7,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.2409,
+        "group_final_equity": {
+          "Group_1": 1.2337,
+          "Group_2": 1.3178,
+          "Group_3": 1.2807,
+          "Group_4": 1.3404,
+          "Group_5": 1.4745
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/train/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "1c7fa838f2c2545eda10ec2e9ab371425b2a34fe35c000f91a372c7f0064281f",
+      "return_sha256": "60dddbf0486b1f155ab9069e4a42b403edabe828f395b759897e711ec071f6c2"
+    },
+    {
+      "market": "US",
+      "factor": "core_low_volatility_63",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.007074,
+        "ic_std": 0.220047,
+        "ir": -0.0321,
+        "ic_positive_ratio": 0.45,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.038,
+        "group_final_equity": {
+          "Group_1": 1.3005,
+          "Group_2": 1.3676,
+          "Group_3": 1.4066,
+          "Group_4": 1.3052,
+          "Group_5": 1.2625
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/train/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.3877787807814457e-16,
+      "factor_sha256": "ca12507e77b3c5ae1b0866b4569c5625657c7746a8d30008e6d6b42b5d45760c",
+      "return_sha256": "60dddbf0486b1f155ab9069e4a42b403edabe828f395b759897e711ec071f6c2"
+    },
+    {
+      "market": "US",
+      "factor": "core_equity_amihud_22",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.027016,
+        "ic_std": 0.168637,
+        "ir": -0.1602,
+        "ic_positive_ratio": 0.35,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.1277,
+        "group_final_equity": {
+          "Group_1": 1.4034,
+          "Group_2": 1.3234,
+          "Group_3": 1.3382,
+          "Group_4": 1.3044,
+          "Group_5": 1.2757
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/train/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "25e3f2ec1a53ab1df76b704c60a345267564e114e1a499899a38f59dfc39032e",
+      "return_sha256": "60dddbf0486b1f155ab9069e4a42b403edabe828f395b759897e711ec071f6c2"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.050401,
+        "ic_std": 0.211556,
+        "ir": 0.2382,
+        "ic_positive_ratio": 0.7,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.2409,
+        "group_final_equity": {
+          "Group_1": 1.2337,
+          "Group_2": 1.3178,
+          "Group_3": 1.2807,
+          "Group_4": 1.3404,
+          "Group_5": 1.4745
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/train/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "fa384ac18e750fb21da78775c107209fa0b0c47157e77a7b09eb510752a369a6",
+      "return_sha256": "60dddbf0486b1f155ab9069e4a42b403edabe828f395b759897e711ec071f6c2"
+    },
+    {
+      "market": "US",
+      "factor": "defensive2",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.02865,
+        "ic_std": 0.226768,
+        "ir": 0.1263,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.122,
+        "group_final_equity": {
+          "Group_1": 1.2631,
+          "Group_2": 1.2949,
+          "Group_3": 1.3795,
+          "Group_4": 1.3188,
+          "Group_5": 1.3851
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/train/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "04462d9e795074df751ae878c5a7daaaa13b496da735537433775b09d0fc3bec",
+      "return_sha256": "60dddbf0486b1f155ab9069e4a42b403edabe828f395b759897e711ec071f6c2"
+    },
+    {
+      "market": "US",
+      "factor": "liquidity3",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.010267,
+        "ic_std": 0.162097,
+        "ir": 0.0633,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.031,
+        "group_final_equity": {
+          "Group_1": 1.3136,
+          "Group_2": 1.3411,
+          "Group_3": 1.3421,
+          "Group_4": 1.3043,
+          "Group_5": 1.3446
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/train/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "ebbafa8048286a93968d8d9480e37c0a2afb6d22cf0357973c2d94e1fa4ddf79",
+      "return_sha256": "60dddbf0486b1f155ab9069e4a42b403edabe828f395b759897e711ec071f6c2"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.011773,
+        "ic_std": 0.210105,
+        "ir": 0.056,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.0964,
+        "group_final_equity": {
+          "Group_1": 1.2695,
+          "Group_2": 1.117,
+          "Group_3": 1.3045,
+          "Group_4": 1.2895,
+          "Group_5": 1.3659
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/replay/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "85a6273606cce04156f414039846f4e73106e3562bbd32e6f3148593a81955ea",
+      "return_sha256": "36f67530525d1dd0d22a3cdeebeae0bfa661d74c963fbbccde689288b7f44152"
+    },
+    {
+      "market": "US",
+      "factor": "core_low_volatility_63",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.074207,
+        "ic_std": 0.261662,
+        "ir": -0.2836,
+        "ic_positive_ratio": 0.35,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.4932,
+        "group_final_equity": {
+          "Group_1": 1.6193,
+          "Group_2": 1.3009,
+          "Group_3": 1.249,
+          "Group_4": 1.0909,
+          "Group_5": 1.1261
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/replay/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "88f9be501def4cbd7691413c43de89c0ffd9a7447e5246ae3658a6ce6e9dae64",
+      "return_sha256": "36f67530525d1dd0d22a3cdeebeae0bfa661d74c963fbbccde689288b7f44152"
+    },
+    {
+      "market": "US",
+      "factor": "core_equity_amihud_22",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.005015,
+        "ic_std": 0.111721,
+        "ir": -0.0449,
+        "ic_positive_ratio": 0.45,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.0013,
+        "group_final_equity": {
+          "Group_1": 1.2852,
+          "Group_2": 1.2966,
+          "Group_3": 1.289,
+          "Group_4": 1.1982,
+          "Group_5": 1.2839
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/replay/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.71445146547012e-17,
+      "factor_sha256": "873138436cf8ddf635833532118e9ca687d44f77837b23de5790341b70740385",
+      "return_sha256": "36f67530525d1dd0d22a3cdeebeae0bfa661d74c963fbbccde689288b7f44152"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.011773,
+        "ic_std": 0.210105,
+        "ir": 0.056,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.0964,
+        "group_final_equity": {
+          "Group_1": 1.2695,
+          "Group_2": 1.117,
+          "Group_3": 1.3045,
+          "Group_4": 1.2895,
+          "Group_5": 1.3659
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/replay/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "b07a641f278b4add61d1c7a0d402f3ef3a0c9e238cd7e6404faac9598a36c7e7",
+      "return_sha256": "36f67530525d1dd0d22a3cdeebeae0bfa661d74c963fbbccde689288b7f44152"
+    },
+    {
+      "market": "US",
+      "factor": "defensive2",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.032843,
+        "ic_std": 0.238314,
+        "ir": -0.1378,
+        "ic_positive_ratio": 0.6,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.1483,
+        "group_final_equity": {
+          "Group_1": 1.3521,
+          "Group_2": 1.2343,
+          "Group_3": 1.3987,
+          "Group_4": 1.1609,
+          "Group_5": 1.2038
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/replay/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "4388665a08b91aec3bbbf0a8c9d1ef78c66c1d2aea72c94eb9a4d348895002e8",
+      "return_sha256": "36f67530525d1dd0d22a3cdeebeae0bfa661d74c963fbbccde689288b7f44152"
+    },
+    {
+      "market": "US",
+      "factor": "liquidity3",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.042661,
+        "ic_std": 0.193725,
+        "ir": -0.2202,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.3213,
+        "group_final_equity": {
+          "Group_1": 1.4687,
+          "Group_2": 1.2386,
+          "Group_3": 1.271,
+          "Group_4": 1.2371,
+          "Group_5": 1.1474
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/21/replay/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.3877787807814457e-16,
+      "factor_sha256": "1e6aa4bad3644f99e0be8c9345b18f8cf65ffb6efdcbb8e6908c33feea24616e",
+      "return_sha256": "36f67530525d1dd0d22a3cdeebeae0bfa661d74c963fbbccde689288b7f44152"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.07133,
+        "ic_std": 0.128242,
+        "ir": 0.5562,
+        "ic_positive_ratio": 0.6923,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": 0.645,
+        "group_final_equity": {
+          "Group_1": 1.4161,
+          "Group_2": 1.4333,
+          "Group_3": 1.4494,
+          "Group_4": 1.5594,
+          "Group_5": 2.0611
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/all/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": true,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "13e70bd75ed7f2883878f7104a8caba5fe8220bbc102ecadef541eba9bc65ed4",
+      "return_sha256": "3064d92b77de043d39ef4609235fc71dad2d0e9dab43823b1e07adb605567fd2"
+    },
+    {
+      "market": "US",
+      "factor": "core_low_volatility_63",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.035039,
+        "ic_std": 0.240365,
+        "ir": -0.1458,
+        "ic_positive_ratio": 0.3846,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": -0.698,
+        "group_final_equity": {
+          "Group_1": 2.0637,
+          "Group_2": 1.6169,
+          "Group_3": 1.4801,
+          "Group_4": 1.3565,
+          "Group_5": 1.3657
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/all/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "e5f4384614603f301fa7c8f61212f4d4ed2420a98f71c8df715bb038e4609f4a",
+      "return_sha256": "3064d92b77de043d39ef4609235fc71dad2d0e9dab43823b1e07adb605567fd2"
+    },
+    {
+      "market": "US",
+      "factor": "core_equity_amihud_22",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.03258,
+        "ic_std": 0.118405,
+        "ir": -0.2752,
+        "ic_positive_ratio": 0.3846,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": -0.2212,
+        "group_final_equity": {
+          "Group_1": 1.7276,
+          "Group_2": 1.6113,
+          "Group_3": 1.6075,
+          "Group_4": 1.413,
+          "Group_5": 1.5064
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/all/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "7594ca85653746b6bc97c991422700da9111a634c620701f83ce0d3d17e7a2f4",
+      "return_sha256": "3064d92b77de043d39ef4609235fc71dad2d0e9dab43823b1e07adb605567fd2"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.07133,
+        "ic_std": 0.128242,
+        "ir": 0.5562,
+        "ic_positive_ratio": 0.6923,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": 0.645,
+        "group_final_equity": {
+          "Group_1": 1.4161,
+          "Group_2": 1.4333,
+          "Group_3": 1.4494,
+          "Group_4": 1.5594,
+          "Group_5": 2.0611
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/all/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": true,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "5f9181a5116f25c2f4137a068d9dc4a45f414c26e338e92b3ba2a503d7abda15",
+      "return_sha256": "3064d92b77de043d39ef4609235fc71dad2d0e9dab43823b1e07adb605567fd2"
+    },
+    {
+      "market": "US",
+      "factor": "defensive2",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.027135,
+        "ic_std": 0.19625,
+        "ir": 0.1383,
+        "ic_positive_ratio": 0.4615,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": 0.0243,
+        "group_final_equity": {
+          "Group_1": 1.5479,
+          "Group_2": 1.4776,
+          "Group_3": 1.7289,
+          "Group_4": 1.5081,
+          "Group_5": 1.5722
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/all/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.454242944073599e-17,
+      "factor_sha256": "da708bf28e5fe9ffd2bf2f8fb650d91130b688865a7c120204f3285dceeb0cf7",
+      "return_sha256": "3064d92b77de043d39ef4609235fc71dad2d0e9dab43823b1e07adb605567fd2"
+    },
+    {
+      "market": "US",
+      "factor": "liquidity3",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.007989,
+        "ic_std": 0.15756,
+        "ir": 0.0507,
+        "ic_positive_ratio": 0.4615,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": -0.3763,
+        "group_final_equity": {
+          "Group_1": 1.8871,
+          "Group_2": 1.4075,
+          "Group_3": 1.5711,
+          "Group_4": 1.4962,
+          "Group_5": 1.5107
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/all/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "b4a843737ecc3aa7a69114f54c10414fd15094a37b053fbbf661e4b7dbbb0d37",
+      "return_sha256": "3064d92b77de043d39ef4609235fc71dad2d0e9dab43823b1e07adb605567fd2"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.079927,
+        "ic_std": 0.172543,
+        "ir": 0.4632,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.223,
+        "group_final_equity": {
+          "Group_1": 1.1903,
+          "Group_2": 1.2588,
+          "Group_3": 1.2616,
+          "Group_4": 1.2479,
+          "Group_5": 1.4133
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/train/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "ed7945faaf6dd9a5fb4bdfe58885fde068918abf9ced12896229fc53fa7a682f",
+      "return_sha256": "d0cbf1ac02233036e25d63db7e5a3d7576bbbfaceabd4ba160d675dda0d3673b"
+    },
+    {
+      "market": "US",
+      "factor": "core_low_volatility_63",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.001732,
+        "ic_std": 0.106355,
+        "ir": -0.0163,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.0331,
+        "group_final_equity": {
+          "Group_1": 1.2759,
+          "Group_2": 1.2994,
+          "Group_3": 1.2969,
+          "Group_4": 1.2556,
+          "Group_5": 1.2427
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/train/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 8.326672684688674e-17,
+      "factor_sha256": "05aa44cac79ce086d40ecb877c724befd0dd77f0653017e138917a3b8271c447",
+      "return_sha256": "d0cbf1ac02233036e25d63db7e5a3d7576bbbfaceabd4ba160d675dda0d3673b"
+    },
+    {
+      "market": "US",
+      "factor": "core_equity_amihud_22",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.044288,
+        "ic_std": 0.154431,
+        "ir": -0.2868,
+        "ic_positive_ratio": 0.3333,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.0629,
+        "group_final_equity": {
+          "Group_1": 1.3408,
+          "Group_2": 1.2786,
+          "Group_3": 1.2705,
+          "Group_4": 1.1994,
+          "Group_5": 1.2779
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/train/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "5d5a03ca6c1efb96725a7a9df0fb26261434047682cac670489f36b6d5e24d41",
+      "return_sha256": "d0cbf1ac02233036e25d63db7e5a3d7576bbbfaceabd4ba160d675dda0d3673b"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.079927,
+        "ic_std": 0.172543,
+        "ir": 0.4632,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.223,
+        "group_final_equity": {
+          "Group_1": 1.1903,
+          "Group_2": 1.2588,
+          "Group_3": 1.2616,
+          "Group_4": 1.2479,
+          "Group_5": 1.4133
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/train/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_sha256": "7ddf7046621c5ed2f4bce98d9cbf5563d79ca51119124dbeda06d9919b0f1f0e",
+      "return_sha256": "d0cbf1ac02233036e25d63db7e5a3d7576bbbfaceabd4ba160d675dda0d3673b"
+    },
+    {
+      "market": "US",
+      "factor": "defensive2",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.04816,
+        "ic_std": 0.160432,
+        "ir": 0.3002,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.0975,
+        "group_final_equity": {
+          "Group_1": 1.2373,
+          "Group_2": 1.2328,
+          "Group_3": 1.263,
+          "Group_4": 1.3007,
+          "Group_5": 1.3348
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/train/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 5.551115123125783e-17,
+      "factor_sha256": "86b044d2efe9c5026ec1453bada9c539824c2ae18868ae72b3382fcfdc4124f3",
+      "return_sha256": "d0cbf1ac02233036e25d63db7e5a3d7576bbbfaceabd4ba160d675dda0d3673b"
+    },
+    {
+      "market": "US",
+      "factor": "liquidity3",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.025213,
+        "ic_std": 0.129354,
+        "ir": 0.1949,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.0006,
+        "group_final_equity": {
+          "Group_1": 1.2876,
+          "Group_2": 1.2447,
+          "Group_3": 1.3123,
+          "Group_4": 1.237,
+          "Group_5": 1.2882
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/train/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 5.551115123125783e-17,
+      "factor_sha256": "21b77f83a634475106cab118a85d4cfff4ad5e2eff30ce9b60dbddbecfe41def",
+      "return_sha256": "d0cbf1ac02233036e25d63db7e5a3d7576bbbfaceabd4ba160d675dda0d3673b"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.06454,
+        "ic_std": 0.097631,
+        "ir": 0.6611,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.2438,
+        "group_final_equity": {
+          "Group_1": 1.2054,
+          "Group_2": 1.171,
+          "Group_3": 1.1906,
+          "Group_4": 1.2807,
+          "Group_5": 1.4492
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/replay/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 2.7755575615628914e-17,
+      "factor_sha256": "e5570bb0eee27e43463d74d8003a03288bba0bf8162c60c3184ebdad50e651ea",
+      "return_sha256": "47c6d6b6a8b2544b91e6533e8df38d3d943ef22623c89d12e6c3bc77f1815a42"
+    },
+    {
+      "market": "US",
+      "factor": "core_low_volatility_63",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.062011,
+        "ic_std": 0.35335,
+        "ir": -0.1755,
+        "ic_positive_ratio": 0.3333,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.4689,
+        "group_final_equity": {
+          "Group_1": 1.6068,
+          "Group_2": 1.2556,
+          "Group_3": 1.1547,
+          "Group_4": 1.1321,
+          "Group_5": 1.1379
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/replay/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "3f386e1e37833b3b69385c5d67a87313ab10566344400bc601cd19fad383935d",
+      "return_sha256": "47c6d6b6a8b2544b91e6533e8df38d3d943ef22623c89d12e6c3bc77f1815a42"
+    },
+    {
+      "market": "US",
+      "factor": "core_equity_amihud_22",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.017396,
+        "ic_std": 0.096281,
+        "ir": -0.1807,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.085,
+        "group_final_equity": {
+          "Group_1": 1.299,
+          "Group_2": 1.2888,
+          "Group_3": 1.2827,
+          "Group_4": 1.2032,
+          "Group_5": 1.214
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/replay/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.71445146547012e-17,
+      "factor_sha256": "19ba05732afa3d7d20bb1ead6f7d56a8225727bd8141ce906bb4db0019379edd",
+      "return_sha256": "47c6d6b6a8b2544b91e6533e8df38d3d943ef22623c89d12e6c3bc77f1815a42"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.06454,
+        "ic_std": 0.097631,
+        "ir": 0.6611,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.2438,
+        "group_final_equity": {
+          "Group_1": 1.2054,
+          "Group_2": 1.171,
+          "Group_3": 1.1906,
+          "Group_4": 1.2807,
+          "Group_5": 1.4492
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/replay/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 2.7755575615628914e-17,
+      "factor_sha256": "80d502c2b59a80b77830e20f9fad1fab0763b66716be89e72378520a2f44fad3",
+      "return_sha256": "47c6d6b6a8b2544b91e6533e8df38d3d943ef22623c89d12e6c3bc77f1815a42"
+    },
+    {
+      "market": "US",
+      "factor": "defensive2",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.010887,
+        "ic_std": 0.256288,
+        "ir": 0.0425,
+        "ic_positive_ratio": 0.3333,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.0616,
+        "group_final_equity": {
+          "Group_1": 1.2543,
+          "Group_2": 1.2339,
+          "Group_3": 1.3839,
+          "Group_4": 1.2071,
+          "Group_5": 1.1927
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/replay/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.454242944073599e-17,
+      "factor_sha256": "f445d6433004a10dea8072ca562d2511c306fad9a6a3c59daacee1c1025d97e0",
+      "return_sha256": "47c6d6b6a8b2544b91e6533e8df38d3d943ef22623c89d12e6c3bc77f1815a42"
+    },
+    {
+      "market": "US",
+      "factor": "liquidity3",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.00134,
+        "ic_std": 0.204789,
+        "ir": -0.0065,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.2646,
+        "group_final_equity": {
+          "Group_1": 1.4546,
+          "Group_2": 1.1425,
+          "Group_3": 1.2502,
+          "Group_4": 1.2523,
+          "Group_5": 1.19
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/US/diagnostics/63/replay/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "9c9063bf3adc98ba5bd76486ac0386b4fc23469881035da059c372d03c5e9573",
+      "return_sha256": "47c6d6b6a8b2544b91e6533e8df38d3d943ef22623c89d12e6c3bc77f1815a42"
+    },
+    {
+      "market": "HK",
+      "factor": "core_momentum_252_21",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.052273,
+        "ic_std": 0.424973,
+        "ir": 0.123,
+        "ic_positive_ratio": 0.5745,
+        "ic_count": 282,
+        "n_groups": 5,
+        "long_short_spread": 0.4684,
+        "group_final_equity": {
+          "Group_1": 1.6608,
+          "Group_2": 2.0958,
+          "Group_3": 1.7132,
+          "Group_4": 1.8937,
+          "Group_5": 2.1291
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/all/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 3.3306690738754696e-16,
+      "factor_sha256": "33bac3ef2e9ac4d76cd6fecf411559f1244ab7f4e6dad010aed1b90deb6f7983",
+      "return_sha256": "f0fb9f291c2ccf84cf7f51afe55b1a77aa5e74a81af32edf06d1f627a6e1ed11"
+    },
+    {
+      "market": "HK",
+      "factor": "core_low_volatility_63",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.072416,
+        "ic_std": 0.461572,
+        "ir": 0.1569,
+        "ic_positive_ratio": 0.539,
+        "ic_count": 282,
+        "n_groups": 5,
+        "long_short_spread": 1.5587,
+        "group_final_equity": {
+          "Group_1": 1.1806,
+          "Group_2": 1.574,
+          "Group_3": 1.8938,
+          "Group_4": 2.747,
+          "Group_5": 2.7393
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/all/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 3.3306690738754696e-16,
+      "factor_sha256": "30270bfd48cb3988338696d13fa275baff05ef4a749944368a1cb0dc4e3bf710",
+      "return_sha256": "f0fb9f291c2ccf84cf7f51afe55b1a77aa5e74a81af32edf06d1f627a6e1ed11"
+    },
+    {
+      "market": "HK",
+      "factor": "core_equity_amihud_22",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.005987,
+        "ic_std": 0.353769,
+        "ir": -0.0169,
+        "ic_positive_ratio": 0.5071,
+        "ic_count": 282,
+        "n_groups": 5,
+        "long_short_spread": 0.2053,
+        "group_final_equity": {
+          "Group_1": 1.6642,
+          "Group_2": 1.1798,
+          "Group_3": 2.1367,
+          "Group_4": 3.5273,
+          "Group_5": 1.8695
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/all/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 3.3306690738754696e-16,
+      "factor_sha256": "2b77de238c8f9c61fe44875255b99d036fd466ce9df3483204418ff53d0412cd",
+      "return_sha256": "f0fb9f291c2ccf84cf7f51afe55b1a77aa5e74a81af32edf06d1f627a6e1ed11"
+    },
+    {
+      "market": "HK",
+      "factor": "momentum",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.052273,
+        "ic_std": 0.424973,
+        "ir": 0.123,
+        "ic_positive_ratio": 0.5745,
+        "ic_count": 282,
+        "n_groups": 5,
+        "long_short_spread": 0.4684,
+        "group_final_equity": {
+          "Group_1": 1.6608,
+          "Group_2": 2.0958,
+          "Group_3": 1.7132,
+          "Group_4": 1.8937,
+          "Group_5": 2.1291
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/all/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 3.3306690738754696e-16,
+      "factor_sha256": "a1b79f9719fd0864ed477001f9f4f84159d0e11896bb412b1a7ef284c0390ad6",
+      "return_sha256": "f0fb9f291c2ccf84cf7f51afe55b1a77aa5e74a81af32edf06d1f627a6e1ed11"
+    },
+    {
+      "market": "HK",
+      "factor": "defensive2",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.084528,
+        "ic_std": 0.437831,
+        "ir": 0.1931,
+        "ic_positive_ratio": 0.5851,
+        "ic_count": 282,
+        "n_groups": 5,
+        "long_short_spread": 2.1897,
+        "group_final_equity": {
+          "Group_1": 1.5045,
+          "Group_2": 1.2679,
+          "Group_3": 2.2846,
+          "Group_4": 1.6695,
+          "Group_5": 3.6943
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/all/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 2.220446049250313e-16,
+      "factor_sha256": "5389cae4e691466e563210d3ed75a27ad00399632c4332e549f828660c7fe297",
+      "return_sha256": "f0fb9f291c2ccf84cf7f51afe55b1a77aa5e74a81af32edf06d1f627a6e1ed11"
+    },
+    {
+      "market": "HK",
+      "factor": "liquidity3",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.077546,
+        "ic_std": 0.414996,
+        "ir": 0.1869,
+        "ic_positive_ratio": 0.5922,
+        "ic_count": 282,
+        "n_groups": 5,
+        "long_short_spread": 2.955,
+        "group_final_equity": {
+          "Group_1": 1.1945,
+          "Group_2": 1.5028,
+          "Group_3": 1.829,
+          "Group_4": 2.3149,
+          "Group_5": 4.1494
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/all/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "ee2745fd7f1fdbbb93db8bb7fbb51b47d01b86255b246cb7d39adb2edf4537ce",
+      "return_sha256": "f0fb9f291c2ccf84cf7f51afe55b1a77aa5e74a81af32edf06d1f627a6e1ed11"
+    },
+    {
+      "market": "HK",
+      "factor": "core_momentum_252_21",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.047614,
+        "ic_std": 0.422727,
+        "ir": 0.1126,
+        "ic_positive_ratio": 0.5714,
+        "ic_count": 147,
+        "n_groups": 5,
+        "long_short_spread": 0.3641,
+        "group_final_equity": {
+          "Group_1": 0.9997,
+          "Group_2": 1.0042,
+          "Group_3": 0.7831,
+          "Group_4": 0.7512,
+          "Group_5": 1.3638
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/train/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "99231c3ed510af99ad830b3fb3650f0570158770a275412fbb3745a4c6faf708",
+      "return_sha256": "25a827d0a84bb8ef207ebd1a2f126fa3faef2a7c281e0e2ab1f737b2f2f417c6"
+    },
+    {
+      "market": "HK",
+      "factor": "core_low_volatility_63",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.08508,
+        "ic_std": 0.468105,
+        "ir": 0.1818,
+        "ic_positive_ratio": 0.5646,
+        "ic_count": 147,
+        "n_groups": 5,
+        "long_short_spread": 0.564,
+        "group_final_equity": {
+          "Group_1": 0.8149,
+          "Group_2": 0.673,
+          "Group_3": 0.9497,
+          "Group_4": 1.2468,
+          "Group_5": 1.3788
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/train/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "3af4f71de36a636dc9de9accb741629cdafca12a9ba8a7a273a0f6ee9b72f9d2",
+      "return_sha256": "25a827d0a84bb8ef207ebd1a2f126fa3faef2a7c281e0e2ab1f737b2f2f417c6"
+    },
+    {
+      "market": "HK",
+      "factor": "core_equity_amihud_22",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.011401,
+        "ic_std": 0.336754,
+        "ir": -0.0339,
+        "ic_positive_ratio": 0.4898,
+        "ic_count": 147,
+        "n_groups": 5,
+        "long_short_spread": 0.1173,
+        "group_final_equity": {
+          "Group_1": 0.8726,
+          "Group_2": 0.8554,
+          "Group_3": 0.9467,
+          "Group_4": 1.3134,
+          "Group_5": 0.9899
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/train/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "3e21d90a5dbadd9a78fb2ebd39866324a131185058c33016b6340f9f2df6f159",
+      "return_sha256": "25a827d0a84bb8ef207ebd1a2f126fa3faef2a7c281e0e2ab1f737b2f2f417c6"
+    },
+    {
+      "market": "HK",
+      "factor": "momentum",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.047614,
+        "ic_std": 0.422727,
+        "ir": 0.1126,
+        "ic_positive_ratio": 0.5714,
+        "ic_count": 147,
+        "n_groups": 5,
+        "long_short_spread": 0.3641,
+        "group_final_equity": {
+          "Group_1": 0.9997,
+          "Group_2": 1.0042,
+          "Group_3": 0.7831,
+          "Group_4": 0.7512,
+          "Group_5": 1.3638
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/train/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "6e2f97d6ebdd25b1bfae598e88d0549623a89c0352a44057a1bf74225dd3932c",
+      "return_sha256": "25a827d0a84bb8ef207ebd1a2f126fa3faef2a7c281e0e2ab1f737b2f2f417c6"
+    },
+    {
+      "market": "HK",
+      "factor": "defensive2",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.082059,
+        "ic_std": 0.454408,
+        "ir": 0.1806,
+        "ic_positive_ratio": 0.5578,
+        "ic_count": 147,
+        "n_groups": 5,
+        "long_short_spread": 0.6832,
+        "group_final_equity": {
+          "Group_1": 0.8488,
+          "Group_2": 0.7138,
+          "Group_3": 1.0071,
+          "Group_4": 0.9594,
+          "Group_5": 1.532
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/train/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "befee3c3b9b975d2d6afdefb9532cd4f3a3be03d04038ddfa30a2e7da44f96b1",
+      "return_sha256": "25a827d0a84bb8ef207ebd1a2f126fa3faef2a7c281e0e2ab1f737b2f2f417c6"
+    },
+    {
+      "market": "HK",
+      "factor": "liquidity3",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.072513,
+        "ic_std": 0.420399,
+        "ir": 0.1725,
+        "ic_positive_ratio": 0.5442,
+        "ic_count": 147,
+        "n_groups": 5,
+        "long_short_spread": 1.1623,
+        "group_final_equity": {
+          "Group_1": 0.7588,
+          "Group_2": 0.8624,
+          "Group_3": 0.9617,
+          "Group_4": 0.8738,
+          "Group_5": 1.9211
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/train/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "e7ba4ec1d44acd0a90f12d8866336039d2efb80ee34a21390f1be1e6306ea9a8",
+      "return_sha256": "25a827d0a84bb8ef207ebd1a2f126fa3faef2a7c281e0e2ab1f737b2f2f417c6"
+    },
+    {
+      "market": "HK",
+      "factor": "core_momentum_252_21",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.051431,
+        "ic_std": 0.424968,
+        "ir": 0.121,
+        "ic_positive_ratio": 0.5746,
+        "ic_count": 134,
+        "n_groups": 5,
+        "long_short_spread": -0.1909,
+        "group_final_equity": {
+          "Group_1": 1.7419,
+          "Group_2": 2.1643,
+          "Group_3": 2.2163,
+          "Group_4": 2.531,
+          "Group_5": 1.551
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/replay/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 3.3306690738754696e-16,
+      "factor_sha256": "5a4b60d4a239bf9a9a50d88fd9d85352d9154b2cec1f1401ce2dfa6ce9eb2e9f",
+      "return_sha256": "75b3520f87d68e9c9f120be573131868803ed418f474317dd43000564bcb79d6"
+    },
+    {
+      "market": "HK",
+      "factor": "core_low_volatility_63",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.053218,
+        "ic_std": 0.453032,
+        "ir": 0.1175,
+        "ic_positive_ratio": 0.5075,
+        "ic_count": 134,
+        "n_groups": 5,
+        "long_short_spread": 0.4627,
+        "group_final_equity": {
+          "Group_1": 1.5111,
+          "Group_2": 2.4139,
+          "Group_3": 2.0204,
+          "Group_4": 2.2339,
+          "Group_5": 1.9737
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/replay/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 3.3306690738754696e-16,
+      "factor_sha256": "159c2ef54587c1b3f5463a875bce4522848658132a0077bac901af50337745eb",
+      "return_sha256": "75b3520f87d68e9c9f120be573131868803ed418f474317dd43000564bcb79d6"
+    },
+    {
+      "market": "HK",
+      "factor": "core_equity_amihud_22",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.001399,
+        "ic_std": 0.373579,
+        "ir": 0.0037,
+        "ic_positive_ratio": 0.5299,
+        "ic_count": 134,
+        "n_groups": 5,
+        "long_short_spread": 0.0576,
+        "group_final_equity": {
+          "Group_1": 1.895,
+          "Group_2": 1.427,
+          "Group_3": 2.2751,
+          "Group_4": 2.7461,
+          "Group_5": 1.9526
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/replay/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 3.3306690738754696e-16,
+      "factor_sha256": "bcfa8e5751a3f905f203bee065ee46678f29c2f315d0d4275f1515c655cbf8fb",
+      "return_sha256": "75b3520f87d68e9c9f120be573131868803ed418f474317dd43000564bcb79d6"
+    },
+    {
+      "market": "HK",
+      "factor": "momentum",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.051431,
+        "ic_std": 0.424968,
+        "ir": 0.121,
+        "ic_positive_ratio": 0.5746,
+        "ic_count": 134,
+        "n_groups": 5,
+        "long_short_spread": -0.1909,
+        "group_final_equity": {
+          "Group_1": 1.7419,
+          "Group_2": 2.1643,
+          "Group_3": 2.2163,
+          "Group_4": 2.531,
+          "Group_5": 1.551
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/replay/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 3.3306690738754696e-16,
+      "factor_sha256": "e6d8fb22f87b0e8d3460ccaefcc1dfdfd1e4a93e7f26a8613ba33fb415454fe2",
+      "return_sha256": "75b3520f87d68e9c9f120be573131868803ed418f474317dd43000564bcb79d6"
+    },
+    {
+      "market": "HK",
+      "factor": "defensive2",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.081614,
+        "ic_std": 0.417205,
+        "ir": 0.1956,
+        "ic_positive_ratio": 0.6119,
+        "ic_count": 134,
+        "n_groups": 5,
+        "long_short_spread": 0.5471,
+        "group_final_equity": {
+          "Group_1": 1.8487,
+          "Group_2": 1.8519,
+          "Group_3": 2.2982,
+          "Group_4": 1.7471,
+          "Group_5": 2.3958
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/replay/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 2.220446049250313e-16,
+      "factor_sha256": "33f2b19f192b2a347c70805bb578329b3a45dc1c80280c3ae31ec4767229c58f",
+      "return_sha256": "75b3520f87d68e9c9f120be573131868803ed418f474317dd43000564bcb79d6"
+    },
+    {
+      "market": "HK",
+      "factor": "liquidity3",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.078315,
+        "ic_std": 0.408386,
+        "ir": 0.1918,
+        "ic_positive_ratio": 0.6418,
+        "ic_count": 134,
+        "n_groups": 5,
+        "long_short_spread": 0.523,
+        "group_final_equity": {
+          "Group_1": 1.6507,
+          "Group_2": 1.7937,
+          "Group_3": 1.9172,
+          "Group_4": 2.6516,
+          "Group_5": 2.1737
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/5/replay/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "464eea98e817384ed4b7d647044ef7527b14c4cf8792149a82021bce242743ae",
+      "return_sha256": "75b3520f87d68e9c9f120be573131868803ed418f474317dd43000564bcb79d6"
+    },
+    {
+      "market": "HK",
+      "factor": "core_momentum_252_21",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.070692,
+        "ic_std": 0.414687,
+        "ir": 0.1705,
+        "ic_positive_ratio": 0.597,
+        "ic_count": 67,
+        "n_groups": 5,
+        "long_short_spread": 0.6621,
+        "group_final_equity": {
+          "Group_1": 2.1476,
+          "Group_2": 1.6978,
+          "Group_3": 1.5141,
+          "Group_4": 1.6016,
+          "Group_5": 2.8097
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/all/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "673ededa3ffa6d356eb26bd84dec303feac969b439a94fd69ad53d3ac4014dd9",
+      "return_sha256": "e9ce042f88c539dcf712aaccd663efb35ebd83b4267f9022f55501572e8e41e2"
+    },
+    {
+      "market": "HK",
+      "factor": "core_low_volatility_63",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.146857,
+        "ic_std": 0.451149,
+        "ir": 0.3255,
+        "ic_positive_ratio": 0.6418,
+        "ic_count": 67,
+        "n_groups": 5,
+        "long_short_spread": 1.6532,
+        "group_final_equity": {
+          "Group_1": 0.862,
+          "Group_2": 1.6057,
+          "Group_3": 2.5762,
+          "Group_4": 3.1556,
+          "Group_5": 2.5152
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/all/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "0bd3a5b9dba873aa77aa01042079c9fc9bc9d3492a71f48a18a9b68596d5f5f2",
+      "return_sha256": "e9ce042f88c539dcf712aaccd663efb35ebd83b4267f9022f55501572e8e41e2"
+    },
+    {
+      "market": "HK",
+      "factor": "core_equity_amihud_22",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.045816,
+        "ic_std": 0.357393,
+        "ir": 0.1282,
+        "ic_positive_ratio": 0.5075,
+        "ic_count": 67,
+        "n_groups": 5,
+        "long_short_spread": 0.1333,
+        "group_final_equity": {
+          "Group_1": 1.579,
+          "Group_2": 1.5208,
+          "Group_3": 2.1131,
+          "Group_4": 2.9222,
+          "Group_5": 1.7123
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/all/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "5859eb3187604bf979196bc982f75d7e6834819305f2e71db5276c9c770b02d9",
+      "return_sha256": "e9ce042f88c539dcf712aaccd663efb35ebd83b4267f9022f55501572e8e41e2"
+    },
+    {
+      "market": "HK",
+      "factor": "momentum",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.070692,
+        "ic_std": 0.414687,
+        "ir": 0.1705,
+        "ic_positive_ratio": 0.597,
+        "ic_count": 67,
+        "n_groups": 5,
+        "long_short_spread": 0.6621,
+        "group_final_equity": {
+          "Group_1": 2.1476,
+          "Group_2": 1.6978,
+          "Group_3": 1.5141,
+          "Group_4": 1.6016,
+          "Group_5": 2.8097
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/all/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "9bce5a6ac2866c5230ff65458c1c1dc7c9130478aed0632ab066303a4a7b7908",
+      "return_sha256": "e9ce042f88c539dcf712aaccd663efb35ebd83b4267f9022f55501572e8e41e2"
+    },
+    {
+      "market": "HK",
+      "factor": "defensive2",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.154962,
+        "ic_std": 0.436809,
+        "ir": 0.3548,
+        "ic_positive_ratio": 0.6567,
+        "ic_count": 67,
+        "n_groups": 5,
+        "long_short_spread": 2.3231,
+        "group_final_equity": {
+          "Group_1": 1.3147,
+          "Group_2": 0.987,
+          "Group_3": 3.6798,
+          "Group_4": 1.8128,
+          "Group_5": 3.6378
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/all/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "7338088114226298ac8874eef762f3cd16eadc8a19b5b52670a0f1473ae4ea8a",
+      "return_sha256": "e9ce042f88c539dcf712aaccd663efb35ebd83b4267f9022f55501572e8e41e2"
+    },
+    {
+      "market": "HK",
+      "factor": "liquidity3",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.164583,
+        "ic_std": 0.426039,
+        "ir": 0.3863,
+        "ic_positive_ratio": 0.6567,
+        "ic_count": 67,
+        "n_groups": 5,
+        "long_short_spread": 2.2094,
+        "group_final_equity": {
+          "Group_1": 0.9275,
+          "Group_2": 1.7697,
+          "Group_3": 1.6516,
+          "Group_4": 3.3725,
+          "Group_5": 3.1369
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/all/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "ab2e7914dac31a816c2246b3f32062699f679749bc95c4f2f1a98fdd8621ddde",
+      "return_sha256": "e9ce042f88c539dcf712aaccd663efb35ebd83b4267f9022f55501572e8e41e2"
+    },
+    {
+      "market": "HK",
+      "factor": "core_momentum_252_21",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.090043,
+        "ic_std": 0.420995,
+        "ir": 0.2139,
+        "ic_positive_ratio": 0.6571,
+        "ic_count": 35,
+        "n_groups": 5,
+        "long_short_spread": 0.5103,
+        "group_final_equity": {
+          "Group_1": 0.9793,
+          "Group_2": 0.9308,
+          "Group_3": 0.7392,
+          "Group_4": 0.8167,
+          "Group_5": 1.4896
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/train/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "9365ef338f80ccc372d3c093be49c9b65a918b8e91e01887b4484df943372298",
+      "return_sha256": "52c17dd0a544af15d4522bb42586d0a110dde1c68733461c65ca431c0b72cc4f"
+    },
+    {
+      "market": "HK",
+      "factor": "core_low_volatility_63",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.152035,
+        "ic_std": 0.467273,
+        "ir": 0.3254,
+        "ic_positive_ratio": 0.6857,
+        "ic_count": 35,
+        "n_groups": 5,
+        "long_short_spread": 0.6511,
+        "group_final_equity": {
+          "Group_1": 0.6419,
+          "Group_2": 0.9587,
+          "Group_3": 1.0393,
+          "Group_4": 1.1092,
+          "Group_5": 1.293
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/train/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "77be34fafbfd97347e1f1783f47d0b2de315cb96b8b5413598617f79d194cde5",
+      "return_sha256": "52c17dd0a544af15d4522bb42586d0a110dde1c68733461c65ca431c0b72cc4f"
+    },
+    {
+      "market": "HK",
+      "factor": "core_equity_amihud_22",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.060476,
+        "ic_std": 0.345428,
+        "ir": 0.1751,
+        "ic_positive_ratio": 0.4571,
+        "ic_count": 35,
+        "n_groups": 5,
+        "long_short_spread": 0.0342,
+        "group_final_equity": {
+          "Group_1": 0.8575,
+          "Group_2": 1.0325,
+          "Group_3": 0.7859,
+          "Group_4": 1.3655,
+          "Group_5": 0.8918
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/train/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "7259d65d00718d8552f8274b173af66d02b133138dc3a2173f70d4d054a7a284",
+      "return_sha256": "52c17dd0a544af15d4522bb42586d0a110dde1c68733461c65ca431c0b72cc4f"
+    },
+    {
+      "market": "HK",
+      "factor": "momentum",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.090043,
+        "ic_std": 0.420995,
+        "ir": 0.2139,
+        "ic_positive_ratio": 0.6571,
+        "ic_count": 35,
+        "n_groups": 5,
+        "long_short_spread": 0.5103,
+        "group_final_equity": {
+          "Group_1": 0.9793,
+          "Group_2": 0.9308,
+          "Group_3": 0.7392,
+          "Group_4": 0.8167,
+          "Group_5": 1.4896
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/train/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "0f372b09a1e3120d724dbb1f44c88b09780492cb31c2eec3bbf53945007dafe3",
+      "return_sha256": "52c17dd0a544af15d4522bb42586d0a110dde1c68733461c65ca431c0b72cc4f"
+    },
+    {
+      "market": "HK",
+      "factor": "defensive2",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.170619,
+        "ic_std": 0.441437,
+        "ir": 0.3865,
+        "ic_positive_ratio": 0.6571,
+        "ic_count": 35,
+        "n_groups": 5,
+        "long_short_spread": 0.742,
+        "group_final_equity": {
+          "Group_1": 0.8588,
+          "Group_2": 0.6597,
+          "Group_3": 1.3869,
+          "Group_4": 0.826,
+          "Group_5": 1.6008
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/train/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "be37dec0ada1c8aaf4a20085bfbe3f9d934dfdec67b58661a4f55cf39496836c",
+      "return_sha256": "52c17dd0a544af15d4522bb42586d0a110dde1c68733461c65ca431c0b72cc4f"
+    },
+    {
+      "market": "HK",
+      "factor": "liquidity3",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.175891,
+        "ic_std": 0.448467,
+        "ir": 0.3922,
+        "ic_positive_ratio": 0.6857,
+        "ic_count": 35,
+        "n_groups": 5,
+        "long_short_spread": 0.8243,
+        "group_final_equity": {
+          "Group_1": 0.6147,
+          "Group_2": 0.9806,
+          "Group_3": 0.825,
+          "Group_4": 1.2738,
+          "Group_5": 1.439
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/train/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "34cb01afe0af922484033f7669230d019920c8e6b82f13794576a36709481aba",
+      "return_sha256": "52c17dd0a544af15d4522bb42586d0a110dde1c68733461c65ca431c0b72cc4f"
+    },
+    {
+      "market": "HK",
+      "factor": "core_momentum_252_21",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.030694,
+        "ic_std": 0.405973,
+        "ir": 0.0756,
+        "ic_positive_ratio": 0.5161,
+        "ic_count": 31,
+        "n_groups": 5,
+        "long_short_spread": -0.4329,
+        "group_final_equity": {
+          "Group_1": 2.2941,
+          "Group_2": 1.915,
+          "Group_3": 2.0221,
+          "Group_4": 1.934,
+          "Group_5": 1.8612
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/replay/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "6d47ad93e5db607ae298d7a0a330a0624acc2ab49ff440a7e5be97316bbca132",
+      "return_sha256": "54761069938b2406b27911f9af18b1c4678278d3aac75a45778a758e35238f25"
+    },
+    {
+      "market": "HK",
+      "factor": "core_low_volatility_63",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.125318,
+        "ic_std": 0.43809,
+        "ir": 0.2861,
+        "ic_positive_ratio": 0.5806,
+        "ic_count": 31,
+        "n_groups": 5,
+        "long_short_spread": 0.4904,
+        "group_final_equity": {
+          "Group_1": 1.4291,
+          "Group_2": 1.698,
+          "Group_3": 2.447,
+          "Group_4": 2.8558,
+          "Group_5": 1.9195
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/replay/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "ee6d8d236a65d5e8894d0293659988ece27d91504f7bf70f3594b4960fa2c25c",
+      "return_sha256": "54761069938b2406b27911f9af18b1c4678278d3aac75a45778a758e35238f25"
+    },
+    {
+      "market": "HK",
+      "factor": "core_equity_amihud_22",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.042033,
+        "ic_std": 0.37455,
+        "ir": 0.1122,
+        "ic_positive_ratio": 0.5806,
+        "ic_count": 31,
+        "n_groups": 5,
+        "long_short_spread": 0.193,
+        "group_final_equity": {
+          "Group_1": 1.7805,
+          "Group_2": 1.5319,
+          "Group_3": 2.633,
+          "Group_4": 2.2223,
+          "Group_5": 1.9735
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/replay/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "fbf0ec1a5c295114d9780b41b5e7b0944b21da9bbe07c4714b0529e0853dd8af",
+      "return_sha256": "54761069938b2406b27911f9af18b1c4678278d3aac75a45778a758e35238f25"
+    },
+    {
+      "market": "HK",
+      "factor": "momentum",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.030694,
+        "ic_std": 0.405973,
+        "ir": 0.0756,
+        "ic_positive_ratio": 0.5161,
+        "ic_count": 31,
+        "n_groups": 5,
+        "long_short_spread": -0.4329,
+        "group_final_equity": {
+          "Group_1": 2.2941,
+          "Group_2": 1.915,
+          "Group_3": 2.0221,
+          "Group_4": 1.934,
+          "Group_5": 1.8612
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/replay/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "a1a85e47c10bf65a42164f8fb3a0423a6f41b53760d678d9e6b618f0591885c7",
+      "return_sha256": "54761069938b2406b27911f9af18b1c4678278d3aac75a45778a758e35238f25"
+    },
+    {
+      "market": "HK",
+      "factor": "defensive2",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.121323,
+        "ic_std": 0.435084,
+        "ir": 0.2788,
+        "ic_positive_ratio": 0.6452,
+        "ic_count": 31,
+        "n_groups": 5,
+        "long_short_spread": 0.6134,
+        "group_final_equity": {
+          "Group_1": 1.629,
+          "Group_2": 1.5445,
+          "Group_3": 2.6194,
+          "Group_4": 2.1644,
+          "Group_5": 2.2425
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/replay/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "f7cca500dc2c6014a974c8c22869959292066f495df7cfcfe6ab2753e4c9fc48",
+      "return_sha256": "54761069938b2406b27911f9af18b1c4678278d3aac75a45778a758e35238f25"
+    },
+    {
+      "market": "HK",
+      "factor": "liquidity3",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.14357,
+        "ic_std": 0.410606,
+        "ir": 0.3497,
+        "ic_positive_ratio": 0.6129,
+        "ic_count": 31,
+        "n_groups": 5,
+        "long_short_spread": 0.6253,
+        "group_final_equity": {
+          "Group_1": 1.5786,
+          "Group_2": 1.8679,
+          "Group_3": 1.9606,
+          "Group_4": 2.5944,
+          "Group_5": 2.204
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/21/replay/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "e942d7a268a3e68b2bea16c41d9745b53d9fa302449339dc24e06cddc3b39008",
+      "return_sha256": "54761069938b2406b27911f9af18b1c4678278d3aac75a45778a758e35238f25"
+    },
+    {
+      "market": "HK",
+      "factor": "core_momentum_252_21",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.024656,
+        "ic_std": 0.459762,
+        "ir": -0.0536,
+        "ic_positive_ratio": 0.4545,
+        "ic_count": 22,
+        "n_groups": 5,
+        "long_short_spread": -0.0465,
+        "group_final_equity": {
+          "Group_1": 1.8792,
+          "Group_2": 2.4641,
+          "Group_3": 2.5609,
+          "Group_4": 1.4127,
+          "Group_5": 1.8327
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/all/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "a0364ed773b42ee579db8ea6130fe3c52f43e0c1eaf47fe098d53118bfac0b6a",
+      "return_sha256": "8d7af7210a2833aa319b3893392891c8b20833df1711e9a3f2615fa55a6c0505"
+    },
+    {
+      "market": "HK",
+      "factor": "core_low_volatility_63",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.114394,
+        "ic_std": 0.537214,
+        "ir": 0.2129,
+        "ic_positive_ratio": 0.6364,
+        "ic_count": 22,
+        "n_groups": 5,
+        "long_short_spread": 1.5086,
+        "group_final_equity": {
+          "Group_1": 1.0943,
+          "Group_2": 1.7783,
+          "Group_3": 2.4461,
+          "Group_4": 2.1622,
+          "Group_5": 2.6028
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/all/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "b22813a8c34291823493efa2c95a4c8412540232f8fbd31ca775eca61c541c45",
+      "return_sha256": "8d7af7210a2833aa319b3893392891c8b20833df1711e9a3f2615fa55a6c0505"
+    },
+    {
+      "market": "HK",
+      "factor": "core_equity_amihud_22",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.144835,
+        "ic_std": 0.327568,
+        "ir": 0.4422,
+        "ic_positive_ratio": 0.6364,
+        "ic_count": 22,
+        "n_groups": 5,
+        "long_short_spread": 0.5436,
+        "group_final_equity": {
+          "Group_1": 1.5251,
+          "Group_2": 1.2433,
+          "Group_3": 2.5362,
+          "Group_4": 2.8379,
+          "Group_5": 2.0687
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/all/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "7ac46ac74d06647c5e6cba49ea6d6a988ecc37baaff088ac198569939c32c89b",
+      "return_sha256": "8d7af7210a2833aa319b3893392891c8b20833df1711e9a3f2615fa55a6c0505"
+    },
+    {
+      "market": "HK",
+      "factor": "momentum",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.024656,
+        "ic_std": 0.459762,
+        "ir": -0.0536,
+        "ic_positive_ratio": 0.4545,
+        "ic_count": 22,
+        "n_groups": 5,
+        "long_short_spread": -0.0465,
+        "group_final_equity": {
+          "Group_1": 1.8792,
+          "Group_2": 2.4641,
+          "Group_3": 2.5609,
+          "Group_4": 1.4127,
+          "Group_5": 1.8327
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/all/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "60adcfafd96a5803bb7ef0b702e464eb3b31c6e2c36e7d6e2fe37123ca1186af",
+      "return_sha256": "8d7af7210a2833aa319b3893392891c8b20833df1711e9a3f2615fa55a6c0505"
+    },
+    {
+      "market": "HK",
+      "factor": "defensive2",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.080738,
+        "ic_std": 0.547869,
+        "ir": 0.1474,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 22,
+        "n_groups": 5,
+        "long_short_spread": 0.0946,
+        "group_final_equity": {
+          "Group_1": 2.3805,
+          "Group_2": 1.4236,
+          "Group_3": 1.3611,
+          "Group_4": 2.1697,
+          "Group_5": 2.4751
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/all/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "559ed404e3e80a42525470fc12b11a42a1d04d9bab54f531daca9d3fea0d6922",
+      "return_sha256": "8d7af7210a2833aa319b3893392891c8b20833df1711e9a3f2615fa55a6c0505"
+    },
+    {
+      "market": "HK",
+      "factor": "liquidity3",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.150494,
+        "ic_std": 0.497632,
+        "ir": 0.3024,
+        "ic_positive_ratio": 0.5909,
+        "ic_count": 22,
+        "n_groups": 5,
+        "long_short_spread": 1.3361,
+        "group_final_equity": {
+          "Group_1": 1.5885,
+          "Group_2": 1.4951,
+          "Group_3": 1.5426,
+          "Group_4": 2.4346,
+          "Group_5": 2.9246
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/all/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 2.220446049250313e-16,
+      "factor_sha256": "ac6babcebe84989df1e710543a5bc0b52d9b18d0878b23473854a0aa141afa31",
+      "return_sha256": "8d7af7210a2833aa319b3893392891c8b20833df1711e9a3f2615fa55a6c0505"
+    },
+    {
+      "market": "HK",
+      "factor": "core_momentum_252_21",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.075758,
+        "ic_std": 0.506683,
+        "ir": 0.1495,
+        "ic_positive_ratio": 0.5455,
+        "ic_count": 11,
+        "n_groups": 5,
+        "long_short_spread": 0.2943,
+        "group_final_equity": {
+          "Group_1": 0.8714,
+          "Group_2": 0.9927,
+          "Group_3": 1.1649,
+          "Group_4": 0.8405,
+          "Group_5": 1.1657
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/train/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "81913ba66e46eb055ee83566224e9e6a522f0d52e6c3fe78f1e937def4fc0532",
+      "return_sha256": "ce736617f07121569150298906f1d4e284ea844b43933e4107dead6919c91030"
+    },
+    {
+      "market": "HK",
+      "factor": "core_low_volatility_63",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.109366,
+        "ic_std": 0.583264,
+        "ir": 0.1875,
+        "ic_positive_ratio": 0.6364,
+        "ic_count": 11,
+        "n_groups": 5,
+        "long_short_spread": 0.4385,
+        "group_final_equity": {
+          "Group_1": 0.7076,
+          "Group_2": 1.0931,
+          "Group_3": 1.1025,
+          "Group_4": 0.9236,
+          "Group_5": 1.1461
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/train/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "af8680088834bc3d20a745677b6d81b095b757afac9926965be7d5e3dd63b58b",
+      "return_sha256": "ce736617f07121569150298906f1d4e284ea844b43933e4107dead6919c91030"
+    },
+    {
+      "market": "HK",
+      "factor": "core_equity_amihud_22",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.202479,
+        "ic_std": 0.324404,
+        "ir": 0.6242,
+        "ic_positive_ratio": 0.7273,
+        "ic_count": 11,
+        "n_groups": 5,
+        "long_short_spread": 0.2229,
+        "group_final_equity": {
+          "Group_1": 0.8635,
+          "Group_2": 0.6656,
+          "Group_3": 1.4709,
+          "Group_4": 1.1265,
+          "Group_5": 1.0864
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/train/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "22ac72b90ca3d24ae649aec1c948e7c522de639d257c00bcdb6863af7be2c4ba",
+      "return_sha256": "ce736617f07121569150298906f1d4e284ea844b43933e4107dead6919c91030"
+    },
+    {
+      "market": "HK",
+      "factor": "momentum",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.075758,
+        "ic_std": 0.506683,
+        "ir": 0.1495,
+        "ic_positive_ratio": 0.5455,
+        "ic_count": 11,
+        "n_groups": 5,
+        "long_short_spread": 0.2943,
+        "group_final_equity": {
+          "Group_1": 0.8714,
+          "Group_2": 0.9927,
+          "Group_3": 1.1649,
+          "Group_4": 0.8405,
+          "Group_5": 1.1657
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/train/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "45c1f140106d89502a392cf4cd12dd00bc4c7d79097147a9baea042ce3cd3533",
+      "return_sha256": "ce736617f07121569150298906f1d4e284ea844b43933e4107dead6919c91030"
+    },
+    {
+      "market": "HK",
+      "factor": "defensive2",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.117547,
+        "ic_std": 0.587702,
+        "ir": 0.2,
+        "ic_positive_ratio": 0.5455,
+        "ic_count": 11,
+        "n_groups": 5,
+        "long_short_spread": 0.2182,
+        "group_final_equity": {
+          "Group_1": 0.9203,
+          "Group_2": 0.9471,
+          "Group_3": 0.8176,
+          "Group_4": 1.0296,
+          "Group_5": 1.1385
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/train/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "8a411a7aa75648fb98534cb52e25a83491d7fd2664cc529102415b8b7d6de38e",
+      "return_sha256": "ce736617f07121569150298906f1d4e284ea844b43933e4107dead6919c91030"
+    },
+    {
+      "market": "HK",
+      "factor": "liquidity3",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.191083,
+        "ic_std": 0.479792,
+        "ir": 0.3983,
+        "ic_positive_ratio": 0.6364,
+        "ic_count": 11,
+        "n_groups": 5,
+        "long_short_spread": 0.4767,
+        "group_final_equity": {
+          "Group_1": 0.7634,
+          "Group_2": 0.9311,
+          "Group_3": 0.8522,
+          "Group_4": 1.1651,
+          "Group_5": 1.24
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/train/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "12ea186520dd77e59a9e2b80293be58cb85a8528e804973fed8a838ffed5a4aa",
+      "return_sha256": "ce736617f07121569150298906f1d4e284ea844b43933e4107dead6919c91030"
+    },
+    {
+      "market": "HK",
+      "factor": "core_momentum_252_21",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.157576,
+        "ic_std": 0.412804,
+        "ir": -0.3817,
+        "ic_positive_ratio": 0.3,
+        "ic_count": 10,
+        "n_groups": 5,
+        "long_short_spread": -0.7074,
+        "group_final_equity": {
+          "Group_1": 2.1717,
+          "Group_2": 2.4443,
+          "Group_3": 2.0293,
+          "Group_4": 1.9559,
+          "Group_5": 1.4643
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/replay/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "2b77d9d3bcb02acf4df594dd4996e0bb2f48d6cc363c01148f7332fecf2c2b57",
+      "return_sha256": "960dd08b3042879d43f9a5b3146614b9784a93c6a6589a9c8652ca167ebacd89"
+    },
+    {
+      "market": "HK",
+      "factor": "core_low_volatility_63",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.036364,
+        "ic_std": 0.459373,
+        "ir": 0.0792,
+        "ic_positive_ratio": 0.6,
+        "ic_count": 10,
+        "n_groups": 5,
+        "long_short_spread": 0.3154,
+        "group_final_equity": {
+          "Group_1": 1.7998,
+          "Group_2": 1.6722,
+          "Group_3": 2.1572,
+          "Group_4": 2.202,
+          "Group_5": 2.1152
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/replay/artifacts/core_low_volatility_63",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "b12765c3b7019dd53f908c6d986b18e143c686d96bea9e022504664374530a36",
+      "return_sha256": "960dd08b3042879d43f9a5b3146614b9784a93c6a6589a9c8652ca167ebacd89"
+    },
+    {
+      "market": "HK",
+      "factor": "core_equity_amihud_22",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.090909,
+        "ic_std": 0.35376,
+        "ir": 0.257,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 10,
+        "n_groups": 5,
+        "long_short_spread": 0.1134,
+        "group_final_equity": {
+          "Group_1": 1.7484,
+          "Group_2": 1.78,
+          "Group_3": 2.068,
+          "Group_4": 2.56,
+          "Group_5": 1.8618
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/replay/artifacts/core_equity_amihud_22",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "2f14cca8b58c45b13098c55a5315b555d018f2e8f91f2be644237dee0050bb1a",
+      "return_sha256": "960dd08b3042879d43f9a5b3146614b9784a93c6a6589a9c8652ca167ebacd89"
+    },
+    {
+      "market": "HK",
+      "factor": "momentum",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.157576,
+        "ic_std": 0.412804,
+        "ir": -0.3817,
+        "ic_positive_ratio": 0.3,
+        "ic_count": 10,
+        "n_groups": 5,
+        "long_short_spread": -0.7074,
+        "group_final_equity": {
+          "Group_1": 2.1717,
+          "Group_2": 2.4443,
+          "Group_3": 2.0293,
+          "Group_4": 1.9559,
+          "Group_5": 1.4643
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/replay/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "e7596f3162e47822963cd870f8f4e7597c6eea1b16cce628750b3fda85e4c141",
+      "return_sha256": "960dd08b3042879d43f9a5b3146614b9784a93c6a6589a9c8652ca167ebacd89"
+    },
+    {
+      "market": "HK",
+      "factor": "defensive2",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.025994,
+        "ic_std": 0.503523,
+        "ir": -0.0516,
+        "ic_positive_ratio": 0.4,
+        "ic_count": 10,
+        "n_groups": 5,
+        "long_short_spread": -0.5801,
+        "group_final_equity": {
+          "Group_1": 2.6048,
+          "Group_2": 1.5711,
+          "Group_3": 1.6605,
+          "Group_4": 2.1984,
+          "Group_5": 2.0247
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/replay/artifacts/defensive2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_sha256": "0a3dc1ebb056c4642c975ff8a23427abffe722dc7011ac155d40b1b499f2dc9b",
+      "return_sha256": "960dd08b3042879d43f9a5b3146614b9784a93c6a6589a9c8652ca167ebacd89"
+    },
+    {
+      "market": "HK",
+      "factor": "liquidity3",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.044229,
+        "ic_std": 0.515069,
+        "ir": 0.0859,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 10,
+        "n_groups": 5,
+        "long_short_spread": 0.0795,
+        "group_final_equity": {
+          "Group_1": 2.1107,
+          "Group_2": 1.8686,
+          "Group_3": 1.8054,
+          "Group_4": 1.9713,
+          "Group_5": 2.1902
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/runtime/inputs_v3/HK/diagnostics/63/replay/artifacts/liquidity3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 2.220446049250313e-16,
+      "factor_sha256": "af32750edde8ad2492f5d05774ece4779a66b607c164612e774f121ad8bff107",
+      "return_sha256": "960dd08b3042879d43f9a5b3146614b9784a93c6a6589a9c8652ca167ebacd89"
+    }
+  ],
+  "independent_oos": false
+}

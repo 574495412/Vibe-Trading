@@ -13,9 +13,9 @@ Access Token implicitly selects the environment. For backtest purposes the
 historical bars are identical regardless of source account.
 
 The LongPort ``history_candlesticks_by_date`` endpoint caps responses at
-~1000 bars per call. Date ranges longer than ~4 years of daily bars are
-automatically split into sequential 180-day windows. Requests wider than the
-bounded window budget fail explicitly instead of returning truncated history.
+~1000 bars per call. Daily bars use 180-day windows, minute bars one calendar
+day and hourly bars 14 days. Intraday requests explicitly select regular
+sessions. Saturated responses and requests beyond 20 windows fail closed.
 
 This module is for backtest data only; live trading uses the separate
 ``src.trading.connectors.longbridge.sdk`` module.
@@ -133,15 +133,17 @@ def _to_longport_period(interval: str):
         ) from exc
 
 
-def _date_windows(start: dt.date, end: dt.date) -> list[tuple[dt.date, dt.date]]:
+def _date_windows(start: dt.date, end: dt.date, interval: str = "1D") -> list[tuple[dt.date, dt.date]]:
     """Split a wide date range into sequential windows to respect the
     LongPort ~1000-bar per-call cap.
 
     Each window spans at most ``_MAX_WINDOW_DAYS`` days. Windows are capped
     at ``_MAX_WINDOWS`` so a pathological request cannot loop forever.
     """
+    token = interval.strip()
+    window_days = 1 if token in {"1m", "5m", "15m", "30m"} else 14 if token in {"1H", "1h"} else _MAX_WINDOW_DAYS
     requested_days = (end - start).days + 1
-    maximum_days = _MAX_WINDOW_DAYS * _MAX_WINDOWS
+    maximum_days = window_days * _MAX_WINDOWS
     if requested_days > maximum_days:
         raise NoAvailableSourceError(
             f"Longbridge date range spans {requested_days} days and exceeds "
@@ -151,13 +153,13 @@ def _date_windows(start: dt.date, end: dt.date) -> list[tuple[dt.date, dt.date]]
     windows: list[tuple[dt.date, dt.date]] = []
     cursor = start
     while cursor <= end and len(windows) < _MAX_WINDOWS:
-        window_end = min(cursor + dt.timedelta(days=_MAX_WINDOW_DAYS - 1), end)
+        window_end = min(cursor + dt.timedelta(days=window_days - 1), end)
         windows.append((cursor, window_end))
         cursor = window_end + dt.timedelta(days=1)
     return windows
 
 
-def _normalize_frame(bars: list[Any]) -> pd.DataFrame:
+def _normalize_frame(bars: list[Any], *, sdk_local_naive: bool = False, session_timezone: str | None = None) -> pd.DataFrame:
     """Normalise a list of LongPort Candlestick objects to OHLCV schema.
 
     Args:
@@ -173,13 +175,22 @@ def _normalize_frame(bars: list[Any]) -> pd.DataFrame:
     rows = []
     for bar in bars:
         ts = getattr(bar, "timestamp", None)
+        stamp = pd.to_datetime(ts) if ts is not None else pd.NaT
+        if pd.notna(stamp):
+            # The installed SDK materializes Unix instants as process-local
+            # naive Python datetimes. astimezone consults the local zone at
+            # that instant, including DST; assigning UTC would shift the bar.
+            if sdk_local_naive and stamp.tzinfo is None:
+                stamp = pd.Timestamp(stamp.to_pydatetime().astimezone(dt.timezone.utc))
+            if session_timezone is not None and stamp.tzinfo is not None:
+                stamp = stamp.tz_convert(session_timezone).normalize().tz_localize(None)
         rows.append({
             "open": float(getattr(bar, "open", 0) or 0),
             "high": float(getattr(bar, "high", 0) or 0),
             "low": float(getattr(bar, "low", 0) or 0),
             "close": float(getattr(bar, "close", 0) or 0),
             "volume": float(getattr(bar, "volume", 0) or 0),
-            "trade_date": pd.to_datetime(ts) if ts is not None else pd.NaT,
+            "trade_date": stamp,
         })
 
     result = pd.DataFrame(rows)
@@ -292,7 +303,7 @@ class LongbridgeLoader:
         pending: List[str] = []
         for code in codes:
             cached = loader_cache_get(
-                source=self.name,
+                source="longbridge_utc_v2",
                 symbol=code,
                 timeframe=interval,
                 start_date=start_date,
@@ -363,7 +374,14 @@ class LongbridgeLoader:
                 "Invalid Longbridge date range."
             ) from None
 
-        windows = _date_windows(start, end)
+        windows = _date_windows(start, end, interval)
+        intraday = interval in {"1m", "5m", "15m", "30m", "1H", "1h"}
+        session_options = {}
+        if intraday:
+            sessions = getattr(openapi, "TradeSessions", None)
+            if sessions is None or not hasattr(sessions, "Intraday"):
+                raise NoAvailableSourceError("installed Longbridge SDK lacks explicit regular-session history")
+            session_options["trade_sessions"] = sessions.Intraday
 
         try:
             for code in pending:
@@ -375,11 +393,17 @@ class LongbridgeLoader:
                         bars = ctx.history_candlesticks_by_date(
                             lp_symbol, period, adjust_type,
                             start=w_start, end=w_end,
+                            **session_options,
                         )
                         if isinstance(bars, (list, tuple)):
+                            if len(bars) >= 1000:
+                                raise NoAvailableSourceError("Longbridge history reached response cap; completeness unknown")
                             all_bars.extend(bars)
                         elif bars is not None:
                             all_bars.append(bars)
+                    except NoAvailableSourceError as exc:
+                        _window_error = str(exc)
+                        break
                     except Exception:
                         _window_error = "Longbridge history request failed."
                         break
@@ -396,9 +420,13 @@ class LongbridgeLoader:
                     )
                     continue
 
-                normalized = _normalize_frame(all_bars)
+                exchange_tz = "Asia/Hong_Kong" if lp_symbol.endswith(".HK") else "America/New_York"
+                normalized = _normalize_frame(all_bars, sdk_local_naive=True,
+                                              session_timezone=None if intraday else exchange_tz)
+                if normalized.index.has_duplicates:
+                    raise NoAvailableSourceError("Longbridge history has duplicate timestamps")
                 loader_cache_put(
-                    source=self.name,
+                    source="longbridge_utc_v2",
                     symbol=code,
                     timeframe=interval,
                     start_date=start_date,

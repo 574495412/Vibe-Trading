@@ -1,0 +1,38 @@
+{
+  "captures": [
+    {
+      "repo": "microsoft/qlib",
+      "revision": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+      "file": "qlib/contrib/strategy/signal_strategy.py",
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/acceleration_filing_revalidation_20261111_v1/runtime/sources_v1/signal_strategy.py",
+      "sha256": "7ac8dbbbef2e0286131545ccb3fe60deb0a420748dd7477e18b1ab61cf78c1ca",
+      "source": "local git object, upstream implementation not executed"
+    },
+    {
+      "repo": "microsoft/qlib",
+      "revision": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+      "file": "LICENSE",
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/acceleration_filing_revalidation_20261111_v1/runtime/sources_v1/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "source": "local git object, upstream implementation not executed"
+    },
+    {
+      "url": "https://www.nber.org/system/files/working_papers/w20984/w20984.pdf",
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/acceleration_filing_revalidation_20261111_v1/runtime/sources_v1/w20984.pdf",
+      "sha256": "60b38be54d73683ce74e5997f995021b130a3b07be4755a70aba135b6561d376",
+      "status": 200
+    }
+  ],
+  "qlib_role": "TopkDropout reference only; TopK10/Drop1 native whole-share cash adaptation",
+  "local_factor_definitions": [
+    "12-1 total-return momentum",
+    "231/126/21 equal-window acceleration",
+    "accepted+1h, completed four-session filing-window market-adjusted return"
+  ],
+  "paper_reproduction": false,
+  "prior_outcomes_used_to_choose_reference": true,
+  "social_access": {
+    "x": "Additional targeted searches returned no relevant factor evidence; no new posts claimed",
+    "youtube_douyin": "Earlier catalog and its metadata/public-description restrictions retained; no new video claimed"
+  }
+}

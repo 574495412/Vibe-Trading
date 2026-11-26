@@ -1,0 +1,2 @@
+Microsoft Qlib MIT source54355232463878d2eebb91fe0ee5fa7fa1f5976c,qlib/contrib/model/double_ensemble.py.
+Native local statistical adaptation:remove Qlib SDK interfaces;explicit dataframes;logging;per-fitRandomState0;original feature-order after set selection;predictnum_threads2. All sample reweighting,feature importance/bin ratios,loss and boosting logic retained. Not upstream SDK/account or original environment replication.

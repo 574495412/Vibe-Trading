@@ -18,7 +18,8 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from .longbridge_paper_execution import PaperExecution, TERMINAL
+from .longbridge_paper_execution import TERMINAL
+from .longbridge_hk_execution import HKPaperExecution as PaperExecution
 from .longbridge_paper_runtime import save, safe_error, stamp
 
 D = Decimal
@@ -73,7 +74,7 @@ def account(orders, calendar, now, symbols, capital='100000'):
 
 
 def target_from_bundle(bundle, nav, lots, execution_session, now, initial=False):
-    if not bundle['forecast_sealed'] or len(bundle['weights']) != 3:
+    if not bundle['forecast_sealed'] or len(bundle['weights']) != bundle.get('top_k', 3):
         raise ValueError('HK_NATIVE_SIGNAL_NOT_READY')
     if abs(sum(D(str(x)) for x in bundle['weights'].values()) - D('.8')) > D('.000001'):
         raise ValueError('HK_FROZEN_GROSS_CHANGED')
@@ -107,7 +108,7 @@ def step(credentials, root):
     if now < datetime.fromisoformat(release['authorized_at_utc']):
         raise ValueError('FUTURE_HK_AUTHORIZATION')
     lots = release['board_lots']
-    calendar = schedule('HK', '2026-11-01', '2027-12-31')
+    calendar = schedule('HK', '2026-09-01', '2027-12-31')
     if now >= calendar.iloc[-3]['close'].to_pydatetime():
         raise ValueError('HK_CALENDAR_RENEWAL_REQUIRED')
     engine = PaperExecution(credentials, root / 'orders', hk_board_lots=lots)
@@ -135,9 +136,22 @@ def step(credentials, root):
             flows = engine.trade.cash_flow(start_at=datetime.fromisoformat(ledger['created_at_utc']), end_at=now, symbol=symbol, page=1, size=1000)
             if any(any(w in str(f.transaction_flow_name).lower() for w in ('dividend', 'interest', 'distribution', '股息', '利息', '派息')) for f in flows):
                 raise ValueError('HK_CORPORATE_CASH_RECONCILIATION_REQUIRED')
-    bundle = latest_hk()
     completed = calendar[calendar.close + pd.Timedelta(minutes=5) <= pd.Timestamp(now)].index[-1]
-    fresh = bundle['day'] == str(completed.date())
+    following = calendar.loc[calendar.index > completed].index[0]
+    horizon_mode = release.get('strategy') == 'hk_lowvol_riskadj_tilt_63'
+    if horizon_mode:
+        from .hk_horizon_inputs import capture
+        for file, expected in release['history_hashes'].items():
+            if digest(file) != expected:
+                raise ValueError('HK_HORIZON_HISTORY_CHANGED')
+        anchor = pd.Timestamp(release['horizon_anchor_session'])
+        due = following >= anchor and (calendar.index.get_loc(following)-calendar.index.get_loc(anchor)) % 63 == 0
+        # Capture once per due decision; observe/reconcile positions on other days.
+        bundle = capture(root, release, str(completed.date()), calendar) if due else None
+    else:
+        due = following.month != completed.month
+        bundle = latest_hk()
+    fresh = bundle is not None and bundle['day'] == str(completed.date())
     initial_session = release['initial_execution_session']
     if not ledger['targets'] and not ledger['orders']:
         if not fresh or bundle['day'] != release['initial_decision_session']:
@@ -146,13 +160,28 @@ def step(credentials, root):
             raise ValueError('HK_INITIAL_ENTRY_WINDOW_MISSED')
         ledger['targets'][bundle['day']] = target_from_bundle(bundle, nav, lots, initial_session, now, initial=True)
         save(path, ledger)
-    following = calendar.loc[calendar.index > completed].index[0]
-    if fresh and following.month != completed.month and bundle['day'] not in ledger['targets']:
+    target_key = ('horizon_' if horizon_mode else '') + (bundle['day'] if bundle else '')
+    if fresh and due and target_key not in ledger['targets']:
         if now < calendar.loc[following, 'open'].to_pydatetime():
-            ledger['targets'][bundle['day']] = target_from_bundle(bundle, nav, lots, str(following.date()), now)
+            if horizon_mode and pd.Timestamp(bundle['known_at']) >= calendar.loc[following, 'open']:
+                raise ValueError('HK_HORIZON_SIGNAL_MISSED_PREOPEN')
+            target = target_from_bundle(bundle, nav, lots, str(following.date()), now)
+            # Capacity also limits liquidation of members dropped from the Top 5.
+            if horizon_mode:
+                for original, bars in bundle['bars'].items():
+                    symbol = broker_symbol(original)
+                    if symbol in lots:
+                        bar = bars[bundle['day']]; lot = D(lots[symbol])
+                        target['capacity'][symbol] = str((D(str(bar['volume']))*D('.001')/lot).to_integral_value(rounding=ROUND_DOWN)*lot)
+                        target['decision_prices'][symbol] = str(bar['close'])
+                target['strategy'] = release['strategy']
+                target['regime'] = bundle['state']
+            ledger['targets'][target_key] = target
             save(path, ledger)
-    state = 'HK_OBSERVING_WAIT_MONTH_END'
-    for target in ledger['targets'].values():
+    state = 'HK_OBSERVING_WAIT_63_SESSIONS' if horizon_mode else 'HK_OBSERVING_WAIT_MONTH_END'
+    for key, target in ledger['targets'].items():
+        if horizon_mode and not key.startswith('horizon_'):
+            continue
         session = target['execution_session']
         trading = calendar.loc[pd.Timestamp(session)]
         opening, closing = trading['open'].to_pydatetime(), trading['close'].to_pydatetime()
@@ -199,19 +228,24 @@ def step(credentials, root):
                 save(path, ledger)
                 cash, reserved, unsettled, owned = account(ledger['orders'], calendar, now, lots)
     open_orders = sum(e['detail']['status'].split('.')[-1] not in TERMINAL for e in ledger['orders'].values())
-    latest_target = ledger['targets'][max(ledger['targets'])]
+    latest_target = max(ledger['targets'].values(), key=lambda t: t['execution_session'])
     if state == 'HK_EXECUTING_TARGET' and not open_orders and all(owned[s] == D(latest_target['quantities'].get(s, '0')) for s in lots):
         state = 'HK_TARGET_FILLED_OBSERVING'
     nav = cash + unsettled + sum(q * D(quotes[s].last_done) for s, q in owned.items())
     peak = max(D(ledger['peak_nav']), nav)
     ledger.update(cash=str(cash), reserved=str(reserved), unsettled=str(unsettled), positions={s: str(q) for s, q in owned.items()}, peak_nav=str(peak), updated_at_utc=stamp())
     save(path, ledger)
+    next_execution = next((str(d.date()) for d in calendar.index if d >= following and
+        (not horizon_mode or (d >= anchor and (calendar.index.get_loc(d)-calendar.index.get_loc(anchor)) % 63 == 0))), None)
     return {'checked_at_utc': stamp(), 'state': state, 'authenticated_paper': True, 'real_orders_enabled': False,
             'capital_hkd': '100000', 'strategy_orders': len(ledger['orders']),
             'strategy_open_orders': open_orders,
             'strategy_positions': ledger['positions'], 'strategy_cash_hkd': str(cash),
             'targets': ledger['targets'], 'drawdown35_alert': 1 - nav / peak > D('.35'),
             'native_source_fresh': fresh, 'initial_execution_session': initial_session,
+            'strategy': release.get('strategy', 'core_risk_adjusted_momentum_252_21'), 'rebalance_sessions': 63 if horizon_mode else 'MONTH_END',
+            'indicative_nav_hkd': str(nav),
+            'next_execution_session': next_execution,
             'performance_status': 'BROKER_FILLS_ONLY_CASH_EVENTS_REQUIRE_ATTRIBUTION'}
 
 
@@ -237,7 +271,7 @@ def main():
         while True:
             try:
                 command = [sys.executable, '-m', 'src.trading.longbridge_hk_paper', '--worker', '--credentials', str(args.credentials), '--root', str(args.root)]
-                process = subprocess.run(command, capture_output=True, text=True, timeout=75)
+                process = subprocess.run(command, capture_output=True, text=True, timeout=240)
                 result = json.loads(process.stdout)
             except Exception as error:
                 result = {'checked_at_utc': stamp(), 'state': 'HK_WORKER_FAILED', 'real_orders_enabled': False, **safe_error(error)}

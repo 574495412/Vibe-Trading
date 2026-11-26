@@ -28,6 +28,7 @@ from backtest.loaders.base import (
     cached_loader_fetch,
     normalize_declared_quote_currency,
     validate_date_range,
+    validate_ohlc,
 )
 from backtest.loaders.registry import register
 
@@ -203,9 +204,14 @@ class DataLoader:
         """Always available — uses the throttled public HTTP client."""
         return True
 
-    def __init__(self) -> None:
-        """Initialize the loader (no credentials needed for public data)."""
-        pass
+    def __init__(self, *, price_basis: str = "dividend_adjusted") -> None:
+        """Default adjustment is unchanged; provider_quote is a local opt-in.
+
+        Provider quotes may already use split-normalized units. They are not
+        certified as-traded prices or total returns, and use a separate cache.
+        """
+        yahoo_client._validate_price_basis(price_basis)
+        self.price_basis = price_basis
 
     def fetch(
         self,
@@ -240,7 +246,7 @@ class DataLoader:
         for code in codes:
             try:
                 df = cached_loader_fetch(
-                    source=self.name,
+                    source=self.name if self.price_basis == "dividend_adjusted" else "yahoo_provider_quote_v1",
                     symbol=code,
                     timeframe=interval,
                     start_date=start_date,
@@ -251,6 +257,10 @@ class DataLoader:
                     ),
                 )
                 if df is not None and not df.empty:
+                    if self.price_basis == "provider_quote":
+                        df.attrs.update(price_basis="YAHOO_PROVIDER_QUOTE_POTENTIALLY_SPLIT_NORMALIZED",
+                                        nominal_price_units_verified=False,
+                                        dividend_adjustment_applied=False)
                     result[code] = df
             except Exception as exc:
                 logger.warning("yahoo failed for %s: %s", code, exc)
@@ -279,12 +289,16 @@ class DataLoader:
         period1 = _epoch_seconds(start_date)
         period2 = _epoch_seconds(end_date) + 86400
 
+        options = {} if self.price_basis == "dividend_adjusted" else {"price_basis": self.price_basis}
         rows, currency = yahoo_client.get_chart(
             code,
             interval=_to_yahoo_interval(interval),
             period1=period1,
             period2=period2,
+            **options,
         )
         frame = _rows_to_frame(rows, start_date, end_date, interval)
         frame = normalize_declared_quote_currency(frame, code, currency)
+        if self.price_basis == "provider_quote" and not frame.empty:
+            validate_ohlc(frame, strategy="raise")
         return frame if not frame.empty else None

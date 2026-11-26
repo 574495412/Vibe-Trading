@@ -1,0 +1,108 @@
+{
+  "stock_code": "00700",
+  "window": [
+    "2026-03-01",
+    "2026-03-31"
+  ],
+  "requests": [
+    {
+      "limit": 10,
+      "rows": 10,
+      "has_next": true,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/hkex_request_v1/page_10.json",
+      "sha256": "190e92ad899a95f2d4cd9cb774b9068f8262a46c1decb5bef86c826c46408112"
+    },
+    {
+      "limit": 20,
+      "rows": 11,
+      "has_next": false,
+      "path": "/Users/chrise/GitHub/Vibe-Trading/agent/research/multifactor_validation_20261111_v1/runtime/hkex_request_v1/page_20.json",
+      "sha256": "31d9d93a19c7d8aa5b387c2b01de7ca183f92b76276acabc0e333534b129e10c"
+    }
+  ],
+  "reference_commit": "5850743013f66f4532e13856163964dded612545",
+  "remote_code_executed": false,
+  "anti_crawling_features_used": false,
+  "factor_or_account_returns_computed": false,
+  "identity": {
+    "stockId": 7609,
+    "code": "00700",
+    "name": "TENCENT"
+  },
+  "status": "metadata_contract_observed",
+  "records": 11,
+  "release_times": [
+    {
+      "news_id": "12082663",
+      "release_hk": "2026-03-31T17:32:00+08:00",
+      "release_utc": "2026-03-31T09:32:00+00:00"
+    },
+    {
+      "news_id": "12077721",
+      "release_hk": "2026-03-30T18:04:00+08:00",
+      "release_utc": "2026-03-30T10:04:00+00:00"
+    },
+    {
+      "news_id": "12072459",
+      "release_hk": "2026-03-27T17:34:00+08:00",
+      "release_utc": "2026-03-27T09:34:00+00:00"
+    },
+    {
+      "news_id": "12069282",
+      "release_hk": "2026-03-26T18:09:00+08:00",
+      "release_utc": "2026-03-26T10:09:00+00:00"
+    },
+    {
+      "news_id": "12067501",
+      "release_hk": "2026-03-25T22:00:00+08:00",
+      "release_utc": "2026-03-25T14:00:00+00:00"
+    },
+    {
+      "news_id": "12067493",
+      "release_hk": "2026-03-25T21:57:00+08:00",
+      "release_utc": "2026-03-25T13:57:00+00:00"
+    },
+    {
+      "news_id": "12063046",
+      "release_hk": "2026-03-23T17:43:00+08:00",
+      "release_utc": "2026-03-23T09:43:00+00:00"
+    },
+    {
+      "news_id": "12058841",
+      "release_hk": "2026-03-19T16:50:00+08:00",
+      "release_utc": "2026-03-19T08:50:00+00:00"
+    },
+    {
+      "news_id": "12056922",
+      "release_hk": "2026-03-18T16:33:00+08:00",
+      "release_utc": "2026-03-18T08:33:00+00:00"
+    },
+    {
+      "news_id": "12056832",
+      "release_hk": "2026-03-18T16:30:00+08:00",
+      "release_utc": "2026-03-18T08:30:00+00:00"
+    },
+    {
+      "news_id": "12041977",
+      "release_hk": "2026-03-05T16:35:00+08:00",
+      "release_utc": "2026-03-05T08:35:00+00:00"
+    }
+  ],
+  "record_fields": [
+    "DATE_TIME",
+    "DOD_WEB_PATH",
+    "FILE_INFO",
+    "FILE_LINK",
+    "FILE_TYPE",
+    "LONG_TEXT",
+    "NEWS_ID",
+    "SHORT_TEXT",
+    "STOCK_CODE",
+    "STOCK_NAME",
+    "TITLE",
+    "TOTAL_COUNT"
+  ],
+  "historical_revision_clock_certified": false,
+  "full_history_complete": false,
+  "native_hk_event_factor_ready": false
+}

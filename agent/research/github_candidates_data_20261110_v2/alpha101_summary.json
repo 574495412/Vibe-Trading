@@ -1,0 +1,790 @@
+{
+  "calls": 27,
+  "independent_oos": false,
+  "max_independent_IC_error": 1.3877787807814457e-16,
+  "results": [
+    {
+      "factor": "alpha101_006",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.000746,
+        "ic_std": 0.092857,
+        "ir": 0.008,
+        "ic_positive_ratio": 0.4914,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": -0.2184,
+        "group_final_equity": {
+          "Group_1": 1.6732,
+          "Group_2": 1.4116,
+          "Group_3": 1.5569,
+          "Group_4": 1.6218,
+          "Group_5": 1.4548
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/5/all/artifacts/factor/alpha101_006",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_012",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.010696,
+        "ic_std": 0.080103,
+        "ir": 0.1335,
+        "ic_positive_ratio": 0.5429,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": 0.1981,
+        "group_final_equity": {
+          "Group_1": 1.4742,
+          "Group_2": 1.4137,
+          "Group_3": 1.5834,
+          "Group_4": 1.569,
+          "Group_5": 1.6723
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/5/all/artifacts/factor/alpha101_012",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_026",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.011956,
+        "ic_std": 0.082052,
+        "ir": 0.1457,
+        "ic_positive_ratio": 0.5143,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": 0.2114,
+        "group_final_equity": {
+          "Group_1": 1.4915,
+          "Group_2": 1.4718,
+          "Group_3": 1.5306,
+          "Group_4": 1.5175,
+          "Group_5": 1.7029
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/5/all/artifacts/factor/alpha101_026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_006",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.002432,
+        "ic_std": 0.075191,
+        "ir": 0.0323,
+        "ic_positive_ratio": 0.4545,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": -0.0347,
+        "group_final_equity": {
+          "Group_1": 1.2749,
+          "Group_2": 1.2158,
+          "Group_3": 1.2473,
+          "Group_4": 1.2798,
+          "Group_5": 1.2401
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/5/train/artifacts/factor/alpha101_006",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_012",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.012349,
+        "ic_std": 0.080883,
+        "ir": 0.1527,
+        "ic_positive_ratio": 0.5568,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": 0.0559,
+        "group_final_equity": {
+          "Group_1": 1.2023,
+          "Group_2": 1.1845,
+          "Group_3": 1.3008,
+          "Group_4": 1.3142,
+          "Group_5": 1.2582
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/5/train/artifacts/factor/alpha101_012",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_026",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.009397,
+        "ic_std": 0.06885,
+        "ir": 0.1365,
+        "ic_positive_ratio": 0.5568,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": 0.0831,
+        "group_final_equity": {
+          "Group_1": 1.2312,
+          "Group_2": 1.2097,
+          "Group_3": 1.3022,
+          "Group_4": 1.204,
+          "Group_5": 1.3143
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/5/train/artifacts/factor/alpha101_026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_006",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.00249,
+        "ic_std": 0.107942,
+        "ir": -0.0231,
+        "ic_positive_ratio": 0.5233,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": -0.1463,
+        "group_final_equity": {
+          "Group_1": 1.3124,
+          "Group_2": 1.162,
+          "Group_3": 1.2407,
+          "Group_4": 1.2592,
+          "Group_5": 1.1661
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/5/replay/artifacts/factor/alpha101_006",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_012",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.009364,
+        "ic_std": 0.080144,
+        "ir": 0.1168,
+        "ic_positive_ratio": 0.5349,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": 0.1034,
+        "group_final_equity": {
+          "Group_1": 1.2169,
+          "Group_2": 1.1949,
+          "Group_3": 1.2056,
+          "Group_4": 1.2001,
+          "Group_5": 1.3203
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/5/replay/artifacts/factor/alpha101_012",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_026",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.013712,
+        "ic_std": 0.094103,
+        "ir": 0.1457,
+        "ic_positive_ratio": 0.4651,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": 0.0727,
+        "group_final_equity": {
+          "Group_1": 1.2103,
+          "Group_2": 1.2118,
+          "Group_3": 1.1765,
+          "Group_4": 1.2555,
+          "Group_5": 1.283
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/5/replay/artifacts/factor/alpha101_026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_006",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.00506,
+        "ic_std": 0.0959,
+        "ir": -0.0528,
+        "ic_positive_ratio": 0.5854,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": -0.196,
+        "group_final_equity": {
+          "Group_1": 1.6437,
+          "Group_2": 1.6463,
+          "Group_3": 1.6399,
+          "Group_4": 1.6294,
+          "Group_5": 1.4478
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/21/all/artifacts/factor/alpha101_006",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_012",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.01096,
+        "ic_std": 0.07965,
+        "ir": 0.1376,
+        "ic_positive_ratio": 0.561,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": -0.0959,
+        "group_final_equity": {
+          "Group_1": 1.5724,
+          "Group_2": 1.6773,
+          "Group_3": 1.4731,
+          "Group_4": 1.8258,
+          "Group_5": 1.4765
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/21/all/artifacts/factor/alpha101_012",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_026",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.010152,
+        "ic_std": 0.110417,
+        "ir": 0.0919,
+        "ic_positive_ratio": 0.5366,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": 0.0468,
+        "group_final_equity": {
+          "Group_1": 1.5166,
+          "Group_2": 1.6223,
+          "Group_3": 1.691,
+          "Group_4": 1.6103,
+          "Group_5": 1.5634
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/21/all/artifacts/factor/alpha101_026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_006",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.012423,
+        "ic_std": 0.072206,
+        "ir": -0.172,
+        "ic_positive_ratio": 0.6,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.1352,
+        "group_final_equity": {
+          "Group_1": 1.422,
+          "Group_2": 1.3343,
+          "Group_3": 1.2815,
+          "Group_4": 1.3737,
+          "Group_5": 1.2869
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/21/train/artifacts/factor/alpha101_006",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_012",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.040765,
+        "ic_std": 0.07616,
+        "ir": 0.5353,
+        "ic_positive_ratio": 0.75,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.1736,
+        "group_final_equity": {
+          "Group_1": 1.2362,
+          "Group_2": 1.3918,
+          "Group_3": 1.2301,
+          "Group_4": 1.4383,
+          "Group_5": 1.4098
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/21/train/artifacts/factor/alpha101_012",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": true
+    },
+    {
+      "factor": "alpha101_026",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.007966,
+        "ic_std": 0.069961,
+        "ir": -0.1139,
+        "ic_positive_ratio": 0.55,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.0349,
+        "group_final_equity": {
+          "Group_1": 1.2803,
+          "Group_2": 1.4538,
+          "Group_3": 1.4051,
+          "Group_4": 1.2503,
+          "Group_5": 1.3152
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/21/train/artifacts/factor/alpha101_026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_006",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.001459,
+        "ic_std": 0.117386,
+        "ir": -0.0124,
+        "ic_positive_ratio": 0.55,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.0356,
+        "group_final_equity": {
+          "Group_1": 1.2326,
+          "Group_2": 1.3283,
+          "Group_3": 1.3598,
+          "Group_4": 1.2674,
+          "Group_5": 1.1971
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/21/replay/artifacts/factor/alpha101_006",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_012",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.014351,
+        "ic_std": 0.074302,
+        "ir": -0.1931,
+        "ic_positive_ratio": 0.4,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.22,
+        "group_final_equity": {
+          "Group_1": 1.3493,
+          "Group_2": 1.2697,
+          "Group_3": 1.2927,
+          "Group_4": 1.354,
+          "Group_5": 1.1293
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/21/replay/artifacts/factor/alpha101_012",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_026",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.022937,
+        "ic_std": 0.1402,
+        "ir": 0.1636,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.0174,
+        "group_final_equity": {
+          "Group_1": 1.276,
+          "Group_2": 1.1962,
+          "Group_3": 1.281,
+          "Group_4": 1.3727,
+          "Group_5": 1.2586
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/21/replay/artifacts/factor/alpha101_026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_006",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.023738,
+        "ic_std": 0.167333,
+        "ir": 0.1419,
+        "ic_positive_ratio": 0.3846,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": -0.075,
+        "group_final_equity": {
+          "Group_1": 1.5489,
+          "Group_2": 1.3561,
+          "Group_3": 1.8433,
+          "Group_4": 1.6115,
+          "Group_5": 1.474
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/63/all/artifacts/factor/alpha101_006",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_012",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.011026,
+        "ic_std": 0.073762,
+        "ir": -0.1495,
+        "ic_positive_ratio": 0.4615,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": -0.2436,
+        "group_final_equity": {
+          "Group_1": 1.6395,
+          "Group_2": 1.574,
+          "Group_3": 1.5797,
+          "Group_4": 1.6517,
+          "Group_5": 1.3959
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/63/all/artifacts/factor/alpha101_012",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_026",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.021904,
+        "ic_std": 0.146393,
+        "ir": 0.1496,
+        "ic_positive_ratio": 0.4615,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": 0.1289,
+        "group_final_equity": {
+          "Group_1": 1.3997,
+          "Group_2": 1.5762,
+          "Group_3": 1.6205,
+          "Group_4": 1.7047,
+          "Group_5": 1.5286
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/63/all/artifacts/factor/alpha101_026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_006",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.030765,
+        "ic_std": 0.097396,
+        "ir": 0.3159,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.0239,
+        "group_final_equity": {
+          "Group_1": 1.281,
+          "Group_2": 1.1996,
+          "Group_3": 1.3301,
+          "Group_4": 1.3312,
+          "Group_5": 1.2571
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/63/train/artifacts/factor/alpha101_006",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_012",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.009578,
+        "ic_std": 0.088337,
+        "ir": 0.1084,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.0561,
+        "group_final_equity": {
+          "Group_1": 1.225,
+          "Group_2": 1.3101,
+          "Group_3": 1.286,
+          "Group_4": 1.2939,
+          "Group_5": 1.281
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/63/train/artifacts/factor/alpha101_012",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_026",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.007373,
+        "ic_std": 0.069622,
+        "ir": -0.1059,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.0158,
+        "group_final_equity": {
+          "Group_1": 1.2427,
+          "Group_2": 1.3624,
+          "Group_3": 1.2898,
+          "Group_4": 1.2462,
+          "Group_5": 1.2585
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/63/train/artifacts/factor/alpha101_026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_006",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.022146,
+        "ic_std": 0.239666,
+        "ir": 0.0924,
+        "ic_positive_ratio": 0.1667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.0161,
+        "group_final_equity": {
+          "Group_1": 1.2082,
+          "Group_2": 1.1741,
+          "Group_3": 1.4262,
+          "Group_4": 1.2288,
+          "Group_5": 1.1921
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/63/replay/artifacts/factor/alpha101_006",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_012",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.042637,
+        "ic_std": 0.051705,
+        "ir": -0.8246,
+        "ic_positive_ratio": 0.1667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.2708,
+        "group_final_equity": {
+          "Group_1": 1.3857,
+          "Group_2": 1.2271,
+          "Group_3": 1.2418,
+          "Group_4": 1.2858,
+          "Group_5": 1.1149
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/63/replay/artifacts/factor/alpha101_012",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    },
+    {
+      "factor": "alpha101_026",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.050208,
+        "ic_std": 0.211165,
+        "ir": 0.2378,
+        "ic_positive_ratio": 0.3333,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.0866,
+        "group_final_equity": {
+          "Group_1": 1.1673,
+          "Group_2": 1.1638,
+          "Group_3": 1.27,
+          "Group_4": 1.3856,
+          "Group_5": 1.2539
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/github_candidates_data_20261110_v2/runtime/alpha101_v1/63/replay/artifacts/factor/alpha101_026",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false
+    }
+  ]
+}

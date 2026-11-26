@@ -1,0 +1,66 @@
+{
+  "primary_complete_accounts": 16,
+  "native_attempts": 40,
+  "excluded_clock_accounts": 24,
+  "batches": [
+    {
+      "batch": "accounts_v1",
+      "attempts": 16,
+      "actual_bench_rows": 16,
+      "primary_comparable_accounts": 0,
+      "all_artifacts_disabled": true
+    },
+    {
+      "batch": "accounts_v2",
+      "attempts": 8,
+      "actual_bench_rows": 8,
+      "primary_comparable_accounts": 0,
+      "all_artifacts_disabled": true
+    },
+    {
+      "batch": "accounts_v3",
+      "attempts": 16,
+      "actual_bench_rows": 16,
+      "primary_comparable_accounts": 16,
+      "all_artifacts_disabled": true
+    }
+  ],
+  "native_factor_and_registry_tests": 23,
+  "verification": {
+    "actual_sqlite_bench": true,
+    "hashes": true,
+    "independent_target_cash_fill_nav": true,
+    "equity_rows": 18312,
+    "fills": 3334,
+    "target_cells": 3653304,
+    "maximum_nav_error": 1.1641532182693481e-10,
+    "maximum_cash_error": 1.0186340659856796e-10
+  },
+  "files": {
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/capture_sources.py": "b0f3b59414f053c1a9a6478adc7ba932168f514a3b9379c819228149e6f6cf4c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/exclude_clock_runs.py": "8270fb60f5ad2b3344207cc8ae0ae6bff39cabaf2b807c4f47e3b142172a04aa",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/repair_signal_clock.py": "5a8e6981ce6c82582a685e78d11634f781defad6f95fc0f74c25f6ed37b49ed7",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/repair_evaluation_clock.py": "51a523bedcb1fe4dfef796a49aaec104ae1fbadabc47e0b6ba080d8d809115c6",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/signal_engine.py": "fd1578980954c867715117c2d1aa27b18ba608e53dfe75fb42bd7ff69167d2fe",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/run_native.py": "ea4ef5eb7ff928896a1727fa252cc92d032de8b98c8bcf84368b04f4865cc442",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/common.py": "8979c630d160a5c9bd9b153a55e746043ca100585a3efa4df2d1d7d28230c453",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/verify.py": "45e1ed9e1d2f9755afa84e3c83ec7646e64c93f47f159a733d793fca52761aaa",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/run_native_v2.py": "0fabe5a3aa2f55246f66af564df43b15f7610816b571def3768d95da964be60f",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/report.py": "4208e5a3f5aad8954559123a375b73fc0287112f1b68bcba45342b28e04c266c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/prepare.py": "ec648c68c8b2a4252a03e2cbe3a1ce70fb77ef7ab508323ca19c4c81ff9d5db1",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/evaluate_lifecycle.py": "e5e6c55d9824118e2601920350cce00c0b546a7773193a725ba2417e97b1e652",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/protocol.json": "ef8e0a0a3ccad89bb32ff8265ae58a3154959657e5bc1c4a7c60b5594754d72c",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/sources.json": "649b6102cdbca287020e17ea4b80fe463528e07c6fa1855918f626f5e6c194b3",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/source_study.md": "5e8beeae08468a417aa3873844e32f9111dd31beffe548d1185a9800b1bfe58a",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/screen_summary.json": "cf2b52746003b0289b75cde971322516037516eb3e5d1933cf6f6ab058abe5b4",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/results.json": "43491ee45c0d79566fde8ef6995d5f50003b638ecb60c590a7bf5a5e447920c2",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/verification.json": "e7f792402a1e140914928ba0ab28f65fbe5d735e3eb9d9c046553ae6af911ced",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/README.md": "657f8a61addc6eb9d822607e838ce367f0354ca4902d2a986516f8b5421ce5ed",
+    "/Users/chrise/GitHub/Vibe-Trading/agent/research/social_multifactor_rd_20261110_v1/signal_clock_repair.json": "a679e1ac93fccf339e3ef4d909df83bc97f2193a28c2bdd7ea0595374b6afaf1"
+  },
+  "broader_goal_complete": false,
+  "independent_oos": false,
+  "production_eligible": false,
+  "orders_submitted": 0,
+  "services_changed": 0
+}

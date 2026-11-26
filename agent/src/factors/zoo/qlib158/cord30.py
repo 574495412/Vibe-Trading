@@ -1,5 +1,5 @@
 # Adapted from microsoft/qlib@d5379c520f66a39953bad76234a7019a72796fd0:qlib/contrib/data/handler.py
-# (Apache-2.0). Copyright (c) Microsoft Corporation.
+# (MIT). Copyright (c) Microsoft Corporation.
 # ============================================================
 # 中文名称: 收益率-量变化相关性 30日
 # 简要说明: ts_corr(close/close_prev, log(v/v_prev + 1), 30)，30日价格变化与对数量变比的相关系数。

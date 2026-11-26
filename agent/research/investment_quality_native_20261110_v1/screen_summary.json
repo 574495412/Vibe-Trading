@@ -1,0 +1,1916 @@
+{
+  "prepared": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1",
+  "calls": 54,
+  "results": [
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.030403,
+        "ic_std": 0.226753,
+        "ir": 0.1341,
+        "ic_positive_ratio": 0.5486,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": 1.012,
+        "group_final_equity": {
+          "Group_1": 1.3113,
+          "Group_2": 1.2231,
+          "Group_3": 1.2654,
+          "Group_4": 1.3946,
+          "Group_5": 2.3233
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 2.220446049250313e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/core_momentum_252_21.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/returns.csv",
+      "factor_sha256": "5ab49e1f26fc17057179d2a4f2ef6d4c5fa98c2c7d2aae7afb7cd6eac4f7b671",
+      "return_sha256": "89724630f9383af5fb22a5602ae5a1c3316a9110e75a7c05db805bc2d1dc1ebb"
+    },
+    {
+      "market": "US",
+      "factor": "fund_gross_profitability",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.000197,
+        "ic_std": 0.106824,
+        "ir": 0.0018,
+        "ic_positive_ratio": 0.4514,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": -0.0446,
+        "group_final_equity": {
+          "Group_1": 1.3739,
+          "Group_2": 1.5114,
+          "Group_3": 1.3969,
+          "Group_4": 1.783,
+          "Group_5": 1.3294
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/artifacts/fund_gross_profitability",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/fund_gross_profitability.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/returns.csv",
+      "factor_sha256": "bf2a81fd2b64fa3bf19eef476ed1b9852fd9743dea255f96ca6784ef79565fac",
+      "return_sha256": "89724630f9383af5fb22a5602ae5a1c3316a9110e75a7c05db805bc2d1dc1ebb"
+    },
+    {
+      "market": "US",
+      "factor": "fund_asset_growth",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.009776,
+        "ic_std": 0.100947,
+        "ir": -0.0968,
+        "ic_positive_ratio": 0.4343,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": -0.2192,
+        "group_final_equity": {
+          "Group_1": 1.7089,
+          "Group_2": 1.3133,
+          "Group_3": 1.4676,
+          "Group_4": 1.3954,
+          "Group_5": 1.4897
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/artifacts/fund_asset_growth",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.3877787807814457e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/fund_asset_growth.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/returns.csv",
+      "factor_sha256": "9451aede0a2cd0aa8322fa74944e4e7989cf41537cd570bb51b86ccac7d28329",
+      "return_sha256": "89724630f9383af5fb22a5602ae5a1c3316a9110e75a7c05db805bc2d1dc1ebb"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.030403,
+        "ic_std": 0.226753,
+        "ir": 0.1341,
+        "ic_positive_ratio": 0.5486,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": 1.012,
+        "group_final_equity": {
+          "Group_1": 1.3113,
+          "Group_2": 1.2231,
+          "Group_3": 1.2654,
+          "Group_4": 1.3946,
+          "Group_5": 2.3233
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 2.220446049250313e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/momentum.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/returns.csv",
+      "factor_sha256": "f3fc18e3558e930b58f5a5c68c822b2660f5b5d5b4017d0a88065b2b615a7506",
+      "return_sha256": "89724630f9383af5fb22a5602ae5a1c3316a9110e75a7c05db805bc2d1dc1ebb"
+    },
+    {
+      "market": "US",
+      "factor": "quality2",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.022698,
+        "ic_std": 0.186693,
+        "ir": 0.1216,
+        "ic_positive_ratio": 0.5257,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": 0.5825,
+        "group_final_equity": {
+          "Group_1": 1.1814,
+          "Group_2": 1.2554,
+          "Group_3": 1.5474,
+          "Group_4": 1.6693,
+          "Group_5": 1.7639
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/artifacts/quality2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.3877787807814457e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/quality2.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/returns.csv",
+      "factor_sha256": "9dd7ec5a98e8a5165517e39d22e957806ceba38f7b86b4ee8ddc72dc57de22ee",
+      "return_sha256": "89724630f9383af5fb22a5602ae5a1c3316a9110e75a7c05db805bc2d1dc1ebb"
+    },
+    {
+      "market": "US",
+      "factor": "investment3",
+      "horizon": 5,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.014389,
+        "ic_std": 0.145537,
+        "ir": 0.0989,
+        "ic_positive_ratio": 0.52,
+        "ic_count": 175,
+        "n_groups": 5,
+        "long_short_spread": 0.5459,
+        "group_final_equity": {
+          "Group_1": 1.2416,
+          "Group_2": 1.4199,
+          "Group_3": 1.3574,
+          "Group_4": 1.5929,
+          "Group_5": 1.7875
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/artifacts/investment3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/investment3.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/all/returns.csv",
+      "factor_sha256": "00f7630119f3d3321621becfaa1ed401fe0b61b5e571aada45175a442311df51",
+      "return_sha256": "89724630f9383af5fb22a5602ae5a1c3316a9110e75a7c05db805bc2d1dc1ebb"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.027374,
+        "ic_std": 0.21155,
+        "ir": 0.1294,
+        "ic_positive_ratio": 0.5227,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": 0.3499,
+        "group_final_equity": {
+          "Group_1": 1.0599,
+          "Group_2": 1.1358,
+          "Group_3": 1.0831,
+          "Group_4": 1.1866,
+          "Group_5": 1.4098
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/core_momentum_252_21.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/returns.csv",
+      "factor_sha256": "0a26802d93c2ea3f020b94a54630f7172b64457999a2b6c2e862a35d6e3f945b",
+      "return_sha256": "7d7a39fbf7932c3061e0aba4901c1fcfc4f9bbeb6cfaf74d6b48d32e005be54e"
+    },
+    {
+      "market": "US",
+      "factor": "fund_gross_profitability",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -8.4e-05,
+        "ic_std": 0.112701,
+        "ir": -0.0007,
+        "ic_positive_ratio": 0.4432,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": 0.0818,
+        "group_final_equity": {
+          "Group_1": 1.0951,
+          "Group_2": 1.1792,
+          "Group_3": 1.1567,
+          "Group_4": 1.2571,
+          "Group_5": 1.1769
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/artifacts/fund_gross_profitability",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/fund_gross_profitability.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/returns.csv",
+      "factor_sha256": "abf5353d12981c5b2e3ecfa5e55d21f573f4972cdcd1e6d66f2aab42d7ca8094",
+      "return_sha256": "7d7a39fbf7932c3061e0aba4901c1fcfc4f9bbeb6cfaf74d6b48d32e005be54e"
+    },
+    {
+      "market": "US",
+      "factor": "fund_asset_growth",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.008099,
+        "ic_std": 0.088311,
+        "ir": -0.0917,
+        "ic_positive_ratio": 0.4091,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": -0.0966,
+        "group_final_equity": {
+          "Group_1": 1.2424,
+          "Group_2": 1.1194,
+          "Group_3": 1.1291,
+          "Group_4": 1.2245,
+          "Group_5": 1.1458
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/artifacts/fund_asset_growth",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.3877787807814457e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/fund_asset_growth.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/returns.csv",
+      "factor_sha256": "e070707105263bac2f4cd6a6bf74f4a0a227f9b8c7ca20730060cf75180cc44e",
+      "return_sha256": "7d7a39fbf7932c3061e0aba4901c1fcfc4f9bbeb6cfaf74d6b48d32e005be54e"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.027374,
+        "ic_std": 0.21155,
+        "ir": 0.1294,
+        "ic_positive_ratio": 0.5227,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": 0.3499,
+        "group_final_equity": {
+          "Group_1": 1.0599,
+          "Group_2": 1.1358,
+          "Group_3": 1.0831,
+          "Group_4": 1.1866,
+          "Group_5": 1.4098
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/momentum.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/returns.csv",
+      "factor_sha256": "c73e93f7343de0759518d7876c2f4481f43b1672907c21c98e67700e55d02f6d",
+      "return_sha256": "7d7a39fbf7932c3061e0aba4901c1fcfc4f9bbeb6cfaf74d6b48d32e005be54e"
+    },
+    {
+      "market": "US",
+      "factor": "quality2",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.021121,
+        "ic_std": 0.193594,
+        "ir": 0.1091,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": 0.2226,
+        "group_final_equity": {
+          "Group_1": 1.0524,
+          "Group_2": 1.0783,
+          "Group_3": 1.1624,
+          "Group_4": 1.3053,
+          "Group_5": 1.275
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/artifacts/quality2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/quality2.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/returns.csv",
+      "factor_sha256": "fa2478b47bc20fd82fca02dd33508eae02b246aa6a162bbbc2f57fa6f47c24b1",
+      "return_sha256": "7d7a39fbf7932c3061e0aba4901c1fcfc4f9bbeb6cfaf74d6b48d32e005be54e"
+    },
+    {
+      "market": "US",
+      "factor": "investment3",
+      "horizon": 5,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.014299,
+        "ic_std": 0.158403,
+        "ir": 0.0903,
+        "ic_positive_ratio": 0.4886,
+        "ic_count": 88,
+        "n_groups": 5,
+        "long_short_spread": 0.2023,
+        "group_final_equity": {
+          "Group_1": 1.0732,
+          "Group_2": 1.1194,
+          "Group_3": 1.1395,
+          "Group_4": 1.2602,
+          "Group_5": 1.2755
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/artifacts/investment3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.6653345369377348e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/investment3.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/train/returns.csv",
+      "factor_sha256": "b194f8ad73b761a26c1467eab1e91d58ffc259965f772bcc133b497c45c2b640",
+      "return_sha256": "7d7a39fbf7932c3061e0aba4901c1fcfc4f9bbeb6cfaf74d6b48d32e005be54e"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.031664,
+        "ic_std": 0.243191,
+        "ir": 0.1302,
+        "ic_positive_ratio": 0.5698,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": 0.3793,
+        "group_final_equity": {
+          "Group_1": 1.2458,
+          "Group_2": 1.0732,
+          "Group_3": 1.1583,
+          "Group_4": 1.1761,
+          "Group_5": 1.6251
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 2.220446049250313e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/core_momentum_252_21.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/returns.csv",
+      "factor_sha256": "fd1c4ab073fdb2d29f1e927528324a50306ae55f37dc84303bbf33546e6e7a0f",
+      "return_sha256": "fa552f3da56273168561651378ecc9bf946794e7df9831c329ee7ee2f5342f75"
+    },
+    {
+      "market": "US",
+      "factor": "fund_gross_profitability",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.001152,
+        "ic_std": 0.10062,
+        "ir": -0.0115,
+        "ic_positive_ratio": 0.4535,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": -0.1326,
+        "group_final_equity": {
+          "Group_1": 1.2577,
+          "Group_2": 1.2768,
+          "Group_3": 1.2012,
+          "Group_4": 1.407,
+          "Group_5": 1.1251
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/artifacts/fund_gross_profitability",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/fund_gross_profitability.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/returns.csv",
+      "factor_sha256": "e16c581a3611403fc0902f0bd3be9f886219c3262e62fcb393cae0f07539aa3f",
+      "return_sha256": "fa552f3da56273168561651378ecc9bf946794e7df9831c329ee7ee2f5342f75"
+    },
+    {
+      "market": "US",
+      "factor": "fund_asset_growth",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.00957,
+        "ic_std": 0.112041,
+        "ir": -0.0854,
+        "ic_positive_ratio": 0.4651,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": -0.0613,
+        "group_final_equity": {
+          "Group_1": 1.3619,
+          "Group_2": 1.1566,
+          "Group_3": 1.3042,
+          "Group_4": 1.1416,
+          "Group_5": 1.3007
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/artifacts/fund_asset_growth",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/fund_asset_growth.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/returns.csv",
+      "factor_sha256": "3713f0f4ccc5c01ce268f56ae70dfbe5aa74c0b52710b10bc86a2aad4939bcee",
+      "return_sha256": "fa552f3da56273168561651378ecc9bf946794e7df9831c329ee7ee2f5342f75"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.031664,
+        "ic_std": 0.243191,
+        "ir": 0.1302,
+        "ic_positive_ratio": 0.5698,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": 0.3793,
+        "group_final_equity": {
+          "Group_1": 1.2458,
+          "Group_2": 1.0732,
+          "Group_3": 1.1583,
+          "Group_4": 1.1761,
+          "Group_5": 1.6251
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 2.220446049250313e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/momentum.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/returns.csv",
+      "factor_sha256": "c82402db7254c817436cb62b8e69e03f6126b9789a60f8fe53dedf435e758233",
+      "return_sha256": "fa552f3da56273168561651378ecc9bf946794e7df9831c329ee7ee2f5342f75"
+    },
+    {
+      "market": "US",
+      "factor": "quality2",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.021919,
+        "ic_std": 0.180239,
+        "ir": 0.1216,
+        "ic_positive_ratio": 0.5465,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": 0.244,
+        "group_final_equity": {
+          "Group_1": 1.1238,
+          "Group_2": 1.1685,
+          "Group_3": 1.3286,
+          "Group_4": 1.2661,
+          "Group_5": 1.3678
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/artifacts/quality2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.3877787807814457e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/quality2.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/returns.csv",
+      "factor_sha256": "53838fd367d2c890e65f05a85d24246ccc93d49e4d225738952879ce8e3971e7",
+      "return_sha256": "fa552f3da56273168561651378ecc9bf946794e7df9831c329ee7ee2f5342f75"
+    },
+    {
+      "market": "US",
+      "factor": "investment3",
+      "horizon": 5,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.0137,
+        "ic_std": 0.132751,
+        "ir": 0.1032,
+        "ic_positive_ratio": 0.5465,
+        "ic_count": 86,
+        "n_groups": 5,
+        "long_short_spread": 0.2363,
+        "group_final_equity": {
+          "Group_1": 1.1569,
+          "Group_2": 1.2654,
+          "Group_3": 1.1852,
+          "Group_4": 1.2574,
+          "Group_5": 1.3932
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/artifacts/investment3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.3877787807814457e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/investment3.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/5/replay/returns.csv",
+      "factor_sha256": "a3660e5e072b2b347d085666209a242f229b63481c534891b8d2bb0b5de18259",
+      "return_sha256": "fa552f3da56273168561651378ecc9bf946794e7df9831c329ee7ee2f5342f75"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.035737,
+        "ic_std": 0.206117,
+        "ir": 0.1734,
+        "ic_positive_ratio": 0.5854,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": 0.7437,
+        "group_final_equity": {
+          "Group_1": 1.3419,
+          "Group_2": 1.2675,
+          "Group_3": 1.3411,
+          "Group_4": 1.4638,
+          "Group_5": 2.0857
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/core_momentum_252_21.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/returns.csv",
+      "factor_sha256": "1e5d0ac9dbf8fe026e19b1ae57c4bf7399f4ab8715519bac1807683684f80778",
+      "return_sha256": "44b9e610e6629ec9fb3c5422276cdebbb1155e054aea0c5396cfc1c445ba6a2d"
+    },
+    {
+      "market": "US",
+      "factor": "fund_gross_profitability",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.001306,
+        "ic_std": 0.08906,
+        "ir": 0.0147,
+        "ic_positive_ratio": 0.4878,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": -0.097,
+        "group_final_equity": {
+          "Group_1": 1.4151,
+          "Group_2": 1.5628,
+          "Group_3": 1.4079,
+          "Group_4": 1.7624,
+          "Group_5": 1.3181
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/artifacts/fund_gross_profitability",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/fund_gross_profitability.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/returns.csv",
+      "factor_sha256": "269782cd9879269cbe8f6887f36ccd15445354d00689b3b05df2fcfb19885f58",
+      "return_sha256": "44b9e610e6629ec9fb3c5422276cdebbb1155e054aea0c5396cfc1c445ba6a2d"
+    },
+    {
+      "market": "US",
+      "factor": "fund_asset_growth",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.013363,
+        "ic_std": 0.090654,
+        "ir": -0.1474,
+        "ic_positive_ratio": 0.5122,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": -0.1818,
+        "group_final_equity": {
+          "Group_1": 1.6641,
+          "Group_2": 1.3508,
+          "Group_3": 1.4752,
+          "Group_4": 1.4619,
+          "Group_5": 1.4823
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/artifacts/fund_asset_growth",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.020562075079397e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/fund_asset_growth.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/returns.csv",
+      "factor_sha256": "2750bfa66825a7610bc4e9f878a782e2c2ad72b91450643e26ef008b3a910e4c",
+      "return_sha256": "44b9e610e6629ec9fb3c5422276cdebbb1155e054aea0c5396cfc1c445ba6a2d"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.035737,
+        "ic_std": 0.206117,
+        "ir": 0.1734,
+        "ic_positive_ratio": 0.5854,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": 0.7437,
+        "group_final_equity": {
+          "Group_1": 1.3419,
+          "Group_2": 1.2675,
+          "Group_3": 1.3411,
+          "Group_4": 1.4638,
+          "Group_5": 2.0857
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/momentum.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/returns.csv",
+      "factor_sha256": "5c05d0a9eb0c7638eeb87f21dd3d25cc037cab3da11a59703afd7079c6242903",
+      "return_sha256": "44b9e610e6629ec9fb3c5422276cdebbb1155e054aea0c5396cfc1c445ba6a2d"
+    },
+    {
+      "market": "US",
+      "factor": "quality2",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.02821,
+        "ic_std": 0.172391,
+        "ir": 0.1636,
+        "ic_positive_ratio": 0.6341,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": 0.4714,
+        "group_final_equity": {
+          "Group_1": 1.3347,
+          "Group_2": 1.1987,
+          "Group_3": 1.6332,
+          "Group_4": 1.5081,
+          "Group_5": 1.8061
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/artifacts/quality2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/quality2.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/returns.csv",
+      "factor_sha256": "b9cdc33ce98654efaceecea1b77da915a89419971483013dc2dda9e44368ca01",
+      "return_sha256": "44b9e610e6629ec9fb3c5422276cdebbb1155e054aea0c5396cfc1c445ba6a2d"
+    },
+    {
+      "market": "US",
+      "factor": "investment3",
+      "horizon": 21,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.017759,
+        "ic_std": 0.133637,
+        "ir": 0.1329,
+        "ic_positive_ratio": 0.561,
+        "ic_count": 41,
+        "n_groups": 5,
+        "long_short_spread": 0.4455,
+        "group_final_equity": {
+          "Group_1": 1.3262,
+          "Group_2": 1.4192,
+          "Group_3": 1.477,
+          "Group_4": 1.453,
+          "Group_5": 1.7717
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/artifacts/investment3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.020562075079397e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/investment3.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/all/returns.csv",
+      "factor_sha256": "cd3b74f62b68b4b9c7e907f053a4055d26247905dbaccdaf735025d105ae91b9",
+      "return_sha256": "44b9e610e6629ec9fb3c5422276cdebbb1155e054aea0c5396cfc1c445ba6a2d"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.064816,
+        "ic_std": 0.216884,
+        "ir": 0.2989,
+        "ic_positive_ratio": 0.7,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.3382,
+        "group_final_equity": {
+          "Group_1": 1.0714,
+          "Group_2": 1.1898,
+          "Group_3": 1.2335,
+          "Group_4": 1.3308,
+          "Group_5": 1.4096
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/core_momentum_252_21.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/returns.csv",
+      "factor_sha256": "49e8e94066945db58615c11b43518b79dca34408c3a1c3f3179be088ca9f9c79",
+      "return_sha256": "0885bcda7b7c8ebde08231277471a099ec647633d95ee1d3a7d078a4aade741b"
+    },
+    {
+      "market": "US",
+      "factor": "fund_gross_profitability",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.002656,
+        "ic_std": 0.090386,
+        "ir": -0.0294,
+        "ic_positive_ratio": 0.45,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.0565,
+        "group_final_equity": {
+          "Group_1": 1.1815,
+          "Group_2": 1.2557,
+          "Group_3": 1.2466,
+          "Group_4": 1.3095,
+          "Group_5": 1.238
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/artifacts/fund_gross_profitability",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/fund_gross_profitability.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/returns.csv",
+      "factor_sha256": "ca55ae8a257e74d5f96c21386b3c8042967515ab9c47b997c02cce75f6ce1c14",
+      "return_sha256": "0885bcda7b7c8ebde08231277471a099ec647633d95ee1d3a7d078a4aade741b"
+    },
+    {
+      "market": "US",
+      "factor": "fund_asset_growth",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.015383,
+        "ic_std": 0.082508,
+        "ir": -0.1864,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.072,
+        "group_final_equity": {
+          "Group_1": 1.2899,
+          "Group_2": 1.2155,
+          "Group_3": 1.211,
+          "Group_4": 1.2923,
+          "Group_5": 1.2179
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/artifacts/fund_asset_growth",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 8.890457814381136e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/fund_asset_growth.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/returns.csv",
+      "factor_sha256": "c442778bedd7eb04e6cabf0c49973815b8a398cbd4e557f03727d6c64ade9ae1",
+      "return_sha256": "0885bcda7b7c8ebde08231277471a099ec647633d95ee1d3a7d078a4aade741b"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.064816,
+        "ic_std": 0.216884,
+        "ir": 0.2989,
+        "ic_positive_ratio": 0.7,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.3382,
+        "group_final_equity": {
+          "Group_1": 1.0714,
+          "Group_2": 1.1898,
+          "Group_3": 1.2335,
+          "Group_4": 1.3308,
+          "Group_5": 1.4096
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/momentum.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/returns.csv",
+      "factor_sha256": "8fa240fe0999dc96006cb5fd98cd2f4ee575e85476b891a7a56cf24738e75558",
+      "return_sha256": "0885bcda7b7c8ebde08231277471a099ec647633d95ee1d3a7d078a4aade741b"
+    },
+    {
+      "market": "US",
+      "factor": "quality2",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.047593,
+        "ic_std": 0.189702,
+        "ir": 0.2509,
+        "ic_positive_ratio": 0.7,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.2906,
+        "group_final_equity": {
+          "Group_1": 1.1455,
+          "Group_2": 1.1208,
+          "Group_3": 1.2341,
+          "Group_4": 1.304,
+          "Group_5": 1.4361
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/artifacts/quality2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.1102230246251565e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/quality2.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/returns.csv",
+      "factor_sha256": "cb398b18ee5b860864d361d7e66f6a701536c34409212f3d5391166e1fcb1bb1",
+      "return_sha256": "0885bcda7b7c8ebde08231277471a099ec647633d95ee1d3a7d078a4aade741b"
+    },
+    {
+      "market": "US",
+      "factor": "investment3",
+      "horizon": 21,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.032679,
+        "ic_std": 0.150124,
+        "ir": 0.2177,
+        "ic_positive_ratio": 0.65,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.1844,
+        "group_final_equity": {
+          "Group_1": 1.1617,
+          "Group_2": 1.1444,
+          "Group_3": 1.2745,
+          "Group_4": 1.3059,
+          "Group_5": 1.3461
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/artifacts/investment3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 8.326672684688674e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/investment3.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/train/returns.csv",
+      "factor_sha256": "9a04632bfa68b3321b265ca7baf49a264a0dde40b43e987bd766c3b361ea859a",
+      "return_sha256": "0885bcda7b7c8ebde08231277471a099ec647633d95ee1d3a7d078a4aade741b"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.009997,
+        "ic_std": 0.201444,
+        "ir": 0.0496,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.2168,
+        "group_final_equity": {
+          "Group_1": 1.3355,
+          "Group_2": 1.1354,
+          "Group_3": 1.1525,
+          "Group_4": 1.2109,
+          "Group_5": 1.5523
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 7.28583859910259e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/core_momentum_252_21.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/returns.csv",
+      "factor_sha256": "8ed819d6b523aec56cbad734f7a3921251ed2cb50cef09f3c004dad9b22169cf",
+      "return_sha256": "14e039254fd9410e0216ef2174825ef6e5fd01a72db979b409d4c382e9240f7f"
+    },
+    {
+      "market": "US",
+      "factor": "fund_gross_profitability",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.003888,
+        "ic_std": 0.081969,
+        "ir": -0.0474,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.172,
+        "group_final_equity": {
+          "Group_1": 1.3016,
+          "Group_2": 1.3377,
+          "Group_3": 1.2248,
+          "Group_4": 1.3933,
+          "Group_5": 1.1295
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/artifacts/fund_gross_profitability",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 8.326672684688674e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/fund_gross_profitability.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/returns.csv",
+      "factor_sha256": "a2a673bba50be650f27e36be5be0a4ae0830da6b0922f344f5fca9b5f810d1a4",
+      "return_sha256": "14e039254fd9410e0216ef2174825ef6e5fd01a72db979b409d4c382e9240f7f"
+    },
+    {
+      "market": "US",
+      "factor": "fund_asset_growth",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.011303,
+        "ic_std": 0.102396,
+        "ir": -0.1104,
+        "ic_positive_ratio": 0.55,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": -0.0698,
+        "group_final_equity": {
+          "Group_1": 1.3652,
+          "Group_2": 1.2025,
+          "Group_3": 1.3119,
+          "Group_4": 1.1991,
+          "Group_5": 1.2954
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/artifacts/fund_asset_growth",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.020562075079397e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/fund_asset_growth.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/returns.csv",
+      "factor_sha256": "ccc82d2d4d879d7eed24b2a0cc69d2cefecdcb729c05d2cc03e9ac232446daa1",
+      "return_sha256": "14e039254fd9410e0216ef2174825ef6e5fd01a72db979b409d4c382e9240f7f"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.009997,
+        "ic_std": 0.201444,
+        "ir": 0.0496,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.2168,
+        "group_final_equity": {
+          "Group_1": 1.3355,
+          "Group_2": 1.1354,
+          "Group_3": 1.1525,
+          "Group_4": 1.2109,
+          "Group_5": 1.5523
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 7.28583859910259e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/momentum.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/returns.csv",
+      "factor_sha256": "8c9ce3e602b9bd81d2b9a5d6be67c6a6a8d5ac59f9313df320fe21c27040e090",
+      "return_sha256": "14e039254fd9410e0216ef2174825ef6e5fd01a72db979b409d4c382e9240f7f"
+    },
+    {
+      "market": "US",
+      "factor": "quality2",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.004856,
+        "ic_std": 0.15899,
+        "ir": 0.0305,
+        "ic_positive_ratio": 0.55,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.0573,
+        "group_final_equity": {
+          "Group_1": 1.2456,
+          "Group_2": 1.1548,
+          "Group_3": 1.4261,
+          "Group_4": 1.2487,
+          "Group_5": 1.3029
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/artifacts/quality2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.0408340855860843e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/quality2.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/returns.csv",
+      "factor_sha256": "74cd024bb811a77d06d5633aa28cb6d92ad7f15de686e835be9472b25583e7c4",
+      "return_sha256": "14e039254fd9410e0216ef2174825ef6e5fd01a72db979b409d4c382e9240f7f"
+    },
+    {
+      "market": "US",
+      "factor": "investment3",
+      "horizon": 21,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.001342,
+        "ic_std": 0.118635,
+        "ir": -0.0113,
+        "ic_positive_ratio": 0.45,
+        "ic_count": 20,
+        "n_groups": 5,
+        "long_short_spread": 0.1591,
+        "group_final_equity": {
+          "Group_1": 1.2321,
+          "Group_2": 1.3347,
+          "Group_3": 1.2515,
+          "Group_4": 1.1669,
+          "Group_5": 1.3912
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/artifacts/investment3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.020562075079397e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/investment3.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/21/replay/returns.csv",
+      "factor_sha256": "f7c1c13de3f3cde29b29686b8425a7eb40992b3aa48efd9b89ecdc8bc8a323a4",
+      "return_sha256": "14e039254fd9410e0216ef2174825ef6e5fd01a72db979b409d4c382e9240f7f"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.078134,
+        "ic_std": 0.146099,
+        "ir": 0.5348,
+        "ic_positive_ratio": 0.6154,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": 0.7317,
+        "group_final_equity": {
+          "Group_1": 1.4037,
+          "Group_2": 1.2515,
+          "Group_3": 1.2043,
+          "Group_4": 1.3956,
+          "Group_5": 2.1354
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": true,
+      "independent_ic_max_error": 9.71445146547012e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/core_momentum_252_21.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/returns.csv",
+      "factor_sha256": "69af613be4e24a56ebe3927e453f17674bb61c774b36b194ab7d48e5abaa2fed",
+      "return_sha256": "add35bfb03627c804d842112240e57e33a461e8baffbda5bb6cd981cc7ec3ba1"
+    },
+    {
+      "market": "US",
+      "factor": "fund_gross_profitability",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.002517,
+        "ic_std": 0.073025,
+        "ir": 0.0345,
+        "ic_positive_ratio": 0.5385,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": -0.1004,
+        "group_final_equity": {
+          "Group_1": 1.3951,
+          "Group_2": 1.4901,
+          "Group_3": 1.3484,
+          "Group_4": 1.7878,
+          "Group_5": 1.2946
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/artifacts/fund_gross_profitability",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 8.326672684688674e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/fund_gross_profitability.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/returns.csv",
+      "factor_sha256": "0f5b210cddf5c0e4fe876d454ecbfa4002fda3948a94e5456322522803c818af",
+      "return_sha256": "add35bfb03627c804d842112240e57e33a461e8baffbda5bb6cd981cc7ec3ba1"
+    },
+    {
+      "market": "US",
+      "factor": "fund_asset_growth",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.024312,
+        "ic_std": 0.062912,
+        "ir": -0.3864,
+        "ic_positive_ratio": 0.3077,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": -0.1877,
+        "group_final_equity": {
+          "Group_1": 1.5759,
+          "Group_2": 1.3898,
+          "Group_3": 1.3986,
+          "Group_4": 1.5336,
+          "Group_5": 1.3882
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/artifacts/fund_asset_growth",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.71445146547012e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/fund_asset_growth.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/returns.csv",
+      "factor_sha256": "f3cc6b23a2b8d01040180ade9672879dace0ac01dc87794b6cdd73e7c43ed175",
+      "return_sha256": "add35bfb03627c804d842112240e57e33a461e8baffbda5bb6cd981cc7ec3ba1"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.078134,
+        "ic_std": 0.146099,
+        "ir": 0.5348,
+        "ic_positive_ratio": 0.6154,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": 0.7317,
+        "group_final_equity": {
+          "Group_1": 1.4037,
+          "Group_2": 1.2515,
+          "Group_3": 1.2043,
+          "Group_4": 1.3956,
+          "Group_5": 2.1354
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": true,
+      "independent_ic_max_error": 9.71445146547012e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/momentum.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/returns.csv",
+      "factor_sha256": "591bd5c4103605758a8b4fd5f31b07e7187dd910299973edb30315df9cba0d6d",
+      "return_sha256": "add35bfb03627c804d842112240e57e33a461e8baffbda5bb6cd981cc7ec3ba1"
+    },
+    {
+      "market": "US",
+      "factor": "quality2",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.060385,
+        "ic_std": 0.114909,
+        "ir": 0.5255,
+        "ic_positive_ratio": 0.6923,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": 0.3702,
+        "group_final_equity": {
+          "Group_1": 1.3634,
+          "Group_2": 1.1593,
+          "Group_3": 1.4567,
+          "Group_4": 1.6195,
+          "Group_5": 1.7336
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/artifacts/quality2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": true,
+      "independent_ic_max_error": 8.326672684688674e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/quality2.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/returns.csv",
+      "factor_sha256": "58bb223055bbf8a72b679381c27e308e1740c0cc53671bffdd9d22e1f1e64780",
+      "return_sha256": "add35bfb03627c804d842112240e57e33a461e8baffbda5bb6cd981cc7ec3ba1"
+    },
+    {
+      "market": "US",
+      "factor": "investment3",
+      "horizon": 63,
+      "split": "all",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.043092,
+        "ic_std": 0.103162,
+        "ir": 0.4177,
+        "ic_positive_ratio": 0.6154,
+        "ic_count": 13,
+        "n_groups": 5,
+        "long_short_spread": 0.385,
+        "group_final_equity": {
+          "Group_1": 1.2599,
+          "Group_2": 1.4577,
+          "Group_3": 1.3498,
+          "Group_4": 1.5852,
+          "Group_5": 1.6449
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/artifacts/investment3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.0408340855860843e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/investment3.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/all/returns.csv",
+      "factor_sha256": "302b4388d7e1d6c45a4198849cf3eeb21d9fad112321921f128b495515125046",
+      "return_sha256": "add35bfb03627c804d842112240e57e33a461e8baffbda5bb6cd981cc7ec3ba1"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.10681,
+        "ic_std": 0.184289,
+        "ir": 0.5796,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.3366,
+        "group_final_equity": {
+          "Group_1": 1.0619,
+          "Group_2": 1.2156,
+          "Group_3": 1.1704,
+          "Group_4": 1.2179,
+          "Group_5": 1.3985
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 8.326672684688674e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/core_momentum_252_21.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/returns.csv",
+      "factor_sha256": "19dae36aeab9fe36b20759a6de8a72c548a6a3ad130401ac039903385f063d47",
+      "return_sha256": "c8bc0eda3599a8850bdce1c4a70867f27517156fe304c52702d118b647726bfa"
+    },
+    {
+      "market": "US",
+      "factor": "fund_gross_profitability",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.006365,
+        "ic_std": 0.042926,
+        "ir": 0.1483,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.0456,
+        "group_final_equity": {
+          "Group_1": 1.1595,
+          "Group_2": 1.2391,
+          "Group_3": 1.1959,
+          "Group_4": 1.2554,
+          "Group_5": 1.2051
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/artifacts/fund_gross_profitability",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 8.326672684688674e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/fund_gross_profitability.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/returns.csv",
+      "factor_sha256": "9e1828bcb484b697a437c4d117f417fe26a96f84c7899179e29e73ad453f51d0",
+      "return_sha256": "c8bc0eda3599a8850bdce1c4a70867f27517156fe304c52702d118b647726bfa"
+    },
+    {
+      "market": "US",
+      "factor": "fund_asset_growth",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.013447,
+        "ic_std": 0.078622,
+        "ir": -0.171,
+        "ic_positive_ratio": 0.3333,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.0038,
+        "group_final_equity": {
+          "Group_1": 1.233,
+          "Group_2": 1.1804,
+          "Group_3": 1.1447,
+          "Group_4": 1.266,
+          "Group_5": 1.2293
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/artifacts/fund_asset_growth",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.71445146547012e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/fund_asset_growth.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/returns.csv",
+      "factor_sha256": "94c283f72932677cbb1f70fb696f10c373300f4671b8f59eeb3d3f00784a322f",
+      "return_sha256": "c8bc0eda3599a8850bdce1c4a70867f27517156fe304c52702d118b647726bfa"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.10681,
+        "ic_std": 0.184289,
+        "ir": 0.5796,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.3366,
+        "group_final_equity": {
+          "Group_1": 1.0619,
+          "Group_2": 1.2156,
+          "Group_3": 1.1704,
+          "Group_4": 1.2179,
+          "Group_5": 1.3985
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 8.326672684688674e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/momentum.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/returns.csv",
+      "factor_sha256": "ec9fc1d2501c7d4793216f993fdeeed585f32ba91ea52f18885b0c204042157a",
+      "return_sha256": "c8bc0eda3599a8850bdce1c4a70867f27517156fe304c52702d118b647726bfa"
+    },
+    {
+      "market": "US",
+      "factor": "quality2",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.082555,
+        "ic_std": 0.149398,
+        "ir": 0.5526,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.1845,
+        "group_final_equity": {
+          "Group_1": 1.146,
+          "Group_2": 1.0946,
+          "Group_3": 1.1899,
+          "Group_4": 1.302,
+          "Group_5": 1.3305
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/artifacts/quality2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 5.551115123125783e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/quality2.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/returns.csv",
+      "factor_sha256": "153d33901a23e45fe7c1c30fcc007b0b29822a0c16271b1a3e4df0a1eadc2393",
+      "return_sha256": "c8bc0eda3599a8850bdce1c4a70867f27517156fe304c52702d118b647726bfa"
+    },
+    {
+      "market": "US",
+      "factor": "investment3",
+      "horizon": 63,
+      "split": "train",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.071884,
+        "ic_std": 0.123561,
+        "ir": 0.5818,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.1866,
+        "group_final_equity": {
+          "Group_1": 1.1037,
+          "Group_2": 1.1716,
+          "Group_3": 1.1578,
+          "Group_4": 1.3396,
+          "Group_5": 1.2902
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/artifacts/investment3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 1.0408340855860843e-16,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/investment3.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/train/returns.csv",
+      "factor_sha256": "b37d48b79dd5d3d95b758e557f7155b4d84b6a37bf80c6e84242f99c2ecf6a54",
+      "return_sha256": "c8bc0eda3599a8850bdce1c4a70867f27517156fe304c52702d118b647726bfa"
+    },
+    {
+      "market": "US",
+      "factor": "core_momentum_252_21",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.054743,
+        "ic_std": 0.124183,
+        "ir": 0.4408,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.1961,
+        "group_final_equity": {
+          "Group_1": 1.3443,
+          "Group_2": 1.1238,
+          "Group_3": 1.0634,
+          "Group_4": 1.2091,
+          "Group_5": 1.5403
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/artifacts/core_momentum_252_21",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.71445146547012e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/core_momentum_252_21.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/returns.csv",
+      "factor_sha256": "d2775ff72549fcb29b065b8da58fec0ca8cd23516d0edd14584f9e8fdff51882",
+      "return_sha256": "54f09e0a03e418163176445bc8cff0f5630f3255bc2e01e84b6df3860ab6173f"
+    },
+    {
+      "market": "US",
+      "factor": "fund_gross_profitability",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.015857,
+        "ic_std": 0.09494,
+        "ir": -0.167,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.1865,
+        "group_final_equity": {
+          "Group_1": 1.302,
+          "Group_2": 1.2507,
+          "Group_3": 1.1817,
+          "Group_4": 1.4194,
+          "Group_5": 1.1155
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/artifacts/fund_gross_profitability",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 6.938893903907228e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/fund_gross_profitability.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/returns.csv",
+      "factor_sha256": "a56d57a47caa41031a9fb8a38ea533788f79074b59c3aaaf1a87fa2ff7b0640f",
+      "return_sha256": "54f09e0a03e418163176445bc8cff0f5630f3255bc2e01e84b6df3860ab6173f"
+    },
+    {
+      "market": "US",
+      "factor": "fund_asset_growth",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": -0.02323,
+        "ic_std": 0.046333,
+        "ir": -0.5014,
+        "ic_positive_ratio": 0.3333,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": -0.0732,
+        "group_final_equity": {
+          "Group_1": 1.2812,
+          "Group_2": 1.2455,
+          "Group_3": 1.2671,
+          "Group_4": 1.2564,
+          "Group_5": 1.208
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/artifacts/fund_asset_growth",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.71445146547012e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/fund_asset_growth.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/returns.csv",
+      "factor_sha256": "bccbcc9c096a8d6221f8e3be50953a8e098f1e6b63733cd727c7f81e2a7fbf0c",
+      "return_sha256": "54f09e0a03e418163176445bc8cff0f5630f3255bc2e01e84b6df3860ab6173f"
+    },
+    {
+      "market": "US",
+      "factor": "momentum",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.054743,
+        "ic_std": 0.124183,
+        "ir": 0.4408,
+        "ic_positive_ratio": 0.5,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.1961,
+        "group_final_equity": {
+          "Group_1": 1.3443,
+          "Group_2": 1.1238,
+          "Group_3": 1.0634,
+          "Group_4": 1.2091,
+          "Group_5": 1.5403
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/artifacts/momentum",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.71445146547012e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/momentum.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/returns.csv",
+      "factor_sha256": "8032bcad72c0c2e9d89363d9ea185a6bc1b3123e938c664ab4af32666ff8dc04",
+      "return_sha256": "54f09e0a03e418163176445bc8cff0f5630f3255bc2e01e84b6df3860ab6173f"
+    },
+    {
+      "market": "US",
+      "factor": "quality2",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.032474,
+        "ic_std": 0.087225,
+        "ir": 0.3723,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.0682,
+        "group_final_equity": {
+          "Group_1": 1.2491,
+          "Group_2": 1.121,
+          "Group_3": 1.2949,
+          "Group_4": 1.2765,
+          "Group_5": 1.3173
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/artifacts/quality2",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 8.326672684688674e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/quality2.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/returns.csv",
+      "factor_sha256": "7aa6a172d63173f530ccbf31a08c5ba9b4480e50c3db84aa9e906d3acc91e53f",
+      "return_sha256": "54f09e0a03e418163176445bc8cff0f5630f3255bc2e01e84b6df3860ab6173f"
+    },
+    {
+      "market": "US",
+      "factor": "investment3",
+      "horizon": 63,
+      "split": "replay",
+      "result": {
+        "status": "ok",
+        "ic_mean": 0.015158,
+        "ic_std": 0.091313,
+        "ir": 0.166,
+        "ic_positive_ratio": 0.6667,
+        "ic_count": 6,
+        "n_groups": 5,
+        "long_short_spread": 0.1369,
+        "group_final_equity": {
+          "Group_1": 1.1798,
+          "Group_2": 1.332,
+          "Group_3": 1.2018,
+          "Group_4": 1.225,
+          "Group_5": 1.3166
+        },
+        "output_dir": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/artifacts/investment3",
+        "files": [
+          "ic_series.csv",
+          "ic_summary.json",
+          "group_equity.csv"
+        ]
+      },
+      "descriptive_gate": false,
+      "independent_ic_max_error": 9.367506770274758e-17,
+      "factor_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/investment3.csv",
+      "returns_csv": "/Users/chrise/GitHub/Vibe-Trading/agent/research/investment_quality_native_20261110_v1/runtime/inputs_v1/US/diagnostics/63/replay/returns.csv",
+      "factor_sha256": "ba76683965f3e0d096e1c1a74b289b6fd741cacb2dd0eae842d3d03be8f082fb",
+      "return_sha256": "54f09e0a03e418163176445bc8cff0f5630f3255bc2e01e84b6df3860ab6173f"
+    }
+  ],
+  "data_quality": {
+    "assets": 495,
+    "eligible_min": 245,
+    "eligible_median": 251.0,
+    "eligible_max": 258,
+    "gross_profit_paths_by_issuer_session": {
+      "revenue_minus_cogs": 208260,
+      "unknown": 149615,
+      "reported_gross_profit": 13343,
+      "conflict": 5892
+    },
+    "rank_correlations": {
+      "core_momentum_252_21:fund_gross_profitability": 0.025349711114600253,
+      "core_momentum_252_21:fund_asset_growth": -0.10062837332785488,
+      "fund_asset_growth:fund_gross_profitability": -0.08617094050945394
+    },
+    "chronology": "Native monthly whole-snapshot expansion at XNYS close+5min; accepted+1h source clock; no unseen intermediate filings inferred"
+  },
+  "prefix_causality": true,
+  "independent_oos": false
+}

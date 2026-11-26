@@ -1,0 +1,9 @@
+runtime/
+__pycache__/
+*.log
+!protocol.json
+!screen_summary.json
+!results.json
+!verification.json
+!completion.json
+!source_catalog.json

@@ -1,0 +1,93 @@
+"""Rebuild target selections from observed pretrade holdings; no hypothetical fills."""
+
+from collections import defaultdict
+import json
+import numpy as np
+import pandas as pd
+
+
+def audit_targets(row, run, cfg, data, targets):
+    fills = defaultdict(list)
+    actions = defaultdict(list)
+    for line in (run / "artifacts/fills.jsonl").read_text().splitlines():
+        fill = json.loads(line)
+        fills[fill["timestamp"][:10]].append(fill)
+    for action in json.loads((run / "artifacts/corporate_action_journal.json").read_text()):
+        actions[action["processed_session"]].append(action)
+    held = defaultdict(float)
+    expected = pd.DataFrame(0.0, index=targets.index, columns=targets.columns)
+    decisions = []
+    last = {}
+    for ts in targets.index:
+        day = str(ts.date())
+        for a in actions[day]:
+            symbol = a["symbol"]
+            q = held[symbol]
+            assert abs(q - a["held_size"]) < 1e-6
+            if a["kind"] == "split":
+                held[symbol] = q * a["ratio"] - a.get("fractional_size", 0)
+            elif a["kind"] == "merger":
+                held[symbol] = 0
+            if a.get("child"):
+                held[a["child"]] += q * a["ratio"]
+        for f in fills[day]:
+            if f["reason"] == "modeled_delivered_share_sale":
+                held[f["symbol"]] += f["signed_quantity"]
+        if day in cfg["rebalance_mask"]:
+            if row["policy"] in ["benchmark", "aggressive"]:
+                last = {s: 1.0 for s in data}
+            else:
+                scores = {}
+                for symbol, f in data.items():
+                    i = f.index.get_loc(ts)
+                    assert i > 0
+                    v = f.iloc[i - 1]
+                    if row["market"] == "US":
+                        if v.eligible == 1 and np.isfinite(v.score_MOM) and np.isfinite(v.score_HIGH):
+                            scores[symbol] = v.score_MOM
+                    elif v.core_member == 1 and v.active == 1 and np.isfinite(v.riskadj_score):
+                        scores[symbol] = v.riskadj_score
+                ranked = sorted(scores, key=lambda s: (-scores[s], s))
+                n = 10 if row["market"] == "US" else 3
+                incumbent = sorted(
+                    (s for s, q in held.items() if q > 1e-9 and s in scores), key=lambda s: (-scores[s], s)
+                )[:n]
+                selected = set(incumbent)
+                if len(ranked) < n:
+                    selected = set()
+                else:
+                    for symbol in ranked:
+                        if symbol in selected:
+                            continue
+                        if len(selected) < n:
+                            selected.add(symbol)
+                            continue
+                        worst = max(selected, key=lambda s: (-scores[s], s))
+                        # The worst has the largest rank index, independent of ties.
+                        rank = {s: i for i, s in enumerate(ranked)}
+                        worst = max(selected, key=rank.__getitem__)
+                        if rank[symbol] >= rank[worst] or len(set(incumbent) - selected) >= 1:
+                            break
+                        selected.remove(worst)
+                        selected.add(symbol)
+                last = {s: (1.0 if row["market"] == "US" else 0.8) / n for s in selected}
+                elective = len(set(incumbent) - selected)
+                assert elective <= 1
+                decisions.append(
+                    {
+                        "date": day,
+                        "elective_replacements": elective,
+                        "selected": sorted(selected),
+                        "funded_incumbents": incumbent,
+                    }
+                )
+            expected.loc[ts] = [last.get(s, 0.0) for s in expected]
+        else:
+            expected.loc[ts] = [last.get(s, 0.0) for s in expected]
+        for f in fills[day]:
+            if f["reason"] != "modeled_delivered_share_sale":
+                held[f["symbol"]] += f["signed_quantity"]
+    error = float((targets - expected).abs().to_numpy().max())
+    assert error < 1e-12, (row["key"], error)
+    (run / "verified_target_selections.json").write_text(json.dumps(decisions, indent=2) + "\n")
+    return error
