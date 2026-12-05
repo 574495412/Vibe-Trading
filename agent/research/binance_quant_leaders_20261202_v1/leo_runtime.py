@@ -128,8 +128,7 @@ class LeoVenueRuntime:
                     self._expire_unsent(order, observed, recorded_expiry=expiry is not None)
                     return "expired_unsent"
                 self._watch_root_deadline(order, observed)
-                submitted = journal.submit_limit(client)
-                return "post_only_rejected" if submitted.status == "REJECTED" else "submitted_staged"
+                return self._dispatch(order, "submitted_staged")
         verified, history = journal.startup_with_history()
         working = {order.intent["side"]: order for order in history if not order.released}
         buy, sell = working.get("BUY"), working.get("SELL")
@@ -181,6 +180,17 @@ class LeoVenueRuntime:
                                     expired_at_ms=observed if recorded_expiry else None)
         if recorded_expiry and (order.strategy_state or {}).get("phase") == "aggressive_root":
             self.next_root_check_ms = observed
+
+    def _dispatch(self, order, success):
+        submitted = self.journal.submit_limit(order.intent["newClientOrderId"])
+        state = submitted.strategy_state or {}
+        if submitted.status == "REJECTED":
+            return "post_only_rejected" if state.get("binance_rejection_code") == "-5022" else "order_rejected"
+        if submitted.status == "UNSENT_EXPIRED":
+            if state.get("phase") == "aggressive_root" and state.get("runtime_expired_unsent") == "true":
+                self.next_root_check_ms = self.clock()
+            return "expired_unsent"
+        return success
 
     def _should_cancel_buy(self, buy, now):
         state = buy.strategy_state or {}
@@ -285,8 +295,7 @@ class LeoVenueRuntime:
             self._expire_unsent(order, now, recorded_expiry=True)
             return "expired_unsent"
         self._watch_root_deadline(order, now)
-        submitted = self.journal.submit_limit(order.intent["newClientOrderId"])
-        return "post_only_rejected" if submitted.status == "REJECTED" else f"submitted_{role}"
+        return self._dispatch(order, f"submitted_{role}")
 
 
 async def stream_quotes(window):

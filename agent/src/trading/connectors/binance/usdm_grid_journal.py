@@ -382,8 +382,11 @@ class UsdMGridJournal:
         if not self._margin_admission.reservations.incumbent_hype_route_active():
             raise UsdMObservationError("Leo mainnet requires verified exclusive HYPEUSDT entry routing")
 
+    def _submission_expired(self, expires):
+        return self._mainnet_enabled and expires is not None and time_ns() // 1_000_000 >= int(expires)
+
     def _check_submission_deadline(self, expires):
-        if self._mainnet_enabled and expires is not None and time_ns() // 1_000_000 >= int(expires):
+        if self._submission_expired(expires):
             raise UsdMObservationError("The staged Leo intent expired before the mainnet submission")
 
     def _available_entry_margin(self, expires):
@@ -422,13 +425,17 @@ class UsdMGridJournal:
                 db.execute("UPDATE grid_state SET revision = revision + 1 WHERE singleton = 1")
                 send = admitted
         if send:
+            if self._submission_expired(expires):
+                # This process owns the claim and has not sent its POST.
+                self._finish_unfilled_submission(client_id, "UNSENT_EXPIRED", {"runtime_expired_unsent": "true"})
+                return self.reconcile(client_id)
             # If delivery is uncertain, keep the same client ID reserved and recover by signed reads.
             try:
                 exchange.fapiprivate_post_order({**fields, "newOrderRespType": "ACK"})
             except sdk._require_ccxt().OrderNotFillable as error:
                 if fields["timeInForce"] != "GTX" or not self._is_post_only_rejection(error):
                     raise
-                self._record_post_only_rejection(client_id)
+                self._finish_unfilled_submission(client_id, "REJECTED", {"binance_rejection_code": "-5022"})
         return self.reconcile(client_id)
 
     @staticmethod
@@ -438,17 +445,17 @@ class UsdMGridJournal:
             payload = json.loads(str(error).partition(" ")[2])
         except json.JSONDecodeError:
             return False
-        return isinstance(payload, dict) and payload.get("code") == -5022
+        return isinstance(payload, dict) and payload.get("code") in (-5022, "-5022")
 
-    def _record_post_only_rejection(self, client_id):
+    def _finish_unfilled_submission(self, client_id, status, strategy_update):
         with self._transaction(write=True) as db:
             order = self._order(db, client_id)
             if order.status != "SUBMITTING" or order.broker_order_id is not None or order.fills:
-                raise UsdMObservationError("Post-only rejection conflicts with the grid order journal")
-            context = {**(order.strategy_state or {}), "binance_rejection_code": "-5022"}
+                raise UsdMObservationError("Proof of unfilled submission conflicts with the grid order journal")
+            context = {**(order.strategy_state or {}), **strategy_update}
             payload = _intent_payload(dict(order.intent), context, order.cancel_requested_at_ms)
-            db.execute("UPDATE orders SET status = 'REJECTED', released = 1, intent = ? WHERE client_id = ?",
-                       (json.dumps(payload, sort_keys=True), client_id))
+            db.execute("UPDATE orders SET status = ?, released = 1, intent = ? WHERE client_id = ?",
+                       (status, json.dumps(payload, sort_keys=True), client_id))
             db.execute("UPDATE grid_state SET revision = revision + 1 WHERE singleton = 1")
 
     def cancel_demo_limit(self, client_id: str, *, requested_at_ms: int | None = None) -> GridOrderRecord:

@@ -404,8 +404,8 @@ def test_mainnet_owns_only_hype_limit_orders_after_signed_handoff(tmp_path, monk
     assert writes[2][2] == {"symbol": SYMBOL, "orderId": "569"}
 
 
-@pytest.mark.parametrize("balance_latency_ms", [499, 500])
-def test_leo_checks_submit_deadline_after_signed_balance(tmp_path, monkeypatch, balance_latency_ms):
+@pytest.mark.parametrize("balance_latency_ms, claim_latency_ms", [(499, 0), (500, 0), (499, 1)])
+def test_leo_checks_submit_deadline_after_signed_balance(tmp_path, monkeypatch, balance_latency_ms, claim_latency_ms):
     from src.trading.connectors.binance import usdm_grid_journal
 
     ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
@@ -419,6 +419,7 @@ def test_leo_checks_submit_deadline_after_signed_balance(tmp_path, monkeypatch, 
     current = 1796402700600
     deadline = current + 500
     real_balance = sdk.read_usdm_shared_margin_balance
+    real_reserve = ledger.reserve
 
     def slow_balance(*args, **kwargs):
         nonlocal current
@@ -426,17 +427,24 @@ def test_leo_checks_submit_deadline_after_signed_balance(tmp_path, monkeypatch, 
         current += balance_latency_ms
         return balance
 
+    def slow_claim(*args, **kwargs):
+        nonlocal current
+        result = real_reserve(*args, **kwargs)
+        current += claim_latency_ms
+        return result
+
     monkeypatch.setattr(sdk, "read_usdm_shared_margin_balance", slow_balance)
     monkeypatch.setattr(usdm_grid_journal, "time_ns", lambda: current * 1_000_000)
+    monkeypatch.setattr(ledger, "reserve", slow_claim)
     journal.record_intent({**intent(client_id, "BUY", "0.55"), "timeInForce": "GTC"},
                           strategy_state={"runtime_expiry_ms": str(deadline)})
     with ledger.hold_incumbent_hype_route():
-        if balance_latency_ms < 500:
+        if balance_latency_ms + claim_latency_ms < 500:
             with pytest.raises(ccxt.RequestTimeout):
                 journal.submit_limit(client_id)
             assert ledger.pending_client_id("leo", SYMBOL) == client_id
             assert [params["newClientOrderId"] for method, _, params in requests if method == "POST"] == [client_id]
-        else:
+        elif balance_latency_ms == 500:
             with pytest.raises(UsdMObservationError, match="expired before the mainnet submission"):
                 journal.submit_limit(client_id)
             assert ledger.pending_client_id("leo", SYMBOL) is None
@@ -444,6 +452,12 @@ def test_leo_checks_submit_deadline_after_signed_balance(tmp_path, monkeypatch, 
             assert not any(method == "POST" for method, _, _ in requests)
             journal.abandon_unsent(client_id, expired_at_ms=current)
             assert journal.order(client_id).strategy_state["runtime_expired_unsent"] == "true"
+        else:
+            expired = journal.submit_limit(client_id)
+            assert expired.released and expired.status == "UNSENT_EXPIRED"
+            assert expired.strategy_state["runtime_expired_unsent"] == "true"
+            assert ledger.pending_client_id("leo", SYMBOL) is None
+            assert not any(method == "POST" for method, _, _ in requests)
 
 
 @pytest.mark.parametrize("error_code", [-5022, -5021, -1007])
