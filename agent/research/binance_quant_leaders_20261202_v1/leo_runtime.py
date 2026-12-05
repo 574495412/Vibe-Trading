@@ -16,7 +16,7 @@ from websockets.asyncio.client import connect
 from websockets.exceptions import WebSocketException
 
 from leo_binance_demo_grid import advance_retained_demo_root, stage_demo_intent
-from leo_binance_order_preflight import NATIVE_SYMBOL, SYMBOL
+from leo_binance_order_preflight import NATIVE_SYMBOL, SYMBOL, leo_client_order_id
 from leo_capture_live_book import URL
 from leo_grid_budget import BudgetedLeoSignalEngine
 from leo_grid_journal_resume import resume_verified_grid
@@ -122,11 +122,16 @@ class LeoVenueRuntime:
                 if self.entries_paused and order.intent["side"] == "BUY":
                     journal.abandon_unsent(client)
                     return "paused_unsent_buy"
-                expiry = (order.strategy_state or {}).get("runtime_expiry_ms")
+                state = order.strategy_state or {}
+                expiry = state.get("runtime_expiry_ms")
                 observed = self.clock()
                 if expiry is None or observed >= int(expiry):
                     self._expire_unsent(order, observed, recorded_expiry=expiry is not None)
                     return "expired_unsent"
+                if state.get("passive_retry_root") and (
+                    not allow_increases or not self._is_resting_buy(order, quotes.at(now), observed)
+                ):
+                    return "awaiting_passive_root_book"
                 self._watch_root_deadline(order, observed)
                 return self._dispatch(order, "submitted_staged")
         verified, history = journal.startup_with_history()
@@ -212,6 +217,9 @@ class LeoVenueRuntime:
             return "awaiting_native_boundary"
         prefix = f"live:{boundary}:root"
         if any(int((order.strategy_state or {}).get("runtime_decision_ms", 0)) == decision for order in history):
+            retry = self._retry_rejected_root(history, leo_client_order_id(prefix, 0), quotes.at(now))
+            if retry is not None:
+                return retry
             return self._continue_root(position, history, engine, now)
         if now >= decision + QUOTE_FRESH_MS:
             return "awaiting_native_boundary"
@@ -222,6 +230,42 @@ class LeoVenueRuntime:
         if not request:
             return "no_native_root"
         return self._submit(engine, position, request, "primary", decision, prefix)
+
+    @staticmethod
+    def _is_resting_buy(order, quote, now):
+        return (quote is not None and 0 <= now - quote.received_ms <= QUOTE_FRESH_MS
+                and Decimal(order.intent["price"]) < quote.ask)
+
+    def _retry_rejected_root(self, history, root_id, quote):
+        previous = next((order for order in reversed(history) if order.intent["side"] == "BUY"), None)
+        if previous is None or previous.status != "REJECTED" or not previous.released or previous.broker_order_id is not None:
+            return None
+        intent = previous.intent
+        state = previous.strategy_state or {}
+        predecessor = intent["newClientOrderId"]
+        if (state.get("binance_rejection_code") != "-5022" or not state.get("rejection_observed_ms")
+                or state.get("phase") != "resting" or intent.get("timeInForce") != "GTX" or previous.executed
+                or (predecessor not in {root_id, leo_client_order_id(root_id + ":fallback", 0)}
+                    and state.get("passive_retry_root") != root_id)):
+            return None
+        expiry = int(state["runtime_expiry_ms"])
+        observed = self.clock()
+        if observed >= expiry:
+            return "awaiting_native_boundary"
+        if not self._is_resting_buy(previous, quote, observed) or quote.received_ms <= int(state["rejection_observed_ms"]):
+            return "awaiting_passive_root_book"
+        successor = {**intent, "newClientOrderId": leo_client_order_id(predecessor + ":passive-retry", 0)}
+        order = self.journal.record_intent(successor, strategy_state={
+            "phase": "resting",
+            "runtime_decision_ms": state["runtime_decision_ms"],
+            "runtime_expiry_ms": state["runtime_expiry_ms"],
+            "passive_retry_root": root_id,
+        })
+        observed = self.clock()
+        if observed >= expiry:
+            self._expire_unsent(order, observed, recorded_expiry=True)
+            return "expired_unsent"
+        return self._dispatch(order, "resubmitted_passive_root")
 
     def _continue_root(self, position, history, engine, now):
         last = next((order for order in reversed(history) if order.intent["side"] == "BUY"), None)
@@ -329,15 +373,15 @@ async def run(runtime, poll_seconds, stopped=None):
             try:
                 snapshot = QuoteWindow()
                 snapshot.quotes.extend(window.quotes)
-                result = await asyncio.to_thread(runtime.tick, clock_ms(), snapshot)
+                tick_ms = clock_ms()
+                result = await asyncio.to_thread(runtime.tick, tick_ms, snapshot)
                 if not result.startswith(("awaiting_", "holding_")):
                     LOG.info("Leo %s", result)
                 if result == "awaiting_native_activation":
                     wait_seconds = max(0, (runtime.next_activation_ms - clock_ms()) / 1000)
                 if result == "awaiting_native_boundary":
-                    now = clock_ms()
-                    next_boundary = (now // FIVE_MINUTES_MS + 1) * FIVE_MINUTES_MS
-                    await pause(max(0, (next_boundary - now) / 1000))
+                    next_boundary = (tick_ms // FIVE_MINUTES_MS + 1) * FIVE_MINUTES_MS
+                    await pause(max(0, (next_boundary - clock_ms()) / 1000))
                     continue
                 if result == "awaiting_native_clock":
                     now = clock_ms()

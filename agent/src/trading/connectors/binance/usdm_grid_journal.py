@@ -435,7 +435,10 @@ class UsdMGridJournal:
             except sdk._require_ccxt().OrderNotFillable as error:
                 if fields["timeInForce"] != "GTX" or not self._is_post_only_rejection(error):
                     raise
-                self._finish_unfilled_submission(client_id, "REJECTED", {"binance_rejection_code": "-5022"})
+                self._finish_unfilled_submission(client_id, "REJECTED", {
+                    "binance_rejection_code": "-5022",
+                    "rejection_observed_ms": str(time_ns() // 1_000_000),
+                })
         return self.reconcile(client_id)
 
     @staticmethod
