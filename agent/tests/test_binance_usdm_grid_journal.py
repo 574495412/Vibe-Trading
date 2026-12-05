@@ -625,6 +625,61 @@ def test_leo_root_requires_the_exact_completed_minute_available_at_its_decision(
         assert request is None
 
 
+@pytest.mark.parametrize("scenario", ["adjacent", "gap", "reconnect", "late", "non_market", "confirmed", "conflict",
+                                      "different_trade_id"])
+def test_leo_uses_trade_boundary_only_when_market_trades_are_causally_adjacent(monkeypatch, scenario):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    from leo_partial_signal_engine import SignalEngine
+    from leo_runtime import BookQuote, ClosedMinute, PublicTrade, QuoteWindow, native_root
+
+    boundary = 1796402700000
+    decision = boundary + 600
+    book = BookQuote(boundary + 500, 5, D("60.000"), D("60.001"))
+    previous = {"e": "trade", "s": SYMBOL, "t": 44, "T": boundary - 12, "E": boundary - 10,
+                "p": "59.500", "X": "MARKET"}
+    current = {**previous, "t": 46 if scenario == "gap" else 45, "T": boundary + 3,
+               "E": boundary + 4, "p": "59.600", "X": "ADL" if scenario == "non_market" else "MARKET"}
+    window = QuoteWindow()
+    window.add_trade(PublicTrade.parse(previous, boundary + 30))
+    if scenario == "reconnect":
+        window.reset_trade_continuity()
+    window.add_trade(PublicTrade.parse(current, boundary + (601 if scenario == "late" else 70)))
+    if scenario in {"confirmed", "conflict", "different_trade_id"}:
+        official = D("59.501") if scenario == "conflict" else D("59.500")
+        last_trade_id = 46 if scenario == "different_trade_id" else 44
+        window.add_minute(ClosedMinute(boundary, boundary + 80, boundary + 100, official,
+                                       closing_trade_id=last_trade_id))
+
+    closed = window.closed_at(boundary, decision)
+    clock, request = native_root(SignalEngine(), boundary, closed, book, D("200"))
+    assert clock == decision
+    if scenario not in {"adjacent", "confirmed"}:
+        assert request is None
+    else:
+        assert request["limit_price"] == 59.499
+        evidence = request["root_quote_receipt"]
+        if scenario == "confirmed":
+            assert evidence["source"] == "closed_trade_minute"
+        else:
+            assert evidence["source"] == "adjacent_public_trades"
+            assert evidence["previous_trade_id"] == "44"
+            assert evidence["next_trade_id"] == "45"
+            assert evidence["minute_received_ms"] == str(boundary + 70)
+
+
+def test_leo_accepts_the_exchange_candle_close_for_an_empty_minute(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    from leo_runtime import ClosedMinute
+
+    boundary = 1796402700000
+    payload = {"e": "kline", "s": SYMBOL, "E": boundary + 1,
+               "k": {"i": "1m", "t": boundary - 60_000, "T": boundary - 1,
+                     "c": "59.500", "x": True, "L": -1, "n": 0}}
+    minute = ClosedMinute.parse(payload, boundary + 45)
+    assert minute.available_at(boundary, boundary + 600)
+    assert minute.close == D("59.500") and minute.closing_trade_id is None
+
+
 @pytest.mark.parametrize(("cash_budget", "root_size", "add_size"), [
     (None, "0.13", "0.18"),
     (D("200"), "0.13", "0.18"),
@@ -709,6 +764,35 @@ def test_leo_runtime_uses_closed_minute_then_repairs_and_advances_the_grid(
     assert runtime.tick(current + 2000, window) == "canceled_buy"
     assert runtime.tick(current + 3000, window) == "holding_grid"
     assert sum(method == "POST" for method, _, _ in requests) == 3
+
+
+def test_leo_runtime_retains_trade_close_proof_after_lost_acknowledgement(tmp_path, monkeypatch, demo):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    from leo_runtime import BookQuote, LeoVenueRuntime, PublicTrade, QuoteWindow
+
+    ccxt, _, config, requests = demo
+    database = tmp_path / "trade-proof.sqlite3"
+    journal = UsdMGridJournal(database, config, SYMBOL)
+    boundary = 1796402700000
+    current = boundary + 600
+    filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
+               "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
+               "MIN_NOTIONAL": {"notional": "5"}}
+    runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current)
+    quotes = QuoteWindow()
+    quotes.add(BookQuote(current - 5, 1, D("59.998"), D("59.999")))
+    quotes.add_trade(PublicTrade(21, boundary - 3, boundary - 2, boundary + 10, D("60.000"), True))
+    quotes.add_trade(PublicTrade(22, boundary + 1, boundary + 2, boundary + 20, D("59.998"), True))
+
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, quotes)
+    posted, = [fields for method, _, fields in requests if method == "POST"]
+    restored = UsdMGridJournal(database, config, SYMBOL).order(posted["newClientOrderId"])
+    assert restored.status == "SUBMITTING" and restored.intent["price"] == "59.999"
+    assert restored.strategy_state["root_quote_source"] == "adjacent_public_trades"
+    assert restored.strategy_state["root_quote_previous_trade_id"] == "21"
+    assert restored.strategy_state["root_quote_next_trade_id"] == "22"
+    assert restored.strategy_state["phase"] == "aggressive_root"
 
 
 @pytest.mark.parametrize("close_after_gate_ms", [0, 1])

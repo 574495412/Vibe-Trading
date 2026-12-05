@@ -38,6 +38,7 @@ ZERO = Decimal(0)
 QUOTE_FRESH_MS = 3_000
 MINUTE_MS = 60_000
 KLINE_URL = "wss://fstream.binance.com/market/ws/hypeusdt@kline_1m"
+TRADE_URL = "wss://fstream.binance.com/public/ws/hypeusdt@trade"
 
 
 def clock_ms():
@@ -64,11 +65,37 @@ class BookQuote:
 
 
 @dataclass(frozen=True)
+class PublicTrade:
+    """One individual trade with its venue and local receipt clocks."""
+
+    trade_id: int
+    transaction_ms: int
+    event_ms: int
+    received_ms: int
+    price: Decimal
+    market_trade: bool
+
+    @classmethod
+    def parse(cls, payload, received_ms):
+        if (payload.get("e"), payload.get("s")) != ("trade", SYMBOL) or not isinstance(payload.get("X"), str):
+            raise ValueError("Expected an individual HYPEUSDT trade with a trading classification")
+        trade_id, transaction_ms, event_ms = (payload[key] for key in ("t", "T", "E"))
+        price = nonnegative_decimal(payload["p"])
+        if (any(type(value) is not int for value in (trade_id, transaction_ms, event_ms))
+                or trade_id < 0 or not 0 < transaction_ms <= event_ms
+                or abs(received_ms - event_ms) > QUOTE_FRESH_MS or price <= 0):
+            raise ValueError("The HYPEUSDT individual trade has invalid clocks or price")
+        return cls(trade_id, transaction_ms, event_ms, received_ms, price, payload["X"] == "MARKET")
+
+
+@dataclass(frozen=True)
 class ClosedMinute:
     boundary_ms: int
     event_ms: int
     received_ms: int
     close: Decimal
+    trade_boundary: tuple[PublicTrade, PublicTrade] | None = None
+    closing_trade_id: int | None = None
 
     @classmethod
     def parse(cls, payload, received_ms):
@@ -87,28 +114,86 @@ class ClosedMinute:
         close = nonnegative_decimal(bar["c"])
         if close <= 0:
             raise ValueError("The completed HYPEUSDT minute has no positive close")
-        return cls(end_ms + 1, event_ms, received_ms, close)
+        last_trade = bar.get("L")
+        if last_trade == -1 and bar.get("n") == 0:
+            last_trade = None
+        if last_trade is not None and (type(last_trade) is not int or last_trade < 0):
+            raise ValueError("The completed HYPEUSDT minute has an invalid final trade ID")
+        return cls(end_ms + 1, event_ms, received_ms, close, closing_trade_id=last_trade)
 
     def available_at(self, boundary_ms, decision_ms):
         return (self.boundary_ms == boundary_ms
                 and boundary_ms <= max(self.event_ms, self.received_ms) <= decision_ms)
+
+    @classmethod
+    def from_boundary_trades(cls, previous, current):
+        boundary = current.transaction_ms // MINUTE_MS * MINUTE_MS
+        if (current.trade_id != previous.trade_id + 1
+                or not boundary - MINUTE_MS <= previous.transaction_ms < boundary
+                or previous.received_ms > current.received_ms
+                or not (previous.market_trade and current.market_trade)):
+            return None
+        return cls(boundary, max(previous.event_ms, current.event_ms), current.received_ms,
+                   previous.price, (previous, current), previous.trade_id)
 
 
 class QuoteWindow:
     def __init__(self):
         self.quotes = deque()
         self.minute = None
+        self.trade_minute = None
+        self.last_trade = None
         self.rejected_minute_boundary_ms = None
 
     def add_minute(self, minute):
         if minute is None or minute.boundary_ms == self.rejected_minute_boundary_ms:
             return
+        if self._conflicts(minute, self.trade_minute):
+            return
         if self.minute is None or minute.boundary_ms > self.minute.boundary_ms:
             self.minute = minute
-        elif minute.boundary_ms == self.minute.boundary_ms and minute.close != self.minute.close:
-            self.rejected_minute_boundary_ms = minute.boundary_ms
+        else:
+            self._conflicts(minute, self.minute)
+
+    def reset_trade_continuity(self):
+        self.last_trade = None
+
+    def add_trade(self, trade):
+        previous = self.last_trade
+        if previous is not None and trade.trade_id <= previous.trade_id:
+            return
+        if previous is not None and (trade.transaction_ms < previous.transaction_ms
+                                     or trade.received_ms < previous.received_ms):
+            self.reset_trade_continuity()
+            return
+        self.last_trade = trade
+        if previous is None:
+            return
+        minute = ClosedMinute.from_boundary_trades(previous, trade)
+        if minute is None or minute.boundary_ms == self.rejected_minute_boundary_ms:
+            return
+        if not self._conflicts(minute, self.minute):
+            self.trade_minute = minute
+
+    def _conflicts(self, minute, other):
+        if other is None or minute.boundary_ms != other.boundary_ms:
+            return False
+        both_trade_ids = minute.closing_trade_id is not None and other.closing_trade_id is not None
+        if minute.close == other.close and (not both_trade_ids or minute.closing_trade_id == other.closing_trade_id):
+            return False
+        self.rejected_minute_boundary_ms = minute.boundary_ms
+        if self.minute is not None and self.minute.boundary_ms == minute.boundary_ms:
             self.minute = None
-            LOG.warning("Conflicting final HYPEUSDT minute closes at %s", minute.boundary_ms)
+        if self.trade_minute is not None and self.trade_minute.boundary_ms == minute.boundary_ms:
+            self.trade_minute = None
+        LOG.warning("Conflicting final HYPEUSDT minute closes at %s", minute.boundary_ms)
+        return True
+
+    def closed_at(self, boundary_ms, decision_ms):
+        if boundary_ms == self.rejected_minute_boundary_ms:
+            return None
+        return next((minute for minute in (self.minute, self.trade_minute)
+                     if minute is not None and minute.available_at(boundary_ms, decision_ms)), None)
 
     def add(self, quote):
         if self.quotes and quote.update_id <= self.quotes[-1].update_id:
@@ -151,6 +236,14 @@ def native_root(engine, boundary_ms, closed_minute, arrival_quote, equity):
             "ask_update_id": str(arrival_quote.update_id),
             "ask_received_ms": str(arrival_quote.received_ms),
         }
+        if closed_minute.trade_boundary is not None:
+            previous, current = closed_minute.trade_boundary
+            request["root_quote_receipt"].update(
+                source="adjacent_public_trades", previous_trade_id=str(previous.trade_id),
+                previous_trade_ms=str(previous.transaction_ms), previous_trade_received_ms=str(previous.received_ms),
+                next_trade_id=str(current.trade_id), next_trade_ms=str(current.transaction_ms),
+                next_trade_received_ms=str(current.received_ms),
+            )
     return decision_ms, request
 
 
@@ -286,8 +379,8 @@ class LeoVenueRuntime:
             return self._continue_root(position, history, engine, now)
         if now >= decision + QUOTE_FRESH_MS:
             return "awaiting_native_boundary"
-        minute, at = quotes.minute, quotes.at(decision)
-        if minute is None or not minute.available_at(boundary, decision) or at is None:
+        minute, at = quotes.closed_at(boundary, decision), quotes.at(decision)
+        if minute is None or at is None:
             return "awaiting_causal_quote"
         decision, request = native_root(engine, boundary, minute, at, self.equity())
         if not request:
@@ -446,6 +539,8 @@ async def stream_quotes(window):
     await asyncio.gather(
         _read_market_stream(URL, "book", BookQuote.parse, window.add, window.quotes.clear),
         _read_market_stream(KLINE_URL, "closed minute", ClosedMinute.parse, window.add_minute),
+        _read_market_stream(TRADE_URL, "individual trades", PublicTrade.parse, window.add_trade,
+                            window.reset_trade_continuity),
     )
 
 
@@ -467,6 +562,8 @@ async def run(runtime, poll_seconds, stopped=None):
                 snapshot = QuoteWindow()
                 snapshot.quotes.extend(window.quotes)
                 snapshot.minute = window.minute
+                snapshot.trade_minute = window.trade_minute
+                snapshot.rejected_minute_boundary_ms = window.rejected_minute_boundary_ms
                 tick_ms = clock_ms()
                 result = await asyncio.to_thread(runtime.tick, tick_ms, snapshot)
                 if not result.startswith(("awaiting_", "holding_")):
