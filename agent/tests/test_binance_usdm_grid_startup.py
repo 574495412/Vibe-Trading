@@ -63,8 +63,10 @@ def test_grid_rejects_mismatched_symbol_state(baseline, fault, message):
         verify_usdm_grid_startup(SYMBOL, Decimal("0.15"), owned, **{**raw, **fault})
 
 
-@pytest.mark.parametrize("advance_exchange_clock", [False, True])
-def test_signed_reader_checks_stability_and_scope(monkeypatch, baseline, advance_exchange_clock):
+@pytest.mark.parametrize(("fault", "message"), [(None, None), ("clock", "changed during"),
+                                                ("mode", "confirmed one-way")])
+@pytest.mark.parametrize("use_account_config", [False, True])
+def test_signed_reader_checks_stability_and_scope(monkeypatch, baseline, fault, message, use_account_config):
     owned, expected = baseline
 
     class Exchange:
@@ -74,15 +76,21 @@ def test_signed_reader_checks_stability_and_scope(monkeypatch, baseline, advance
 
         def __init__(self):
             self.mode_reads = 0
+            self.account_reads = 0
 
         def fapiprivate_get_positionside_dual(self):
             self.mode_reads += 1
-            return expected["mode"]
+            return {"dualSidePosition": fault == "mode" and self.mode_reads == 2}
+
+        def fapiprivate_get_accountconfig(self):
+            self.account_reads += 1
+            return {"dualSidePosition": fault == "mode" and self.account_reads == 2}
 
         def fapiprivatev3_get_positionrisk(self, query):
             assert query == {"symbol": SYMBOL}
             row = expected["positions"][0]
-            return [{**row, "updateTime": row["updateTime"] + (self.mode_reads == 2 and advance_exchange_clock)}]
+            observed = self.mode_reads + self.account_reads
+            return [{**row, "updateTime": row["updateTime"] + (observed == 2 and fault == "clock")}]
 
         def fapiprivate_get_openorders(self, query):
             assert query == {"symbol": SYMBOL}
@@ -95,12 +103,13 @@ def test_signed_reader_checks_stability_and_scope(monkeypatch, baseline, advance
     exchange = Exchange()
     monkeypatch.setattr(sdk, "_exchange", lambda config: exchange)
     config = sdk.BinanceConfig(profile="live-readonly", market_type="usdm", api_key="test", api_secret="test")
-    if advance_exchange_clock:
-        with pytest.raises(UsdMObservationError, match="changed during"):
-            sdk.read_usdm_grid_startup(config, SYMBOL, Decimal("0.15"), owned)
+    options = {"use_account_config_for_mode": use_account_config}
+    if message:
+        with pytest.raises(UsdMObservationError, match=message):
+            sdk.read_usdm_grid_startup(config, SYMBOL, Decimal("0.15"), owned, **options)
     else:
-        assert sdk.read_usdm_grid_startup(config, SYMBOL, Decimal("0.15"), owned).quantity == Decimal("0.15")
-    assert exchange.mode_reads == 2
+        assert sdk.read_usdm_grid_startup(config, SYMBOL, Decimal("0.15"), owned, **options).quantity == Decimal("0.15")
+    assert (exchange.mode_reads, exchange.account_reads) == ((0, 2) if use_account_config else (2, 0))
 
 
 @pytest.mark.parametrize(

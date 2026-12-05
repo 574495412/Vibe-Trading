@@ -432,11 +432,12 @@ class UsdMGridJournal:
             send = order.status == "UNKNOWN" and order.broker_order_id is None
             if send:
                 admitted = True
+                expires = (order.strategy_state or {}).get("runtime_expiry_ms")
+                self._check_submission_deadline(expires)
                 minimum_margin = self._mainnet_order_margin(exchange, order) if self._mainnet_enabled else _ZERO
                 if not self._mainnet_enabled and (order.strategy_state or {}).get("retry_reduction_client_id"):
                     state, _ = self._startup(include_history=False, staged_client_id=client_id)
                     self._verify_passive_continuation(order, state)
-                expires = (order.strategy_state or {}).get("runtime_expiry_ms")
                 self._check_submission_deadline(expires)
                 if self._margin_admission is not None and fields["side"] == "BUY":
                     admission = self._margin_admission
@@ -591,7 +592,8 @@ class UsdMGridJournal:
             raise UsdMObservationError("Grid startup has an unresolved order intent")
         working = [UsdMOwnedLimitOrder(row.intent, row.broker_order_id, row.executed) for row in pending]
         result = sdk.read_usdm_grid_startup(self._config, self.symbol, quantity, working,
-                                           account_requirements=account_requirements)
+                                           account_requirements=account_requirements,
+                                           use_account_config_for_mode=self._mainnet_enabled)
         with self._transaction() as db:
             if self._state(db)[1] != revision:
                 raise UsdMObservationError("Grid journal changed during startup, retry the read")

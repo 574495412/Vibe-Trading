@@ -877,6 +877,7 @@ def read_usdm_grid_startup(
     owned_orders: Sequence[UsdMOwnedLimitOrder],
     *,
     account_requirements: UsdMGridAccountRequirements | None = None,
+    use_account_config_for_mode: bool = False,
 ) -> UsdMGridStartup:
     """Compare two scoped signed snapshots with the strategy's existing state."""
     if not re.fullmatch(r"[A-Z0-9_]{1,30}", symbol):
@@ -887,7 +888,10 @@ def read_usdm_grid_startup(
                    for order in owned_orders)
 
     def observe():
-        mode = exchange.fapiprivate_get_positionside_dual()
+        # Account Configuration carries the same signed dualSidePosition field.
+        # Leo can reuse it instead of polling the higher-weight mode endpoint.
+        account = exchange.fapiprivate_get_accountconfig() if use_account_config_for_mode else None
+        mode = account if use_account_config_for_mode else exchange.fapiprivate_get_positionside_dual()
         positions = exchange.fapiprivatev3_get_positionrisk(query)
         working = exchange.fapiprivate_get_openorders(query)
         conditional = exchange.fapiprivate_get_openalgoorders(query)
@@ -899,7 +903,8 @@ def read_usdm_grid_startup(
             raise UsdMObservationError("USD-M position or order snapshot has an invalid update clock")
         account_clock = None
         if account_requirements is not None:
-            account = exchange.fapiprivate_get_accountconfig()
+            if not use_account_config_for_mode:
+                account = exchange.fapiprivate_get_accountconfig()
             symbol_config = exchange.fapiprivate_get_symbolconfig(query)
             maximum, account_clock = verify_usdm_grid_account(symbol, account_requirements, account, symbol_config)
             checked = replace(checked, max_notional_value=maximum)
