@@ -715,15 +715,20 @@ def test_leo_rearms_only_if_flat_at_the_original_decision(tmp_path, monkeypatch,
     assert posted["price"] == ("60.999" if close_after_gate_ms else "59.999")
 
 
-def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path, monkeypatch, demo):
+@pytest.mark.parametrize("scenario", ["normal", "rejected", "exit_before_restart", "exit_before_send", "expiry"])
+def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path, monkeypatch, demo, scenario):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    from leo_binance_order_preflight import leo_client_order_id
     from leo_runtime import BookQuote, LeoVenueRuntime, QuoteWindow
+    from src.trading.connectors.binance import usdm_grid_journal
 
     ccxt, venue, config, requests = demo
     venue.demo_cancel_execution = None
-    journal = UsdMGridJournal(tmp_path / "runtime.sqlite3", config, SYMBOL)
+    path = tmp_path / "runtime.sqlite3"
+    journal = UsdMGridJournal(path, config, SYMBOL)
     boundary = 1796402700000
     current = boundary + 600
+    monkeypatch.setattr(usdm_grid_journal, "time_ns", lambda: current * 1_000_000)
     filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
                "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
                "MIN_NOTIONAL": {"notional": "5"}}
@@ -744,10 +749,56 @@ def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path
     assert runtime.next_root_check_ms == current
     with pytest.raises(ccxt.RequestTimeout):
         runtime.tick(current, window)
-    with pytest.raises(ccxt.RequestTimeout):
-        runtime.tick(current, window)
+    if scenario == "normal":
+        with pytest.raises(ccxt.RequestTimeout):
+            runtime.tick(current, window)
+    else:
+        venue.new_order_error = -5022
+        assert runtime.tick(current, window) == "post_only_rejected"
+        _, cover, rejected = [fields for method, _, fields in requests if method == "POST"]
+        rejected_id = rejected["newClientOrderId"]
+        assert rejected["quantity"] == "0.09" and rejected["price"] == root["price"]
+        assert runtime.tick(current, window) == "awaiting_passive_root_book"
+        assert len([fields for method, _, fields in requests if method == "POST"]) == 3
+        current += 1
+        window.add(BookQuote(current, 3, D("60.000"), D("60.001")))
+        venue.new_order_error = None
+        if scenario == "expiry":
+            current = int(journal.order(rejected_id).strategy_state["runtime_expiry_ms"])
+            with pytest.raises(ccxt.RequestTimeout):
+                runtime.tick(current, window)
+            dca = [fields for method, _, fields in requests if method == "POST"][-1]
+            assert (dca["price"], dca["quantity"]) == ("59.099", "0.18")
+            return
+        if scenario in {"exit_before_restart", "exit_before_send"}:
+            with monkeypatch.context() as interrupted:
+                def stop_before_network(_client):
+                    raise RuntimeError("stopped after durable staging")
+
+                interrupted.setattr(journal, "submit_limit", stop_before_network)
+                with pytest.raises(RuntimeError, match="durable staging"):
+                    runtime.tick(current, window)
+            successor = leo_client_order_id(rejected_id + ":passive-retry", 0)
+            assert journal.order(successor).strategy_state["retry_reduction_client_id"] == cover["newClientOrderId"]
+            current += 1
+            report(venue, cover, 570, "FILLED", "0.04", [(3, "0.04")])
+            venue.trades[570][0]["time"] = current
+            venue.position = "0"
+            journal = UsdMGridJournal(path, config, SYMBOL)
+            if scenario == "exit_before_restart":
+                runtime = LeoVenueRuntime(journal, filters, lambda: D("999"), clock=lambda: current)
+                assert runtime.tick(current, QuoteWindow()) == "stale_passive_continuation"
+            else:
+                journal.reconcile(cover["newClientOrderId"])
+                assert journal.submit_limit(successor).status == "UNSENT_EXPIRED"
+            assert journal.order(successor).released
+            assert len([fields for method, _, fields in requests if method == "POST"]) == 3
+            return
+        with pytest.raises(ccxt.RequestTimeout):
+            runtime.tick(current, window)
     posted = [fields for method, _, fields in requests if method == "POST"]
-    assert [fields["side"] for fields in posted] == ["BUY", "SELL", "BUY"]
+    opening_sides = ["BUY", "SELL", "BUY"] + (["BUY"] if scenario == "rejected" else [])
+    assert [fields["side"] for fields in posted] == opening_sides
     continuation = posted[-1]
     assert (continuation["timeInForce"], continuation["quantity"], continuation["price"]) == ("GTX", "0.09", root["price"])
     assert journal.order(continuation["newClientOrderId"]).strategy_state["continues_root"] == "true"
@@ -761,7 +812,7 @@ def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path
     with pytest.raises(ccxt.RequestTimeout):
         runtime.tick(current, window)
     posted = [fields for method, _, fields in requests if method == "POST"]
-    assert [fields["side"] for fields in posted] == ["BUY", "SELL", "BUY", "SELL", "BUY"]
+    assert [fields["side"] for fields in posted] == [*opening_sides, "SELL", "BUY"]
     assert posted[-2]["quantity"] == "0.13" and posted[-2]["reduceOnly"] == "true"
     assert posted[-1]["price"] == "59.099" and posted[-1]["quantity"] == "0.18"
 

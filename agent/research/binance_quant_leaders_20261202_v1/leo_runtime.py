@@ -128,6 +128,11 @@ class LeoVenueRuntime:
                 if expiry is None or observed >= int(expiry):
                     self._expire_unsent(order, observed, recorded_expiry=expiry is not None)
                     return "expired_unsent"
+                if state.get("retry_reduction_client_id"):
+                    reduction = journal.order(state["retry_reduction_client_id"])
+                    if reduction.reserved_reduction != Decimal(state["retry_position_quantity"]):
+                        journal.abandon_unsent(client)
+                        return "stale_passive_continuation"
                 if state.get("passive_retry_root") and (
                     not allow_increases or not self._is_resting_buy(order, quotes.at(now), observed)
                 ):
@@ -164,7 +169,7 @@ class LeoVenueRuntime:
                                            at_ms=now, record_runtime_expiry=True)
                 return "advanced_retained_root"
             resume_verified_grid(verified, history, engine, resume_at_ms=now, repair_working_orders=True)
-            return self._manage_position(verified, history, engine, buy, sell, tail, now, allow_increases)
+            return self._manage_position(verified, history, engine, buy, sell, tail, now, allow_increases, quotes)
         if buy:
             return "holding_entry"
         if not allow_increases:
@@ -217,7 +222,8 @@ class LeoVenueRuntime:
             return "awaiting_native_boundary"
         prefix = f"live:{boundary}:root"
         if any(int((order.strategy_state or {}).get("runtime_decision_ms", 0)) == decision for order in history):
-            retry = self._retry_rejected_root(history, leo_client_order_id(prefix, 0), quotes.at(now))
+            previous = next((order for order in reversed(history) if order.intent["side"] == "BUY"), None)
+            retry = self._retry_rejected_root(previous, leo_client_order_id(prefix, 0), quotes.at(now))
             if retry is not None:
                 return retry
             return self._continue_root(position, history, engine, now)
@@ -236,8 +242,7 @@ class LeoVenueRuntime:
         return (quote is not None and 0 <= now - quote.received_ms <= QUOTE_FRESH_MS
                 and Decimal(order.intent["price"]) < quote.ask)
 
-    def _retry_rejected_root(self, history, root_id, quote):
-        previous = next((order for order in reversed(history) if order.intent["side"] == "BUY"), None)
+    def _retry_rejected_root(self, previous, root_id, quote, *, reduction=None):
         if previous is None or previous.status != "REJECTED" or not previous.released or previous.broker_order_id is not None:
             return None
         intent = previous.intent
@@ -245,6 +250,7 @@ class LeoVenueRuntime:
         predecessor = intent["newClientOrderId"]
         if (state.get("binance_rejection_code") != "-5022" or not state.get("rejection_observed_ms")
                 or state.get("phase") != "resting" or intent.get("timeInForce") != "GTX" or previous.executed
+                or (state.get("continues_root") == "true") != (reduction is not None)
                 or (predecessor not in {root_id, leo_client_order_id(root_id + ":fallback", 0)}
                     and state.get("passive_retry_root") != root_id)):
             return None
@@ -255,12 +261,16 @@ class LeoVenueRuntime:
         if not self._is_resting_buy(previous, quote, observed) or quote.received_ms <= int(state["rejection_observed_ms"]):
             return "awaiting_passive_root_book"
         successor = {**intent, "newClientOrderId": leo_client_order_id(predecessor + ":passive-retry", 0)}
-        order = self.journal.record_intent(successor, strategy_state={
+        retry_state = {
             "phase": "resting",
             "runtime_decision_ms": state["runtime_decision_ms"],
             "runtime_expiry_ms": state["runtime_expiry_ms"],
             "passive_retry_root": root_id,
-        })
+        }
+        if reduction is not None:
+            retry_state.update(continues_root="true", retry_position_quantity=str(reduction.reserved_reduction),
+                               retry_reduction_client_id=reduction.intent["newClientOrderId"])
+        order = self.journal.record_intent(successor, strategy_state=retry_state)
         observed = self.clock()
         if observed >= expiry:
             self._expire_unsent(order, observed, recorded_expiry=True)
@@ -287,7 +297,7 @@ class LeoVenueRuntime:
         return self._submit(engine, position, request, "primary", deadline,
                             last.intent["newClientOrderId"] + ":fallback", continues_root=bool(position.quantity))
 
-    def _manage_position(self, position, history, engine, buy, sell, tail, now, allow_increases):
+    def _manage_position(self, position, history, engine, buy, sell, tail, now, allow_increases, quotes):
         journal = self.journal
         if tail[1].intent["side"] == "SELL" and sell and sell.reserved_reduction == position.quantity:
             return "holding_partial_reduction"
@@ -300,15 +310,24 @@ class LeoVenueRuntime:
         if sell is None:
             return self._submit(engine, position, take, "resting_reduction", now,
                                 self._next_namespace(history, tail, "SELL"), fill_ms=tail[0].timestamp_ms)
-        if allow_increases and buy is None and desired.get("primary"):
+        if allow_increases and buy is None:
             last_buy = next((order for order in reversed(history) if order.intent["side"] == "BUY"), None)
             phase = (last_buy.strategy_state or {}) if last_buy else {}
+            root = tail[1]
+            root_state = root.strategy_state or {}
+            if (phase.get("continues_root") == "true" and root_state.get("phase") == "aggressive_root"
+                    and root.executed == position.quantity
+                    and root.executed + Decimal(last_buy.intent["quantity"]) == Decimal(root_state["target_size"])):
+                retry = self._retry_rejected_root(last_buy, root.intent["newClientOrderId"], quotes.at(now), reduction=sell)
+                if retry is not None and retry != "awaiting_native_boundary":
+                    return retry
             if (phase.get("phase") == "aggressive_root" and last_buy.status == "CANCELED"
                     and Decimal(last_buy.intent["quantity"]) > last_buy.executed
                     and now < int(phase["passive_expiry_ms"])):
                 return self._continue_root(position, history, engine, now)
-            return self._submit(engine, position, desired["primary"], "primary", now,
-                                self._next_namespace(history, tail, "BUY"), fill_ms=tail[0].timestamp_ms)
+            if desired.get("primary"):
+                return self._submit(engine, position, desired["primary"], "primary", now,
+                                    self._next_namespace(history, tail, "BUY"), fill_ms=tail[0].timestamp_ms)
         return "holding_grid"
 
     @staticmethod

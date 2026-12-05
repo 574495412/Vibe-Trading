@@ -108,6 +108,10 @@ class GridMarginAdmission:
         return max(self.reserve_for_incumbent_usdt, amount)
 
 
+class _PassiveContinuationChanged(UsdMObservationError):
+    pass
+
+
 class UsdMGridJournal:
     """Read fills from the venue and commit inventory and terminal status together."""
 
@@ -339,18 +343,23 @@ class UsdMGridJournal:
 
     def submit_limit(self, client_id: str) -> GridOrderRecord:
         """Dispatch through the order journal's enrolled venue."""
-        if not self._mainnet_enabled:
-            return self.submit_demo_limit(client_id)
         try:
+            if not self._mainnet_enabled:
+                return self.submit_demo_limit(client_id)
             return self._submit_limit(client_id, self._mainnet_exchange())
-        except UsdMEntryBudgetExceeded:
+        except _PassiveContinuationChanged:
             self.abandon_unsent(client_id)
+            return self.order(client_id)
+        except UsdMEntryBudgetExceeded:
+            if self._mainnet_enabled:
+                self.abandon_unsent(client_id)
             raise
 
     def _mainnet_exchange(self):
         return sdk._leo_mainnet_transport(self._config, self._margin_admission.reservations.account_scope)
 
-    def _mainnet_order_margin(self, exchange, fields):
+    def _mainnet_order_margin(self, exchange, order):
+        fields = order.intent
         increasing = fields["side"] == "BUY"
         requirements = None
         if increasing:
@@ -365,6 +374,7 @@ class UsdMGridJournal:
             raise
         if not increasing:
             return _ZERO
+        self._verify_passive_continuation(order, state)
         quote = exchange.fapipublic_get_premiumindex({"symbol": self.symbol})
         if not isinstance(quote, Mapping) or quote.get("symbol") != self.symbol:
             raise UsdMObservationError("Leo mainnet mark price does not belong to HYPEUSDT")
@@ -377,6 +387,16 @@ class UsdMGridJournal:
         if cap is not None and notional > cap:
             raise UsdMEntryBudgetExceeded("Leo entry would exceed its HYPEUSDT notional budget")
         return quantity * (price / requirements.leverage + max(_ZERO, price - mark))
+
+    @staticmethod
+    def _verify_passive_continuation(order, state):
+        context = order.strategy_state or {}
+        cover_id = context.get("retry_reduction_client_id")
+        if cover_id is not None:
+            quantity = Decimal(context["retry_position_quantity"])
+            if (quantity != state.quantity or quantity != state.reserved_reduction_quantity
+                    or cover_id not in state.open_client_order_ids):
+                raise _PassiveContinuationChanged("The partial Leo root or its covering reduction changed")
 
     def _require_mainnet_entry_route(self) -> None:
         if not self._margin_admission.reservations.incumbent_hype_route_active():
@@ -412,7 +432,10 @@ class UsdMGridJournal:
             send = order.status == "UNKNOWN" and order.broker_order_id is None
             if send:
                 admitted = True
-                minimum_margin = self._mainnet_order_margin(exchange, fields) if self._mainnet_enabled else _ZERO
+                minimum_margin = self._mainnet_order_margin(exchange, order) if self._mainnet_enabled else _ZERO
+                if not self._mainnet_enabled and (order.strategy_state or {}).get("retry_reduction_client_id"):
+                    state, _ = self._startup(include_history=False, staged_client_id=client_id)
+                    self._verify_passive_continuation(order, state)
                 expires = (order.strategy_state or {}).get("runtime_expiry_ms")
                 self._check_submission_deadline(expires)
                 if self._margin_admission is not None and fields["side"] == "BUY":
