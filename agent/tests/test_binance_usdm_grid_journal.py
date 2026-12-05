@@ -542,14 +542,23 @@ def test_leo_runtime_uses_causal_book_then_repairs_and_advances_the_grid(
     report(venue, root, 569, "FILLED", root["quantity"], [(1, root["quantity"])])
     venue.position = root["quantity"]
     venue.entry_price = root["price"]
-    current += 1000
+    venue.trades[569][0]["time"] = current + 1
+    current += 100
+    assert runtime.tick(current, window) == "awaiting_native_activation"
+    assert runtime.next_activation_ms == current + 1
+    assert [fields["side"] for method, _, fields in requests if method == "POST"] == ["BUY"]
+    current += 1
     with pytest.raises(ccxt.RequestTimeout):
         runtime.tick(current, window)
     assert [fields["side"] for method, _, fields in requests if method == "POST"] == ["BUY", "SELL"]
 
     runtime = LeoVenueRuntime(UsdMGridJournal(tmp_path / "runtime.sqlite3", config, SYMBOL),
                               filters, lambda: D("200"), clock=lambda: current, new_signal_engine=signal_engine)
-    current += 1000
+    current += 570
+    assert runtime.tick(current, window) == "awaiting_native_activation"
+    assert runtime.next_activation_ms == current + 2
+    assert [fields["side"] for method, _, fields in requests if method == "POST"] == ["BUY", "SELL"]
+    current += 2
     with pytest.raises(ccxt.RequestTimeout):
         runtime.tick(current, window)
     posted = [fields for method, _, fields in requests if method == "POST"]
@@ -563,6 +572,48 @@ def test_leo_runtime_uses_causal_book_then_repairs_and_advances_the_grid(
     assert runtime.tick(current + 2000, window) == "canceled_buy"
     assert runtime.tick(current + 3000, window) == "holding_grid"
     assert sum(method == "POST" for method, _, _ in requests) == 3
+
+
+@pytest.mark.parametrize("close_after_gate_ms", [0, 1])
+def test_leo_rearms_only_if_flat_at_the_original_decision(tmp_path, monkeypatch, demo, close_after_gate_ms):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    from leo_runtime import BookQuote, LeoVenueRuntime, QuoteWindow
+
+    ccxt, venue, config, requests = demo
+    journal = UsdMGridJournal(tmp_path / "rearm.sqlite3", config, SYMBOL)
+    boundary = 1796402700000
+    decision = boundary + 600
+    current = decision + 200
+    opened = intent("previous-buy", "BUY", "0.13")
+    journal.record_intent(opened, known_order_id=101)
+    report(venue, opened, 101, "FILLED", "0.13", [(1, "0.13")])
+    venue.trades[101][0]["time"] = boundary - 300_000
+    journal.reconcile("previous-buy")
+    reduced = intent("previous-exit", "SELL", "0.13")
+    journal.record_intent(reduced, known_order_id=102)
+    report(venue, reduced, 102, "FILLED", "0.13", [(2, "0.13")])
+    venue.trades[102][0]["time"] = decision + close_after_gate_ms
+    journal.reconcile("previous-exit")
+
+    filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
+               "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
+               "MIN_NOTIONAL": {"notional": "5"}}
+    runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current)
+    window = QuoteWindow()
+    window.add(BookQuote(boundary - 1, 1, D("60.000"), D("60.001")))
+    window.add(BookQuote(decision - 1, 2, D("60.000"), D("60.001")))
+    if close_after_gate_ms:
+        assert runtime.tick(current, window) == "awaiting_native_boundary"
+        assert not any(method == "POST" for method, _, _ in requests)
+        boundary += 300_000
+        current = boundary + 600
+        window.add(BookQuote(boundary - 1, 3, D("61.000"), D("61.001")))
+        window.add(BookQuote(current - 1, 4, D("61.000"), D("61.001")))
+
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, window)
+    posted, = [fields for method, _, fields in requests if method == "POST"]
+    assert posted["price"] == ("60.999" if close_after_gate_ms else "59.999")
 
 
 def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path, monkeypatch, demo):

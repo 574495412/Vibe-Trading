@@ -107,6 +107,7 @@ class LeoVenueRuntime:
         self.entries_paused = entries_paused
         self.new_signal_engine = new_signal_engine
         self.increases_after_ms = 0
+        self.next_activation_ms = None
 
     def tick(self, now, quotes):
         journal = self.journal
@@ -156,7 +157,8 @@ class LeoVenueRuntime:
             return "holding_entry"
         if not allow_increases:
             return "holding_entry_guard"
-        return self._place_root(verified, history, engine, now, quotes)
+        last_fill_ms = tail[0].timestamp_ms if tail else None
+        return self._place_root(verified, history, engine, now, quotes, last_fill_ms)
 
     def _should_cancel_buy(self, buy, now):
         state = buy.strategy_state or {}
@@ -167,11 +169,15 @@ class LeoVenueRuntime:
         remainder = Decimal(buy.intent["quantity"]) - buy.executed
         return not (buy.executed and remainder * Decimal(buy.intent["price"]) < Decimal(state["replacement_minimum"]))
 
-    def _place_root(self, position, history, engine, now, quotes):
+    def _place_root(self, position, history, engine, now, quotes, last_fill_ms):
         boundary = now - now % FIVE_MINUTES_MS
         decision = boundary + engine.root_delay_ms(boundary)
         if now < decision:
             return "awaiting_native_clock"
+        # The native tape matches older orders at the decision millisecond before
+        # checking whether the account is flat. A later close cannot reuse that gate.
+        if last_fill_ms is not None and last_fill_ms > decision:
+            return "awaiting_native_boundary"
         prefix = f"live:{boundary}:root"
         if any(int((order.strategy_state or {}).get("runtime_decision_ms", 0)) == decision for order in history):
             return self._continue_root(position, history, engine, now)
@@ -214,7 +220,8 @@ class LeoVenueRuntime:
             journal.cancel_limit(sell.intent["newClientOrderId"], requested_at_ms=now)
             return "replacing_reduction"
         if sell is None:
-            return self._submit(engine, position, take, "resting_reduction", now, self._next_namespace(history, tail, "SELL"))
+            return self._submit(engine, position, take, "resting_reduction", now,
+                                self._next_namespace(history, tail, "SELL"), fill_ms=tail[0].timestamp_ms)
         if allow_increases and buy is None and desired.get("primary"):
             last_buy = next((order for order in reversed(history) if order.intent["side"] == "BUY"), None)
             phase = (last_buy.strategy_state or {}) if last_buy else {}
@@ -222,7 +229,8 @@ class LeoVenueRuntime:
                     and Decimal(last_buy.intent["quantity"]) > last_buy.executed
                     and now < int(phase["passive_expiry_ms"])):
                 return self._continue_root(position, history, engine, now)
-            return self._submit(engine, position, desired["primary"], "primary", now, self._next_namespace(history, tail, "BUY"))
+            return self._submit(engine, position, desired["primary"], "primary", now,
+                                self._next_namespace(history, tail, "BUY"), fill_ms=tail[0].timestamp_ms)
         return "holding_grid"
 
     @staticmethod
@@ -230,9 +238,15 @@ class LeoVenueRuntime:
         previous = next((order.intent["newClientOrderId"] for order in reversed(history) if order.intent["side"] == side), "none")
         return f"live:{tail[0].trade_id}:{side}:{previous}"
 
-    def _submit(self, engine, position, request, role, decision, namespace, *, continues_root=False):
+    def _submit(self, engine, position, request, role, decision, namespace, *, continues_root=False, fill_ms=None):
+        now = self.clock()
+        if fill_ms is not None:
+            activation = fill_ms + request["delay_ms"]
+            if now < activation:
+                self.next_activation_ms = activation
+                return "awaiting_native_activation"
         expiry = decision + request["delay_ms"] + request["ttl_ms"]
-        if self.clock() >= expiry:
+        if now >= expiry:
             return "expired_native_intent"
         if role == "primary":
             quantity = Decimal(str(request["target_quantity"])) - position.quantity
@@ -279,6 +293,9 @@ async def run(runtime, poll_seconds, stopped=None):
                 result = await asyncio.to_thread(runtime.tick, clock_ms(), snapshot)
                 if not result.startswith(("awaiting_", "holding_")):
                     LOG.info("Leo %s", result)
+                if result == "awaiting_native_activation":
+                    await pause(max(0, (runtime.next_activation_ms - clock_ms()) / 1000))
+                    continue
                 if result == "awaiting_native_boundary":
                     now = clock_ms()
                     next_boundary = (now // FIVE_MINUTES_MS + 1) * FIVE_MINUTES_MS
