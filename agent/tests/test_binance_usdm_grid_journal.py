@@ -330,6 +330,115 @@ def demo(monkeypatch):
     return _signed_venue(monkeypatch, demo=True)
 
 
+@pytest.mark.parametrize("state", ["sent", "expired", "route_revoked"])
+def test_mainnet_checks_deadline_and_route_after_the_http_client_throttle(tmp_path, monkeypatch, state):
+    from src.trading.connectors.binance import usdm_grid_journal
+
+    ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
+    venue.available = "100"
+    now = 1796507100600
+    expiry = now + 500
+    cost_before_post = ccxt.binanceusdm().describe()["api"]["fapiPrivate"]["post"]["order"]["cost"]
+    route = ExitStack()
+
+    def advancing_throttle(_client, cost=None):
+        nonlocal now
+        if cost == cost_before_post:
+            now = expiry if state == "expired" else expiry - 1
+            if state == "route_revoked":
+                route.close()
+
+    monkeypatch.setattr(ccxt.binanceusdm, "throttle", advancing_throttle)
+    monkeypatch.setattr(usdm_grid_journal, "time_ns", lambda: now * 1_000_000)
+    scope = margin_account_scope("mainnet", "mainnet-shared-venue-alias")
+    ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3", scope, "mainnet")
+    journal = UsdMGridJournal(tmp_path / "grid.sqlite3", config, SYMBOL, enable_leo_mainnet=True,
+                             margin_admission=GridMarginAdmission(ledger, lambda _: D("1")))
+    client_id = "leo-" + "8" * 28
+    journal.record_intent({**intent(client_id, "BUY", "0.55"), "timeInForce": "GTC"},
+                          strategy_state={"runtime_expiry_ms": str(expiry)})
+    with route:
+        route.enter_context(ledger.hold_incumbent_hype_route())
+        if state != "sent":
+            expired = journal.submit_limit(client_id)
+            assert expired.status == "UNSENT_EXPIRED" and expired.released
+            assert expired.strategy_state[f"runtime_{state}_unsent"] == "true"
+            assert ledger.pending_client_id("leo", SYMBOL) is None
+        else:
+            with pytest.raises(ccxt.RequestTimeout):
+                journal.submit_limit(client_id)
+            assert journal.order(client_id).status == "SUBMITTING"
+            assert ledger.pending_client_id("leo", SYMBOL) == client_id
+    posts = [row for method, _, row in requests if method == "POST"]
+    assert len(posts) == int(state == "sent")
+    assert all("maxRetriesOnFailure" not in row for row in posts)
+
+
+@pytest.mark.parametrize("change", [None, "working_order", "leverage", "wallet", "local_revision", "restart"])
+def test_leo_prepares_first_snapshot_before_the_gate_and_rechecks_before_sending(tmp_path, monkeypatch, change):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    from leo_runtime import BookQuote, ClosedMinute, LeoVenueRuntime, QuoteWindow
+    from src.trading.connectors.binance import usdm_grid_journal
+
+    ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
+    monkeypatch.setattr(ccxt.binanceusdm, "throttle", lambda *_: None)
+    boundary = 1796507100000
+    decision = boundary + 600
+    now = decision - 800
+    monkeypatch.setattr(usdm_grid_journal, "time_ns", lambda: now * 1_000_000)
+    scope = margin_account_scope("mainnet", "mainnet-shared-venue-alias")
+    ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3", scope, "mainnet")
+    admission = GridMarginAdmission(ledger, lambda _: D("1"), reserve_for_incumbent_usdt=D("2"))
+    path = tmp_path / "grid.sqlite3"
+    journal = UsdMGridJournal(path, config, SYMBOL, enable_leo_mainnet=True, margin_admission=admission)
+    filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
+               "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
+               "MIN_NOTIONAL": {"notional": "5"}}
+    venue.available = "100"
+    with ledger.hold_incumbent_hype_route():
+        runtime = LeoVenueRuntime(journal, filters, lambda: D("702"), clock=lambda: now)
+        assert runtime.prepare_flat_entry(decision)
+        assert ledger.pending_client_id("leo", SYMBOL) is None
+        assert journal.prepared_flat_history(decision) is None
+        before_gate = [endpoint for method, endpoint, _ in requests]
+        assert before_gate.count("/fapi/v3/positionRisk") == 1
+        assert before_gate.count("/fapi/v3/balance") == 1
+        requests.clear()
+        if change == "working_order":
+            report(venue, intent("other", "BUY", "0.55"), 102, "NEW", "0")
+        elif change == "leverage":
+            venue.leverage = 15
+        elif change == "wallet":
+            venue.available = "1"
+        elif change == "local_revision":
+            other = "leo-" + "a" * 28
+            journal.record_intent({**intent(other, "BUY", "0.55"), "timeInForce": "GTX"})
+            journal.abandon_unsent(other)
+        elif change == "restart":
+            journal = UsdMGridJournal(path, config, SYMBOL, enable_leo_mainnet=True, margin_admission=admission)
+            runtime = LeoVenueRuntime(journal, filters, lambda: D("702"), clock=lambda: now)
+        now = decision
+        quotes = QuoteWindow()
+        quotes.add_minute(ClosedMinute(boundary, boundary + 10, boundary + 20, D("60.142")))
+        quotes.add(BookQuote(now - 1, 1, D("60.139"), D("60.140")))
+        if change in {"working_order", "leverage", "wallet"}:
+            message = {"working_order": "ownership", "leverage": "16x leverage", "wallet": "reserved NFI"}[change]
+            with pytest.raises(UsdMObservationError, match=message):
+                runtime.tick(now, quotes)
+            assert not any(method == "POST" for method, _, _ in requests)
+            assert ledger.pending_client_id("leo", SYMBOL) is None
+        else:
+            with pytest.raises(ccxt.RequestTimeout):
+                runtime.tick(now, quotes)
+            order, = [fields for method, _, fields in requests if method == "POST"]
+            assert order["price"] == "60.141" and order["timeInForce"] == "GTC"
+            assert ledger.pending_client_id("leo", SYMBOL) == order["newClientOrderId"]
+        position_reads = sum(endpoint == "/fapi/v3/positionRisk" for _, endpoint, _ in requests)
+        assert position_reads == (4 if change in {"local_revision", "restart"} else 1)
+        if change in {None, "wallet"}:
+            assert sum(endpoint == "/fapi/v3/balance" for _, endpoint, _ in requests) == 1
+
+
 def test_mainnet_owns_only_hype_limit_orders_after_signed_handoff(tmp_path, monkeypatch, request):
     ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
     scope = margin_account_scope("mainnet", "mainnet-shared-venue-alias")
@@ -1099,6 +1208,48 @@ def test_leo_run_checks_aggressive_root_on_native_deadline(monkeypatch, cross_du
     monkeypatch.setattr(leo_runtime, "clock_ms", lambda: current)
     asyncio.run(leo_runtime.run(runtime, poll_seconds=1, stopped=SimulatedClock()))
     assert tick_times == [start, start + 500, start + 500, next_boundary + (50 if cross_during_reconciliation else 0)]
+
+
+@pytest.mark.parametrize("can_prepare", [True, False])
+def test_leo_idle_worker_schedules_preparation_and_the_decision(monkeypatch, can_prepare):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    import leo_runtime
+
+    gate = 1796507100600
+    now = gate - 3000
+    attempted = []
+    ticks = []
+    done = Event()
+
+    class SimulatedClock:
+        is_set = done.is_set
+
+        def wait(self, seconds):
+            nonlocal now
+            now += round(seconds * 1000)
+            return done.is_set()
+
+    async def feed(_window):
+        await asyncio.Future()
+
+    def prepare(decision):
+        assert decision == gate
+        attempted.append(now)
+        return can_prepare and len(attempted) == 2
+
+    def tick(when, _snapshot):
+        ticks.append(when)
+        if when == gate:
+            done.set()
+            return "submitted_primary"
+        return "holding_grid" if can_prepare and when == gate - 2000 else "awaiting_native_boundary"
+
+    runtime = SimpleNamespace(tick=tick, prepare_flat_entry=prepare, next_order_check_ms=None)
+    monkeypatch.setattr(leo_runtime, "stream_quotes", feed)
+    monkeypatch.setattr(leo_runtime, "clock_ms", lambda: now)
+    asyncio.run(leo_runtime.run(runtime, 1, SimulatedClock(), prepare_mainnet_roots=True))
+    assert attempted == ([gate - 2000, gate - 1000] if can_prepare else [gate - 2000])
+    assert ticks == [gate - 3000, gate - 2000, gate]
 
 
 @pytest.mark.parametrize("scenario", ["late_reconcile", "restart_after_expiry", "abandoned"])

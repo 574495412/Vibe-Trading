@@ -23,7 +23,11 @@ from leo_grid_journal_resume import resume_verified_grid
 from leo_partial_signal_engine import FIVE_MINUTES_MS, SignalEngine, TICK
 from src.trading.connectors.binance import sdk
 from src.trading.connectors.binance.usdm import UsdMObservationError
-from src.trading.connectors.binance.usdm_grid_journal import GridMarginAdmission, UsdMGridJournal
+from src.trading.connectors.binance.usdm_grid_journal import (
+    LEO_ROOT_PREPARATION_MS,
+    GridMarginAdmission,
+    UsdMGridJournal,
+)
 from src.trading.connectors.binance.usdm_margin_reservations import (
     UsdMEntryBudgetExceeded,
     UsdMSharedMarginReservations,
@@ -300,7 +304,11 @@ class LeoVenueRuntime:
                     return "awaiting_passive_root_book"
                 self._watch_root_deadline(order, observed)
                 return self._dispatch(order, "submitted_staged")
-        verified, history = journal.startup_with_history()
+        engine = self.new_signal_engine()
+        boundary = now - now % FIVE_MINUTES_MS
+        decision = boundary + engine.root_delay_ms(boundary)
+        prepared = journal.prepared_flat_history(decision) if allow_increases and decision <= now < decision + QUOTE_FRESH_MS else None
+        verified, history = prepared if prepared is not None else journal.startup_with_history()
         working = {order.intent["side"]: order for order in history if not order.released}
         buy, sell = working.get("BUY"), working.get("SELL")
         tail = max(((fill, order) for order in history for fill in order.fills), default=None,
@@ -320,7 +328,6 @@ class LeoVenueRuntime:
                 journal.cancel_limit(buy.intent["newClientOrderId"], requested_at_ms=now)
                 return "canceled_entry_after_reduction"
 
-        engine = self.new_signal_engine()
         engine.arrival_ask = pd.Series(dtype=float)
         if verified.quantity:
             phase = (buy.strategy_state or {}) if buy else {}
@@ -337,6 +344,11 @@ class LeoVenueRuntime:
             return "holding_entry_guard"
         last_fill_ms = tail[0].timestamp_ms if tail else None
         return self._place_root(verified, history, engine, now, quotes, last_fill_ms)
+
+    def prepare_flat_entry(self, decision_ms):
+        if self.entries_paused or self.clock() < self.increases_after_ms:
+            return False
+        return self.journal.prepare_flat_root(decision_ms)
 
     def _watch_root_deadline(self, order, now):
         state = order.strategy_state or {}
@@ -555,7 +567,15 @@ async def stream_quotes(window):
     )
 
 
-async def run(runtime, poll_seconds, stopped=None):
+def next_root_decision(now):
+    boundary = now - now % FIVE_MINUTES_MS
+    engine = SignalEngine()
+    if boundary + engine.root_delay_ms(boundary) <= now:
+        boundary += FIVE_MINUTES_MS
+    return boundary + engine.root_delay_ms(boundary)
+
+
+async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=False):
     window = QuoteWindow()
     feed = asyncio.create_task(stream_quotes(window))
 
@@ -567,9 +587,18 @@ async def run(runtime, poll_seconds, stopped=None):
 
     try:
         transient = sdk._require_ccxt().BaseError
+        last_prepared_gate = None
         while stopped is None or not stopped.is_set():
             wait_seconds = poll_seconds
             try:
+                if prepare_mainnet_roots:
+                    now = clock_ms()
+                    decision = next_root_decision(now)
+                    if decision != last_prepared_gate and decision - LEO_ROOT_PREPARATION_MS <= now:
+                        if await asyncio.to_thread(runtime.prepare_flat_entry, decision):
+                            last_prepared_gate = decision
+                            await pause(max(0, (decision - clock_ms()) / 1000))
+                            continue
                 snapshot = QuoteWindow()
                 snapshot.quotes.extend(window.quotes)
                 snapshot.minute = window.minute
@@ -583,7 +612,12 @@ async def run(runtime, poll_seconds, stopped=None):
                     wait_seconds = max(0, (runtime.next_activation_ms - clock_ms()) / 1000)
                 if result == "awaiting_native_boundary":
                     next_boundary = (tick_ms // FIVE_MINUTES_MS + 1) * FIVE_MINUTES_MS
-                    await pause(max(0, (next_boundary - clock_ms()) / 1000))
+                    now = clock_ms()
+                    if prepare_mainnet_roots:
+                        decision = next_boundary + SignalEngine().root_delay_ms(next_boundary)
+                        preparation_at = decision - LEO_ROOT_PREPARATION_MS
+                        next_boundary = preparation_at if now < preparation_at else decision
+                    await pause(max(0, (next_boundary - now) / 1000))
                     continue
                 if result == "awaiting_native_clock":
                     now = clock_ms()
@@ -667,7 +701,7 @@ def run_trading(credential_path, journal_path, ledger, poll_seconds, stopped=Non
             journal, filters, equity, entries_paused=entries_paused,
             new_signal_engine=new_budgeted_engine if full_grid_budget else SignalEngine,
         )
-        asyncio.run(run(runtime, poll_seconds, stopped))
+        asyncio.run(run(runtime, poll_seconds, stopped, prepare_mainnet_roots=True))
 
 
 class EmbeddedLeo:

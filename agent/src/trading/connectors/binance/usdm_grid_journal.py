@@ -59,6 +59,7 @@ CREATE TABLE IF NOT EXISTS fills (
 """
 _ZERO = Decimal(0)
 LEO_ACCOUNT_REQUIREMENTS = UsdMGridAccountRequirements(leverage=16, margin_type="CROSSED")
+LEO_ROOT_PREPARATION_MS = 2_000
 logger = logging.getLogger(__name__)
 
 
@@ -112,6 +113,19 @@ class _PassiveContinuationChanged(UsdMObservationError):
     pass
 
 
+class _FlatRootChanged(UsdMObservationError):
+    pass
+
+
+@dataclass(frozen=True)
+class _PreparedLeoRoot:
+    decision_ms: int
+    revision: int
+    requirements: UsdMGridAccountRequirements
+    snapshot: sdk._UsdMGridSnapshot
+    transport: object
+
+
 class UsdMGridJournal:
     """Read fills from the venue and commit inventory and terminal status together."""
 
@@ -135,6 +149,7 @@ class UsdMGridJournal:
         self._path, self._config, self.symbol = path, config, symbol
         self._margin_admission = margin_admission
         self._mainnet_enabled = enable_leo_mainnet
+        self._prepared_root: _PreparedLeoRoot | None = None
         if margin_admission is not None:
             floor, cap = margin_admission.reserve_for_incumbent_usdt, margin_admission.max_position_notional_usdt
             if (not isinstance(floor, Decimal) or not floor.is_finite() or floor < 0
@@ -346,8 +361,10 @@ class UsdMGridJournal:
         try:
             if not self._mainnet_enabled:
                 return self.submit_demo_limit(client_id)
-            return self._submit_limit(client_id, self._mainnet_exchange())
-        except _PassiveContinuationChanged:
+            preparation = self._take_root_preparation(client_id)
+            exchange = preparation.transport if preparation is not None else self._mainnet_exchange()
+            return self._submit_limit(client_id, exchange, preparation=preparation)
+        except (_PassiveContinuationChanged, _FlatRootChanged):
             self.abandon_unsent(client_id)
             return self.order(client_id)
         except UsdMEntryBudgetExceeded:
@@ -358,24 +375,48 @@ class UsdMGridJournal:
     def _mainnet_exchange(self):
         return sdk._leo_mainnet_transport(self._config, self._margin_admission.reservations.account_scope)
 
-    def _mainnet_order_margin(self, exchange, order):
+    def _take_root_preparation(self, client_id):
+        prepared = self._prepared_root
+        if prepared is None:
+            return None
+        with self._transaction() as db:
+            order = self._order(db, client_id)
+            context = order.strategy_state or {}
+            if (order.intent["side"] != "BUY" or "root_quote_minute_boundary_ms" not in context
+                    or context.get("continues_root") == "true"):
+                return None
+            self._prepared_root = None
+            now = time_ns() // 1_000_000
+            if (context.get("runtime_decision_ms") == str(prepared.decision_ms)
+                    and prepared.decision_ms <= now < prepared.decision_ms + LEO_ROOT_PREPARATION_MS
+                    and self._state(db) == (_ZERO, prepared.revision + 1)
+                    and order.status == "UNKNOWN" and order.broker_order_id is None):
+                return prepared
+        return None
+
+    def _mainnet_order_margin(self, exchange, order, preparation):
         fields = order.intent
         increasing = fields["side"] == "BUY"
         requirements = None
         if increasing:
             self._require_mainnet_entry_route()
             requirements = UsdMGridAccountRequirements(LEO_ACCOUNT_REQUIREMENTS.leverage, self._margin_admission.margin_type)
+        context = order.strategy_state or {}
+        fresh_root = increasing and "root_quote_minute_boundary_ms" in context and context.get("continues_root") != "true"
         try:
             state, _ = self._startup(include_history=False, staged_client_id=fields["newClientOrderId"],
-                                     account_requirements=requirements)
+                                     account_requirements=requirements, prepared_root=preparation)
         except UsdMGridMarginModeError as error:
             if self._margin_admission.margin_type == "ISOLATED":
                 raise UsdMEntryBudgetExceeded(str(error)) from error
             raise
         if not increasing:
             return _ZERO
+        if fresh_root and (state.quantity or state.open_client_order_ids):
+            raise _FlatRootChanged("A fresh Leo root requires a flat position and no working orders")
         self._verify_passive_continuation(order, state)
-        quote = exchange.fapipublic_get_premiumindex({"symbol": self.symbol})
+        market = sdk._public_exchange(self._config) if preparation is not None else exchange
+        quote = market.fapipublic_get_premiumindex({"symbol": self.symbol})
         if not isinstance(quote, Mapping) or quote.get("symbol") != self.symbol:
             raise UsdMObservationError("Leo mainnet mark price does not belong to HYPEUSDT")
         mark = nonnegative_decimal(quote.get("markPrice"))
@@ -409,6 +450,13 @@ class UsdMGridJournal:
         if self._submission_expired(expires):
             raise UsdMObservationError("The staged Leo intent expired before the mainnet submission")
 
+    def _mainnet_send_blocker(self, fields, expires):
+        if self._submission_expired(expires):
+            return "runtime_expired_unsent"
+        if fields["side"] == "BUY" and not self._margin_admission.reservations.incumbent_hype_route_active():
+            return "runtime_route_revoked_unsent"
+        return None
+
     def _available_entry_margin(self, expires):
         balance = sdk.read_usdm_shared_margin_balance(self._config, self._margin_admission.reservations.account_scope)
         if self._mainnet_enabled:
@@ -416,7 +464,7 @@ class UsdMGridJournal:
         self._check_submission_deadline(expires)
         return balance
 
-    def _submit_limit(self, client_id: str, exchange) -> GridOrderRecord:
+    def _submit_limit(self, client_id: str, exchange, *, preparation: _PreparedLeoRoot | None = None) -> GridOrderRecord:
         admission = self._margin_admission
         if admission is not None and self.order(client_id).intent["side"] == "BUY":
             previous = admission.reservations.pending_client_id("leo", self.symbol)
@@ -434,7 +482,7 @@ class UsdMGridJournal:
                 admitted = True
                 expires = (order.strategy_state or {}).get("runtime_expiry_ms")
                 self._check_submission_deadline(expires)
-                minimum_margin = self._mainnet_order_margin(exchange, order) if self._mainnet_enabled else _ZERO
+                minimum_margin = self._mainnet_order_margin(exchange, order, preparation) if self._mainnet_enabled else _ZERO
                 if not self._mainnet_enabled and (order.strategy_state or {}).get("retry_reduction_client_id"):
                     state, _ = self._startup(include_history=False, staged_client_id=client_id)
                     self._verify_passive_continuation(order, state)
@@ -455,7 +503,12 @@ class UsdMGridJournal:
                 return self.reconcile(client_id)
             # If delivery is uncertain, keep the same client ID reserved and recover by signed reads.
             try:
-                exchange.fapiprivate_post_order({**fields, "newOrderRespType": "ACK"})
+                if self._mainnet_enabled:
+                    blocker = sdk._post_leo_limit(exchange, fields, lambda: self._mainnet_send_blocker(fields, expires))
+                    if blocker is not None:
+                        self._finish_unfilled_submission(client_id, "UNSENT_EXPIRED", {blocker: "true"})
+                else:
+                    exchange.fapiprivate_post_order({**fields, "newOrderRespType": "ACK"})
             except sdk._require_ccxt().OrderNotFillable as error:
                 if fields["timeInForce"] != "GTX" or not self._is_post_only_rejection(error):
                     raise
@@ -575,8 +628,45 @@ class UsdMGridJournal:
         return self._startup(include_history=True, account_requirements=account_requirements,
                              staged_client_id=staged_client_id)
 
+    def prepare_flat_root(self, decision_ms: int) -> bool:
+        """Read the first signed snapshot for one upcoming flat-entry decision."""
+        self._prepared_root = None
+        now = time_ns() // 1_000_000
+        if not self._mainnet_enabled or not decision_ms - LEO_ROOT_PREPARATION_MS <= now < decision_ms:
+            return False
+        admission = self._margin_admission
+        reservations = admission.reservations
+        if not reservations.incumbent_hype_route_active() or reservations.pending_client_id("leo", self.symbol) is not None:
+            return False
+        with self._transaction() as db:
+            quantity, revision = self._state(db)
+            if quantity or db.execute("SELECT 1 FROM orders WHERE released = 0").fetchone():
+                return False
+        requirements = UsdMGridAccountRequirements(LEO_ACCOUNT_REQUIREMENTS.leverage, admission.margin_type)
+        exchange = self._mainnet_exchange()
+        snapshot = sdk._observe_usdm_grid_startup(exchange, self.symbol, _ZERO, (), requirements, True)
+        with self._transaction() as db:
+            if self._state(db) != (_ZERO, revision) or time_ns() // 1_000_000 >= decision_ms:
+                return False
+        self._prepared_root = _PreparedLeoRoot(decision_ms, revision, requirements, snapshot, exchange)
+        return True
+
+    def prepared_flat_history(self, decision_ms: int):
+        """Return a ready gate's local history for staging only. Submission rechecks the venue."""
+        prepared = self._prepared_root
+        if prepared is None or prepared.decision_ms != decision_ms or time_ns() // 1_000_000 < decision_ms:
+            return None
+        if self._margin_admission.reservations.pending_client_id("leo", self.symbol) is not None:
+            return None
+        with self._transaction() as db:
+            if self._state(db) != (_ZERO, prepared.revision):
+                return None
+            history = tuple(self._order(db, row["client_id"])
+                            for row in db.execute("SELECT client_id FROM orders ORDER BY rowid"))
+        return prepared.snapshot.state, history
+
     def _startup(self, *, include_history: bool, account_requirements: UsdMGridAccountRequirements | None = None,
-                 staged_client_id: str | None = None):
+                 staged_client_id: str | None = None, prepared_root: _PreparedLeoRoot | None = None):
         with self._transaction() as db:
             quantity, revision = self._state(db)
             query = "SELECT client_id FROM orders" if include_history else "SELECT client_id FROM orders WHERE released = 0"
@@ -591,9 +681,14 @@ class UsdMGridJournal:
         if any(row.broker_order_id is None or row.status not in {"NEW", "PARTIALLY_FILLED"} for row in pending):
             raise UsdMObservationError("Grid startup has an unresolved order intent")
         working = [UsdMOwnedLimitOrder(row.intent, row.broker_order_id, row.executed) for row in pending]
+        prepared_snapshot = None
+        if (prepared_root is not None and not quantity and not pending and revision == prepared_root.revision + 1
+                and account_requirements == prepared_root.requirements):
+            prepared_snapshot = prepared_root.snapshot
         result = sdk.read_usdm_grid_startup(self._config, self.symbol, quantity, working,
                                            account_requirements=account_requirements,
-                                           use_account_config_for_mode=self._mainnet_enabled)
+                                           use_account_config_for_mode=self._mainnet_enabled,
+                                           prepared_snapshot=prepared_snapshot)
         with self._transaction() as db:
             if self._state(db)[1] != revision:
                 raise UsdMObservationError("Grid journal changed during startup, retry the read")

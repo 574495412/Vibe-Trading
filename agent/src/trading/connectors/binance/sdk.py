@@ -870,6 +870,40 @@ def read_usdm_limit_order_fill_evidence(
     return UsdMLimitOrderFillEvidence(repeated, reconcile_usdm_limit_fills(recorded, repeated, fills, trades))
 
 
+@dataclass(frozen=True)
+class _UsdMGridSnapshot:
+    state: UsdMGridStartup
+    position_clock: int
+    order_clocks: tuple[tuple[str, int], ...]
+    account_clock: int | None
+
+
+def _observe_usdm_grid_startup(
+    exchange, symbol, expected_quantity, orders, account_requirements, use_account_config_for_mode,
+) -> _UsdMGridSnapshot:
+    # Account Configuration carries the same signed dualSidePosition field.
+    account = exchange.fapiprivate_get_accountconfig() if use_account_config_for_mode else None
+    mode = account if use_account_config_for_mode else exchange.fapiprivate_get_positionside_dual()
+    query = {"symbol": symbol}
+    positions = exchange.fapiprivatev3_get_positionrisk(query)
+    working = exchange.fapiprivate_get_openorders(query)
+    conditional = exchange.fapiprivate_get_openalgoorders(query)
+    checked = verify_usdm_grid_startup(symbol, expected_quantity, orders, mode=mode,
+                                        positions=positions, open_orders=working, algo_orders=conditional)
+    position_clock = positions[0].get("updateTime") if positions else 0
+    order_clocks = tuple(sorted((row["clientOrderId"], row.get("updateTime")) for row in working))
+    if any(type(clock) is not int or clock < 0 for clock in (position_clock, *(clock for _, clock in order_clocks))):
+        raise UsdMObservationError("USD-M position or order snapshot has an invalid update clock")
+    account_clock = None
+    if account_requirements is not None:
+        if not use_account_config_for_mode:
+            account = exchange.fapiprivate_get_accountconfig()
+        symbol_config = exchange.fapiprivate_get_symbolconfig(query)
+        maximum, account_clock = verify_usdm_grid_account(symbol, account_requirements, account, symbol_config)
+        checked = replace(checked, max_notional_value=maximum)
+    return _UsdMGridSnapshot(checked, position_clock, order_clocks, account_clock)
+
+
 def read_usdm_grid_startup(
     config: BinanceConfig,
     symbol: str,
@@ -878,42 +912,23 @@ def read_usdm_grid_startup(
     *,
     account_requirements: UsdMGridAccountRequirements | None = None,
     use_account_config_for_mode: bool = False,
+    prepared_snapshot: _UsdMGridSnapshot | None = None,
 ) -> UsdMGridStartup:
     """Compare two scoped signed snapshots with the strategy's existing state."""
     if not re.fullmatch(r"[A-Z0-9_]{1,30}", symbol):
         raise BinanceConfigError("USD-M startup requires an exact symbol")
     exchange = _usdm_order_exchange(config)
-    query = {"symbol": symbol}
     orders = tuple(UsdMOwnedLimitOrder(dict(order.intent), order.broker_order_id, order.reconciled_fill_quantity)
                    for order in owned_orders)
 
     def observe():
-        # Account Configuration carries the same signed dualSidePosition field.
-        # Leo can reuse it instead of polling the higher-weight mode endpoint.
-        account = exchange.fapiprivate_get_accountconfig() if use_account_config_for_mode else None
-        mode = account if use_account_config_for_mode else exchange.fapiprivate_get_positionside_dual()
-        positions = exchange.fapiprivatev3_get_positionrisk(query)
-        working = exchange.fapiprivate_get_openorders(query)
-        conditional = exchange.fapiprivate_get_openalgoorders(query)
-        checked = verify_usdm_grid_startup(symbol, expected_quantity, orders, mode=mode,
-                                            positions=positions, open_orders=working, algo_orders=conditional)
-        position_clock = positions[0].get("updateTime") if positions else 0
-        order_clocks = {row["clientOrderId"]: row.get("updateTime") for row in working}
-        if any(type(clock) is not int or clock < 0 for clock in (position_clock, *order_clocks.values())):
-            raise UsdMObservationError("USD-M position or order snapshot has an invalid update clock")
-        account_clock = None
-        if account_requirements is not None:
-            if not use_account_config_for_mode:
-                account = exchange.fapiprivate_get_accountconfig()
-            symbol_config = exchange.fapiprivate_get_symbolconfig(query)
-            maximum, account_clock = verify_usdm_grid_account(symbol, account_requirements, account, symbol_config)
-            checked = replace(checked, max_notional_value=maximum)
-        return checked, position_clock, order_clocks, account_clock
+        return _observe_usdm_grid_startup(exchange, symbol, expected_quantity, orders, account_requirements,
+                                          use_account_config_for_mode)
 
-    initial, repeated = observe(), observe()
+    initial, repeated = prepared_snapshot or observe(), observe()
     if initial != repeated:
         raise UsdMObservationError("USD-M account settings, position or open orders changed during the startup reads")
-    return repeated[0]
+    return repeated.state
 
 
 def read_usdm_quantitative_rule_status(config: BinanceConfig, symbol: str) -> dict[str, Any]:
@@ -1017,6 +1032,30 @@ def _leo_mainnet_transport(config: BinanceConfig, account_scope: str):
         exchange.fapiprivate_get_accountconfig(), exchange.fapiprivatev3_get_balance(), account_scope, "mainnet",
     )
     return exchange
+
+
+class _LeoOrderBlockedBeforeSend(Exception):
+    pass
+
+
+def _post_leo_limit(exchange, fields, blocker) -> str | None:
+    """Submit once on Leo's private transport after its final local checks."""
+    send = exchange.fetch
+
+    def guarded_fetch(url, method="GET", headers=None, body=None):
+        if method == "POST" and (reason := blocker()) is not None:
+            raise _LeoOrderBlockedBeforeSend(reason)
+        return send(url, method, headers, body)
+
+    exchange.fetch = guarded_fetch
+    try:
+        # After an ambiguous result the journal must recover the original client ID.
+        exchange.fapiprivate_post_order({**fields, "newOrderRespType": "ACK", "maxRetriesOnFailure": 0})
+    except _LeoOrderBlockedBeforeSend as error:
+        return str(error)
+    finally:
+        exchange.fetch = send
+    return None
 
 
 def _public_exchange(cfg: BinanceConfig):
