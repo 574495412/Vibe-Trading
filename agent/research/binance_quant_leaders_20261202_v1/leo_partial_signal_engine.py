@@ -20,6 +20,7 @@ ACTIVE_ROOT_TTL_MS = 500
 REACTIVE_ROOT_END_MS = 1100
 MISSING_QUOTE_END_MS = 3000
 FIRST_ADD_DELAY_MS = 672
+LATER_ADD_DELAY_MS = 159
 PERSISTENT_TTL_MS = 2_592_000_000
 
 
@@ -241,7 +242,7 @@ class SignalEngine:
             if self.depth < DEPTH:
                 price, extra = grid_layer(self.root_price, self.first_amount, self.depth)
                 if extra > 0:
-                    delay = FIRST_ADD_DELAY_MS if self.depth == 1 else 100
+                    delay = FIRST_ADD_DELAY_MS if self.depth == 1 else LATER_ADD_DELAY_MS
                     add = limit_order("target_quantity", quantity + extra, price, PERSISTENT_TTL_MS, delay=delay)
             changes["primary"] = add
         return {self.symbol: {"LONG": changes}}

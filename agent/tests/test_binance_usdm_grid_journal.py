@@ -1,3 +1,4 @@
+import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, closing
 from dataclasses import replace
@@ -634,13 +635,15 @@ def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path
     window.add(BookQuote(current - 1, 2, D("59.996"), D("59.997")))
     with pytest.raises(ccxt.RequestTimeout):
         runtime.tick(current, window)
+    assert runtime.next_root_check_ms == boundary + 1100
     root, = [fields for method, _, fields in requests if method == "POST"]
     assert (root["timeInForce"], root["quantity"], root["price"]) == ("GTC", "0.13", "59.999")
     report(venue, root, 569, "PARTIALLY_FILLED", "0.04", [(1, "0.04")])
     venue.position, venue.entry_price = "0.04", root["price"]
     venue.trades[569][0]["time"] = current + 1
-    current = boundary + 1200
+    current = boundary + 1100
     assert runtime.tick(current, window) == "canceled_buy"
+    assert runtime.next_root_check_ms == current
     with pytest.raises(ccxt.RequestTimeout):
         runtime.tick(current, window)
     with pytest.raises(ccxt.RequestTimeout):
@@ -663,6 +666,45 @@ def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path
     assert [fields["side"] for fields in posted] == ["BUY", "SELL", "BUY", "SELL", "BUY"]
     assert posted[-2]["quantity"] == "0.13" and posted[-2]["reduceOnly"] == "true"
     assert posted[-1]["price"] == "59.099" and posted[-1]["quantity"] == "0.18"
+
+
+def test_leo_run_checks_aggressive_root_on_native_deadline(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    import leo_runtime
+
+    start = 1796402700600
+    current = start
+    tick_times = []
+    stopped = Event()
+
+    class SimulatedClock:
+        def is_set(self):
+            return stopped.is_set()
+
+        def wait(self, seconds):
+            nonlocal current
+            current += round(seconds * 1000)
+
+    async def stream(_window):
+        await asyncio.Event().wait()
+
+    def tick(now, _quotes):
+        tick_times.append(now)
+        if len(tick_times) == 1:
+            runtime.next_root_check_ms = start + 500
+            return "submitted_primary"
+        if len(tick_times) == 2:
+            runtime.next_root_check_ms = now
+            return "canceled_buy"
+        runtime.next_root_check_ms = None
+        stopped.set()
+        return "submitted_primary"
+
+    runtime = SimpleNamespace(tick=tick, next_root_check_ms=None)
+    monkeypatch.setattr(leo_runtime, "stream_quotes", stream)
+    monkeypatch.setattr(leo_runtime, "clock_ms", lambda: current)
+    asyncio.run(leo_runtime.run(runtime, poll_seconds=1, stopped=SimulatedClock()))
+    assert tick_times == [start, start + 500, start + 500]
 
 
 def test_demo_signed_transport_recovers_lost_ack_partial_fill_and_cancel(tmp_path, demo):

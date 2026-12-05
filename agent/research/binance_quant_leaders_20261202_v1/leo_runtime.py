@@ -108,8 +108,10 @@ class LeoVenueRuntime:
         self.new_signal_engine = new_signal_engine
         self.increases_after_ms = 0
         self.next_activation_ms = None
+        self.next_root_check_ms = None
 
     def tick(self, now, quotes):
+        self.next_root_check_ms = None
         journal = self.journal
         allow_increases = not self.entries_paused and now >= self.increases_after_ms
         for order in journal.recover_pending_orders():
@@ -124,6 +126,7 @@ class LeoVenueRuntime:
                 if now >= expiry:
                     journal.abandon_unsent(client)
                     return "expired_unsent"
+                self._watch_root_deadline(order, now)
                 journal.submit_limit(client)
                 return "submitted_staged"
         verified, history = journal.startup_with_history()
@@ -132,8 +135,12 @@ class LeoVenueRuntime:
         tail = max(((fill, order) for order in history for fill in order.fills), default=None,
                    key=lambda pair: (pair[0].timestamp_ms, pair[0].trade_id))
         if buy and (self.entries_paused or (not verified.quantity and buy.executed) or self._should_cancel_buy(buy, now)):
-            journal.cancel_limit(buy.intent["newClientOrderId"], requested_at_ms=now)
+            canceled = journal.cancel_limit(buy.intent["newClientOrderId"], requested_at_ms=now)
+            if canceled.released and (buy.strategy_state or {}).get("phase") == "aggressive_root":
+                self.next_root_check_ms = now
             return "canceled_buy"
+        if buy:
+            self._watch_root_deadline(buy, now)
         if sell and not verified.quantity:
             journal.cancel_limit(sell.intent["newClientOrderId"], requested_at_ms=now)
             return "canceled_reduction"
@@ -159,6 +166,14 @@ class LeoVenueRuntime:
             return "holding_entry_guard"
         last_fill_ms = tail[0].timestamp_ms if tail else None
         return self._place_root(verified, history, engine, now, quotes, last_fill_ms)
+
+    def _watch_root_deadline(self, order, now):
+        state = order.strategy_state or {}
+        if state.get("phase") == "aggressive_root":
+            fallback = int(state["fallback_ms"])
+            deadline = fallback if now < fallback else int(state.get("passive_expiry_ms", fallback))
+            if now < deadline:
+                self.next_root_check_ms = deadline
 
     def _should_cancel_buy(self, buy, now):
         state = buy.strategy_state or {}
@@ -256,6 +271,7 @@ class LeoVenueRuntime:
                                   decision_ms=decision, order_sequence=0, namespace=namespace,
                                   runtime_expiry_ms=expiry,
                                   continues_root=continues_root)
+        self._watch_root_deadline(order, now)
         self.journal.submit_limit(order.intent["newClientOrderId"])
         return f"submitted_{role}"
 
@@ -287,6 +303,7 @@ async def run(runtime, poll_seconds, stopped=None):
     try:
         transient = sdk._require_ccxt().BaseError
         while stopped is None or not stopped.is_set():
+            wait_seconds = poll_seconds
             try:
                 snapshot = QuoteWindow()
                 snapshot.quotes.extend(window.quotes)
@@ -294,8 +311,7 @@ async def run(runtime, poll_seconds, stopped=None):
                 if not result.startswith(("awaiting_", "holding_")):
                     LOG.info("Leo %s", result)
                 if result == "awaiting_native_activation":
-                    await pause(max(0, (runtime.next_activation_ms - clock_ms()) / 1000))
-                    continue
+                    wait_seconds = max(0, (runtime.next_activation_ms - clock_ms()) / 1000)
                 if result == "awaiting_native_boundary":
                     now = clock_ms()
                     next_boundary = (now // FIVE_MINUTES_MS + 1) * FIVE_MINUTES_MS
@@ -312,7 +328,9 @@ async def run(runtime, poll_seconds, stopped=None):
                 LOG.warning("Leo increases deferred (%s)", error)
             except (UsdMObservationError, transient, ValueError) as error:
                 LOG.warning("Leo step deferred (%s)", type(error).__name__)
-            await pause(poll_seconds)
+            if runtime.next_root_check_ms is not None:
+                wait_seconds = min(wait_seconds, max(0, (runtime.next_root_check_ms - clock_ms()) / 1000))
+            await pause(wait_seconds)
     finally:
         feed.cancel()
         await asyncio.gather(feed, return_exceptions=True)
