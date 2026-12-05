@@ -498,7 +498,8 @@ def test_leo_requires_signed_isolation_and_keeps_reductions_available(tmp_path, 
 
 @pytest.mark.parametrize(("cash_budget", "root_size", "add_size"), [
     (None, "0.13", "0.18"),
-    (D("120"), "0.09", "0.13"),
+    (D("200"), "0.13", "0.18"),
+    (D("120"), None, None),
 ])
 def test_leo_runtime_uses_causal_book_then_repairs_and_advances_the_grid(
     tmp_path, monkeypatch, demo, cash_budget, root_size, add_size,
@@ -528,6 +529,10 @@ def test_leo_runtime_uses_causal_book_then_repairs_and_advances_the_grid(
     assert not any(method == "POST" for method, _, _ in requests)
     window.add(BookQuote(boundary - 1, 1, D("60.000"), D("60.001")))
     window.add(BookQuote(current + 1, 2, D("70.000"), D("70.001")))
+    if root_size is None:
+        assert runtime.tick(current, window) == "no_native_root"
+        assert not any(method == "POST" for method, _, _ in requests)
+        return
     with pytest.raises(ccxt.RequestTimeout):
         runtime.tick(current, window)
     posted = [fields for method, _, fields in requests if method == "POST"]

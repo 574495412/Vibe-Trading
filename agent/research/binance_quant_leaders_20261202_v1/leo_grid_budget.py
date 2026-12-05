@@ -1,8 +1,8 @@
-"""Apply a current shared-wallet cash budget to Leo's native 13-layer grid."""
+"""Admit Leo's original 13-layer grid only when the shared wallet can fund it."""
 
 from decimal import Decimal
 
-from leo_partial_signal_engine import DEPTH, LOT, TICK, SignalEngine, grid_layer, round_to
+from leo_partial_signal_engine import DEPTH, TICK, SignalEngine, grid_layer, round_to
 
 
 LEVERAGE = 16
@@ -32,25 +32,16 @@ class BudgetedLeoSignalEngine(SignalEngine):
         self.minimum_notional = minimum_notional
 
     def root_size(self, size, price, state, minute):
-        tick, lot = Decimal(TICK), Decimal(LOT)
+        tick = Decimal(TICK)
         root = round_to(price, tick)
         amendment = root - tick
-        if amendment <= 0:
+        if amendment <= 0 or size * amendment < self.minimum_notional:
             return ZERO
         cash = self.cash_budget()
         if not isinstance(cash, Decimal) or not cash.is_finite() or cash <= 0:
             return ZERO
-        lower, upper = 0, int(size / lot)
-        while lower < upper:
-            candidate = (lower + upper + 1) // 2
-            quantity = candidate * lot
-            required = max(
-                grid_cash_cost(root, quantity, self.fee_rate),
-                grid_cash_cost(amendment, quantity, self.fee_rate),
-            )
-            if required <= cash:
-                lower = candidate
-            else:
-                upper = candidate - 1
-        quantity = lower * lot
-        return quantity if quantity * amendment >= self.minimum_notional else ZERO
+        required = max(
+            grid_cash_cost(root, size, self.fee_rate),
+            grid_cash_cost(amendment, size, self.fee_rate),
+        )
+        return size if required <= cash else ZERO
