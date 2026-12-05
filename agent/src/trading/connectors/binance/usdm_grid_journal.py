@@ -382,10 +382,15 @@ class UsdMGridJournal:
         if not self._margin_admission.reservations.incumbent_hype_route_active():
             raise UsdMObservationError("Leo mainnet requires verified exclusive HYPEUSDT entry routing")
 
-    def _available_entry_margin(self):
+    def _check_submission_deadline(self, expires):
+        if self._mainnet_enabled and expires is not None and time_ns() // 1_000_000 >= int(expires):
+            raise UsdMObservationError("The staged Leo intent expired before the mainnet submission")
+
+    def _available_entry_margin(self, expires):
         balance = sdk.read_usdm_shared_margin_balance(self._config, self._margin_admission.reservations.account_scope)
         if self._mainnet_enabled:
             self._require_mainnet_entry_route()
+        self._check_submission_deadline(expires)
         return balance
 
     def _submit_limit(self, client_id: str, exchange) -> GridOrderRecord:
@@ -406,13 +411,12 @@ class UsdMGridJournal:
                 admitted = True
                 minimum_margin = self._mainnet_order_margin(exchange, fields) if self._mainnet_enabled else _ZERO
                 expires = (order.strategy_state or {}).get("runtime_expiry_ms")
-                if self._mainnet_enabled and expires is not None and time_ns() // 1_000_000 >= int(expires):
-                    raise UsdMObservationError("The staged Leo intent expired before the mainnet submission")
+                self._check_submission_deadline(expires)
                 if self._margin_admission is not None and fields["side"] == "BUY":
                     admission = self._margin_admission
                     admitted = admission.reservations.reserve(
                         client_id, "leo", self.symbol, max(minimum_margin, admission.margin_for_intent(fields)),
-                        self._available_entry_margin, minimum_unreserved=admission.incumbent_reserve(),
+                        lambda: self._available_entry_margin(expires), minimum_unreserved=admission.incumbent_reserve(),
                     )
                 db.execute("UPDATE orders SET status = 'SUBMITTING' WHERE client_id = ?", (client_id,))
                 db.execute("UPDATE grid_state SET revision = revision + 1 WHERE singleton = 1")

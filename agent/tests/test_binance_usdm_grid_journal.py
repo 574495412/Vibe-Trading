@@ -398,6 +398,48 @@ def test_mainnet_owns_only_hype_limit_orders_after_signed_handoff(tmp_path, monk
     assert writes[2][2] == {"symbol": SYMBOL, "orderId": "569"}
 
 
+@pytest.mark.parametrize("balance_latency_ms", [499, 500])
+def test_leo_checks_submit_deadline_after_signed_balance(tmp_path, monkeypatch, balance_latency_ms):
+    from src.trading.connectors.binance import usdm_grid_journal
+
+    ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
+    venue.available = "100"
+    wallet = margin_account_scope("mainnet", "mainnet-shared-venue-alias")
+    ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3", wallet, "mainnet")
+    admission = GridMarginAdmission(ledger, lambda _: D("0.10"))
+    journal = UsdMGridJournal(tmp_path / "grid.sqlite3", config, SYMBOL, enable_leo_mainnet=True,
+                             margin_admission=admission)
+    client_id = "leo-" + "6" * 28
+    current = 1796402700600
+    deadline = current + 500
+    real_balance = sdk.read_usdm_shared_margin_balance
+
+    def slow_balance(*args, **kwargs):
+        nonlocal current
+        balance = real_balance(*args, **kwargs)
+        current += balance_latency_ms
+        return balance
+
+    monkeypatch.setattr(sdk, "read_usdm_shared_margin_balance", slow_balance)
+    monkeypatch.setattr(usdm_grid_journal, "time_ns", lambda: current * 1_000_000)
+    journal.record_intent({**intent(client_id, "BUY", "0.55"), "timeInForce": "GTC"},
+                          strategy_state={"runtime_expiry_ms": str(deadline)})
+    with ledger.hold_incumbent_hype_route():
+        if balance_latency_ms < 500:
+            with pytest.raises(ccxt.RequestTimeout):
+                journal.submit_limit(client_id)
+            assert ledger.pending_client_id("leo", SYMBOL) == client_id
+            assert [params["newClientOrderId"] for method, _, params in requests if method == "POST"] == [client_id]
+        else:
+            with pytest.raises(UsdMObservationError, match="expired before the mainnet submission"):
+                journal.submit_limit(client_id)
+            assert ledger.pending_client_id("leo", SYMBOL) is None
+            assert journal.order(client_id).status == "UNKNOWN"
+            assert not any(method == "POST" for method, _, _ in requests)
+            journal.abandon_unsent(client_id, expired_at_ms=current)
+            assert journal.order(client_id).strategy_state["runtime_expired_unsent"] == "true"
+
+
 def test_hype_route_releases_on_incumbent_process_exit(tmp_path):
     path = tmp_path / "mainnet-wallet.sqlite3"
     ledger = UsdMSharedMarginReservations(path, "wallet", "mainnet")
