@@ -108,10 +108,10 @@ class LeoVenueRuntime:
         self.new_signal_engine = new_signal_engine
         self.increases_after_ms = 0
         self.next_activation_ms = None
-        self.next_root_check_ms = None
+        self.next_order_check_ms = None
 
     def tick(self, now, quotes):
-        self.next_root_check_ms = None
+        self.next_order_check_ms = None
         journal = self.journal
         allow_increases = not self.entries_paused and now >= self.increases_after_ms
         for order in journal.recover_pending_orders():
@@ -147,7 +147,7 @@ class LeoVenueRuntime:
         if buy and (self.entries_paused or (not verified.quantity and buy.executed) or self._should_cancel_buy(buy, now)):
             canceled = journal.cancel_limit(buy.intent["newClientOrderId"], requested_at_ms=now)
             if canceled.released and (buy.strategy_state or {}).get("phase") == "aggressive_root":
-                self.next_root_check_ms = now
+                self.next_order_check_ms = now
             return "canceled_buy"
         if buy:
             self._watch_root_deadline(buy, now)
@@ -183,13 +183,13 @@ class LeoVenueRuntime:
             fallback = int(state["fallback_ms"])
             deadline = fallback if now < fallback else int(state.get("passive_expiry_ms", fallback))
             if now < deadline:
-                self.next_root_check_ms = deadline
+                self.next_order_check_ms = deadline
 
     def _expire_unsent(self, order, observed, *, recorded_expiry):
         self.journal.abandon_unsent(order.intent["newClientOrderId"],
                                     expired_at_ms=observed if recorded_expiry else None)
         if recorded_expiry and (order.strategy_state or {}).get("phase") == "aggressive_root":
-            self.next_root_check_ms = observed
+            self.next_order_check_ms = observed
 
     def _dispatch(self, order, success):
         submitted = self.journal.submit_limit(order.intent["newClientOrderId"])
@@ -198,7 +198,7 @@ class LeoVenueRuntime:
             return "post_only_rejected" if state.get("binance_rejection_code") == "-5022" else "order_rejected"
         if submitted.status == "UNSENT_EXPIRED":
             if state.get("phase") == "aggressive_root" and state.get("runtime_expired_unsent") == "true":
-                self.next_root_check_ms = self.clock()
+                self.next_order_check_ms = self.clock()
             return "expired_unsent"
         return success
 
@@ -305,7 +305,12 @@ class LeoVenueRuntime:
                                              start_next=not (buy and buy.executed))[NATIVE_SYMBOL]["LONG"]
         take = desired["resting_reduction"]
         if sell and (sell.reserved_reduction != position.quantity or Decimal(sell.intent["price"]) != Decimal(str(take["limit_price"]))):
-            journal.cancel_limit(sell.intent["newClientOrderId"], requested_at_ms=now)
+            if self._await_fill_activation(take, tail[0].timestamp_ms, self.clock()):
+                return "awaiting_native_activation"
+            canceled = journal.cancel_limit(sell.intent["newClientOrderId"], requested_at_ms=now)
+            if canceled.released:
+                # Reconcile again immediately so fills during cancellation determine the replacement.
+                self.next_order_check_ms = now
             return "replacing_reduction"
         if sell is None:
             return self._submit(engine, position, take, "resting_reduction", now,
@@ -335,13 +340,17 @@ class LeoVenueRuntime:
         previous = next((order.intent["newClientOrderId"] for order in reversed(history) if order.intent["side"] == side), "none")
         return f"live:{tail[0].trade_id}:{side}:{previous}"
 
+    def _await_fill_activation(self, request, fill_ms, now):
+        activation = fill_ms + request["delay_ms"]
+        if now >= activation:
+            return False
+        self.next_activation_ms = activation
+        return True
+
     def _submit(self, engine, position, request, role, decision, namespace, *, continues_root=False, fill_ms=None):
         now = self.clock()
-        if fill_ms is not None:
-            activation = fill_ms + request["delay_ms"]
-            if now < activation:
-                self.next_activation_ms = activation
-                return "awaiting_native_activation"
+        if fill_ms is not None and self._await_fill_activation(request, fill_ms, now):
+            return "awaiting_native_activation"
         expiry = decision + request["delay_ms"] + request["ttl_ms"]
         if now >= expiry and request.get("execution") != "aggressive":
             return "expired_native_intent"
@@ -413,8 +422,8 @@ async def run(runtime, poll_seconds, stopped=None):
                 LOG.warning("Leo increases deferred (%s)", error)
             except (UsdMObservationError, transient, ValueError) as error:
                 LOG.warning("Leo step deferred (%s)", type(error).__name__)
-            if runtime.next_root_check_ms is not None:
-                wait_seconds = min(wait_seconds, max(0, (runtime.next_root_check_ms - clock_ms()) / 1000))
+            if runtime.next_order_check_ms is not None:
+                wait_seconds = min(wait_seconds, max(0, (runtime.next_order_check_ms - clock_ms()) / 1000))
             await pause(wait_seconds)
     finally:
         feed.cancel()

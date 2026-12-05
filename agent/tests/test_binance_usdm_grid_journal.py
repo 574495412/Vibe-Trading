@@ -738,7 +738,7 @@ def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path
     window.add(BookQuote(current - 1, 2, D("59.996"), D("59.997")))
     with pytest.raises(ccxt.RequestTimeout):
         runtime.tick(current, window)
-    assert runtime.next_root_check_ms == boundary + 1100
+    assert runtime.next_order_check_ms == boundary + 1100
     root, = [fields for method, _, fields in requests if method == "POST"]
     assert (root["timeInForce"], root["quantity"], root["price"]) == ("GTC", "0.13", "59.999")
     report(venue, root, 569, "PARTIALLY_FILLED", "0.04", [(1, "0.04")])
@@ -746,7 +746,7 @@ def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path
     venue.trades[569][0]["time"] = current + 1
     current = boundary + 1100
     assert runtime.tick(current, window) == "canceled_buy"
-    assert runtime.next_root_check_ms == current
+    assert runtime.next_order_check_ms == current
     with pytest.raises(ccxt.RequestTimeout):
         runtime.tick(current, window)
     if scenario == "normal":
@@ -817,6 +817,86 @@ def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path
     assert posted[-1]["price"] == "59.099" and posted[-1]["quantity"] == "0.18"
 
 
+@pytest.mark.parametrize("scenario", ["released", "still_working", "late_fill", "lost_ack"])
+def test_leo_replaces_reduction_from_fresh_inventory_after_cancel(tmp_path, monkeypatch, demo, scenario):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    from leo_runtime import LeoVenueRuntime, QuoteWindow
+
+    ccxt, venue, config, requests = demo
+    venue.demo_cancel_execution = None
+    path = tmp_path / "replacement.sqlite3"
+    journal = UsdMGridJournal(path, config, SYMBOL)
+    fill_clock = 1796402701200
+    now = fill_clock + 99
+    orders = (
+        (intent("root", "BUY", "0.13"), 801, "FILLED", "0.13", [(1, "0.13")]),
+        ({**intent("take", "SELL", "0.13"), "price": "60.900"}, 802, "NEW", "0", []),
+        ({**intent("add", "BUY", "0.18"), "price": "59.100"}, 803, "FILLED", "0.18", [(2, "0.18")]),
+    )
+    for order, broker, status, executed, fills in orders:
+        journal.record_intent(order, known_order_id=broker)
+        report(venue, order, broker, status, executed, fills)
+        for fill in venue.trades[broker]:
+            fill["time"] = fill_clock - 1000 if broker == 801 else fill_clock
+        journal.reconcile(order["newClientOrderId"])
+    venue.position = "0.31"
+    venue.entry_price = str((D("0.13") * D(60) + D("0.18") * D("59.1")) / D("0.31"))
+    filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
+               "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
+               "MIN_NOTIONAL": {"notional": "5"}}
+    runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: now, entries_paused=True)
+    quotes = QuoteWindow()
+    assert runtime.tick(now, quotes) == "awaiting_native_activation"
+    assert runtime.next_activation_ms == fill_clock + 100
+    assert all(method == "GET" for method, _, _ in requests)
+
+    fetch = ccxt.binanceusdm.fetch
+
+    def cancel_response(client, url, method="GET", headers=None, body=None):
+        response = fetch(client, url, method, headers, body)
+        if method != "DELETE":
+            return response
+        if scenario == "still_working":
+            venue.responses["take"]["status"] = "NEW"
+        if scenario in {"late_fill", "lost_ack"}:
+            report(venue, orders[1][0], 802, "CANCELED", "0.02", [(3, "0.02")])
+            venue.trades[802][0]["time"] = now
+            venue.position = "0.29"
+        if scenario == "lost_ack":
+            raise ccxt.RequestTimeout("cancel acknowledgement lost")
+        return response
+
+    monkeypatch.setattr(ccxt.binanceusdm, "fetch", cancel_response)
+    now += 1
+    if scenario == "lost_ack":
+        with pytest.raises(ccxt.RequestTimeout):
+            runtime.tick(now, quotes)
+        assert runtime.next_order_check_ms is None
+        reopened = UsdMGridJournal(path, config, SYMBOL)
+        runtime = LeoVenueRuntime(reopened, filters, lambda: D("200"), clock=lambda: now, entries_paused=True)
+    else:
+        assert runtime.tick(now, quotes) == "replacing_reduction"
+        assert runtime.next_order_check_ms == (None if scenario == "still_working" else now)
+    assert [method for method, _, _ in requests if method != "GET"] == ["DELETE"]
+    if scenario == "still_working":
+        assert not journal.order("take").released
+        return
+
+    if scenario in {"late_fill", "lost_ack"}:
+        assert runtime.tick(now, quotes) == "awaiting_native_activation"
+        assert runtime.next_activation_ms == now + 100
+        now += 100
+    with pytest.raises(ccxt.RequestTimeout, match="accepted before"):
+        runtime.tick(now, quotes)
+    holding = "holding_grid" if scenario == "released" else "holding_partial_reduction"
+    assert runtime.tick(now, quotes) == holding
+    posted, = [fields for method, _, fields in requests if method == "POST"]
+    assert posted["quantity"] == ("0.31" if scenario == "released" else "0.29")
+    assert posted["reduceOnly"] == "true"
+    assert posted["price"] == "60.367"
+    assert journal.order("take").released
+
+
 @pytest.mark.parametrize("cross_during_reconciliation", [False, True])
 def test_leo_run_checks_aggressive_root_on_native_deadline(monkeypatch, cross_during_reconciliation):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
@@ -843,12 +923,12 @@ def test_leo_run_checks_aggressive_root_on_native_deadline(monkeypatch, cross_du
         nonlocal current
         tick_times.append(now)
         if len(tick_times) == 1:
-            runtime.next_root_check_ms = start + 500
+            runtime.next_order_check_ms = start + 500
             return "submitted_primary"
         if len(tick_times) == 2:
-            runtime.next_root_check_ms = now
+            runtime.next_order_check_ms = now
             return "canceled_buy"
-        runtime.next_root_check_ms = None
+        runtime.next_order_check_ms = None
         if len(tick_times) == 3:
             if cross_during_reconciliation:
                 current = next_boundary + 50
@@ -856,7 +936,7 @@ def test_leo_run_checks_aggressive_root_on_native_deadline(monkeypatch, cross_du
         stopped.set()
         return "submitted_primary"
 
-    runtime = SimpleNamespace(tick=tick, next_root_check_ms=None)
+    runtime = SimpleNamespace(tick=tick, next_order_check_ms=None)
     monkeypatch.setattr(leo_runtime, "stream_quotes", stream)
     monkeypatch.setattr(leo_runtime, "clock_ms", lambda: current)
     asyncio.run(leo_runtime.run(runtime, poll_seconds=1, stopped=SimulatedClock()))
@@ -910,7 +990,7 @@ def test_leo_falls_back_only_after_confirmed_unsent_expiry(tmp_path, monkeypatch
         assert runtime.tick(current, QuoteWindow()) == "root_already_handled"
         assert not any(method == "POST" for method, _, _ in requests)
         return
-    assert runtime.next_root_check_ms == current or scenario == "late_reconcile"
+    assert runtime.next_order_check_ms == current or scenario == "late_reconcile"
     with pytest.raises(ccxt.RequestTimeout):
         runtime.tick(current, QuoteWindow())
     fallback, = [fields for method, _, fields in requests if method == "POST"]
