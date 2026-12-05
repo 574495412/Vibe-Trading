@@ -423,8 +423,33 @@ class UsdMGridJournal:
                 send = admitted
         if send:
             # If delivery is uncertain, keep the same client ID reserved and recover by signed reads.
-            exchange.fapiprivate_post_order({**fields, "newOrderRespType": "ACK"})
+            try:
+                exchange.fapiprivate_post_order({**fields, "newOrderRespType": "ACK"})
+            except sdk._require_ccxt().OrderNotFillable as error:
+                if fields["timeInForce"] != "GTX" or not self._is_post_only_rejection(error):
+                    raise
+                self._record_post_only_rejection(client_id)
         return self.reconcile(client_id)
+
+    @staticmethod
+    def _is_post_only_rejection(error):
+        # CCXT preserves the exchange's JSON response after its exchange ID.
+        try:
+            payload = json.loads(str(error).partition(" ")[2])
+        except json.JSONDecodeError:
+            return False
+        return isinstance(payload, dict) and payload.get("code") == -5022
+
+    def _record_post_only_rejection(self, client_id):
+        with self._transaction(write=True) as db:
+            order = self._order(db, client_id)
+            if order.status != "SUBMITTING" or order.broker_order_id is not None or order.fills:
+                raise UsdMObservationError("Post-only rejection conflicts with the grid order journal")
+            context = {**(order.strategy_state or {}), "binance_rejection_code": "-5022"}
+            payload = _intent_payload(dict(order.intent), context, order.cancel_requested_at_ms)
+            db.execute("UPDATE orders SET status = 'REJECTED', released = 1, intent = ? WHERE client_id = ?",
+                       (json.dumps(payload, sort_keys=True), client_id))
+            db.execute("UPDATE grid_state SET revision = revision + 1 WHERE singleton = 1")
 
     def cancel_demo_limit(self, client_id: str, *, requested_at_ms: int | None = None) -> GridOrderRecord:
         """Cancel a venue-confirmed owned demo order and verify any final fills."""

@@ -128,8 +128,8 @@ class LeoVenueRuntime:
                     self._expire_unsent(order, observed, recorded_expiry=expiry is not None)
                     return "expired_unsent"
                 self._watch_root_deadline(order, observed)
-                journal.submit_limit(client)
-                return "submitted_staged"
+                submitted = journal.submit_limit(client)
+                return "post_only_rejected" if submitted.status == "REJECTED" else "submitted_staged"
         verified, history = journal.startup_with_history()
         working = {order.intent["side"]: order for order in history if not order.released}
         buy, sell = working.get("BUY"), working.get("SELL")
@@ -285,8 +285,8 @@ class LeoVenueRuntime:
             self._expire_unsent(order, now, recorded_expiry=True)
             return "expired_unsent"
         self._watch_root_deadline(order, now)
-        self.journal.submit_limit(order.intent["newClientOrderId"])
-        return f"submitted_{role}"
+        submitted = self.journal.submit_limit(order.intent["newClientOrderId"])
+        return "post_only_rejected" if submitted.status == "REJECTED" else f"submitted_{role}"
 
 
 async def stream_quotes(window):
@@ -328,7 +328,7 @@ async def run(runtime, poll_seconds, stopped=None):
                 if result == "awaiting_native_boundary":
                     now = clock_ms()
                     next_boundary = (now // FIVE_MINUTES_MS + 1) * FIVE_MINUTES_MS
-                    await pause(max(0, (next_boundary - now) / 1000 - poll_seconds))
+                    await pause(max(0, (next_boundary - now) / 1000))
                     continue
                 if result == "awaiting_native_clock":
                     now = clock_ms()

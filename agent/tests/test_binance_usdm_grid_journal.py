@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, closing
 from dataclasses import replace
 from decimal import Decimal
+import json
 from pathlib import Path
 import os
 from select import select
@@ -51,6 +52,7 @@ class Venue:
         self.margin_type = "CROSSED"
         self.auto_add_margin = False
         self.demo_cancel_execution = "0.52"
+        self.new_order_error = None
 
     def fapiprivate_get_order(self, query):
         try:
@@ -273,6 +275,10 @@ def _signed_venue(monkeypatch, *, demo):
         path = parsed.path
         if path == "/fapi/v1/order":
             if method == "POST":
+                if venue.new_order_error is not None:
+                    error = {"code": venue.new_order_error, "msg": "fixture order response"}
+                    client.handle_errors(400, "Bad Request", url, method, {}, json.dumps(error), error, headers, body)
+                    raise AssertionError("The Binance error response should raise a CCXT exception")
                 report(venue, fields, 569 + len(venue.responses), "NEW", "0")
                 raise ccxt.RequestTimeout("accepted before the response was lost")
             if method == "DELETE":
@@ -438,6 +444,42 @@ def test_leo_checks_submit_deadline_after_signed_balance(tmp_path, monkeypatch, 
             assert not any(method == "POST" for method, _, _ in requests)
             journal.abandon_unsent(client_id, expired_at_ms=current)
             assert journal.order(client_id).strategy_state["runtime_expired_unsent"] == "true"
+
+
+@pytest.mark.parametrize("error_code", [-5022, -5021, -1007])
+def test_only_confirmed_post_only_rejection_releases_order(tmp_path, monkeypatch, error_code):
+    ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
+    venue.new_order_error = error_code
+    wallet = margin_account_scope("mainnet", "mainnet-shared-venue-alias")
+    ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3", wallet, "mainnet")
+    admission = GridMarginAdmission(ledger, lambda _: D("0.10"))
+    path = tmp_path / "grid.sqlite3"
+    journal = UsdMGridJournal(path, config, SYMBOL, enable_leo_mainnet=True, margin_admission=admission)
+    client_id = "leo-" + "6" * 28
+    journal.record_intent({**intent(client_id, "BUY", "0.55"), "timeInForce": "GTX"})
+    with ledger.hold_incumbent_hype_route():
+        if error_code != -5022:
+            with pytest.raises(ccxt.BaseError):
+                journal.submit_limit(client_id)
+            assert journal.order(client_id).status == "SUBMITTING"
+            assert ledger.pending_client_id("leo", SYMBOL) == client_id
+            return
+
+        rejected = journal.submit_limit(client_id)
+        assert rejected.released and rejected.status == "REJECTED"
+        assert rejected.broker_order_id is None and rejected.executed == D("0")
+        assert rejected.strategy_state["binance_rejection_code"] == "-5022"
+        assert ledger.pending_client_id("leo", SYMBOL) is None
+
+        reopened = UsdMGridJournal(path, config, SYMBOL, enable_leo_mainnet=True, margin_admission=admission)
+        assert reopened.recover_pending_orders() == ()
+        assert reopened.submit_limit(client_id) == rejected
+        next_id = "leo-" + "8" * 28
+        reopened.record_intent({**intent(next_id, "BUY", "0.55"), "timeInForce": "GTX"})
+        venue.new_order_error = None
+        with pytest.raises(ccxt.RequestTimeout):
+            reopened.submit_limit(next_id)
+    assert [params["newClientOrderId"] for method, _, params in requests if method == "POST"] == [client_id, next_id]
 
 
 def test_hype_route_releases_on_incumbent_process_exit(tmp_path):
@@ -739,6 +781,8 @@ def test_leo_run_checks_aggressive_root_on_native_deadline(monkeypatch):
             runtime.next_root_check_ms = now
             return "canceled_buy"
         runtime.next_root_check_ms = None
+        if len(tick_times) == 3:
+            return "awaiting_native_boundary"
         stopped.set()
         return "submitted_primary"
 
@@ -746,7 +790,7 @@ def test_leo_run_checks_aggressive_root_on_native_deadline(monkeypatch):
     monkeypatch.setattr(leo_runtime, "stream_quotes", stream)
     monkeypatch.setattr(leo_runtime, "clock_ms", lambda: current)
     asyncio.run(leo_runtime.run(runtime, poll_seconds=1, stopped=SimulatedClock()))
-    assert tick_times == [start, start + 500, start + 500]
+    assert tick_times == [start, start + 500, start + 500, start + 299_400]
 
 
 @pytest.mark.parametrize("scenario", ["late_reconcile", "restart_after_expiry", "abandoned"])
