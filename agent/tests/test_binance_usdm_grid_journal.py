@@ -707,6 +707,61 @@ def test_leo_run_checks_aggressive_root_on_native_deadline(monkeypatch):
     assert tick_times == [start, start + 500, start + 500]
 
 
+@pytest.mark.parametrize("scenario", ["late_reconcile", "restart_after_expiry", "abandoned"])
+def test_leo_falls_back_only_after_confirmed_unsent_expiry(tmp_path, monkeypatch, demo, scenario):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    from leo_binance_order_preflight import leo_client_order_id
+    from leo_runtime import BookQuote, LeoVenueRuntime, QuoteWindow
+
+    ccxt, _, config, requests = demo
+    path = tmp_path / "runtime.sqlite3"
+    journal = UsdMGridJournal(path, config, SYMBOL)
+    boundary = 1796402700000
+    decision = boundary + 600
+    deadline = boundary + 1100
+    original_id = leo_client_order_id(f"live:{boundary}:root", 0)
+    current = deadline if scenario == "late_reconcile" else decision
+    filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
+               "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
+               "MIN_NOTIONAL": {"notional": "5"}}
+    runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current)
+    window = QuoteWindow()
+    window.add(BookQuote(boundary - 1, 1, D("60.000"), D("60.001")))
+    window.add(BookQuote(decision - 1, 2, D("59.996"), D("59.997")))
+
+    if scenario == "late_reconcile":
+        assert runtime.tick(decision, window) == "expired_unsent"
+    else:
+        with monkeypatch.context() as interrupted:
+            def stop_before_network(_client):
+                raise RuntimeError("stopped after durable staging")
+
+            interrupted.setattr(journal, "submit_limit", stop_before_network)
+            with pytest.raises(RuntimeError, match="durable staging"):
+                runtime.tick(decision, window)
+        if scenario == "abandoned":
+            journal.abandon_unsent(original_id)
+
+    current = deadline
+    journal = UsdMGridJournal(path, config, SYMBOL)
+    runtime = LeoVenueRuntime(journal, filters, lambda: D("999"), clock=lambda: current)
+    if scenario == "restart_after_expiry":
+        assert runtime.tick(current, QuoteWindow()) == "expired_unsent"
+    assert not any(method == "POST" for method, _, _ in requests)
+    original = journal.order(original_id)
+    assert original.released and original.broker_order_id is None
+    if scenario == "abandoned":
+        assert runtime.tick(current, QuoteWindow()) == "root_already_handled"
+        assert not any(method == "POST" for method, _, _ in requests)
+        return
+    assert runtime.next_root_check_ms == current or scenario == "late_reconcile"
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, QuoteWindow())
+    fallback, = [fields for method, _, fields in requests if method == "POST"]
+    assert (fallback["price"], fallback["quantity"], fallback["timeInForce"]) == ("59.999", "0.13", "GTX")
+    assert fallback["newClientOrderId"] == leo_client_order_id(original_id + ":fallback", 0)
+
+
 def test_demo_signed_transport_recovers_lost_ack_partial_fill_and_cancel(tmp_path, demo):
     ccxt, venue, config, requests = demo
     path = tmp_path / "demo.sqlite3"

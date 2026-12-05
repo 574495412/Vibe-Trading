@@ -227,7 +227,7 @@ class UsdMGridJournal:
                 return None
             return self._order(db, client_id)
 
-    def abandon_unsent(self, client_id: str) -> None:
+    def abandon_unsent(self, client_id: str, *, expired_at_ms: int | None = None) -> None:
         """Expire a local staged intent that has no submission claim."""
         with self._transaction(write=True) as db:
             order = self._order(db, client_id)
@@ -238,7 +238,16 @@ class UsdMGridJournal:
                     or (admission is not None and order.intent["side"] == "BUY"
                         and admission.reservations.pending_client_id("leo", self.symbol) == client_id)):
                 raise UsdMObservationError("Cannot abandon an intent that may have reached Binance")
-            db.execute("UPDATE orders SET status = 'UNSENT_EXPIRED', released = 1 WHERE client_id = ?", (client_id,))
+            state = order.strategy_state
+            if expired_at_ms is not None:
+                state = dict(state or {})
+                expiry = state.get("runtime_expiry_ms")
+                if type(expired_at_ms) is not int or expiry is None or expired_at_ms < int(expiry):
+                    raise UsdMObservationError("The staged intent has not reached its recorded runtime expiry")
+                state["runtime_expired_unsent"] = "true"
+            intent = _intent_payload(dict(order.intent), state, order.cancel_requested_at_ms)
+            db.execute("UPDATE orders SET status = 'UNSENT_EXPIRED', released = 1, intent = ? WHERE client_id = ?",
+                       (json.dumps(intent, sort_keys=True), client_id))
             db.execute("UPDATE grid_state SET revision = revision + 1 WHERE singleton = 1")
 
     def record_intent(self, intent: Mapping[str, str], *, known_order_id: int | None = None,

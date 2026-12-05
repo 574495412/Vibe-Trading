@@ -122,11 +122,12 @@ class LeoVenueRuntime:
                 if self.entries_paused and order.intent["side"] == "BUY":
                     journal.abandon_unsent(client)
                     return "paused_unsent_buy"
-                expiry = int((order.strategy_state or {}).get("runtime_expiry_ms", now))
-                if now >= expiry:
-                    journal.abandon_unsent(client)
+                expiry = (order.strategy_state or {}).get("runtime_expiry_ms")
+                observed = self.clock()
+                if expiry is None or observed >= int(expiry):
+                    self._expire_unsent(order, observed, recorded_expiry=expiry is not None)
                     return "expired_unsent"
-                self._watch_root_deadline(order, now)
+                self._watch_root_deadline(order, observed)
                 journal.submit_limit(client)
                 return "submitted_staged"
         verified, history = journal.startup_with_history()
@@ -175,6 +176,12 @@ class LeoVenueRuntime:
             if now < deadline:
                 self.next_root_check_ms = deadline
 
+    def _expire_unsent(self, order, observed, *, recorded_expiry):
+        self.journal.abandon_unsent(order.intent["newClientOrderId"],
+                                    expired_at_ms=observed if recorded_expiry else None)
+        if recorded_expiry and (order.strategy_state or {}).get("phase") == "aggressive_root":
+            self.next_root_check_ms = observed
+
     def _should_cancel_buy(self, buy, now):
         state = buy.strategy_state or {}
         if state.get("phase") != "aggressive_root":
@@ -209,7 +216,9 @@ class LeoVenueRuntime:
     def _continue_root(self, position, history, engine, now):
         last = next((order for order in reversed(history) if order.intent["side"] == "BUY"), None)
         phase = (last.strategy_state or {}) if last else {}
-        if (phase.get("phase") != "aggressive_root" or last.status not in {"CANCELED", "EXPIRED"}
+        expired_locally = (last is not None and last.status == "UNSENT_EXPIRED"
+                           and phase.get("runtime_expired_unsent") == "true")
+        if (phase.get("phase") != "aggressive_root" or not (expired_locally or last.status in {"CANCELED", "EXPIRED"})
                 or (last.executed and not position.quantity)
                 or not int(phase["fallback_ms"]) <= now < int(phase["passive_expiry_ms"])):
             return "root_already_handled"
@@ -261,7 +270,7 @@ class LeoVenueRuntime:
                 self.next_activation_ms = activation
                 return "awaiting_native_activation"
         expiry = decision + request["delay_ms"] + request["ttl_ms"]
-        if now >= expiry:
+        if now >= expiry and request.get("execution") != "aggressive":
             return "expired_native_intent"
         if role == "primary":
             quantity = Decimal(str(request["target_quantity"])) - position.quantity
@@ -271,6 +280,10 @@ class LeoVenueRuntime:
                                   decision_ms=decision, order_sequence=0, namespace=namespace,
                                   runtime_expiry_ms=expiry,
                                   continues_root=continues_root)
+        now = self.clock()
+        if now >= expiry:
+            self._expire_unsent(order, now, recorded_expiry=True)
+            return "expired_unsent"
         self._watch_root_deadline(order, now)
         self.journal.submit_limit(order.intent["newClientOrderId"])
         return f"submitted_{role}"
