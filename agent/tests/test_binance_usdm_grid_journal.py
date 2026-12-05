@@ -625,6 +625,37 @@ def test_leo_root_requires_the_exact_completed_minute_available_at_its_decision(
         assert request is None
 
 
+@pytest.mark.parametrize(("trade_offset", "event_offset", "receipt_offset", "available"), [
+    (-35, -22, -20, True),
+    (-3100, -3000, -1000, False),
+    (-50, 4, -3, False),
+    (-1, 0, 1, False),
+])
+def test_leo_requires_a_fresh_ask_on_both_venue_clocks_and_receipt(monkeypatch, trade_offset, event_offset,
+                                                               receipt_offset, available):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    from leo_partial_signal_engine import SignalEngine
+    from leo_runtime import BookQuote, ClosedMinute, QuoteWindow, native_root
+
+    boundary = 1796402700000
+    decision = boundary + 600
+    payload = {"e": "bookTicker", "s": SYMBOL, "u": 5, "b": "59.498", "a": "59.499",
+               "T": decision + trade_offset, "E": decision + event_offset}
+    parsed = BookQuote.parse(payload, decision + receipt_offset)
+    window = QuoteWindow()
+    window.add(parsed)
+    ask = window.at(decision)
+    assert (ask is not None) == available
+    closed = ClosedMinute(boundary, boundary + 80, boundary + 100, D("59.500"))
+    _, request = native_root(SignalEngine(), boundary, closed, ask, D("200"))
+    if available:
+        assert request["execution"] == "aggressive"
+        assert request["root_quote_receipt"]["ask_transaction_ms"] == str(payload["T"])
+        assert request["root_quote_receipt"]["ask_event_ms"] == str(payload["E"])
+    else:
+        assert request is None
+
+
 @pytest.mark.parametrize("scenario", ["adjacent", "gap", "reconnect", "late", "non_market", "confirmed", "conflict",
                                       "different_trade_id"])
 def test_leo_uses_trade_boundary_only_when_market_trades_are_causally_adjacent(monkeypatch, scenario):
@@ -780,7 +811,8 @@ def test_leo_runtime_retains_trade_close_proof_after_lost_acknowledgement(tmp_pa
                "MIN_NOTIONAL": {"notional": "5"}}
     runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current)
     quotes = QuoteWindow()
-    quotes.add(BookQuote(current - 5, 1, D("59.998"), D("59.999")))
+    quotes.add(BookQuote.parse({"e": "bookTicker", "s": SYMBOL, "u": 1, "b": "59.998", "a": "59.999",
+                               "T": current - 20, "E": current - 18}, current - 5))
     quotes.add_trade(PublicTrade(21, boundary - 3, boundary - 2, boundary + 10, D("60.000"), True))
     quotes.add_trade(PublicTrade(22, boundary + 1, boundary + 2, boundary + 20, D("59.998"), True))
 
@@ -792,6 +824,8 @@ def test_leo_runtime_retains_trade_close_proof_after_lost_acknowledgement(tmp_pa
     assert restored.strategy_state["root_quote_source"] == "adjacent_public_trades"
     assert restored.strategy_state["root_quote_previous_trade_id"] == "21"
     assert restored.strategy_state["root_quote_next_trade_id"] == "22"
+    assert restored.strategy_state["root_quote_ask_transaction_ms"] == str(current - 20)
+    assert restored.strategy_state["root_quote_ask_event_ms"] == str(current - 18)
     assert restored.strategy_state["phase"] == "aggressive_root"
 
 

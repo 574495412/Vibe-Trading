@@ -51,6 +51,8 @@ class BookQuote:
     update_id: int
     bid: Decimal
     ask: Decimal
+    transaction_ms: int | None = None
+    event_ms: int | None = None
 
     @classmethod
     def parse(cls, payload, received_ms):
@@ -59,9 +61,15 @@ class BookQuote:
         bid, ask = (nonnegative_decimal(payload[key]) for key in ("b", "a"))
         if type(payload.get("u")) is not int or not ZERO < bid < ask:
             raise ValueError("Invalid HYPEUSDT top of book")
-        if type(payload.get("T")) is not int or abs(received_ms - payload["T"]) > QUOTE_FRESH_MS:
+        transaction_ms, event_ms = payload.get("T"), payload.get("E")
+        if (type(transaction_ms) is not int or type(event_ms) is not int or not 0 < transaction_ms <= event_ms
+                or abs(received_ms - transaction_ms) > QUOTE_FRESH_MS):
             raise ValueError("HYPEUSDT book timestamp is stale or the host clock is out of sync")
-        return cls(received_ms, payload["u"], bid, ask)
+        return cls(received_ms, payload["u"], bid, ask, transaction_ms, event_ms)
+
+    def available_at(self, decision_ms):
+        clocks = (self.received_ms, self.transaction_ms, self.event_ms)
+        return all(0 <= decision_ms - clock <= QUOTE_FRESH_MS for clock in clocks if clock is not None)
 
 
 @dataclass(frozen=True)
@@ -205,7 +213,7 @@ class QuoteWindow:
 
     def at(self, decision_ms):
         return next((quote for quote in reversed(self.quotes)
-                     if 0 <= decision_ms - quote.received_ms <= QUOTE_FRESH_MS), None)
+                     if quote.available_at(decision_ms)), None)
 
 
 def native_root(engine, boundary_ms, closed_minute, arrival_quote, equity):
@@ -216,7 +224,7 @@ def native_root(engine, boundary_ms, closed_minute, arrival_quote, equity):
     if (closed_minute is None or not closed_minute.available_at(boundary_ms, decision_ms)
             or arrival_quote is None):
         return decision_ms, None
-    if not 0 <= decision_ms - arrival_quote.received_ms <= QUOTE_FRESH_MS:
+    if not arrival_quote.available_at(decision_ms):
         raise ValueError("The HYPEUSDT ask is outside the native decision window")
     frame = pd.DataFrame({"root_quote_boundary": [float(closed_minute.close)],
                           "root_ask_at_arrival": [float(arrival_quote.ask)]}, index=[point])
@@ -236,6 +244,9 @@ def native_root(engine, boundary_ms, closed_minute, arrival_quote, equity):
             "ask_update_id": str(arrival_quote.update_id),
             "ask_received_ms": str(arrival_quote.received_ms),
         }
+        if arrival_quote.transaction_ms is not None and arrival_quote.event_ms is not None:
+            request["root_quote_receipt"].update(ask_transaction_ms=str(arrival_quote.transaction_ms),
+                                                ask_event_ms=str(arrival_quote.event_ms))
         if closed_minute.trade_boundary is not None:
             previous, current = closed_minute.trade_boundary
             request["root_quote_receipt"].update(
@@ -389,7 +400,7 @@ class LeoVenueRuntime:
 
     @staticmethod
     def _is_resting_buy(order, quote, now):
-        return (quote is not None and 0 <= now - quote.received_ms <= QUOTE_FRESH_MS
+        return (quote is not None and quote.available_at(now)
                 and Decimal(order.intent["price"]) < quote.ask)
 
     def _retry_rejected_root(self, previous, root_id, quote, *, reduction=None):
