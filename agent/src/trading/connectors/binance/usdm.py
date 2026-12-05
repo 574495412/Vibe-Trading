@@ -13,13 +13,14 @@ import hashlib
 import json
 import math
 from typing import Any
-from urllib.parse import urlparse
 
 
 SCHEMA_VERSION = "binance-usdm-account-observation-v1"
 FIDELITY_FLAGS = ["client_observation_time", "sequential_signed_reads"]
 DEFAULT_OBSERVATION_ABSOLUTE_TOLERANCE = 1e-4
 OBSERVATION_RELATIVE_TOLERANCE = 1e-8
+LIVE_REST_HOST = "https://fapi.binance.com"
+DEMO_REST_HOST = "https://demo-fapi.binance.com"
 CloseEnough = Callable[[float, float], bool]
 
 
@@ -27,25 +28,20 @@ class UsdMObservationError(ValueError):
     """Raised when Binance reports an unsupported or incoherent account state."""
 
 
-def assert_exchange_endpoints(exchange: Any) -> None:
-    """Require exact HTTPS base URLs for the two signed USD-M reads."""
+def assert_exchange_endpoints(exchange: Any, *, demo: bool = False, include_order_query: bool = False) -> None:
+    """Require exact HTTPS base URLs for the selected USD-M environment."""
     urls = getattr(exchange, "urls", None)
     api_urls = urls.get("api") if isinstance(urls, Mapping) else None
     expected_paths = {
         "fapiPrivateV2": "/fapi/v2",
         "fapiPrivateV3": "/fapi/v3",
     }
+    if include_order_query:
+        expected_paths["fapiPrivate"] = "/fapi/v1"
+    expected_host = DEMO_REST_HOST if demo else LIVE_REST_HOST
     for endpoint, expected_path in expected_paths.items():
         url = str(api_urls.get(endpoint, "")) if isinstance(api_urls, Mapping) else ""
-        parsed = urlparse(url)
-        if (
-            parsed.scheme != "https"
-            or parsed.hostname != "fapi.binance.com"
-            or parsed.port is not None
-            or parsed.path.rstrip("/") != expected_path
-            or parsed.query
-            or parsed.fragment
-        ):
+        if url not in {expected_host + expected_path, expected_host + expected_path + "/"}:
             raise UsdMObservationError(
                 f"Binance USD-M endpoint '{endpoint}' resolved to unapproved host or path '{url}'."
             )
@@ -56,6 +52,7 @@ def read_account_observation(
     *,
     source_profile: str,
     host: str,
+    profile: str = "live-readonly",
     now: Callable[[], datetime],
     absolute_tolerance: float = DEFAULT_OBSERVATION_ABSOLUTE_TOLERANCE,
 ) -> dict[str, Any]:
@@ -84,7 +81,7 @@ def read_account_observation(
     configuration_hash = _configuration_hash(source_profile, host, absolute_tolerance)
     return {
         "status": "ok",
-        "profile": "live-readonly",
+        "profile": profile,
         "source_profile": source_profile,
         "market_type": "usdm",
         "source": "binance-usdm",

@@ -1,0 +1,443 @@
+"""Drive the native Leo grid with causal HYPE quotes and its signed order journal."""
+
+from argparse import ArgumentParser
+import asyncio
+from collections import deque
+from dataclasses import dataclass
+from decimal import Decimal
+import json
+import logging
+from pathlib import Path
+from threading import Event, Thread
+from time import time_ns
+
+import pandas as pd
+from websockets.asyncio.client import connect
+from websockets.exceptions import WebSocketException
+
+from leo_binance_demo_grid import advance_retained_demo_root, stage_demo_intent
+from leo_binance_order_preflight import NATIVE_SYMBOL, SYMBOL
+from leo_capture_live_book import URL
+from leo_grid_budget import BudgetedLeoSignalEngine
+from leo_grid_journal_resume import resume_verified_grid
+from leo_partial_signal_engine import FIVE_MINUTES_MS, SignalEngine, TICK
+from src.trading.connectors.binance import sdk
+from src.trading.connectors.binance.usdm import UsdMObservationError
+from src.trading.connectors.binance.usdm_grid_journal import GridMarginAdmission, UsdMGridJournal
+from src.trading.connectors.binance.usdm_margin_reservations import (
+    UsdMEntryBudgetExceeded,
+    UsdMSharedMarginReservations,
+    margin_account_scope,
+    verified_available_usdt,
+)
+from src.trading.connectors.binance.usdm_order_recovery import nonnegative_decimal
+
+
+LOG = logging.getLogger(__name__)
+ZERO = Decimal(0)
+QUOTE_FRESH_MS = 3_000
+
+
+def clock_ms():
+    return time_ns() // 1_000_000
+
+
+@dataclass(frozen=True)
+class BookQuote:
+    received_ms: int
+    update_id: int
+    bid: Decimal
+    ask: Decimal
+
+    @classmethod
+    def parse(cls, payload, received_ms):
+        if (payload.get("e"), payload.get("s")) != ("bookTicker", SYMBOL):
+            raise ValueError("Expected an individual HYPEUSDT book ticker")
+        bid, ask = (nonnegative_decimal(payload[key]) for key in ("b", "a"))
+        if type(payload.get("u")) is not int or not ZERO < bid < ask:
+            raise ValueError("Invalid HYPEUSDT top of book")
+        if type(payload.get("T")) is not int or abs(received_ms - payload["T"]) > QUOTE_FRESH_MS:
+            raise ValueError("HYPEUSDT book timestamp is stale or the host clock is out of sync")
+        return cls(received_ms, payload["u"], bid, ask)
+
+
+class QuoteWindow:
+    def __init__(self):
+        self.quotes = deque()
+
+    def add(self, quote):
+        if self.quotes and quote.update_id <= self.quotes[-1].update_id:
+            return
+        self.quotes.append(quote)
+        cutoff = quote.received_ms - 2 * QUOTE_FRESH_MS
+        while self.quotes[0].received_ms < cutoff:
+            self.quotes.popleft()
+
+    def at(self, decision_ms):
+        return next((quote for quote in reversed(self.quotes)
+                     if 0 <= decision_ms - quote.received_ms <= QUOTE_FRESH_MS), None)
+
+
+def native_root(engine, boundary_ms, boundary_quote, arrival_quote, equity):
+    """Run the existing native root callback with only quotes received by its decision."""
+    point = pd.Timestamp(boundary_ms, unit="ms", tz="UTC")
+    delay = engine.root_delay_ms(boundary_ms)
+    decision_ms = boundary_ms + delay
+    if boundary_quote is None or arrival_quote is None:
+        return decision_ms, None
+    if not (0 <= boundary_ms - boundary_quote.received_ms <= QUOTE_FRESH_MS
+            and 0 <= decision_ms - arrival_quote.received_ms <= QUOTE_FRESH_MS):
+        raise ValueError("Book observations are outside the native decision window")
+    frame = pd.DataFrame({"root_quote_boundary": [float(boundary_quote.bid)],
+                          "root_ask_at_arrival": [float(arrival_quote.ask)]}, index=[point])
+    scores = engine.generate({NATIVE_SYMBOL: frame})
+    response = engine.select_hedge_tape_clock_orders(
+        scores, {"positions": {}, "equity": equity}, pd.Timestamp(decision_ms, unit="ms", tz="UTC"),
+    )
+    return decision_ms, response.get(NATIVE_SYMBOL, {}).get("LONG", {}).get("primary")
+
+
+class LeoVenueRuntime:
+    """Reconcile venue fills before applying one native order action."""
+
+    def __init__(self, journal, filters, equity, *, clock=clock_ms, entries_paused=False,
+                 new_signal_engine=SignalEngine):
+        self.journal, self.filters, self.equity = journal, filters, equity
+        self.clock = clock
+        self.entries_paused = entries_paused
+        self.new_signal_engine = new_signal_engine
+        self.increases_after_ms = 0
+
+    def tick(self, now, quotes):
+        journal = self.journal
+        allow_increases = not self.entries_paused and now >= self.increases_after_ms
+        for order in journal.recover_pending_orders():
+            if order.status == "SUBMITTING":
+                return "awaiting_owned_receipt"
+            if order.status == "UNKNOWN" and order.broker_order_id is None:
+                client = order.intent["newClientOrderId"]
+                if self.entries_paused and order.intent["side"] == "BUY":
+                    journal.abandon_unsent(client)
+                    return "paused_unsent_buy"
+                expiry = int((order.strategy_state or {}).get("runtime_expiry_ms", now))
+                if now >= expiry:
+                    journal.abandon_unsent(client)
+                    return "expired_unsent"
+                journal.submit_limit(client)
+                return "submitted_staged"
+        verified, history = journal.startup_with_history()
+        working = {order.intent["side"]: order for order in history if not order.released}
+        buy, sell = working.get("BUY"), working.get("SELL")
+        tail = max(((fill, order) for order in history for fill in order.fills), default=None,
+                   key=lambda pair: (pair[0].timestamp_ms, pair[0].trade_id))
+        if buy and (self.entries_paused or (not verified.quantity and buy.executed) or self._should_cancel_buy(buy, now)):
+            journal.cancel_limit(buy.intent["newClientOrderId"], requested_at_ms=now)
+            return "canceled_buy"
+        if sell and not verified.quantity:
+            journal.cancel_limit(sell.intent["newClientOrderId"], requested_at_ms=now)
+            return "canceled_reduction"
+        if tail and tail[1].intent["side"] == "SELL" and buy:
+            if tail[0].timestamp_ms >= int((buy.strategy_state or {}).get("runtime_decision_ms", 0)):
+                journal.cancel_limit(buy.intent["newClientOrderId"], requested_at_ms=now)
+                return "canceled_entry_after_reduction"
+
+        engine = self.new_signal_engine()
+        engine.arrival_ask = pd.Series(dtype=float)
+        if verified.quantity:
+            phase = (buy.strategy_state or {}) if buy else {}
+            if (allow_increases and phase.get("phase") == "aggressive_root" and buy.executed
+                    and now >= int(phase["passive_expiry_ms"])):
+                advance_retained_demo_root(journal, engine, buy.intent["newClientOrderId"], self.filters,
+                                           at_ms=now, record_runtime_expiry=True)
+                return "advanced_retained_root"
+            resume_verified_grid(verified, history, engine, resume_at_ms=now, repair_working_orders=True)
+            return self._manage_position(verified, history, engine, buy, sell, tail, now, allow_increases)
+        if buy:
+            return "holding_entry"
+        if not allow_increases:
+            return "holding_entry_guard"
+        return self._place_root(verified, history, engine, now, quotes)
+
+    def _should_cancel_buy(self, buy, now):
+        state = buy.strategy_state or {}
+        if state.get("phase") != "aggressive_root":
+            return now >= int(state.get("runtime_expiry_ms", now + 1))
+        if now < int(state["fallback_ms"]):
+            return False
+        remainder = Decimal(buy.intent["quantity"]) - buy.executed
+        return not (buy.executed and remainder * Decimal(buy.intent["price"]) < Decimal(state["replacement_minimum"]))
+
+    def _place_root(self, position, history, engine, now, quotes):
+        boundary = now - now % FIVE_MINUTES_MS
+        decision = boundary + engine.root_delay_ms(boundary)
+        if now < decision:
+            return "awaiting_native_clock"
+        prefix = f"live:{boundary}:root"
+        if any(int((order.strategy_state or {}).get("runtime_decision_ms", 0)) == decision for order in history):
+            return self._continue_root(position, history, engine, now)
+        if now >= decision + QUOTE_FRESH_MS:
+            return "awaiting_native_boundary"
+        before, at = quotes.at(boundary), quotes.at(decision)
+        if before is None or at is None:
+            return "awaiting_causal_quote"
+        decision, request = native_root(engine, boundary, before, at, self.equity())
+        if not request:
+            return "no_native_root"
+        return self._submit(engine, position, request, "primary", decision, prefix)
+
+    def _continue_root(self, position, history, engine, now):
+        last = next((order for order in reversed(history) if order.intent["side"] == "BUY"), None)
+        phase = (last.strategy_state or {}) if last else {}
+        if (phase.get("phase") != "aggressive_root" or last.status not in {"CANCELED", "EXPIRED"}
+                or (last.executed and not position.quantity)
+                or not int(phase["fallback_ms"]) <= now < int(phase["passive_expiry_ms"])):
+            return "root_already_handled"
+        deadline = int(phase["fallback_ms"])
+        engine.symbol = NATIVE_SYMBOL
+        engine.root_fallback = (Decimal(phase["target_size"]), Decimal(phase["fallback_price"]))
+        engine.missing_quote_armed = phase["missing_quote_armed"] == "true"
+        order = engine.select_hedge_tape_clock_orders({}, {"positions": {}}, pd.Timestamp(deadline, unit="ms", tz="UTC"))
+        request = order.get(NATIVE_SYMBOL, {}).get("LONG", {}).get("primary")
+        if not request:
+            raise UsdMObservationError("The original native root fallback could not be recovered")
+        return self._submit(engine, position, request, "primary", deadline,
+                            last.intent["newClientOrderId"] + ":fallback", continues_root=bool(position.quantity))
+
+    def _manage_position(self, position, history, engine, buy, sell, tail, now, allow_increases):
+        journal = self.journal
+        if tail[1].intent["side"] == "SELL" and sell and sell.reserved_reduction == position.quantity:
+            return "holding_partial_reduction"
+        desired = engine.orders_for_position({"size": position.quantity, "entry_price": position.entry_price},
+                                             start_next=not (buy and buy.executed))[NATIVE_SYMBOL]["LONG"]
+        take = desired["resting_reduction"]
+        if sell and (sell.reserved_reduction != position.quantity or Decimal(sell.intent["price"]) != Decimal(str(take["limit_price"]))):
+            journal.cancel_limit(sell.intent["newClientOrderId"], requested_at_ms=now)
+            return "replacing_reduction"
+        if sell is None:
+            return self._submit(engine, position, take, "resting_reduction", now, self._next_namespace(history, tail, "SELL"))
+        if allow_increases and buy is None and desired.get("primary"):
+            last_buy = next((order for order in reversed(history) if order.intent["side"] == "BUY"), None)
+            phase = (last_buy.strategy_state or {}) if last_buy else {}
+            if (phase.get("phase") == "aggressive_root" and last_buy.status == "CANCELED"
+                    and Decimal(last_buy.intent["quantity"]) > last_buy.executed
+                    and now < int(phase["passive_expiry_ms"])):
+                return self._continue_root(position, history, engine, now)
+            return self._submit(engine, position, desired["primary"], "primary", now, self._next_namespace(history, tail, "BUY"))
+        return "holding_grid"
+
+    @staticmethod
+    def _next_namespace(history, tail, side):
+        previous = next((order.intent["newClientOrderId"] for order in reversed(history) if order.intent["side"] == side), "none")
+        return f"live:{tail[0].trade_id}:{side}:{previous}"
+
+    def _submit(self, engine, position, request, role, decision, namespace, *, continues_root=False):
+        expiry = decision + request["delay_ms"] + request["ttl_ms"]
+        if self.clock() >= expiry:
+            return "expired_native_intent"
+        if role == "primary":
+            quantity = Decimal(str(request["target_quantity"])) - position.quantity
+            if quantity * Decimal(str(request["limit_price"])) < Decimal(self.filters["MIN_NOTIONAL"]["notional"]):
+                return "below_venue_minimum"
+        order = stage_demo_intent(self.journal, engine, request, position, self.filters, role=role,
+                                  decision_ms=decision, order_sequence=0, namespace=namespace,
+                                  runtime_expiry_ms=expiry,
+                                  continues_root=continues_root)
+        self.journal.submit_limit(order.intent["newClientOrderId"])
+        return f"submitted_{role}"
+
+
+async def stream_quotes(window):
+    while True:
+        try:
+            async with connect(URL, open_timeout=6, close_timeout=2) as socket:
+                window.quotes.clear()
+                while True:
+                    payload = json.loads(await asyncio.wait_for(socket.recv(), 8))
+                    window.add(BookQuote.parse(payload, clock_ms()))
+        except (OSError, TimeoutError, WebSocketException, ValueError, KeyError) as error:
+            window.quotes.clear()
+            LOG.warning("HYPEUSDT book disconnected (%s)", type(error).__name__)
+            await asyncio.sleep(1)
+
+
+async def run(runtime, poll_seconds, stopped=None):
+    window = QuoteWindow()
+    feed = asyncio.create_task(stream_quotes(window))
+
+    async def pause(seconds):
+        if stopped is None:
+            await asyncio.sleep(seconds)
+        else:
+            await asyncio.to_thread(stopped.wait, seconds)
+
+    try:
+        transient = sdk._require_ccxt().BaseError
+        while stopped is None or not stopped.is_set():
+            try:
+                snapshot = QuoteWindow()
+                snapshot.quotes.extend(window.quotes)
+                result = await asyncio.to_thread(runtime.tick, clock_ms(), snapshot)
+                if not result.startswith(("awaiting_", "holding_")):
+                    LOG.info("Leo %s", result)
+                if result == "awaiting_native_boundary":
+                    now = clock_ms()
+                    next_boundary = (now // FIVE_MINUTES_MS + 1) * FIVE_MINUTES_MS
+                    await pause(max(0, (next_boundary - now) / 1000 - poll_seconds))
+                    continue
+                if result == "awaiting_native_clock":
+                    now = clock_ms()
+                    boundary = now - now % FIVE_MINUTES_MS
+                    decision = boundary + SignalEngine().root_delay_ms(boundary)
+                    await pause(max(0, (decision - now) / 1000))
+                    continue
+            except UsdMEntryBudgetExceeded as error:
+                runtime.increases_after_ms = clock_ms() + 30_000
+                LOG.warning("Leo increases deferred (%s)", error)
+            except (UsdMObservationError, transient, ValueError) as error:
+                LOG.warning("Leo step deferred (%s)", type(error).__name__)
+            await pause(poll_seconds)
+    finally:
+        feed.cancel()
+        await asyncio.gather(feed, return_exceptions=True)
+
+
+def read_venue(credential_path):
+    if credential_path.is_symlink() or credential_path.stat().st_mode & 0o077:
+        raise ValueError("The production credentials overlay must be a private file")
+    credentials = json.loads(credential_path.read_text())["exchange"]
+    config = sdk.BinanceConfig.from_mapping({"profile": "live-readonly", "market_type": "usdm",
+                                             "api_key": credentials["key"], "api_secret": credentials["secret"]})
+    exchange = sdk._usdm_order_exchange(config)
+    exchange.load_time_difference()
+    balance = exchange.fapiprivatev3_get_balance()
+    usdt, = (row for row in balance if row["asset"] == "USDT")
+    scope = margin_account_scope("mainnet", usdt["accountAlias"])
+    verified_available_usdt(exchange.fapiprivate_get_accountconfig(), balance, scope, "mainnet")
+    market, = (row for row in exchange.fapipublic_get_exchangeinfo()["symbols"] if row["symbol"] == SYMBOL)
+    if (market.get("status"), market.get("contractType")) != ("TRADING", "PERPETUAL"):
+        raise UsdMObservationError("HYPEUSDT perpetual is not enabled at the venue")
+    filters = {row["filterType"]: row for row in market["filters"]}
+    if Decimal(filters["PRICE_FILTER"]["tickSize"]) != Decimal(TICK):
+        raise UsdMObservationError("Native Leo tick differs from the HYPEUSDT filter")
+    return config, exchange, scope, filters
+
+
+def run_trading(credential_path, journal_path, ledger, poll_seconds, stopped=None, *,
+                reserve_for_incumbent_usdt=ZERO, max_position_notional_usdt=None,
+                margin_type="CROSSED", entries_paused=False, full_grid_budget=False,
+                read_nfi_reserve=None):
+    if full_grid_budget and (not callable(read_nfi_reserve) or margin_type != "CROSSED"):
+        raise ValueError("Full-grid Leo requires the live NFI reserve reader and cross margin")
+    config, exchange, scope, filters = read_venue(credential_path)
+    if scope != ledger.account_scope:
+        raise UsdMObservationError("Leo credentials do not belong to the incumbent's wallet")
+    commission = exchange.fapiprivate_get_commissionrate({"symbol": SYMBOL})
+    fee = nonnegative_decimal(commission["takerCommissionRate"])
+
+    def reserved_margin(fields):
+        price, qty = Decimal(fields["price"]), Decimal(fields["quantity"])
+        mark = nonnegative_decimal(exchange.fapipublic_get_premiumindex({"symbol": SYMBOL})["markPrice"])
+        return qty * (price / 16 + max(ZERO, price - mark) + max(price, mark) * fee)
+
+    def equity():
+        account = exchange.fapiprivatev3_get_account()
+        row, = (asset for asset in account["assets"] if asset["asset"] == "USDT")
+        return nonnegative_decimal(row["marginBalance"])
+
+    with ledger.hold_leo_worker():
+        admission = GridMarginAdmission(ledger, reserved_margin, reserve_for_incumbent_usdt=reserve_for_incumbent_usdt,
+                                        max_position_notional_usdt=max_position_notional_usdt, margin_type=margin_type,
+                                        read_incumbent_reserve=read_nfi_reserve)
+        journal = UsdMGridJournal(journal_path, config, SYMBOL,
+                                  margin_admission=admission, enable_leo_mainnet=True)
+
+        def grid_cash_budget():
+            # The exchange has already debited filled and working NFI margin.
+            # The reader supplies extra USDT reserved for future entries and rebuys.
+            balance = sdk.read_usdm_shared_margin_balance(config, scope)
+            return balance - admission.incumbent_reserve()
+
+        def new_budgeted_engine():
+            return BudgetedLeoSignalEngine(grid_cash_budget, fee, Decimal(filters["MIN_NOTIONAL"]["notional"]))
+
+        runtime = LeoVenueRuntime(
+            journal, filters, equity, entries_paused=entries_paused,
+            new_signal_engine=new_budgeted_engine if full_grid_budget else SignalEngine,
+        )
+        asyncio.run(run(runtime, poll_seconds, stopped))
+
+
+class EmbeddedLeo:
+    """Reuse the running Freqtrade Python process without sharing its mutable exchange client."""
+
+    def __init__(self, settings, ledger, *, read_nfi_reserve=None):
+        self.credential_path = Path(settings["credentials"])
+        self.journal_path = Path(settings["journal"])
+        self.poll_seconds = float(settings.get("poll_seconds", 1))
+        if (not self.credential_path.is_absolute() or not self.journal_path.is_absolute()
+                or self.poll_seconds <= 0 or self.journal_path.resolve() == ledger.path.resolve()):
+            raise ValueError("Leo needs private local paths and a positive poll interval")
+        self.ledger = ledger
+        self.risk_limits = {name: nonnegative_decimal(str(settings[name])) for name in (
+            "reserve_for_incumbent_usdt", "max_position_notional_usdt",
+        ) if name in settings}
+        if "margin_type" in settings:
+            self.risk_limits["margin_type"] = settings["margin_type"]
+        for name in ("entries_paused", "full_grid_budget"):
+            if name in settings:
+                if type(settings[name]) is not bool:
+                    raise ValueError(f"Leo {name} must be an explicit boolean")
+                self.risk_limits[name] = settings[name]
+        if self.risk_limits.get("full_grid_budget"):
+            if not callable(read_nfi_reserve):
+                raise ValueError("Full-grid Leo requires a live NFI reserve reader")
+            self.risk_limits["read_nfi_reserve"] = read_nfi_reserve
+        self._stopped = Event()
+        self._thread = None
+
+    def start(self):
+        if self._thread is not None and self._thread.is_alive():
+            return
+        self._stopped.clear()
+        self._thread = Thread(target=self._serve, name="leo-hype-usdm", daemon=True)
+        self._thread.start()
+
+    def _serve(self):
+        try:
+            run_trading(self.credential_path, self.journal_path, self.ledger, self.poll_seconds, self._stopped,
+                        **self.risk_limits)
+        except Exception as error:
+            LOG.error("Embedded Leo stopped (%s)", type(error).__name__)
+
+    def stop(self):
+        self._stopped.set()
+        if self._thread is not None:
+            self._thread.join(timeout=1)
+
+
+def cli():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--credentials", type=Path, required=True)
+    parser.add_argument("--ledger", type=Path)
+    parser.add_argument("--journal", type=Path)
+    parser.add_argument("--poll-seconds", type=float, default=1.0)
+    parser.add_argument("--trade", action="store_true")
+    args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO)
+    if args.trade and (not args.ledger or not args.journal or args.poll_seconds <= 0):
+        parser.error("--trade requires --ledger, --journal and a positive poll interval")
+    _, exchange, scope, _ = read_venue(args.credentials)
+    if not args.trade:
+        HYPE, = exchange.fapiprivate_get_symbolconfig({"symbol": SYMBOL})
+        print(json.dumps({"market": SYMBOL, "margin_type": HYPE["marginType"], "leverage": HYPE["leverage"],
+                          "authenticated": True, "orders_submitted": 0}))
+        return
+    ledger = UsdMSharedMarginReservations(args.ledger, scope, "mainnet")
+    run_trading(args.credentials, args.journal, ledger, args.poll_seconds)
+
+
+if __name__ == "__main__":
+    try:
+        cli()
+    except Exception as error:
+        raise SystemExit(f"Leo runtime stopped ({type(error).__name__})") from None

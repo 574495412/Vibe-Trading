@@ -1,0 +1,825 @@
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack, closing
+from dataclasses import replace
+from decimal import Decimal
+from pathlib import Path
+import os
+from select import select
+import sqlite3
+import subprocess
+import sys
+from threading import Barrier, Event
+from types import SimpleNamespace
+from urllib.parse import parse_qsl, urlsplit
+
+import pytest
+
+from src.trading.connectors.binance import sdk
+from src.trading.connectors.binance.usdm import UsdMObservationError
+from src.trading.connectors.binance.usdm_grid_journal import GridMarginAdmission, UsdMGridJournal
+from src.trading.connectors.binance.usdm_margin_reservations import (
+    UsdMEntryBudgetExceeded,
+    UsdMMarginReconciliation,
+    UsdMSharedMarginReservations,
+    margin_account_scope,
+)
+
+
+D = Decimal
+SYMBOL = "HYPEUSDT"
+
+
+class MissingOrder(Exception):
+    pass
+
+
+class Venue:
+    urls = {"api": {key: "https://fapi.binance.com/fapi/" + version for key, version in (
+        ("fapiPrivate", "v1"), ("fapiPrivateV2", "v2"), ("fapiPrivateV3", "v3"),
+    )}}
+
+    def __init__(self):
+        self.responses = {}
+        self.trades = {}
+        self.position = "0"
+        self.entry_price = "60.000"
+        self.wallet_position = "0"
+        self.wallet_clock = 1700000000000
+        self.available = "100"
+        self.leverage = 16
+        self.margin_type = "CROSSED"
+        self.auto_add_margin = False
+        self.demo_cancel_execution = "0.52"
+
+    def fapiprivate_get_order(self, query):
+        try:
+            return self.responses[query["origClientOrderId"]]
+        except KeyError:
+            raise MissingOrder() from None
+
+    def fapiprivate_get_usertrades(self, query):
+        return self.trades.get(query["orderId"], [])
+
+    def fapiprivate_get_positionside_dual(self):
+        return {"dualSidePosition": False}
+
+    def fapiprivatev3_get_positionrisk(self, query):
+        return [{"symbol": SYMBOL, "positionSide": "BOTH", "marginAsset": "USDT", "positionAmt": self.position,
+                 "entryPrice": self.entry_price if D(self.position) else "0", "updateTime": 1700000000000}]
+
+    def fapiprivate_get_openorders(self, query):
+        return [row for row in self.responses.values() if row["status"] in {"NEW", "PARTIALLY_FILLED"}]
+
+    def fapiprivate_get_openalgoorders(self, query):
+        return []
+
+
+def intent(client, side, quantity="10"):
+    return {"symbol": SYMBOL, "newClientOrderId": client, "positionSide": "BOTH", "type": "LIMIT",
+            "side": side, "price": "60.000", "quantity": quantity, "reduceOnly": "true" if side == "SELL" else "false"}
+
+
+def report(venue, fields, order_id, status, executed, fills=()):
+    venue.responses[fields["newClientOrderId"]] = {**fields, "orderId": order_id, "clientOrderId": fields["newClientOrderId"],
+        "origQty": fields["quantity"], "executedQty": executed, "status": status, "reduceOnly": fields["side"] == "SELL",
+        "updateTime": 1700000000000}
+    venue.trades[order_id] = [{"symbol": SYMBOL, "positionSide": "BOTH", "orderId": order_id, "side": fields["side"],
+                               "buyer": fields["side"] == "BUY", "id": event_id, "time": 1700000000000, "maker": True,
+                               "qty": amount, "price": fields["price"], "commission": "0.01", "commissionAsset": "USDT",
+                               "realizedPnl": "0.0"} for event_id, amount in fills]
+
+
+@pytest.fixture()
+def grid(tmp_path, monkeypatch):
+    venue = Venue()
+    config = sdk.BinanceConfig(profile="live-readonly", market_type="usdm", api_key="fixture", api_secret="fixture")
+    monkeypatch.setattr(sdk, "_exchange", lambda _: venue)
+    monkeypatch.setattr(sdk, "_require_ccxt", lambda: SimpleNamespace(OrderNotFound=MissingOrder))
+    return tmp_path / "grid.sqlite3", config, venue
+
+
+def open_long(journal, venue):
+    buy = intent("open", "BUY")
+    journal.record_intent(buy, known_order_id=101)
+    report(venue, buy, 101, "FILLED", "10", [(1, "6"), (2, "4"), (2, "4")])
+    venue.position = "10"
+    opened = journal.reconcile("open")
+    assert opened.released and opened.executed == 10
+    assert [event.trade_id for event in opened.fills] == [1, 2]
+    return opened
+
+
+def test_unknown_submission_is_recovered_and_deduplicated_after_restart(grid):
+    path, config, venue = grid
+    journal = UsdMGridJournal(path, config, SYMBOL)
+    buy = intent("open", "BUY")
+    journal.record_intent(buy)
+    assert not journal.reconcile("open").released
+    with pytest.raises(UsdMObservationError, match="unresolved order"):
+        journal.startup()
+    report(venue, buy, 101, "FILLED", "10", [(1, "6"), (2, "4"), (2, "4")])
+    venue.position = "10"
+    recorded = journal.reconcile("open")
+    assert recorded.broker_order_id == 101 and recorded.released
+    after_restart = UsdMGridJournal(path, config, SYMBOL)
+    assert after_restart.reconcile("open") == recorded
+    assert after_restart.startup().quantity == 10
+
+
+def test_strategy_state_stays_with_the_owned_intent_across_restart(grid):
+    path, config, venue = grid
+    buy = intent("root", "BUY")
+    state = {"phase": "aggressive_root", "fallback_ms": "1700000001000"}
+    UsdMGridJournal(path, config, SYMBOL).record_intent(buy, known_order_id=101, strategy_state=state)
+    report(venue, buy, 101, "PARTIALLY_FILLED", "3", [(1, "3")])
+    venue.position = "3"
+    restarted = UsdMGridJournal(path, config, SYMBOL)
+    restarted.reconcile("root")
+    _, (order,) = restarted.startup_with_history()
+    assert order.intent == buy
+    assert order.strategy_state == state
+    assert order.executed == D(3)
+    with pytest.raises(UsdMObservationError):
+        restarted.record_intent(buy, strategy_state={**state, "fallback_ms": "1700000001001"})
+
+
+def test_rollback_of_fills_and_inventory_keeps_old_reservation_on_restart(grid):
+    path, config, venue = grid
+    journal = UsdMGridJournal(path, config, SYMBOL)
+    open_long(journal, venue)
+    exit_order = intent("exit", "SELL")
+    journal.record_intent(exit_order, known_order_id=102)
+    missing = journal.reconcile("exit")
+    assert not missing.released and missing.reserved_reduction == 10
+    report(venue, exit_order, 102, "CANCELED", "3", [(3, "3")])
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("""CREATE TRIGGER fail_write BEFORE UPDATE OF quantity ON grid_state
+                      BEGIN SELECT RAISE(ABORT, 'simulated disk commit failure'); END""")
+    with pytest.raises(sqlite3.IntegrityError, match="simulated disk commit failure"):
+        journal.reconcile("exit")
+    restarted = UsdMGridJournal(path, config, SYMBOL)
+    assert restarted.order("exit") == missing
+    replacement = intent("replacement", "SELL", "7")
+    with pytest.raises(UsdMObservationError, match="reserved"):
+        restarted.record_intent(replacement)
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("DROP TRIGGER fail_write")
+    recovered = restarted.reconcile("exit")
+    assert recovered.released and recovered.executed == 3
+    assert recovered.reserved_reduction == 0
+    venue.position = "7"
+    assert restarted.startup().quantity == 7
+    with pytest.raises(UsdMObservationError, match="durable filled long"):
+        restarted.record_intent(intent("too-large", "SELL", "7.01"))
+    assert restarted.record_intent(replacement).reserved_reduction == 7
+
+
+def test_partially_filled_working_reduction_cannot_be_replaced(grid):
+    path, config, venue = grid
+    journal = UsdMGridJournal(path, config, SYMBOL)
+    open_long(journal, venue)
+    exit_order = intent("exit", "SELL")
+    journal.record_intent(exit_order, known_order_id=102)
+    report(venue, exit_order, 102, "PARTIALLY_FILLED", "3", [(3, "3")])
+    venue.position = "7"
+    observed = journal.reconcile("exit")
+    assert not observed.released and observed.reserved_reduction == 7
+    verified, history = journal.startup_with_history()
+    assert verified.open_client_order_ids == ("exit",)
+    assert [(order.intent["newClientOrderId"], order.executed, order.released) for order in history] == [
+        ("open", D(10), True), ("exit", D(3), False),
+    ]
+    with pytest.raises(UsdMObservationError, match="reserved"):
+        journal.record_intent(intent("duplicate-reduction", "SELL", "1"))
+    venue.position = "6"
+    with pytest.raises(UsdMObservationError, match="inventory does not match"):
+        journal.startup()
+
+
+def test_competing_fill_reconciliations_commit_the_same_trade_once(grid, monkeypatch):
+    path, config, venue = grid
+    journals = [UsdMGridJournal(path, config, SYMBOL) for _ in range(2)]
+    order = intent("open", "BUY")
+    journals[0].record_intent(order, known_order_id=101)
+    report(venue, order, 101, "FILLED", "10", [(1, "10")])
+    venue.position = "10"
+    reader = sdk.read_usdm_limit_order_fill_evidence
+    simultaneous = Barrier(2, timeout=5)
+
+    def synchronized(*args, **kwargs):
+        result = reader(*args, **kwargs)
+        simultaneous.wait()
+        return result
+
+    def reconcile(journal):
+        try:
+            return journal.reconcile("open").status
+        except UsdMObservationError as error:
+            return str(error)
+
+    monkeypatch.setattr(sdk, "read_usdm_limit_order_fill_evidence", synchronized)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(reconcile, journals))
+    assert sorted(outcomes) == ["FILLED", "Grid order changed during reconciliation, retry the read"]
+    assert journals[1].startup().quantity == 10
+
+
+def test_startup_rejects_journal_changes_during_venue_reads(grid, monkeypatch):
+    path, config, venue = grid
+    journal = UsdMGridJournal(path, config, SYMBOL)
+    open_long(journal, venue)
+    reader = sdk.read_usdm_grid_startup
+
+    def changed(*args, **kwargs):
+        checked = reader(*args, **kwargs)
+        journal.record_intent(intent("new", "BUY"))
+        return checked
+
+    monkeypatch.setattr(sdk, "read_usdm_grid_startup", changed)
+    with pytest.raises(UsdMObservationError, match="changed during startup"):
+        journal.startup()
+
+
+def test_journal_cannot_be_opened_under_a_different_symbol_or_identity(grid):
+    path, config, _ = grid
+    UsdMGridJournal(path, config, SYMBOL)
+    with pytest.raises(UsdMObservationError, match="different symbol or API identity"):
+        UsdMGridJournal(path, config, "BTCUSDT")
+    other = sdk.BinanceConfig(profile="live-readonly", market_type="usdm", api_key="different", api_secret="fixture")
+    with pytest.raises(UsdMObservationError, match="different symbol or API identity"):
+        UsdMGridJournal(path, other, SYMBOL)
+
+
+def _signed_venue(monkeypatch, *, demo):
+    ccxt = pytest.importorskip("ccxt")
+    venue = Venue()
+    requests = []
+
+    def fetch(client, url, method="GET", headers=None, body=None):
+        parsed = urlsplit(url)
+        assert (parsed.scheme, parsed.netloc) == ("https", "demo-fapi.binance.com" if demo else "fapi.binance.com")
+        assert bool(client.options.get("enableDemoTrading")) is demo
+        assert client.session.max_redirects == 0
+        fields = dict(parse_qsl(parsed.query or body))
+        if parsed.path == "/fapi/v1/premiumIndex":
+            assert method == "GET" and fields == {"symbol": SYMBOL}
+            return {"symbol": SYMBOL, "markPrice": "60.000"}
+        assert headers["X-MBX-APIKEY"] == ("demo-fixture" if demo else "mainnet-fixture")
+        assert len(fields.pop("signature")) == 64
+        assert int(fields.pop("timestamp")) > 0
+        fields.pop("recvWindow", None)
+        requests.append((method, parsed.path, fields))
+        path = parsed.path
+        if path == "/fapi/v1/order":
+            if method == "POST":
+                report(venue, fields, 569 + len(venue.responses), "NEW", "0")
+                raise ccxt.RequestTimeout("accepted before the response was lost")
+            if method == "DELETE":
+                assert fields["symbol"] == SYMBOL
+                row = next(row for row in venue.responses.values() if row["orderId"] == int(fields["orderId"]))
+                row.update(status="CANCELED", executedQty=(venue.demo_cancel_execution if demo and venue.demo_cancel_execution is not None else row["executedQty"]))
+                return dict(row)
+            try:
+                return dict(venue.fapiprivate_get_order(fields))
+            except MissingOrder:
+                raise ccxt.OrderNotFound("not found") from None
+        if path == "/fapi/v1/userTrades":
+            return venue.fapiprivate_get_usertrades({"orderId": int(fields["orderId"])})
+        if path == "/fapi/v1/positionSide/dual":
+            return venue.fapiprivate_get_positionside_dual()
+        if path == "/fapi/v3/positionRisk":
+            return venue.fapiprivatev3_get_positionrisk(fields)
+        if path == "/fapi/v1/openOrders":
+            return venue.fapiprivate_get_openorders(fields)
+        if path == "/fapi/v1/openAlgoOrders":
+            return venue.fapiprivate_get_openalgoorders(fields)
+        if path == "/fapi/v1/accountConfig":
+            return {"dualSidePosition": False, "multiAssetsMargin": False, "canTrade": True, "updateTime": 1700000000000}
+        if path == "/fapi/v1/symbolConfig":
+            return [{"symbol": SYMBOL, "leverage": venue.leverage, "marginType": venue.margin_type,
+                     "isAutoAddMargin": venue.auto_add_margin, "maxNotionalValue": "10000"}]
+        if path == "/fapi/v3/balance":
+            alias = "demo-shared-venue-alias" if demo else "mainnet-shared-venue-alias"
+            return [{"asset": "USDT", "accountAlias": alias, "availableBalance": venue.available}]
+        if path == "/fapi/v3/account":
+            return {"assets": [{"asset": "USDT", "updateTime": venue.wallet_clock, "availableBalance": venue.available}],
+                    "positions": [{"symbol": SYMBOL, "positionSide": "BOTH", "positionAmt": venue.wallet_position,
+                                   "initialMargin": "2.08" if D(venue.wallet_position) else "0",
+                                   "updateTime": venue.wallet_clock}] if D(venue.wallet_position) else []}
+        raise AssertionError(f"Unexpected demo REST path {path}")
+
+    monkeypatch.setattr(ccxt.binanceusdm, "fetch", fetch)
+    monkeypatch.setattr(sdk, "getproxies", lambda: {})
+    config = sdk.BinanceConfig.from_mapping(
+        {"market_type": "usdm", "profile": "paper" if demo else "live-readonly", "readonly": not demo,
+         "api_key": "demo-fixture" if demo else "mainnet-fixture", "api_secret": "fixture-secret",
+         "testnet_host": "https://fapi.binance.com"}
+    )
+    return ccxt, venue, config, requests
+
+
+@pytest.fixture()
+def demo(monkeypatch):
+    return _signed_venue(monkeypatch, demo=True)
+
+
+def test_mainnet_owns_only_hype_limit_orders_after_signed_handoff(tmp_path, monkeypatch, request):
+    ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
+    scope = margin_account_scope("mainnet", "mainnet-shared-venue-alias")
+    ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3", scope, "mainnet")
+    route = ExitStack()
+    request.addfinalizer(route.close)
+    cash = GridMarginAdmission(ledger, lambda _: D("0.10"))
+    path = tmp_path / "live-grid.sqlite3"
+    with pytest.raises(UsdMObservationError, match="requires HYPEUSDT"):
+        UsdMGridJournal(path, config, "BTCUSDT", margin_admission=cash, enable_leo_mainnet=True)
+    with pytest.raises(UsdMObservationError, match="requires HYPEUSDT"):
+        UsdMGridJournal(path, config, SYMBOL, enable_leo_mainnet=True)
+    journal = UsdMGridJournal(path, config, SYMBOL, margin_admission=cash, enable_leo_mainnet=True)
+    with pytest.raises(UsdMObservationError, match="different symbol or API identity"):
+        UsdMGridJournal(path, config, SYMBOL)
+    client_id, unknown_id = "leo-" + "1" * 28, "leo-" + "2" * 28
+    root = {**intent(client_id, "BUY", "0.55"), "timeInForce": "GTX"}
+    with pytest.raises(UsdMObservationError, match="journal-owned submission"):
+        journal.record_intent(root, known_order_id=999)
+    journal.record_intent(root)
+    assert sdk.place_order(config, symbol=SYMBOL, side="buy")["status"] == "error"
+    assert sdk.cancel_order(config, "999", symbol=SYMBOL)["status"] == "error"
+    other_scope = margin_account_scope("mainnet", "different-account")
+    wrong = UsdMSharedMarginReservations(tmp_path / "wrong-wallet.sqlite3", other_scope, "mainnet")
+    wrong_wallet = UsdMGridJournal(tmp_path / "wrong-grid.sqlite3", config, SYMBOL,
+                                  margin_admission=replace(cash, reservations=wrong), enable_leo_mainnet=True)
+    wrong_wallet.record_intent(root)
+    with pytest.raises(UsdMObservationError, match="not the configured shared wallet"):
+        wrong_wallet.submit_limit(client_id)
+    with pytest.raises(UsdMObservationError, match="exclusive"):
+        journal.submit_limit(client_id)
+    route.enter_context(ledger.hold_incumbent_hype_route())
+    venue.leverage = 15
+    with pytest.raises(UsdMObservationError, match="16x leverage"):
+        journal.submit_limit(client_id)
+    venue.leverage = 16
+    stranger = {**intent("someone-else", "BUY", "0.55"), "timeInForce": "GTX"}
+    report(venue, stranger, 102, "NEW", "0")
+    with pytest.raises(UsdMObservationError, match="ownership"):
+        journal.submit_limit(client_id)
+    with pytest.raises(UsdMObservationError, match="no matching order"):
+        journal.cancel_limit(unknown_id)
+    del venue.responses["someone-else"]
+    venue.available = "2"
+    with pytest.raises(UsdMObservationError, match="insufficient unreserved"):
+        journal.submit_limit(client_id)
+    assert not any(method in {"POST", "DELETE"} for method, _, _ in requests)
+    venue.available = "100"
+    with pytest.raises(ccxt.RequestTimeout):
+        journal.submit_limit(client_id)
+    resumed = UsdMGridJournal(path, config, SYMBOL, margin_admission=cash, enable_leo_mainnet=True)
+    assert resumed.submit_limit(client_id).status == "NEW"
+    report(venue, root, 569, "PARTIALLY_FILLED", "0.18", [(99111, "0.18")])
+    venue.position = venue.wallet_position = "0.18"
+    assert resumed.reconcile(client_id).executed == D("0.18")
+    route.close()
+    reduction_id = "leo-" + "3" * 28
+    resumed.record_intent({**intent(reduction_id, "SELL", "0.18"), "timeInForce": "GTX"})
+    with pytest.raises(ccxt.RequestTimeout):
+        resumed.submit_limit(reduction_id)
+    assert resumed.submit_limit(reduction_id).reserved_reduction == D("0.18")
+    assert resumed.cancel_limit(client_id, requested_at_ms=1700000000100).status == "CANCELED"
+    assert resumed.cancel_limit(client_id).status == "CANCELED"
+    assert ledger.pending_client_id("leo", SYMBOL) is None
+    writes = [(method, path, fields) for method, path, fields in requests if method != "GET"]
+    assert [(method, path) for method, path, _ in writes] == [
+        ("POST", "/fapi/v1/order"), ("POST", "/fapi/v1/order"), ("DELETE", "/fapi/v1/order"),
+    ]
+    assert writes[0][2]["newClientOrderId"] == client_id
+    assert writes[1][2]["newClientOrderId"] == reduction_id
+    assert writes[1][2]["reduceOnly"] == "true"
+    assert writes[2][2] == {"symbol": SYMBOL, "orderId": "569"}
+
+
+def test_hype_route_releases_on_incumbent_process_exit(tmp_path):
+    path = tmp_path / "mainnet-wallet.sqlite3"
+    ledger = UsdMSharedMarginReservations(path, "wallet", "mainnet")
+    assert not ledger.incumbent_hype_route_active()
+    script = """
+from pathlib import Path
+import sys
+from src.trading.connectors.binance.usdm_margin_reservations import UsdMSharedMarginReservations
+with UsdMSharedMarginReservations(Path(sys.argv[1]), 'wallet', 'mainnet').hold_incumbent_hype_route():
+    print('held', flush=True)
+    sys.stdin.read(1)
+"""
+    child_env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1])}
+    with subprocess.Popen([sys.executable, "-c", script, str(path)], stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, text=True, env=child_env) as worker:
+        try:
+            assert select([worker.stdout], [], [], 5)[0]
+            assert worker.stdout.readline().strip() == "held"
+            assert ledger.incumbent_hype_route_active()
+            with pytest.raises(UsdMObservationError, match="Another worker"):
+                with ledger.hold_incumbent_hype_route():
+                    pytest.fail("The second incumbent took the active route")
+        finally:
+            worker.kill()
+            worker.wait(timeout=5)
+    assert not ledger.incumbent_hype_route_active()
+    with ledger.hold_incumbent_hype_route():
+        assert ledger.incumbent_hype_route_active()
+
+
+@pytest.mark.parametrize(("floor", "cap", "read_reserve", "message"), [
+    (D("95"), D("100"), None, "reserved NFI margin"),
+    (D("0"), D("10"), None, "HYPEUSDT notional budget"),
+    (D("0"), D("100"), lambda: D("95"), "reserved NFI margin"),
+    (D("0"), D("100"), lambda: None, "No verified current NFI"),
+])
+def test_leo_budget_rejection_leaves_wallet_available_to_incumbent(
+    tmp_path, monkeypatch, floor, cap, read_reserve, message,
+):
+    _, venue, config, requests = _signed_venue(monkeypatch, demo=False)
+    venue.available = "100"
+    ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3",
+                                         margin_account_scope("mainnet", "mainnet-shared-venue-alias"), "mainnet")
+    ledger.reserve("existing-nfi", "incumbent", "ETHUSDT", D("5"), lambda: D("100"))
+    admission = GridMarginAdmission(
+        ledger, lambda _: D("0.10"), floor, cap, read_incumbent_reserve=read_reserve,
+    )
+    journal = UsdMGridJournal(tmp_path / "grid.sqlite3", config, SYMBOL, enable_leo_mainnet=True,
+                             margin_admission=admission)
+    client_id = "leo-" + "7" * 28
+    journal.record_intent({**intent(client_id, "BUY", "0.55"), "timeInForce": "GTX"})
+    with ledger.hold_incumbent_hype_route(), pytest.raises(UsdMEntryBudgetExceeded, match=message):
+        journal.submit_limit(client_id)
+    assert journal.order(client_id).status == "UNSENT_EXPIRED"
+    assert ledger.pending_client_id("leo", SYMBOL) is None
+    assert not any(method in {"POST", "DELETE"} for method, _, _ in requests)
+    assert ledger.reserve("new-nfi", "incumbent", "SOLUSDT", D("95"), lambda: D("100"))
+
+
+def test_leo_requires_signed_isolation_and_keeps_reductions_available(tmp_path, monkeypatch):
+    ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
+    venue.available = "100"
+    ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3",
+                                         margin_account_scope("mainnet", "mainnet-shared-venue-alias"), "mainnet")
+    admission = GridMarginAdmission(ledger, lambda _: D("0.10"), reserve_for_incumbent_usdt=D("10"),
+                                    max_position_notional_usdt=D("100"), margin_type="ISOLATED")
+    journal = UsdMGridJournal(tmp_path / "grid.sqlite3", config, SYMBOL, margin_admission=admission,
+                             enable_leo_mainnet=True)
+    with ledger.hold_incumbent_hype_route():
+        for n, margin_type, auto_add, expected in ((1, "CROSSED", False, "ISOLATED margin"),
+                                                  (2, "ISOLATED", True, "automatic margin"),
+                                                  (3, "ISOLATED", None, "automatic margin")):
+            venue.margin_type, venue.auto_add_margin = margin_type, auto_add
+            client_id = "leo-" + str(n) * 28
+            journal.record_intent({**intent(client_id, "BUY", "0.55"), "timeInForce": "GTX"})
+            with pytest.raises(UsdMEntryBudgetExceeded, match=expected):
+                journal.submit_limit(client_id)
+            assert journal.order(client_id).released
+        assert not any(method == "POST" for method, _, _ in requests)
+        venue.auto_add_margin = False
+        client_id = "leo-" + "4" * 28
+        root = {**intent(client_id, "BUY", "0.55"), "timeInForce": "GTX"}
+        journal.record_intent(root)
+        with pytest.raises(ccxt.RequestTimeout):
+            journal.submit_limit(client_id)
+        report(venue, root, 569, "FILLED", "0.55", [(99111, "0.55")])
+        venue.position = venue.wallet_position = "0.55"
+        assert journal.reconcile(client_id).executed == D("0.55")
+    venue.auto_add_margin = True
+    reduce_id = "leo-" + "5" * 28
+    journal.record_intent({**intent(reduce_id, "SELL", "0.55"), "timeInForce": "GTX"})
+    with pytest.raises(ccxt.RequestTimeout):
+        journal.submit_limit(reduce_id)
+    assert journal.submit_limit(reduce_id).reserved_reduction == D("0.55")
+    writes = [fields for method, _, fields in requests if method == "POST"]
+    assert [fields["newClientOrderId"] for fields in writes] == [client_id, reduce_id]
+    assert writes[1]["reduceOnly"] == "true"
+
+
+@pytest.mark.parametrize(("cash_budget", "root_size", "add_size"), [
+    (None, "0.13", "0.18"),
+    (D("120"), "0.09", "0.13"),
+])
+def test_leo_runtime_uses_causal_book_then_repairs_and_advances_the_grid(
+    tmp_path, monkeypatch, demo, cash_budget, root_size, add_size,
+):
+    research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
+    monkeypatch.syspath_prepend(str(research))
+    from leo_grid_budget import BudgetedLeoSignalEngine
+    from leo_runtime import BookQuote, LeoVenueRuntime, QuoteWindow
+    from leo_partial_signal_engine import SignalEngine
+
+    ccxt, venue, config, requests = demo
+    journal = UsdMGridJournal(tmp_path / "runtime.sqlite3", config, SYMBOL)
+    boundary = 1796402700000
+    current = boundary + 600
+    filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
+               "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
+               "MIN_NOTIONAL": {"notional": "5"}}
+    def signal_engine():
+        if cash_budget is None:
+            return SignalEngine()
+        return BudgetedLeoSignalEngine(lambda: cash_budget, D("0.0005"), D("5"))
+
+    runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current,
+                              new_signal_engine=signal_engine)
+    window = QuoteWindow()
+    assert runtime.tick(current, window) == "awaiting_causal_quote"
+    assert not any(method == "POST" for method, _, _ in requests)
+    window.add(BookQuote(boundary - 1, 1, D("60.000"), D("60.001")))
+    window.add(BookQuote(current + 1, 2, D("70.000"), D("70.001")))
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, window)
+    posted = [fields for method, _, fields in requests if method == "POST"]
+    assert len(posted) == 1 and posted[0]["price"] == "59.999" and posted[0]["timeInForce"] == "GTX"
+    root = posted[0]
+    assert root["side"] == "BUY" and root["quantity"] == root_size
+    report(venue, root, 569, "FILLED", root["quantity"], [(1, root["quantity"])])
+    venue.position = root["quantity"]
+    venue.entry_price = root["price"]
+    current += 1000
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, window)
+    assert [fields["side"] for method, _, fields in requests if method == "POST"] == ["BUY", "SELL"]
+
+    runtime = LeoVenueRuntime(UsdMGridJournal(tmp_path / "runtime.sqlite3", config, SYMBOL),
+                              filters, lambda: D("200"), clock=lambda: current, new_signal_engine=signal_engine)
+    current += 1000
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, window)
+    posted = [fields for method, _, fields in requests if method == "POST"]
+    assert [fields["side"] for fields in posted] == ["BUY", "SELL", "BUY"]
+    assert posted[1]["reduceOnly"] == "true" and posted[1]["quantity"] == root["quantity"]
+    assert posted[2]["price"] == "59.099" and posted[2]["quantity"] == add_size
+    assert runtime.tick(current + 1000, window) == "holding_grid"
+    assert sum(method == "POST" for method, _, _ in requests) == 3
+    runtime.entries_paused = True
+    venue.demo_cancel_execution = None
+    assert runtime.tick(current + 2000, window) == "canceled_buy"
+    assert runtime.tick(current + 3000, window) == "holding_grid"
+    assert sum(method == "POST" for method, _, _ in requests) == 3
+
+
+def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path, monkeypatch, demo):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    from leo_runtime import BookQuote, LeoVenueRuntime, QuoteWindow
+
+    ccxt, venue, config, requests = demo
+    venue.demo_cancel_execution = None
+    journal = UsdMGridJournal(tmp_path / "runtime.sqlite3", config, SYMBOL)
+    boundary = 1796402700000
+    current = boundary + 600
+    filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
+               "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
+               "MIN_NOTIONAL": {"notional": "5"}}
+    runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current)
+    window = QuoteWindow()
+    window.add(BookQuote(boundary - 1, 1, D("60.000"), D("60.001")))
+    window.add(BookQuote(current - 1, 2, D("59.996"), D("59.997")))
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, window)
+    root, = [fields for method, _, fields in requests if method == "POST"]
+    assert (root["timeInForce"], root["quantity"], root["price"]) == ("GTC", "0.13", "59.999")
+    report(venue, root, 569, "PARTIALLY_FILLED", "0.04", [(1, "0.04")])
+    venue.position, venue.entry_price = "0.04", root["price"]
+    venue.trades[569][0]["time"] = current + 1
+    current = boundary + 1200
+    assert runtime.tick(current, window) == "canceled_buy"
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, window)
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, window)
+    posted = [fields for method, _, fields in requests if method == "POST"]
+    assert [fields["side"] for fields in posted] == ["BUY", "SELL", "BUY"]
+    continuation = posted[-1]
+    assert (continuation["timeInForce"], continuation["quantity"], continuation["price"]) == ("GTX", "0.09", root["price"])
+    assert journal.order(continuation["newClientOrderId"]).strategy_state["continues_root"] == "true"
+    report(venue, continuation, 571, "FILLED", "0.09", [(2, "0.09")])
+    venue.trades[571][0]["time"] = current + 1
+    venue.position = "0.13"
+    current += 1000
+    assert runtime.tick(current, window) == "replacing_reduction"
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, window)
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, window)
+    posted = [fields for method, _, fields in requests if method == "POST"]
+    assert [fields["side"] for fields in posted] == ["BUY", "SELL", "BUY", "SELL", "BUY"]
+    assert posted[-2]["quantity"] == "0.13" and posted[-2]["reduceOnly"] == "true"
+    assert posted[-1]["price"] == "59.099" and posted[-1]["quantity"] == "0.18"
+
+
+def test_demo_signed_transport_recovers_lost_ack_partial_fill_and_cancel(tmp_path, demo):
+    ccxt, venue, config, requests = demo
+    path = tmp_path / "demo.sqlite3"
+    journal = UsdMGridJournal(path, config, SYMBOL)
+    root = {**intent("leo-root", "BUY", "0.55"), "timeInForce": "GTC"}
+    journal.record_intent(root, strategy_state={"phase": "aggressive_root"})
+    with pytest.raises(ccxt.RequestTimeout):
+        journal.submit_demo_limit("leo-root")
+    assert journal.order("leo-root").status == "SUBMITTING"
+    with pytest.raises(UsdMObservationError, match="unresolved"):
+        journal.startup()
+    with pytest.raises(UsdMObservationError, match="reserved"):
+        journal.record_intent({**root, "newClientOrderId": "premature-retry"})
+
+    restarted = UsdMGridJournal(path, config, SYMBOL)
+    report(venue, root, 569, "PARTIALLY_FILLED", "0.18", [(99111, "0.18")])
+    venue.position = "0.18"
+    (restored,) = restarted.recover_pending_orders()
+    assert restored.broker_order_id == 569 and restored.executed == Decimal("0.18")
+    assert restored.strategy_state == {"phase": "aggressive_root"}
+    assert restarted.submit_demo_limit("leo-root") == restored
+    assert restarted.startup().quantity == Decimal("0.18")
+    assert sum(method == "POST" for method, _, _ in requests) == 1
+
+    with pytest.raises(UsdMObservationError, match="do not cover"):
+        restarted.cancel_demo_limit("leo-root", requested_at_ms=1700000001000)
+    tracked = restarted.order("leo-root")
+    assert tracked == replace(restored, cancel_requested_at_ms=1700000001000)
+    with pytest.raises(UsdMObservationError, match="reserved"):
+        restarted.record_intent({**root, "newClientOrderId": "premature-fallback"})
+    report(venue, root, 569, "CANCELED", "0.52", [(99111, "0.18"), (99115, "0.34")])
+    venue.position = "0.52"
+    final = restarted.cancel_demo_limit("leo-root")
+    assert final.released and final.executed == Decimal("0.52")
+    assert final.cancel_requested_at_ms == 1700000001000
+    assert restarted.startup().open_client_order_ids == ()
+    assert sum(method == "DELETE" for method, _, _ in requests) == 1
+    restarted.record_intent({**root, "newClientOrderId": "leo-fallback", "quantity": "0.03"})
+
+
+def test_grid_and_incumbent_contend_for_one_wallet_without_retrying_lost_ack(tmp_path, demo):
+    ccxt, _, config, requests = demo
+    wallet = tmp_path / "margin.sqlite3"
+    scope = margin_account_scope("demo", "demo-shared-venue-alias")
+    incumbent = UsdMSharedMarginReservations(wallet, scope, "demo")
+    reservations = UsdMSharedMarginReservations(wallet, scope, "demo")
+    admission = GridMarginAdmission(reservations, lambda _: D("60"))
+    path = tmp_path / "leo.sqlite3"
+    journal = UsdMGridJournal(path, config, SYMBOL, margin_admission=admission)
+    root = {**intent("leo-root", "BUY", "0.55"), "timeInForce": "GTX"}
+    journal.record_intent(root)
+
+    assert incumbent.reserve("nfi-btc", "incumbent", "BTCUSDT", D("60"), lambda: D("100"))
+    with pytest.raises(UsdMObservationError, match="insufficient unreserved"):
+        journal.submit_demo_limit("leo-root")
+    assert journal.order("leo-root").status == "UNKNOWN"
+    assert not any(method == "POST" for method, _, _ in requests)
+
+    incumbent.reconcile("incumbent", UsdMMarginReconciliation(scope, "demo", "nfi-btc", "BTCUSDT", "terminal_without_exposure"))
+    with pytest.raises(ccxt.RequestTimeout):
+        journal.submit_demo_limit("leo-root")
+    with pytest.raises(UsdMObservationError, match="requires its shared margin admission"):
+        UsdMGridJournal(path, config, SYMBOL)
+    other = UsdMSharedMarginReservations(tmp_path / "wrong.sqlite3", scope, "demo")
+    with pytest.raises(UsdMObservationError, match="enrolled in a different shared margin ledger"):
+        UsdMGridJournal(path, config, SYMBOL, margin_admission=replace(admission, reservations=other))
+    restarted = UsdMGridJournal(path, config, SYMBOL, margin_admission=admission)
+    assert restarted.submit_demo_limit("leo-root").status == "NEW"
+    assert sum(method == "POST" for method, _, _ in requests) == 1
+    with pytest.raises(UsdMObservationError, match="insufficient unreserved"):
+        incumbent.reserve("nfi-eth", "incumbent", "ETHUSDT", D("41"), lambda: D("100"))
+    with pytest.raises(UsdMObservationError, match="different wallet"):
+        reservations.reconcile("leo", UsdMMarginReconciliation("other", "demo", "leo-root", SYMBOL, "margin_visible_in_wallet"))
+    with pytest.raises(UsdMObservationError, match="has not reconciled"):
+        reservations.reconcile("leo", UsdMMarginReconciliation(scope, "demo", "leo-root", SYMBOL, "received_ack"))
+
+    reservations.reconcile("leo", UsdMMarginReconciliation(scope, "demo", "leo-root", SYMBOL, "margin_visible_in_wallet"))
+    with pytest.raises(UsdMObservationError, match="insufficient unreserved"):
+        incumbent.reserve("nfi-eth", "incumbent", "ETHUSDT", D("41"), lambda: D("40"))
+    assert incumbent.reserve("nfi-eth", "incumbent", "ETHUSDT", D("40"), lambda: D("40"))
+
+
+def test_simultaneous_margin_claims_only_admit_one_participant(tmp_path):
+    wallet = tmp_path / "margin.sqlite3"
+    ready = Barrier(2, timeout=5)
+
+    def claim(owner, symbol):
+        journal = UsdMSharedMarginReservations(wallet, "shared", "demo")
+        ready.wait()
+        try:
+            return journal.reserve(owner, owner, symbol, D("60"), lambda: D("100"))
+        except UsdMObservationError as error:
+            assert "insufficient unreserved" in str(error)
+            return False
+
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        leo = workers.submit(claim, "leo", SYMBOL)
+        incumbent = workers.submit(claim, "incumbent", "ETHUSDT")
+        assert int(leo.result()) + int(incumbent.result()) == 1
+
+    reopened = UsdMSharedMarginReservations(wallet, "shared", "demo")
+    with pytest.raises(UsdMObservationError, match="does not own"):
+        reopened.reserve("wrong-hype-owner", "incumbent", SYMBOL, D("1"), lambda: D("100"))
+    with pytest.raises(UsdMObservationError, match="different account"):
+        UsdMSharedMarginReservations(wallet, "other", "demo")
+
+
+def test_terminal_grid_partial_fill_releases_shared_margin_only_after_wallet_catches_up(tmp_path, demo):
+    ccxt, venue, config, requests = demo
+    path = tmp_path / "grid.sqlite3"
+    scope = margin_account_scope("demo", "demo-shared-venue-alias")
+    ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3", scope, "demo")
+    admission = GridMarginAdmission(ledger, lambda _: D("60"))
+    journal = UsdMGridJournal(path, config, SYMBOL, margin_admission=admission)
+    root = {**intent("leo-root", "BUY", "0.55"), "timeInForce": "GTX"}
+    journal.record_intent(root)
+    with pytest.raises(ccxt.RequestTimeout):
+        journal.submit_demo_limit("leo-root")
+    report(venue, root, 569, "CANCELED", "0.52", [(99111, "0.52")])
+
+    final = journal.reconcile("leo-root")
+    assert final.released and final.executed == D("0.52")
+    assert ledger.pending_client_id("leo", SYMBOL) == "leo-root"
+    restarted = UsdMGridJournal(path, config, SYMBOL, margin_admission=admission)
+    restarted.record_intent({**root, "newClientOrderId": "leo-next"})
+    venue.wallet_position = "0.52"
+    venue.wallet_clock -= 1
+    with pytest.raises(UsdMObservationError, match="awaiting wallet reconciliation"):
+        restarted.submit_demo_limit("leo-next")
+    assert sum(method == "POST" for method, _, _ in requests) == 1
+
+    venue.wallet_clock += 1
+    venue.available = "65"
+    restarted.recover_pending_orders()
+    assert ledger.pending_client_id("leo", SYMBOL) is None
+    with pytest.raises(UsdMObservationError, match="insufficient unreserved"):
+        ledger.reserve("nf-oversized", "incumbent", "BTCUSDT", D("66"), lambda: D(venue.available))
+    with pytest.raises(ccxt.RequestTimeout):
+        restarted.submit_demo_limit("leo-next")
+    assert ledger.pending_client_id("leo", SYMBOL) == "leo-next"
+    assert sum(method == "POST" for method, _, _ in requests) == 2
+
+
+def test_demo_identity_cannot_open_live_journal_or_write_with_readonly_config(tmp_path, demo):
+    _, _, config, requests = demo
+    path = tmp_path / "live.sqlite3"
+    live = replace(config, profile="live-readonly", readonly=True)
+    original = UsdMGridJournal(path, live, SYMBOL)
+    assert live.host == sdk.USDM_LIVE_HOST
+    assert config.host == sdk.USDM_DEMO_HOST
+    with pytest.raises(UsdMObservationError, match="API identity"):
+        UsdMGridJournal(path, config, SYMBOL)
+    with pytest.raises(sdk.BinanceConfigError, match="write-enabled demo"):
+        original.submit_demo_limit("unused")
+    readonly = UsdMGridJournal(tmp_path / "demo.sqlite3", replace(config, readonly=True), SYMBOL)
+    assert readonly.startup().quantity == 0
+    with pytest.raises(sdk.BinanceConfigError, match="write-enabled demo"):
+        readonly.cancel_demo_limit("unused")
+    assert requests and {method for method, _, _ in requests} == {"GET"}
+
+
+def test_demo_rejects_a_mixed_environment_before_a_signed_request(monkeypatch, demo):
+    ccxt, _, config, requests = demo
+    configure_demo = ccxt.binanceusdm.enable_demo_trading
+
+    def wrong_host(client, enabled):
+        configure_demo(client, enabled)
+        client.urls["api"]["fapiPrivate"] = "https://fapi.binance.com/fapi/v1"
+
+    monkeypatch.setattr(ccxt.binanceusdm, "enable_demo_trading", wrong_host)
+    with pytest.raises(UsdMObservationError, match="unapproved host"):
+        sdk.usdm_demo_order_exchange(config)
+    assert not requests
+
+
+def test_demo_and_live_config_switches_require_environment_credentials(monkeypatch, demo):
+    _, _, config, _ = demo
+    live = replace(config, profile="live-readonly", readonly=True)
+    monkeypatch.setattr(sdk, "load_config", lambda: live)
+    assert sdk.build_config({"profile": "paper"}).api_key == ""
+    explicit = {"api_key": "explicit-demo-key", "api_secret": "explicit-demo-secret"}
+    actual = sdk.build_config({"profile": "paper"}, overrides=explicit)
+    assert (actual.api_key, actual.api_secret) == tuple(explicit.values())
+    monkeypatch.setattr(sdk, "load_config", lambda: config)
+    live_config = sdk.build_config({"profile": "live-readonly"})
+    assert live_config.api_secret == "" and live_config.readonly is True
+    assert sdk.build_config().api_key == config.api_key
+
+
+def test_concurrent_demo_submission_claims_the_client_id_once(tmp_path, monkeypatch, demo):
+    ccxt, _, config, requests = demo
+    fetch = ccxt.binanceusdm.fetch
+    started, release = Event(), Event()
+
+    def pause_delivery(client, url, method="GET", headers=None, body=None):
+        if method == "POST":
+            started.set()
+            assert release.wait(5)
+        return fetch(client, url, method, headers, body)
+
+    monkeypatch.setattr(ccxt.binanceusdm, "fetch", pause_delivery)
+    path = tmp_path / "shared.sqlite3"
+    first, second = [UsdMGridJournal(path, config, SYMBOL) for _ in range(2)]
+    first.record_intent({**intent("leo-root", "BUY"), "timeInForce": "GTC"})
+    with ThreadPoolExecutor() as executor:
+        submission = executor.submit(first.submit_demo_limit, "leo-root")
+        try:
+            assert started.wait(5)
+            assert second.submit_demo_limit("leo-root").status == "SUBMITTING"
+        finally:
+            release.set()
+        with pytest.raises(ccxt.RequestTimeout):
+            submission.result(timeout=5)
+    assert sum(method == "POST" for method, _, _ in requests) == 1

@@ -5,6 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 from datetime import datetime, timezone
 from types import SimpleNamespace
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -127,6 +128,54 @@ def _usdm_config(**changes: object) -> bn.BinanceConfig:
     return bn.BinanceConfig.from_mapping(payload)
 
 
+@pytest.mark.parametrize(("profile", "host"), [("live-readonly", "fapi.binance.com"), ("paper", "demo-fapi.binance.com")])
+def test_usdm_quantitative_status_signs_only_the_selected_environment(monkeypatch, profile, host):
+    ccxt = pytest.importorskip("ccxt")
+    reports = {
+        "HYPEUSDT": [{"indicator": "UFR", "value": 0.05, "triggerValue": 0.995, "plannedRecoverTime": 0, "isLocked": False}],
+        "ETHUSDT": [{"indicator": "UFR", "value": 0.999, "triggerValue": 0.995, "plannedRecoverTime": 1796312000000, "isLocked": True}],
+        "ACCOUNT": [{"indicator": "TMV", "value": 10, "triggerValue": 1, "plannedRecoverTime": 1796312000000, "isLocked": True}],
+    }
+
+    def fetch(_client, url, method="GET", headers=None, body=None):
+        parsed = urlsplit(url)
+        assert (parsed.scheme, parsed.netloc, parsed.path, method, body) == ("https", host, "/fapi/v1/apiTradingStatus", "GET", None)
+        assert headers["X-MBX-APIKEY"] == "key"
+        query = parse_qs(parsed.query)
+        assert "symbol" not in query and len(query["signature"][0]) == 64
+        return {"indicators": reports, "updateTime": 1796310000000}
+
+    monkeypatch.setattr(ccxt.binanceusdm, "fetch", fetch)
+    monkeypatch.setattr(bn, "getproxies", lambda: {})
+    config = _usdm_config(profile=profile)
+    result = bn.read_usdm_quantitative_rule_status(config, "HYPEUSDT")
+    assert result["host"] == f"https://{host}" and result["restriction_state"] == "locked"
+    assert result["exchange_updated_at_ms"] == 1796310000000
+    assert result["account_indicators"][0]["planned_recover_at_ms"] == 1796312000000
+    assert result["symbol_indicators"][0]["locked"] is False
+    assert BINANCE_TOOL_CLASS["fapiprivate_get_apitradingstatus"] == ToolClass.READ
+
+    reports["ACCOUNT"][0]["isLocked"] = False
+    assert bn.read_usdm_quantitative_rule_status(config, "HYPEUSDT")["restriction_state"] == "unlocked_reported"
+    del reports["ACCOUNT"]
+    result = bn.read_usdm_quantitative_rule_status(config, "HYPEUSDT")
+    assert result["restriction_state"] == "unknown" and result["account_indicators"] is None
+
+
+def test_usdm_quantitative_status_rejects_malformed_evidence(monkeypatch):
+    exchange = SimpleNamespace(
+        urls={"api": {key: "https://fapi.binance.com/fapi/" + version for key, version in
+                      (("fapiPrivate", "v1"), ("fapiPrivateV2", "v2"), ("fapiPrivateV3", "v3"))}},
+        fapiprivate_get_apitradingstatus=lambda: {"updateTime": 1796310000000, "indicators": {"HYPEUSDT": [
+            {"indicator": "UFR", "value": 0.9, "triggerValue": 0.99, "isLocked": "false", "plannedRecoverTime": 0}]}},
+    )
+    monkeypatch.setattr(bn, "_exchange", lambda _: exchange)
+    with pytest.raises(bn.UsdMObservationError, match="lock state"):
+        bn.read_usdm_quantitative_rule_status(_usdm_config(), "HYPEUSDT")
+    with pytest.raises(bn.BinanceConfigError, match="exact symbol"):
+        bn.read_usdm_quantitative_rule_status(_usdm_config(), "ACCOUNT")
+
+
 def test_usdm_config_reuses_live_readonly_profile_and_futures_host() -> None:
     config = bn.BinanceConfig.from_mapping({"profile": "live-readonly", "market_type": "usdm"})
 
@@ -150,6 +199,7 @@ def test_usdm_exchange_uses_binanceusdm_and_validates_private_hosts(
     class FakeUsdM:
         def __init__(self, config: dict[str, object]) -> None:
             captured["config"] = config
+            self.session = SimpleNamespace(max_redirects=30)
             self.urls = {
                 "api": {
                     "fapiPrivateV2": "https://fapi.binance.com/fapi/v2",
@@ -183,6 +233,7 @@ def test_usdm_exchange_uses_binanceusdm_and_validates_private_hosts(
     )
 
     assert isinstance(exchange, FakeUsdM)
+    assert exchange.session.max_redirects == 0
     assert captured["sandbox"] is False
     assert captured["config"]["options"] == {
         "adjustForTimeDifference": True,
@@ -380,9 +431,16 @@ def test_usdm_status_counts_positions_not_spot_balances(
     }
 
 
-def test_usdm_allows_only_the_two_curated_private_read_methods() -> None:
-    assert BINANCE_TOOL_CLASS["fapiprivatev2_get_account"] is ToolClass.READ
-    assert BINANCE_TOOL_CLASS["fapiprivatev3_get_positionrisk"] is ToolClass.READ
+def test_usdm_classifies_curated_private_reads() -> None:
+    for method in (
+        "fapiprivatev2_get_account",
+        "fapiprivatev3_get_positionrisk",
+        "fapiprivate_get_order",
+        "fapiprivate_get_positionside_dual",
+        "fapiprivate_get_openorders",
+        "fapiprivate_get_openalgoorders",
+    ):
+        assert BINANCE_TOOL_CLASS[method] is ToolClass.READ
 
 
 def test_usdm_rejects_non_shadow_read_surfaces_before_client_creation(

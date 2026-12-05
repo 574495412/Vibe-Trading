@@ -1,8 +1,7 @@
-"""Binance ccxt connector with host-separated spot profiles.
+"""Binance ccxt connector with host-separated spot and USD-M profiles.
 
-The live read-only profile may opt into ``market_type="usdm"`` for strict
-Shadow Account evidence. USD-M permits only signed account and position reads
-against ``fapi.binance.com``; all order and market-data surfaces are rejected.
+USD-M uses the live read-only or demo environment. Demo writes use the
+dedicated grid journal interface.
 """
 
 from __future__ import annotations
@@ -12,9 +11,10 @@ import math
 import re
 from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 from types import ModuleType
-from typing import Any, Callable, Mapping
+from typing import Any, Callable, Mapping, Sequence
 from urllib.parse import urlparse
 from urllib.request import getproxies
 
@@ -30,10 +30,32 @@ from src.trading.connectors.binance.shaping import (
     trade_to_dict as _trade_to_dict,
 )
 from src.trading.connectors.binance.usdm import (
+    DEMO_REST_HOST as USDM_DEMO_HOST,
     DEFAULT_OBSERVATION_ABSOLUTE_TOLERANCE,
+    LIVE_REST_HOST as USDM_LIVE_HOST,
     UsdMObservationError,
     assert_exchange_endpoints,
     read_account_observation,
+)
+from src.trading.connectors.binance.usdm_grid_startup import (
+    UsdMGridAccountRequirements,
+    UsdMGridStartup,
+    UsdMOwnedLimitOrder,
+    verify_usdm_grid_account,
+    verify_usdm_grid_startup,
+)
+from src.trading.connectors.binance.usdm_margin_reservations import (
+    verified_available_usdt,
+    wallet_covers_usdm_fills,
+)
+from src.trading.connectors.binance.usdm_order_recovery import (
+    ORDER_FILL_QUERY_LIMIT,
+    UsdMLimitFill,
+    UsdMLimitOrderFillEvidence,
+    UsdMLimitOrderRecovery,
+    nonnegative_decimal,
+    reconcile_usdm_limit_fills,
+    reconcile_usdm_limit_order,
 )
 
 CONFIG_FILENAME = "binance.json"
@@ -47,7 +69,6 @@ PROFILE_ENVIRONMENTS = {
 
 DEFAULT_TESTNET_HOST = "https://testnet.binance.vision"
 LIVE_HOST = "https://api.binance.com"
-USDM_LIVE_HOST = "https://fapi.binance.com"
 
 class BinanceDependencyError(RuntimeError):
     """Raised when the optional ``ccxt`` package is not installed."""
@@ -81,10 +102,9 @@ class BinanceConfig:
         market_type = str(payload.get("market_type") or "spot").strip().lower()
         if market_type not in {"spot", "usdm"}:
             raise BinanceConfigError("market_type must be 'spot' or 'usdm'")
-        if market_type == "usdm" and profile != "live-readonly":
-            raise BinanceConfigError(
-                "market_type 'usdm' is available only through the live-readonly profile"
-            )
+        readonly = payload.get("readonly", True)
+        if market_type == "usdm":
+            _validate_usdm_profile(profile, readonly)
         raw_tolerance = payload.get("observation_absolute_tolerance")
         try:
             tolerance = float(
@@ -108,7 +128,7 @@ class BinanceConfig:
             observation_absolute_tolerance=tolerance,
             testnet_host=str(payload.get("testnet_host") or DEFAULT_TESTNET_HOST).strip(),
             timeout=float(payload.get("timeout") or 15.0),
-            readonly=bool(payload.get("readonly", True)),
+            readonly=bool(readonly),
         )
 
     def with_overrides(
@@ -151,7 +171,7 @@ class BinanceConfig:
     def host(self) -> str:
         """Return the REST host this profile connects to."""
         if self.market_type == "usdm":
-            return USDM_LIVE_HOST
+            return USDM_DEMO_HOST if self.is_testnet else USDM_LIVE_HOST
         return self.testnet_host if self.is_testnet else LIVE_HOST
 
 
@@ -169,13 +189,20 @@ def build_config(profile_config: Mapping[str, Any] | None = None, overrides: Map
     ``profile`` intent; CLI/tool overrides win last.
 
     """
-    base = asdict(load_config())
-    for key, value in dict(profile_config or {}).items():
-        if value is not None:
-            base[key] = value
-    cfg = BinanceConfig.from_mapping(base)
+    saved = load_config()
+    selected = {key: value for key, value in dict(profile_config or {}).items() if value is not None}
     clean = {k: v for k, v in dict(overrides or {}).items() if k in _OVERRIDE_KEYS and v not in (None, "")}
-    return cfg.with_overrides(**clean) if clean else cfg
+    saved_demo = saved.market_type == "usdm" and saved.is_testnet
+    supplied = {**selected, **clean}
+    settings = {**asdict(saved), **supplied}
+    if saved_demo and str(settings["profile"]).strip().lower() == "live-readonly" and "readonly" not in supplied:
+        settings["readonly"] = True
+    resolved = BinanceConfig.from_mapping(settings)
+    resolved_demo = resolved.market_type == "usdm" and resolved.is_testnet
+    if saved_demo != resolved_demo:
+        resolved = replace(resolved, api_key=str(supplied.get("api_key") or "").strip(),
+                           api_secret=str(supplied.get("api_secret") or "").strip())
+    return resolved
 
 
 def config_path() -> Path:
@@ -756,8 +783,9 @@ def _get_usdm_observation(cfg: BinanceConfig, exchange: Any) -> dict[str, Any]:
     try:
         return read_account_observation(
             exchange,
-            source_profile="binance-live-sdk-readonly",
+            source_profile="binance-usdm-demo-sdk" if cfg.is_testnet else "binance-live-sdk-readonly",
             host=cfg.host,
+            profile=cfg.profile,
             now=_utc_now,
             absolute_tolerance=cfg.observation_absolute_tolerance,
         )
@@ -785,6 +813,205 @@ def _read_with_clock_retry(exchange: Any, read: Callable[[], Any]) -> Any:
         exchange.load_time_difference()
         exchange.options["timeDifference"] += 1_000
         return read()
+
+
+def read_usdm_limit_order_recovery(
+    config: BinanceConfig,
+    intent: Mapping[str, str],
+    reconciled_fill_quantity: Decimal,
+    *,
+    known_order_id: int | None = None,
+) -> UsdMLimitOrderRecovery:
+    """Look up one previously submitted USD-M limit order by client order ID."""
+    recorded = dict(intent)
+    reconcile_usdm_limit_order(recorded, reconciled_fill_quantity, None, known_order_id=known_order_id)
+    exchange = _usdm_order_exchange(config)
+    return _read_usdm_limit_order(exchange, recorded, reconciled_fill_quantity, known_order_id)
+
+
+def _read_usdm_limit_order(exchange, recorded, reconciled_fill_quantity, known_order_id) -> UsdMLimitOrderRecovery:
+    query = {"symbol": recorded["symbol"], "origClientOrderId": recorded["newClientOrderId"]}
+    order_not_found = _require_ccxt().OrderNotFound
+    try:
+        response = exchange.fapiprivate_get_order(query)
+    except order_not_found:
+        response = None
+    else:
+        if not isinstance(response, Mapping):
+            raise UsdMObservationError("Binance order query did not return an order object")
+    return reconcile_usdm_limit_order(recorded, reconciled_fill_quantity, response, known_order_id=known_order_id)
+
+
+def read_usdm_limit_order_fill_evidence(
+    config: BinanceConfig,
+    intent: Mapping[str, str],
+    recorded_fills: Sequence[UsdMLimitFill],
+    *,
+    known_order_id: int,
+) -> UsdMLimitOrderFillEvidence:
+    """Read one owned order and its trade IDs without advancing durable state."""
+    recorded = dict(intent)
+    fills = {fill.trade_id: fill for fill in recorded_fills}
+    if (type(known_order_id) is not int or known_order_id <= 0 or len(fills) != len(recorded_fills)
+            or any(fill.symbol != recorded.get("symbol") or fill.broker_order_id != known_order_id
+                   or not fill.quantity.is_finite() or fill.quantity <= 0 for fill in fills.values())):
+        raise UsdMObservationError("Fill evidence requires a bound order and coherent durable trades")
+    quantity = sum((fill.quantity for fill in fills.values()), Decimal(0))
+    reconcile_usdm_limit_order(recorded, quantity, None, known_order_id=known_order_id)
+    exchange = _usdm_order_exchange(config)
+    initial = _read_usdm_limit_order(exchange, recorded, quantity, known_order_id)
+    if initial.status == "UNKNOWN":
+        return UsdMLimitOrderFillEvidence(initial, ())
+    trades = exchange.fapiprivate_get_usertrades({"symbol": recorded["symbol"], "orderId": known_order_id,
+                                                "limit": ORDER_FILL_QUERY_LIMIT})
+    repeated = _read_usdm_limit_order(exchange, recorded, quantity, known_order_id)
+    if repeated != initial:
+        raise UsdMObservationError("USD-M order changed during trade reconciliation")
+    return UsdMLimitOrderFillEvidence(repeated, reconcile_usdm_limit_fills(recorded, repeated, fills, trades))
+
+
+def read_usdm_grid_startup(
+    config: BinanceConfig,
+    symbol: str,
+    expected_quantity: Decimal,
+    owned_orders: Sequence[UsdMOwnedLimitOrder],
+    *,
+    account_requirements: UsdMGridAccountRequirements | None = None,
+) -> UsdMGridStartup:
+    """Compare two scoped signed snapshots with the strategy's existing state."""
+    if not re.fullmatch(r"[A-Z0-9_]{1,30}", symbol):
+        raise BinanceConfigError("USD-M startup requires an exact symbol")
+    exchange = _usdm_order_exchange(config)
+    query = {"symbol": symbol}
+    orders = tuple(UsdMOwnedLimitOrder(dict(order.intent), order.broker_order_id, order.reconciled_fill_quantity)
+                   for order in owned_orders)
+
+    def observe():
+        mode = exchange.fapiprivate_get_positionside_dual()
+        positions = exchange.fapiprivatev3_get_positionrisk(query)
+        working = exchange.fapiprivate_get_openorders(query)
+        conditional = exchange.fapiprivate_get_openalgoorders(query)
+        checked = verify_usdm_grid_startup(symbol, expected_quantity, orders, mode=mode,
+                                            positions=positions, open_orders=working, algo_orders=conditional)
+        position_clock = positions[0].get("updateTime") if positions else 0
+        order_clocks = {row["clientOrderId"]: row.get("updateTime") for row in working}
+        if any(type(clock) is not int or clock < 0 for clock in (position_clock, *order_clocks.values())):
+            raise UsdMObservationError("USD-M position or order snapshot has an invalid update clock")
+        account_clock = None
+        if account_requirements is not None:
+            account = exchange.fapiprivate_get_accountconfig()
+            symbol_config = exchange.fapiprivate_get_symbolconfig(query)
+            maximum, account_clock = verify_usdm_grid_account(symbol, account_requirements, account, symbol_config)
+            checked = replace(checked, max_notional_value=maximum)
+        return checked, position_clock, order_clocks, account_clock
+
+    initial, repeated = observe(), observe()
+    if initial != repeated:
+        raise UsdMObservationError("USD-M account settings, position or open orders changed during the startup reads")
+    return repeated[0]
+
+
+def read_usdm_quantitative_rule_status(config: BinanceConfig, symbol: str) -> dict[str, Any]:
+    """Read the present symbol and account restriction evidence from Binance."""
+    if not re.fullmatch(r"[A-Z0-9_]{1,30}", symbol) or symbol == "ACCOUNT":
+        raise BinanceConfigError("USD-M restriction observation requires an exact symbol")
+    exchange = _usdm_order_exchange(config)
+    # Request all scopes so a symbol read cannot conceal a separate account-level lock.
+    response = exchange.fapiprivate_get_apitradingstatus()
+    if not isinstance(response, Mapping):
+        raise UsdMObservationError("Invalid USD-M quantitative status response")
+    indicators, update = response.get("indicators"), response.get("updateTime")
+    if not isinstance(indicators, Mapping) or type(update) is not int or update <= 0:
+        raise UsdMObservationError("Invalid USD-M quantitative indicator map or update timestamp")
+
+    def parse(scope: str) -> list[dict[str, Any]] | None:
+        if scope not in indicators:
+            return None
+        rows = indicators[scope]
+        if not isinstance(rows, list):
+            raise UsdMObservationError("USD-M quantitative indicator scope must contain a list")
+        result: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for row in rows:
+            if not isinstance(row, Mapping):
+                raise UsdMObservationError("Invalid USD-M quantitative indicator")
+            name, locked, recover = (row.get(key) for key in ("indicator", "isLocked", "plannedRecoverTime"))
+            if (not isinstance(name, str) or not name or name in seen or type(locked) is not bool
+                    or type(recover) is not int or recover < 0):
+                raise UsdMObservationError("Invalid USD-M quantitative indicator identity or lock state")
+            seen.add(name)
+            result.append({"indicator": name, "locked": locked, "planned_recover_at_ms": recover,
+                           "value": str(nonnegative_decimal(row.get("value"))),
+                           "trigger_value": str(nonnegative_decimal(row.get("triggerValue")))})
+        return result
+
+    symbol_rows, account_rows = parse(symbol), parse("ACCOUNT")
+    locked = any(row["locked"] for rows in (symbol_rows, account_rows) for row in (rows or []))
+    state = "locked" if locked else "unlocked_reported" if symbol_rows and account_rows else "unknown"
+    return {"symbol": symbol, "symbol_indicators": symbol_rows, "account_indicators": account_rows,
+            "exchange_updated_at_ms": update, "observed_at": _utc_now().isoformat(),
+            "host": config.host, "profile": config.profile, "restriction_state": state}
+
+
+def _validate_usdm_profile(profile: str, readonly: bool) -> None:
+    if type(readonly) is not bool:
+        raise BinanceConfigError("USD-M readonly must be an explicit boolean")
+    if profile not in {"paper", "live-readonly"} or (profile == "live-readonly" and readonly is not True):
+        raise BinanceConfigError("USD-M requires the demo paper or live-readonly profile")
+
+
+def _validate_usdm_recovery_config(config: BinanceConfig) -> None:
+    if config.market_type != "usdm":
+        raise BinanceConfigError("USD-M recovery requires an explicit USD-M config")
+    _validate_usdm_profile(config.profile, config.readonly)
+    if _missing_fields(config):
+        raise BinanceConfigError("Binance credentials are missing for signed USD-M recovery")
+    _assert_host(config)
+
+
+def _usdm_order_exchange(config: BinanceConfig):
+    _validate_usdm_recovery_config(config)
+    exchange = _exchange(config)
+    assert_exchange_endpoints(exchange, demo=config.is_testnet, include_order_query=True)
+    return exchange
+
+
+def read_usdm_shared_margin_balance(config: BinanceConfig, account_scope: str) -> Decimal:
+    """Read signed available USDT from the same wallet used by the reservations."""
+    exchange = _usdm_order_exchange(config)
+    environment = "demo" if config.is_testnet else "mainnet"
+    return verified_available_usdt(
+        exchange.fapiprivate_get_accountconfig(), exchange.fapiprivatev3_get_balance(), account_scope, environment,
+    )
+
+
+def read_usdm_shared_margin_coverage(config: BinanceConfig, account_scope: str, symbol: str,
+                                     quantity: Decimal, fill_time_ms: int) -> bool:
+    """Verify that the account attached to the grid reflects its committed fills."""
+    exchange = _usdm_order_exchange(config)
+    environment = "demo" if config.is_testnet else "mainnet"
+    balance = verified_available_usdt(
+        exchange.fapiprivate_get_accountconfig(), exchange.fapiprivatev3_get_balance(), account_scope, environment,
+    )
+    return wallet_covers_usdm_fills(exchange.fapiprivatev3_get_account(), symbol, quantity, fill_time_ms, balance)
+
+
+def usdm_demo_order_exchange(config: BinanceConfig):
+    """Bind a write-enabled USD-M client explicitly to Binance Demo Trading."""
+    if (config.market_type, config.profile) != ("usdm", "paper") or config.readonly is not False:
+        raise BinanceConfigError("USD-M writes require an explicit write-enabled demo account")
+    return _usdm_order_exchange(config)
+
+
+def _leo_mainnet_transport(config: BinanceConfig, account_scope: str):
+    """Open the signed transport for the separately enrolled Leo journal."""
+    if (config.market_type, config.profile, config.readonly) != ("usdm", "live-readonly", True):
+        raise BinanceConfigError("Leo mainnet requires the explicit USD-M mainnet credentials profile")
+    exchange = _usdm_order_exchange(config)
+    verified_available_usdt(
+        exchange.fapiprivate_get_accountconfig(), exchange.fapiprivatev3_get_balance(), account_scope, "mainnet",
+    )
+    return exchange
 
 
 def _public_exchange(cfg: BinanceConfig):
@@ -827,12 +1054,20 @@ def _exchange(cfg: BinanceConfig):
         client_config["proxies"] = proxies
     exchange_class = ccxt.binanceusdm if cfg.market_type == "usdm" else ccxt.binance
     ex = exchange_class(client_config)
-    ex.set_sandbox_mode(cfg.is_testnet)
     if cfg.market_type == "usdm":
+        _validate_usdm_profile(cfg.profile, cfg.readonly)
+        if cfg.is_testnet:
+            ex.enable_demo_trading(True)
+        else:
+            ex.set_sandbox_mode(False)
         try:
-            assert_exchange_endpoints(ex)
+            assert_exchange_endpoints(ex, demo=cfg.is_testnet)
         except UsdMObservationError as exc:
             raise BinanceConfigError(str(exc)) from None
+        # Signed USD-M credentials must stay on the pinned venue.
+        ex.session.max_redirects = 0
+    else:
+        ex.set_sandbox_mode(cfg.is_testnet)
     return ex
 
 
@@ -844,6 +1079,12 @@ def _assert_host(cfg: BinanceConfig) -> None:
     profile must resolve to the configured testnet host.
     """
     host = (urlparse(cfg.host).hostname or cfg.host or "").lower()
+    if cfg.market_type == "usdm":
+        _validate_usdm_profile(cfg.profile, cfg.readonly)
+        expected = USDM_DEMO_HOST if cfg.is_testnet else USDM_LIVE_HOST
+        if cfg.host != expected:
+            raise BinanceConfigError("USD-M profile resolved to an unexpected REST host")
+        return
     if cfg.is_testnet:
         expected = (urlparse(cfg.testnet_host).hostname or cfg.testnet_host or "").lower()
         if host != expected:
@@ -851,8 +1092,7 @@ def _assert_host(cfg: BinanceConfig) -> None:
                 f"Configured profile is paper, but the resolved host '{host}' is not the testnet host '{expected}'."
             )
         return
-    expected_url = USDM_LIVE_HOST if cfg.market_type == "usdm" else LIVE_HOST
-    expected = urlparse(expected_url).hostname or expected_url
+    expected = urlparse(LIVE_HOST).hostname or LIVE_HOST
     if host != expected:
         raise BinanceConfigError(
             f"Configured profile is live, but the resolved host '{host}' is not the live host '{expected}'."

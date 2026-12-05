@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from src.live.classification import ToolClass
 
-#: Binance ccxt operation read/write catalog, including two USD-M signed reads.
+#: Binance ccxt operation read/write catalog, including the USD-M signed reads.
 BINANCE_TOOL_CLASS: dict[str, ToolClass] = {
     # READ
     "fetch_balance": ToolClass.READ,
@@ -21,7 +21,15 @@ BINANCE_TOOL_CLASS: dict[str, ToolClass] = {
     "load_markets": ToolClass.READ,
     "fapiprivatev2_get_account": ToolClass.READ,
     "fapiprivatev3_get_positionrisk": ToolClass.READ,
+    "fapiprivate_get_order": ToolClass.READ,
+    "fapiprivate_get_usertrades": ToolClass.READ,
+    "fapiprivate_get_positionside_dual": ToolClass.READ,
+    "fapiprivate_get_apitradingstatus": ToolClass.READ,
+    "fapiprivate_get_openorders": ToolClass.READ,
+    "fapiprivate_get_openalgoorders": ToolClass.READ,
     # WRITE
     "create_order": ToolClass.WRITE,
     "cancel_order": ToolClass.WRITE,
+    "fapiprivate_post_order": ToolClass.WRITE,
+    "fapiprivate_delete_order": ToolClass.WRITE,
 }
