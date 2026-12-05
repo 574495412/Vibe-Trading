@@ -84,6 +84,8 @@ def record_leo_intent(journal: UsdMGridJournal, engine: SignalEngine, intent: di
         if phase["phase"] != "resting" or intent["side"] != "BUY":
             raise ValueError("Only a passive buy can continue the native root")
         phase["continues_root"] = "true"
+    quote_receipt = request.get("root_quote_receipt", {})
+    phase.update({f"root_quote_{field}": value for field, value in quote_receipt.items()})
     return journal.record_intent(intent, known_order_id=known_order_id, strategy_state=phase)
 
 

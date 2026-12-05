@@ -36,6 +36,8 @@ from src.trading.connectors.binance.usdm_order_recovery import nonnegative_decim
 LOG = logging.getLogger(__name__)
 ZERO = Decimal(0)
 QUOTE_FRESH_MS = 3_000
+MINUTE_MS = 60_000
+KLINE_URL = "wss://fstream.binance.com/market/ws/hypeusdt@kline_1m"
 
 
 def clock_ms():
@@ -61,9 +63,52 @@ class BookQuote:
         return cls(received_ms, payload["u"], bid, ask)
 
 
+@dataclass(frozen=True)
+class ClosedMinute:
+    boundary_ms: int
+    event_ms: int
+    received_ms: int
+    close: Decimal
+
+    @classmethod
+    def parse(cls, payload, received_ms):
+        if (payload.get("e"), payload.get("s")) != ("kline", SYMBOL):
+            raise ValueError("Expected a HYPEUSDT kline")
+        bar = payload["k"]
+        if bar.get("i") != "1m" or type(bar.get("x")) is not bool:
+            raise ValueError("Expected an unambiguous HYPEUSDT one-minute kline state")
+        if not bar["x"]:
+            return None
+        start_ms, end_ms, event_ms = bar["t"], bar["T"], payload["E"]
+        if (any(type(value) is not int for value in (start_ms, end_ms, event_ms))
+                or start_ms < 0 or start_ms % MINUTE_MS or end_ms != start_ms + MINUTE_MS - 1
+                or event_ms <= end_ms or abs(received_ms - event_ms) > QUOTE_FRESH_MS):
+            raise ValueError("The completed HYPEUSDT minute has invalid clocks")
+        close = nonnegative_decimal(bar["c"])
+        if close <= 0:
+            raise ValueError("The completed HYPEUSDT minute has no positive close")
+        return cls(end_ms + 1, event_ms, received_ms, close)
+
+    def available_at(self, boundary_ms, decision_ms):
+        return (self.boundary_ms == boundary_ms
+                and boundary_ms <= max(self.event_ms, self.received_ms) <= decision_ms)
+
+
 class QuoteWindow:
     def __init__(self):
         self.quotes = deque()
+        self.minute = None
+        self.rejected_minute_boundary_ms = None
+
+    def add_minute(self, minute):
+        if minute is None or minute.boundary_ms == self.rejected_minute_boundary_ms:
+            return
+        if self.minute is None or minute.boundary_ms > self.minute.boundary_ms:
+            self.minute = minute
+        elif minute.boundary_ms == self.minute.boundary_ms and minute.close != self.minute.close:
+            self.rejected_minute_boundary_ms = minute.boundary_ms
+            self.minute = None
+            LOG.warning("Conflicting final HYPEUSDT minute closes at %s", minute.boundary_ms)
 
     def add(self, quote):
         if self.quotes and quote.update_id <= self.quotes[-1].update_id:
@@ -78,23 +123,35 @@ class QuoteWindow:
                      if 0 <= decision_ms - quote.received_ms <= QUOTE_FRESH_MS), None)
 
 
-def native_root(engine, boundary_ms, boundary_quote, arrival_quote, equity):
-    """Run the existing native root callback with only quotes received by its decision."""
+def native_root(engine, boundary_ms, closed_minute, arrival_quote, equity):
+    """Use the prior completed trade minute and the ask known at the native decision."""
     point = pd.Timestamp(boundary_ms, unit="ms", tz="UTC")
     delay = engine.root_delay_ms(boundary_ms)
     decision_ms = boundary_ms + delay
-    if boundary_quote is None or arrival_quote is None:
+    if (closed_minute is None or not closed_minute.available_at(boundary_ms, decision_ms)
+            or arrival_quote is None):
         return decision_ms, None
-    if not (0 <= boundary_ms - boundary_quote.received_ms <= QUOTE_FRESH_MS
-            and 0 <= decision_ms - arrival_quote.received_ms <= QUOTE_FRESH_MS):
-        raise ValueError("Book observations are outside the native decision window")
-    frame = pd.DataFrame({"root_quote_boundary": [float(boundary_quote.bid)],
+    if not 0 <= decision_ms - arrival_quote.received_ms <= QUOTE_FRESH_MS:
+        raise ValueError("The HYPEUSDT ask is outside the native decision window")
+    frame = pd.DataFrame({"root_quote_boundary": [float(closed_minute.close)],
                           "root_ask_at_arrival": [float(arrival_quote.ask)]}, index=[point])
     scores = engine.generate({NATIVE_SYMBOL: frame})
     response = engine.select_hedge_tape_clock_orders(
         scores, {"positions": {}, "equity": equity}, pd.Timestamp(decision_ms, unit="ms", tz="UTC"),
     )
-    return decision_ms, response.get(NATIVE_SYMBOL, {}).get("LONG", {}).get("primary")
+    request = response.get(NATIVE_SYMBOL, {}).get("LONG", {}).get("primary")
+    if request:
+        request["root_quote_receipt"] = {
+            "source": "closed_trade_minute",
+            "minute_boundary_ms": str(boundary_ms),
+            "reference_close": str(closed_minute.close),
+            "minute_event_ms": str(closed_minute.event_ms),
+            "minute_received_ms": str(closed_minute.received_ms),
+            "decision_ask": str(arrival_quote.ask),
+            "ask_update_id": str(arrival_quote.update_id),
+            "ask_received_ms": str(arrival_quote.received_ms),
+        }
+    return decision_ms, request
 
 
 class LeoVenueRuntime:
@@ -229,10 +286,10 @@ class LeoVenueRuntime:
             return self._continue_root(position, history, engine, now)
         if now >= decision + QUOTE_FRESH_MS:
             return "awaiting_native_boundary"
-        before, at = quotes.at(boundary), quotes.at(decision)
-        if before is None or at is None:
+        minute, at = quotes.minute, quotes.at(decision)
+        if minute is None or not minute.available_at(boundary, decision) or at is None:
             return "awaiting_causal_quote"
-        decision, request = native_root(engine, boundary, before, at, self.equity())
+        decision, request = native_root(engine, boundary, minute, at, self.equity())
         if not request:
             return "no_native_root"
         return self._submit(engine, position, request, "primary", decision, prefix)
@@ -370,18 +427,26 @@ class LeoVenueRuntime:
         return self._dispatch(order, f"submitted_{role}")
 
 
-async def stream_quotes(window):
+async def _read_market_stream(url, name, parse, apply, reset=None):
     while True:
         try:
-            async with connect(URL, open_timeout=6, close_timeout=2) as socket:
-                window.quotes.clear()
+            async with connect(url, open_timeout=6, close_timeout=2) as socket:
                 while True:
-                    payload = json.loads(await asyncio.wait_for(socket.recv(), 8))
-                    window.add(BookQuote.parse(payload, clock_ms()))
+                    raw = await asyncio.wait_for(socket.recv(), 8)
+                    received = clock_ms()
+                    apply(parse(json.loads(raw), received))
         except (OSError, TimeoutError, WebSocketException, ValueError, KeyError) as error:
-            window.quotes.clear()
-            LOG.warning("HYPEUSDT book disconnected (%s)", type(error).__name__)
+            if reset is not None:
+                reset()
+            LOG.warning("HYPEUSDT %s disconnected (%s)", name, type(error).__name__)
             await asyncio.sleep(1)
+
+
+async def stream_quotes(window):
+    await asyncio.gather(
+        _read_market_stream(URL, "book", BookQuote.parse, window.add, window.quotes.clear),
+        _read_market_stream(KLINE_URL, "closed minute", ClosedMinute.parse, window.add_minute),
+    )
 
 
 async def run(runtime, poll_seconds, stopped=None):
@@ -401,6 +466,7 @@ async def run(runtime, poll_seconds, stopped=None):
             try:
                 snapshot = QuoteWindow()
                 snapshot.quotes.extend(window.quotes)
+                snapshot.minute = window.minute
                 tick_ms = clock_ms()
                 result = await asyncio.to_thread(runtime.tick, tick_ms, snapshot)
                 if not result.startswith(("awaiting_", "holding_")):

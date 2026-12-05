@@ -595,18 +595,48 @@ def test_leo_requires_signed_isolation_and_keeps_reductions_available(tmp_path, 
     assert writes[1]["reduceOnly"] == "true"
 
 
+@pytest.mark.parametrize("scenario", ["on_time", "late_transport", "late_event", "still_open", "previous_gate", "conflict"])
+def test_leo_root_requires_the_exact_completed_minute_available_at_its_decision(monkeypatch, scenario):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
+    from leo_partial_signal_engine import SignalEngine
+    from leo_runtime import BookQuote, ClosedMinute, QuoteWindow, native_root
+
+    boundary = 1796402700000
+    decision = boundary + 600
+    bar_boundary = boundary - 60000 if scenario == "previous_gate" else boundary
+    received = bar_boundary + (601 if scenario == "late_transport" else 70)
+    event = bar_boundary + (601 if scenario == "late_event" else 3)
+    payload = {"e": "kline", "s": SYMBOL, "E": event,
+               "k": {"i": "1m", "t": bar_boundary - 60000, "T": bar_boundary - 1,
+                     "c": "59.500", "x": scenario != "still_open"}}
+    window = QuoteWindow()
+    closed = ClosedMinute.parse(payload, received)
+    window.add_minute(closed)
+    if scenario == "conflict":
+        window.add_minute(replace(closed, close=D("59.501")))
+        window.add_minute(closed)
+    at = BookQuote(decision - 1, 5, D("60.000"), D("60.001"))
+    clock, request = native_root(SignalEngine(), boundary, window.minute, at, D("200"))
+    assert clock == decision
+    if scenario == "on_time":
+        assert request["limit_price"] == 59.499
+        assert request["root_quote_receipt"]["minute_received_ms"] == str(received)
+    else:
+        assert request is None
+
+
 @pytest.mark.parametrize(("cash_budget", "root_size", "add_size"), [
     (None, "0.13", "0.18"),
     (D("200"), "0.13", "0.18"),
     (D("120"), None, None),
 ])
-def test_leo_runtime_uses_causal_book_then_repairs_and_advances_the_grid(
+def test_leo_runtime_uses_closed_minute_then_repairs_and_advances_the_grid(
     tmp_path, monkeypatch, demo, cash_budget, root_size, add_size,
 ):
     research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
     monkeypatch.syspath_prepend(str(research))
     from leo_grid_budget import BudgetedLeoSignalEngine
-    from leo_runtime import BookQuote, LeoVenueRuntime, QuoteWindow
+    from leo_runtime import BookQuote, ClosedMinute, LeoVenueRuntime, QuoteWindow
     from leo_partial_signal_engine import SignalEngine
 
     ccxt, venue, config, requests = demo
@@ -626,8 +656,10 @@ def test_leo_runtime_uses_causal_book_then_repairs_and_advances_the_grid(
     window = QuoteWindow()
     assert runtime.tick(current, window) == "awaiting_causal_quote"
     assert not any(method == "POST" for method, _, _ in requests)
-    window.add(BookQuote(boundary - 1, 1, D("60.000"), D("60.001")))
-    window.add(BookQuote(current + 1, 2, D("70.000"), D("70.001")))
+    window.add(BookQuote(boundary - 1, 1, D("70.000"), D("70.001")))
+    assert runtime.tick(current, window) == "awaiting_causal_quote"
+    window.add_minute(ClosedMinute(boundary, boundary + 1, boundary + 80, D("60.000")))
+    window.add(BookQuote(current + 1, 2, D("59.000"), D("59.001")))
     if root_size is None:
         assert runtime.tick(current, window) == "no_native_root"
         assert not any(method == "POST" for method, _, _ in requests)
@@ -638,6 +670,12 @@ def test_leo_runtime_uses_causal_book_then_repairs_and_advances_the_grid(
     assert len(posted) == 1 and posted[0]["price"] == "59.999" and posted[0]["timeInForce"] == "GTX"
     root = posted[0]
     assert root["side"] == "BUY" and root["quantity"] == root_size
+    receipt = journal.order(root["newClientOrderId"]).strategy_state
+    assert receipt["root_quote_source"] == "closed_trade_minute"
+    assert receipt["root_quote_reference_close"] == "60.000"
+    assert receipt["root_quote_minute_received_ms"] == str(boundary + 80)
+    assert receipt["root_quote_decision_ask"] == "70.001"
+    assert receipt["root_quote_ask_update_id"] == "1"
     report(venue, root, 569, "FILLED", root["quantity"], [(1, root["quantity"])])
     venue.position = root["quantity"]
     venue.entry_price = root["price"]
@@ -676,7 +714,7 @@ def test_leo_runtime_uses_causal_book_then_repairs_and_advances_the_grid(
 @pytest.mark.parametrize("close_after_gate_ms", [0, 1])
 def test_leo_rearms_only_if_flat_at_the_original_decision(tmp_path, monkeypatch, demo, close_after_gate_ms):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
-    from leo_runtime import BookQuote, LeoVenueRuntime, QuoteWindow
+    from leo_runtime import BookQuote, ClosedMinute, LeoVenueRuntime, QuoteWindow
 
     ccxt, venue, config, requests = demo
     journal = UsdMGridJournal(tmp_path / "rearm.sqlite3", config, SYMBOL)
@@ -699,6 +737,7 @@ def test_leo_rearms_only_if_flat_at_the_original_decision(tmp_path, monkeypatch,
                "MIN_NOTIONAL": {"notional": "5"}}
     runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current)
     window = QuoteWindow()
+    window.add_minute(ClosedMinute(boundary, boundary + 1, boundary + 80, D("60.000")))
     window.add(BookQuote(boundary - 1, 1, D("60.000"), D("60.001")))
     window.add(BookQuote(decision - 1, 2, D("60.000"), D("60.001")))
     if close_after_gate_ms:
@@ -706,7 +745,7 @@ def test_leo_rearms_only_if_flat_at_the_original_decision(tmp_path, monkeypatch,
         assert not any(method == "POST" for method, _, _ in requests)
         boundary += 300_000
         current = boundary + 600
-        window.add(BookQuote(boundary - 1, 3, D("61.000"), D("61.001")))
+        window.add_minute(ClosedMinute(boundary, boundary + 1, boundary + 80, D("61.000")))
         window.add(BookQuote(current - 1, 4, D("61.000"), D("61.001")))
 
     with pytest.raises(ccxt.RequestTimeout):
@@ -719,7 +758,7 @@ def test_leo_rearms_only_if_flat_at_the_original_decision(tmp_path, monkeypatch,
 def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path, monkeypatch, demo, scenario):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
     from leo_binance_order_preflight import leo_client_order_id
-    from leo_runtime import BookQuote, LeoVenueRuntime, QuoteWindow
+    from leo_runtime import BookQuote, ClosedMinute, LeoVenueRuntime, QuoteWindow
     from src.trading.connectors.binance import usdm_grid_journal
 
     ccxt, venue, config, requests = demo
@@ -734,6 +773,7 @@ def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path
                "MIN_NOTIONAL": {"notional": "5"}}
     runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current)
     window = QuoteWindow()
+    window.add_minute(ClosedMinute(boundary, boundary + 1, boundary + 80, D("60.000")))
     window.add(BookQuote(boundary - 1, 1, D("60.000"), D("60.001")))
     window.add(BookQuote(current - 1, 2, D("59.996"), D("59.997")))
     with pytest.raises(ccxt.RequestTimeout):
@@ -947,7 +987,7 @@ def test_leo_run_checks_aggressive_root_on_native_deadline(monkeypatch, cross_du
 def test_leo_falls_back_only_after_confirmed_unsent_expiry(tmp_path, monkeypatch, demo, scenario):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
     from leo_binance_order_preflight import leo_client_order_id
-    from leo_runtime import BookQuote, LeoVenueRuntime, QuoteWindow
+    from leo_runtime import BookQuote, ClosedMinute, LeoVenueRuntime, QuoteWindow
 
     ccxt, _, config, requests = demo
     path = tmp_path / "runtime.sqlite3"
@@ -962,6 +1002,7 @@ def test_leo_falls_back_only_after_confirmed_unsent_expiry(tmp_path, monkeypatch
                "MIN_NOTIONAL": {"notional": "5"}}
     runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current)
     window = QuoteWindow()
+    window.add_minute(ClosedMinute(boundary, boundary + 1, boundary + 80, D("60.000")))
     window.add(BookQuote(boundary - 1, 1, D("60.000"), D("60.001")))
     window.add(BookQuote(decision - 1, 2, D("59.996"), D("59.997")))
 
@@ -1002,7 +1043,7 @@ def test_leo_falls_back_only_after_confirmed_unsent_expiry(tmp_path, monkeypatch
 def test_leo_retries_rejected_root_only_with_fresh_maker_quote(tmp_path, monkeypatch, demo, branch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
     from leo_binance_order_preflight import leo_client_order_id
-    from leo_runtime import BookQuote, LeoVenueRuntime, QuoteWindow
+    from leo_runtime import BookQuote, ClosedMinute, LeoVenueRuntime, QuoteWindow
     from src.trading.connectors.binance import usdm_grid_journal
 
     ccxt, venue, config, requests = demo
@@ -1017,6 +1058,7 @@ def test_leo_retries_rejected_root_only_with_fresh_maker_quote(tmp_path, monkeyp
                "MIN_NOTIONAL": {"notional": "5"}}
     runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current)
     window = QuoteWindow()
+    window.add_minute(ClosedMinute(boundary, boundary + 1, boundary + 80, D("60.000")))
     window.add(BookQuote(boundary - 1, 1, D("60.000"), D("60.001")))
     if branch == "active_fallback":
         window.add(BookQuote(current - 1, 2, D("59.996"), D("59.997")))
