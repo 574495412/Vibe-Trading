@@ -622,22 +622,27 @@ def next_root_decision(now):
 
 async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=False):
     fill_hint = asyncio.Event()
-    noticed = set()
+    touched = set()
+    crossed = set()
 
     def observe_trade(trade):
         if not trade.market_trade or trade.buyer_maker is None:
             return
         working = getattr(runtime, "fill_watch", ())
-        noticed.intersection_update(working)
+        touched.intersection_update(working)
+        crossed.intersection_update(working)
         side = "BUY" if trade.buyer_maker else "SELL"
         for watch in working:
             _, order_side, limit, _, decision_ms = watch
-            if watch in noticed or side != order_side or trade.transaction_ms < decision_ms:
+            if watch in crossed or side != order_side or trade.transaction_ms < decision_ms:
                 continue
-            through_limit = trade.price <= limit if side == "BUY" else trade.price >= limit
+            through_limit = trade.price < limit if side == "BUY" else trade.price > limit
             if through_limit:
-                # Wake signed reconciliation once per working order and known fill quantity.
-                noticed.add(watch)
+                # A same-price trade might only have consumed orders ahead of ours.
+                crossed.add(watch)
+                fill_hint.set()
+            elif trade.price == limit and watch not in touched:
+                touched.add(watch)
                 fill_hint.set()
 
     window = QuoteWindow(on_trade=observe_trade if prepare_mainnet_roots else None)

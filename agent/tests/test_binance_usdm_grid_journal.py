@@ -1405,16 +1405,22 @@ def test_leo_run_checks_aggressive_root_on_native_deadline(monkeypatch, cross_du
     assert tick_times == [start, start + 500, start + 500, next_boundary + (50 if cross_during_reconciliation else 0)]
 
 
-def test_market_trade_wakes_signed_recovery_for_owned_order_once_per_fill_state(monkeypatch):
+@pytest.mark.parametrize(
+    ("side", "through_price", "outside_price", "buyer_maker"),
+    [("BUY", "58.336", "58.338", True), ("SELL", "58.338", "58.336", False)],
+)
+def test_market_touch_then_trade_through_each_wake_owned_order_recovery(
+    monkeypatch, side, through_price, outside_price, buyer_maker,
+):
     research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
     monkeypatch.syspath_prepend(str(research))
     import leo_runtime
 
     now = 1796513350548
     stopped = Event()
-    tick_started, first_recovery = Event(), Event()
+    tick_started, first_recovery, through_recovery = Event(), Event(), Event()
     ticks = []
-    first_watch = ("owned-buy", "BUY", D("58.337"), D(0), now - 20)
+    first_watch = ("owned-order", side, D("58.337"), D(0), now - 20)
 
     def tick(_now, _quotes):
         ticks.append("signed_recovery")
@@ -1423,6 +1429,8 @@ def test_market_trade_wakes_signed_recovery_for_owned_order_once_per_fill_state(
         elif len(ticks) == 2:
             first_recovery.set()
         elif len(ticks) == 3:
+            through_recovery.set()
+        elif len(ticks) == 4:
             stopped.set()
         return "holding_grid"
 
@@ -1440,18 +1448,22 @@ def test_market_trade_wakes_signed_recovery_for_owned_order_once_per_fill_state(
                 fields["m"] = buyer_maker
             window.add_trade(leo_runtime.PublicTrade.parse(fields, now + index))
 
-        print_trade(1, "58.337", True, clock=now - 21)
-        print_trade(2, "58.338", True)
-        print_trade(3, "58.337", False)
+        print_trade(1, "58.337", buyer_maker, clock=now - 21)
+        print_trade(2, outside_price, buyer_maker)
+        print_trade(3, "58.337", not buyer_maker)
         print_trade(4, "58.337", None)
-        print_trade(5, "58.337", True, market=False)
+        print_trade(5, "58.337", buyer_maker, market=False)
         assert not await asyncio.to_thread(first_recovery.wait, 0.03)
-        print_trade(6, "58.337", True)
+        print_trade(6, "58.337", buyer_maker)
         assert await asyncio.to_thread(first_recovery.wait, 1)
-        print_trade(7, "58.336", True)
+        print_trade(7, "58.337", buyer_maker)
+        assert not await asyncio.to_thread(through_recovery.wait, 0.03)
+        print_trade(8, through_price, buyer_maker)
+        assert await asyncio.to_thread(through_recovery.wait, 1)
+        print_trade(9, through_price, buyer_maker)
         assert not await asyncio.to_thread(stopped.wait, 0.03)
-        runtime.fill_watch = ((first_watch[0], "BUY", D("58.337"), D("0.20"), now - 20),)
-        print_trade(8, "58.336", True)
+        runtime.fill_watch = ((first_watch[0], side, D("58.337"), D("0.20"), now - 20),)
+        print_trade(10, through_price, buyer_maker)
 
     monkeypatch.setattr(leo_runtime, "stream_quotes", stream)
     monkeypatch.setattr(leo_runtime, "clock_ms", lambda: now)
@@ -1463,7 +1475,7 @@ def test_market_trade_wakes_signed_recovery_for_owned_order_once_per_fill_state(
         )
 
     asyncio.run(verify())
-    assert ticks == ["signed_recovery"] * 3
+    assert ticks == ["signed_recovery"] * 4
 
 
 @pytest.mark.parametrize("can_prepare", [True, False])
