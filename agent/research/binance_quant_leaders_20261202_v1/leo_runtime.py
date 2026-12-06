@@ -324,9 +324,13 @@ class LeoVenueRuntime:
         self.fill_watch = tuple(self._working_fill_watch(order) for order in working.values())
         tail = max(((fill, order) for order in history for fill in order.fills), default=None,
                    key=lambda pair: (pair[0].timestamp_ms, pair[0].trade_id))
-        if buy and (self.entries_paused or (not verified.quantity and buy.executed) or self._should_cancel_buy(buy, now)):
+        stale_partial_buy = bool(buy and not verified.quantity and buy.executed)
+        expired_buy = buy and not (self.entries_paused or stale_partial_buy) and self._should_cancel_buy(buy, now)
+        if buy and (self.entries_paused or stale_partial_buy or expired_buy):
             canceled = journal.cancel_limit(buy.intent["newClientOrderId"], requested_at_ms=now)
-            if canceled.released and (buy.strategy_state or {}).get("phase") == "aggressive_root":
+            aggressive = (buy.strategy_state or {}).get("phase") == "aggressive_root"
+            expired_flat_root = expired_buy and not verified.quantity and allow_increases
+            if canceled.released and (aggressive or expired_flat_root):
                 self.next_order_check_ms = now
             return "canceled_buy"
         if buy:
@@ -380,12 +384,16 @@ class LeoVenueRuntime:
         return self.journal.prepare_flat_root(decision_ms)
 
     def _watch_root_deadline(self, order, now):
+        if order.intent["side"] != "BUY":
+            return
         state = order.strategy_state or {}
         if state.get("phase") == "aggressive_root":
             fallback = int(state["fallback_ms"])
             deadline = fallback if now < fallback else int(state.get("passive_expiry_ms", fallback))
-            if now < deadline:
-                self.next_order_check_ms = deadline
+        else:
+            deadline = int(state.get("runtime_expiry_ms", now))
+        if now < deadline:
+            self.next_order_check_ms = deadline
 
     def _expire_unsent(self, order, observed, *, recorded_expiry):
         self.journal.abandon_unsent(order.intent["newClientOrderId"],

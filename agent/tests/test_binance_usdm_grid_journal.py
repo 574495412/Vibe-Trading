@@ -1118,6 +1118,64 @@ def test_leo_rearms_only_if_flat_at_the_original_decision(tmp_path, monkeypatch,
     assert posted["price"] == ("60.999" if close_after_gate_ms else "59.999")
 
 
+@pytest.mark.parametrize("filled_while_canceling", [False, True])
+def test_leo_passive_root_wakes_on_next_gate_after_signed_cancel(
+    tmp_path, monkeypatch, demo, filled_while_canceling,
+):
+    research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
+    monkeypatch.syspath_prepend(str(research))
+    from leo_runtime import BookQuote, ClosedMinute, LeoVenueRuntime, QuoteWindow
+
+    ccxt, venue, config, requests = demo
+    venue.demo_cancel_execution = None
+    journal = UsdMGridJournal(tmp_path / "passive-roll.sqlite3", config, SYMBOL)
+    boundary = 1796426400000
+    current = boundary + 600
+    next_boundary = boundary + 300_000
+    deadline = next_boundary + 600
+    filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
+               "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
+               "MIN_NOTIONAL": {"notional": "5"}}
+    runtime = LeoVenueRuntime(journal, filters, lambda: D("900"), clock=lambda: current)
+    window = QuoteWindow()
+    window.add_minute(ClosedMinute(boundary, boundary + 1, boundary + 80, D("61.512")))
+    window.add(BookQuote(current - 1, 1, D("61.518"), D("61.519")))
+    with pytest.raises(ccxt.RequestTimeout):
+        runtime.tick(current, window)
+    initial, = [fields for method, _, fields in requests if method == "POST"]
+    assert initial["price"] == "61.511" and initial["timeInForce"] == "GTX"
+    assert runtime.next_order_check_ms == deadline
+
+    cancel = journal.cancel_limit
+    if filled_while_canceling:
+        def cancel_with_fill(client_id, *, requested_at_ms):
+            report(venue, initial, 569, "FILLED", initial["quantity"], [(3, initial["quantity"])])
+            venue.trades[569][0]["time"] = requested_at_ms
+            venue.position, venue.entry_price = initial["quantity"], initial["price"]
+            return cancel(client_id, requested_at_ms=requested_at_ms)
+
+        monkeypatch.setattr(journal, "cancel_limit", cancel_with_fill)
+
+    current = next_boundary + 590
+    window.add_minute(ClosedMinute(next_boundary, next_boundary + 1, next_boundary + 80, D("62.084")))
+    window.add(BookQuote(current, 2, D("62.088"), D("62.089")))
+    assert runtime.tick(current, window) == "holding_entry"
+    assert runtime.next_order_check_ms == deadline
+    current = deadline
+    assert runtime.tick(current, window) == "canceled_buy"
+    assert runtime.next_order_check_ms == deadline
+    if filled_while_canceling:
+        assert runtime.tick(current, window) == "awaiting_native_activation"
+        assert [fields["side"] for method, _, fields in requests if method == "POST"] == ["BUY"]
+    else:
+        with pytest.raises(ccxt.RequestTimeout):
+            runtime.tick(current, window)
+        first, successor = [fields for method, _, fields in requests if method == "POST"]
+        assert successor["price"] == "62.083" and successor["timeInForce"] == "GTX"
+        assert first["newClientOrderId"] != successor["newClientOrderId"]
+        assert sum(method == "DELETE" for method, _, _ in requests) == 1
+
+
 @pytest.mark.parametrize("scenario", ["normal", "rejected", "exit_before_restart", "exit_before_send", "expiry"])
 def test_leo_runtime_reuses_price_and_depth_on_aggressive_root_fallback(tmp_path, monkeypatch, demo, scenario):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
