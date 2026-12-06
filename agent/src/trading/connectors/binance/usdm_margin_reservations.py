@@ -200,7 +200,8 @@ class UsdMSharedMarginReservations:
 
     def reserve(self, client_id: str, owner: str, symbol: str, margin: Decimal,
                 available_margin: Callable[[], Decimal], *,
-                minimum_unreserved: Decimal | Callable[[Decimal], Decimal] = Decimal(0)) -> bool:
+                minimum_unreserved: Decimal | Callable[[Decimal], Decimal] = Decimal(0),
+                covered_leo_margin: Callable[[str, Decimal], Decimal] | None = None) -> bool:
         """Acquire a single submission claim using a fresh available balance read.
 
         Return false for a previously claimed identical intent. The caller
@@ -208,6 +209,8 @@ class UsdMSharedMarginReservations:
         The account observer must read available balance from the same wallet.
         A positive floor must still be available after this claim and pending claims.
         A callback reads the current floor under the lock and receives that remaining balance.
+        The incumbent may verify how much of a working Leo order is already
+        debited in the signed wallet when the conservative calculation fails.
         """
         if (not client_id or not re.fullmatch(r"[A-Z0-9_]{1,30}", symbol)
                 or owner not in {"leo", "incumbent"}):
@@ -226,9 +229,16 @@ class UsdMSharedMarginReservations:
             if db.execute("SELECT 1 FROM margin_reservations WHERE symbol = ? AND released = 0", (symbol,)).fetchone():
                 raise UsdMObservationError("An increase for this USD-M symbol is still awaiting wallet reconciliation")
             available = _amount(available_margin(), positive=False)
-            pending = sum((Decimal(row[0]) for row in db.execute("SELECT margin FROM margin_reservations WHERE released = 0")),
-                          Decimal(0))
+            claims = db.execute(
+                "SELECT client_id, owner, symbol, margin FROM margin_reservations WHERE released = 0"
+            ).fetchall()
+            pending = sum((Decimal(row[3]) for row in claims), Decimal(0))
             remaining = available - pending - margin
+            if remaining < 0 and owner == "incumbent" and covered_leo_margin is not None:
+                for pending_id, claimant, contract, reserved in claims:
+                    if (claimant, contract) == ("leo", "HYPEUSDT"):
+                        credit = _amount(covered_leo_margin(pending_id, available), positive=False)
+                        remaining += min(credit, Decimal(reserved))
             floor = minimum_unreserved(remaining) if callable(minimum_unreserved) else minimum_unreserved
             floor = _amount(floor, positive=False)
             if floor and remaining < floor:
