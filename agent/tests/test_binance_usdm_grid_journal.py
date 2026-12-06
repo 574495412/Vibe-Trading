@@ -1469,7 +1469,7 @@ def test_market_touch_then_trade_through_each_wake_owned_order_recovery(
     stopped = Event()
     tick_started, first_recovery, through_recovery = Event(), Event(), Event()
     ticks = []
-    first_watch = ("owned-order", side, D("58.337"), D(0), now - 20)
+    first_watch = ("owned-order", side, D("58.337"), D(0), now - 20, 569)
 
     def tick(_now, _quotes):
         ticks.append("signed_recovery")
@@ -1511,7 +1511,7 @@ def test_market_touch_then_trade_through_each_wake_owned_order_recovery(
         assert await asyncio.to_thread(through_recovery.wait, 1)
         print_trade(9, through_price, buyer_maker)
         assert not await asyncio.to_thread(stopped.wait, 0.03)
-        runtime.fill_watch = ((first_watch[0], side, D("58.337"), D("0.20"), now - 20),)
+        runtime.fill_watch = ((first_watch[0], side, D("58.337"), D("0.20"), now - 20, 569),)
         print_trade(10, through_price, buyer_maker)
 
     monkeypatch.setattr(leo_runtime, "stream_quotes", stream)
@@ -1525,6 +1525,217 @@ def test_market_touch_then_trade_through_each_wake_owned_order_recovery(
 
     asyncio.run(verify())
     assert ticks == ["signed_recovery"] * 4
+
+
+@pytest.mark.parametrize("in_flight", [False, True])
+def test_leo_private_stream_wakes_only_for_its_own_new_execution(monkeypatch, in_flight):
+    research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
+    monkeypatch.syspath_prepend(str(research))
+    import leo_runtime
+
+    now = 1796513350548
+    last_probe = Event()
+    ticks = asyncio.Queue()
+    loop = None
+    watch = ("owned-order", "BUY", D("58.337"), D("0.20"), now - 20, None if in_flight else 569)
+
+    def tick(_now, _quotes):
+        loop.call_soon_threadsafe(ticks.put_nowait, "signed recovery")
+        return "holding_grid"
+
+    runtime = SimpleNamespace(
+        tick=tick, fill_watch=() if in_flight else (watch,), next_order_check_ms=None,
+        submitting_fill_watch=watch if in_flight else None,
+    )
+
+    async def public(_window):
+        await asyncio.Event().wait()
+
+    async def private(observe, reconnect):
+        assert await asyncio.wait_for(ticks.get(), 1) == "signed recovery"
+        base = {"s": SYMBOL, "ps": "BOTH", "x": "TRADE", "X": "PARTIALLY_FILLED",
+                "S": "BUY", "i": 569, "c": "owned-order", "z": "0.30"}
+
+        def send(changes=None, *, clock=now):
+            observe({"e": "ORDER_TRADE_UPDATE", "T": clock, "o": {**base, **(changes or {})}})
+
+        for invalid in (
+            {"s": "BTCUSDT"}, {"c": "other-order"}, {"S": "SELL"}, {"x": "NEW"},
+            {"ps": "LONG"}, {"z": "NaN"}, {"z": "0.20"}, {"i": None},
+            {"i": 570} if not in_flight else {"x": "CANCELED"},
+        ):
+            send(invalid)
+        send(clock=now - 21)
+        with pytest.raises(TimeoutError):
+            await asyncio.wait_for(ticks.get(), 0.03)
+
+        send()
+        assert await asyncio.wait_for(ticks.get(), 1) == "signed recovery"
+        send()
+        send({"z": "0.25"})
+        with pytest.raises(TimeoutError):
+            await asyncio.wait_for(ticks.get(), 0.03)
+
+        send({"z": "0.40", "X": "FILLED"})
+        assert await asyncio.wait_for(ticks.get(), 1) == "signed recovery"
+        reconnect()
+        assert await asyncio.wait_for(ticks.get(), 1) == "signed recovery"
+        last_probe.set()
+
+    monkeypatch.setattr(leo_runtime, "stream_quotes", public)
+    monkeypatch.setattr(leo_runtime, "clock_ms", lambda: now)
+
+    async def verify():
+        nonlocal loop
+        loop = asyncio.get_running_loop()
+        worker = asyncio.create_task(leo_runtime.run(runtime, 10, account_stream=private))
+        try:
+            assert await asyncio.to_thread(last_probe.wait, 4)
+        finally:
+            worker.cancel()
+            await asyncio.gather(worker, return_exceptions=True)
+
+    asyncio.run(verify())
+
+
+def test_leo_private_stream_renews_and_resubscribes_without_revoking_the_wallet_key(monkeypatch):
+    research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
+    monkeypatch.syspath_prepend(str(research))
+    import leo_runtime
+
+    opened = []
+    actions = []
+    observed = []
+    links = []
+
+    class Exchange:
+        def fapiprivate_post_listenkey(self):
+            actions.append("start")
+            return {"listenKey": f"fixture-key-{len(opened) + 1}"}
+
+        def fapiprivate_put_listenkey(self):
+            actions.append("renew")
+
+    class Socket:
+        async def __aenter__(self):
+            opened.append(self)
+            return self
+
+        async def __aexit__(self, *_args):
+            pass
+
+        async def recv(self):
+            if len(opened) == 1:
+                if "renew" not in actions:
+                    await asyncio.Event().wait()
+                return json.dumps({"data": {"e": "listenKeyExpired"}})
+            if not observed:
+                return json.dumps({"stream": "fixture-key-2", "data": {"e": "ORDER_TRADE_UPDATE"}})
+            await asyncio.Event().wait()
+
+    def connect(url, **kwargs):
+        parsed = urlsplit(url)
+        links.append((parsed.scheme, parsed.netloc, parsed.path, dict(parse_qsl(parsed.query))))
+        return Socket()
+
+    monkeypatch.setattr(sdk, "_usdm_order_exchange", lambda _: Exchange())
+    monkeypatch.setattr(leo_runtime, "connect", connect)
+    monkeypatch.setattr(leo_runtime, "ACCOUNT_STREAM_RENEW_SECONDS", 0.015)
+
+    async def verify():
+        arrived = asyncio.Event()
+        connections = []
+
+        def observe(event):
+            observed.append(event)
+            arrived.set()
+
+        worker = asyncio.create_task(leo_runtime.stream_account_orders(
+            SimpleNamespace(is_testnet=False), observe, lambda: connections.append("reconcile"),
+        ))
+        try:
+            await asyncio.wait_for(arrived.wait(), 2)
+        finally:
+            worker.cancel()
+            await asyncio.gather(worker, return_exceptions=True)
+        assert connections == ["reconcile", "reconcile"]
+
+    asyncio.run(verify())
+    assert actions == ["start", "renew", "start"]
+    assert observed == [{"e": "ORDER_TRADE_UPDATE"}]
+    assert links == [
+        ("wss", "fstream.binance.com", "/private/ws",
+         {"listenKey": f"fixture-key-{number}", "events": "ORDER_TRADE_UPDATE"})
+        for number in (1, 2)
+    ]
+
+
+def test_leo_signed_poll_recovers_a_fill_while_the_account_stream_is_disconnected(tmp_path, monkeypatch, demo):
+    research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
+    monkeypatch.syspath_prepend(str(research))
+    import leo_runtime
+
+    _, venue, config, requests = demo
+    journal = UsdMGridJournal(tmp_path / "account-stream.sqlite3", config, SYMBOL)
+    boundary = 1796402700000
+    now = boundary + 600
+    filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
+               "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
+               "MIN_NOTIONAL": {"notional": "5"}}
+    runtime = leo_runtime.LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: now)
+    quotes = leo_runtime.QuoteWindow()
+    quotes.add_minute(leo_runtime.ClosedMinute(boundary, boundary + 1, boundary + 80, D("60.000")))
+    quotes.add(leo_runtime.BookQuote(now - 1, 1, D("60.000"), D("60.001")))
+
+    def return_new_order(fields):
+        order_id = 569 if fields["side"] == "BUY" else 570
+        report(venue, fields, order_id, "NEW", "0")
+        return {"orderId": order_id}
+
+    venue.new_order_receipt = return_new_order
+    assert runtime.tick(now, quotes) == "submitted_primary"
+    root, = [fields for method, _, fields in requests if method == "POST"]
+    waiting, reduced = Event(), Event()
+    original_tick = runtime.tick
+
+    def tick(at, window):
+        result = original_tick(at, window)
+        if result == "holding_entry":
+            waiting.set()
+        if result == "submitted_resting_reduction":
+            reduced.set()
+        return result
+
+    async def disconnected(*_callbacks):
+        nonlocal now
+        assert await asyncio.to_thread(waiting.wait, 1)
+        report(venue, root, 569, "FILLED", root["quantity"], [(1, root["quantity"])])
+        venue.trades[569][0]["time"] = now + 1
+        venue.position, venue.entry_price = root["quantity"], root["price"]
+        now += 150
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr(runtime, "tick", tick)
+    monkeypatch.setattr(leo_runtime, "stream_quotes", disconnected)
+    monkeypatch.setattr(leo_runtime, "clock_ms", lambda: now)
+
+    async def verify():
+        async def no_account_events(*_callbacks):
+            await asyncio.Event().wait()
+
+        worker = asyncio.create_task(leo_runtime.run(runtime, 0.03, account_stream=no_account_events))
+        try:
+            assert await asyncio.to_thread(reduced.wait, 1)
+        finally:
+            worker.cancel()
+            await asyncio.gather(worker, return_exceptions=True)
+
+    asyncio.run(verify())
+    _, reduction = [fields for method, _, fields in requests if method == "POST"]
+    assert (reduction["side"], reduction["reduceOnly"], reduction["quantity"]) == (
+        "SELL", "true", root["quantity"],
+    )
+    assert journal.order(root["newClientOrderId"]).executed == D(root["quantity"])
 
 
 @pytest.mark.parametrize("can_prepare", [True, False])

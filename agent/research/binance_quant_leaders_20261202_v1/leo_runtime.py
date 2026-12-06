@@ -10,6 +10,7 @@ import logging
 from pathlib import Path
 from threading import Event, Thread
 from time import time_ns
+from urllib.parse import urlencode
 
 import pandas as pd
 from websockets.asyncio.client import connect
@@ -38,11 +39,15 @@ from src.trading.connectors.binance.usdm_order_recovery import nonnegative_decim
 
 
 LOG = logging.getLogger(__name__)
+ACCOUNT_SOCKET_LOG = logging.getLogger(f"{__name__}.account_socket")
+ACCOUNT_SOCKET_LOG.setLevel(logging.WARNING)
 ZERO = Decimal(0)
 QUOTE_FRESH_MS = 3_000
 MINUTE_MS = 60_000
 KLINE_URL = "wss://fstream.binance.com/market/ws/hypeusdt@kline_1m"
 TRADE_URL = "wss://fstream.binance.com/public/ws/hypeusdt@trade"
+ACCOUNT_ORDER_URL = "wss://fstream.binance.com/private/ws"
+ACCOUNT_STREAM_RENEW_SECONDS = 30 * 60
 
 
 def clock_ms():
@@ -281,6 +286,7 @@ class LeoVenueRuntime:
         self.working_buy_margin = working_buy_margin
         self.last_buy_margin_review = None
         self.fill_watch = ()
+        self.submitting_fill_watch = None
         self.increases_after_ms = 0
         self.next_activation_ms = None
         self.next_order_check_ms = None
@@ -322,6 +328,7 @@ class LeoVenueRuntime:
         working = {order.intent["side"]: order for order in history if not order.released}
         buy, sell = working.get("BUY"), working.get("SELL")
         self.fill_watch = tuple(self._working_fill_watch(order) for order in working.values())
+        self.submitting_fill_watch = None
         tail = max(((fill, order) for order in history for fill in order.fills), default=None,
                    key=lambda pair: (pair[0].timestamp_ms, pair[0].trade_id))
         stale_partial_buy = bool(buy and not verified.quantity and buy.executed)
@@ -402,6 +409,7 @@ class LeoVenueRuntime:
             self.next_order_check_ms = observed
 
     def _dispatch(self, order, success):
+        self.submitting_fill_watch = self._working_fill_watch(order)
         submitted = self.journal.submit_limit(order.intent["newClientOrderId"])
         if submitted.executed > order.executed:
             # Submission already reconciled a signed fill. Recompute the grid without waiting for a poll.
@@ -409,6 +417,7 @@ class LeoVenueRuntime:
         if submitted.status in {"NEW", "PARTIALLY_FILLED"} and submitted.broker_order_id is not None:
             watch = self._working_fill_watch(submitted)
             self.fill_watch = (*[item for item in self.fill_watch if item[1] != watch[1]], watch)
+        self.submitting_fill_watch = None
         state = submitted.strategy_state or {}
         if submitted.status == "REJECTED":
             return "post_only_rejected" if state.get("binance_rejection_code") == "-5022" else "order_rejected"
@@ -421,7 +430,8 @@ class LeoVenueRuntime:
     @staticmethod
     def _working_fill_watch(order):
         return (order.intent["newClientOrderId"], order.intent["side"], Decimal(order.intent["price"]),
-                order.executed, int((order.strategy_state or {}).get("runtime_decision_ms", 0)))
+                order.executed, int((order.strategy_state or {}).get("runtime_decision_ms", 0)),
+                order.broker_order_id)
 
     def _should_cancel_buy(self, buy, now):
         state = buy.strategy_state or {}
@@ -615,6 +625,46 @@ async def stream_quotes(window):
     )
 
 
+async def stream_account_orders(config, observe, reconcile_on_connect):
+    """Wake signed reconciliation through the USD-M private order stream."""
+    if config.is_testnet:
+        raise ValueError("Leo's private stream requires the verified mainnet account")
+    loop = asyncio.get_running_loop()
+    transient = sdk._require_ccxt().BaseError
+    while True:
+        try:
+            exchange = sdk._usdm_order_exchange(config)
+            result = await asyncio.to_thread(exchange.fapiprivate_post_listenkey)
+            key = result.get("listenKey") if isinstance(result, dict) else None
+            if not isinstance(key, str) or not key:
+                raise ValueError("Binance did not return a user-data subscription key")
+            query = urlencode({"listenKey": key, "events": "ORDER_TRADE_UPDATE"})
+            async with connect(f"{ACCOUNT_ORDER_URL}?{query}", open_timeout=6, close_timeout=2,
+                               logger=ACCOUNT_SOCKET_LOG) as socket:
+                reconcile_on_connect()
+                renewal = loop.time() + ACCOUNT_STREAM_RENEW_SECONDS
+                while True:
+                    try:
+                        raw = await asyncio.wait_for(socket.recv(), max(0, renewal - loop.time()))
+                    except TimeoutError:
+                        await asyncio.to_thread(exchange.fapiprivate_put_listenkey)
+                        renewal = loop.time() + ACCOUNT_STREAM_RENEW_SECONDS
+                        continue
+                    payload = json.loads(raw)
+                    if not isinstance(payload, dict):
+                        continue
+                    payload = payload.get("data", payload)
+                    if not isinstance(payload, dict):
+                        continue
+                    if payload.get("e") == "listenKeyExpired":
+                        break
+                    observe(payload)
+        except (OSError, TimeoutError, WebSocketException, transient, ValueError) as error:
+            # Exception messages can contain the subscription URL.
+            LOG.warning("Leo account order stream disconnected (%s)", type(error).__name__)
+        await asyncio.sleep(1)
+
+
 def next_root_decision(now):
     boundary = now - now % FIVE_MINUTES_MS
     engine = SignalEngine()
@@ -623,10 +673,48 @@ def next_root_decision(now):
     return boundary + engine.root_delay_ms(boundary)
 
 
-async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=False):
+async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=False, account_stream=None):
     fill_hint = asyncio.Event()
     touched = set()
     crossed = set()
+    account_noticed = {}
+
+    def account_watches():
+        working = getattr(runtime, "fill_watch", ())
+        pending = getattr(runtime, "submitting_fill_watch", None)
+        return {watch[0]: watch for watch in (*working, pending) if watch is not None}
+
+    def observe_account_order(payload):
+        order = payload.get("o")
+        if payload.get("e") != "ORDER_TRADE_UPDATE" or not isinstance(order, dict):
+            return
+        if (order.get("s"), order.get("ps"), order.get("x")) != (SYMBOL, "BOTH", "TRADE"):
+            return
+        if order.get("X") not in ("PARTIALLY_FILLED", "FILLED") or not isinstance(order.get("c"), str):
+            return
+        working = account_watches()
+        for client in account_noticed.keys() - working.keys():
+            del account_noticed[client]
+        watch = working.get(order["c"])
+        if watch is None:
+            return
+        client, side, _, executed, decision_ms, known_id = watch
+        venue_id, transaction_ms = order.get("i"), payload.get("T")
+        if (order.get("S") != side or type(venue_id) is not int or venue_id <= 0
+                or (known_id is not None and venue_id != known_id)
+                or type(transaction_ms) is not int or transaction_ms < decision_ms):
+            return
+        try:
+            filled = nonnegative_decimal(order.get("z"))
+        except UsdMObservationError:
+            return
+        if filled > max(executed, account_noticed.get(client, ZERO)):
+            account_noticed[client] = filled
+            fill_hint.set()
+
+    def reconcile_on_connect():
+        if account_watches():
+            fill_hint.set()
 
     def observe_trade(trade):
         if not trade.market_trade or trade.buyer_maker is None:
@@ -636,7 +724,7 @@ async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=Fals
         crossed.intersection_update(working)
         side = "BUY" if trade.buyer_maker else "SELL"
         for watch in working:
-            _, order_side, limit, _, decision_ms = watch
+            _, order_side, limit, _, decision_ms, _ = watch
             if watch in crossed or side != order_side or trade.transaction_ms < decision_ms:
                 continue
             through_limit = trade.price < limit if side == "BUY" else trade.price > limit
@@ -649,10 +737,13 @@ async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=Fals
                 fill_hint.set()
 
     window = QuoteWindow(on_trade=observe_trade if prepare_mainnet_roots else None)
-    feed = asyncio.create_task(stream_quotes(window))
+    feeds = [asyncio.create_task(stream_quotes(window))]
+    if account_stream is not None:
+        feeds.append(asyncio.create_task(account_stream(observe_account_order, reconcile_on_connect)))
 
     async def pause(seconds, *, allow_fill_hint=False):
-        if allow_fill_hint and prepare_mainnet_roots and getattr(runtime, "fill_watch", ()) and seconds > 0:
+        if (allow_fill_hint and (prepare_mainnet_roots or account_stream is not None) and seconds > 0
+                and (fill_hint.is_set() or account_watches())):
             if stopped is None:
                 try:
                     await asyncio.wait_for(fill_hint.wait(), timeout=seconds)
@@ -699,7 +790,7 @@ async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=Fals
                     LOG.info("Leo %s", result)
                 if result == "awaiting_native_activation":
                     wait_seconds = max(0, (runtime.next_activation_ms - clock_ms()) / 1000)
-                    allow_fill_hint = False
+                    allow_fill_hint = account_stream is not None
                 if result == "awaiting_native_boundary":
                     next_boundary = (tick_ms // FIVE_MINUTES_MS + 1) * FIVE_MINUTES_MS
                     now = clock_ms()
@@ -724,8 +815,9 @@ async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=Fals
                 wait_seconds = min(wait_seconds, max(0, (runtime.next_order_check_ms - clock_ms()) / 1000))
             await pause(wait_seconds, allow_fill_hint=allow_fill_hint)
     finally:
-        feed.cancel()
-        await asyncio.gather(feed, return_exceptions=True)
+        for feed in feeds:
+            feed.cancel()
+        await asyncio.gather(*feeds, return_exceptions=True)
 
 
 def read_venue(credential_path):
@@ -797,7 +889,10 @@ def run_trading(credential_path, journal_path, ledger, poll_seconds, stopped=Non
             new_signal_engine=new_budgeted_engine if full_grid_budget else SignalEngine,
             working_buy_margin=(admission.incumbent_reserve, read_signed_available) if orderwise_budget else None,
         )
-        asyncio.run(run(runtime, poll_seconds, stopped, prepare_mainnet_roots=True))
+        async def account_orders(observe, reconcile_on_connect):
+            await stream_account_orders(config, observe, reconcile_on_connect)
+
+        asyncio.run(run(runtime, poll_seconds, stopped, prepare_mainnet_roots=True, account_stream=account_orders))
 
 
 class EmbeddedLeo:
