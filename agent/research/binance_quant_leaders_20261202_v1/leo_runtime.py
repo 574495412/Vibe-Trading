@@ -403,6 +403,9 @@ class LeoVenueRuntime:
 
     def _dispatch(self, order, success):
         submitted = self.journal.submit_limit(order.intent["newClientOrderId"])
+        if submitted.executed > order.executed:
+            # Submission already reconciled a signed fill. Recompute the grid without waiting for a poll.
+            self.next_order_check_ms = self.clock()
         if submitted.status in {"NEW", "PARTIALLY_FILLED"} and submitted.broker_order_id is not None:
             watch = self._working_fill_watch(submitted)
             self.fill_watch = (*[item for item in self.fill_watch if item[1] != watch[1]], watch)

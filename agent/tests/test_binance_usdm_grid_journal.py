@@ -53,6 +53,7 @@ class Venue:
         self.auto_add_margin = False
         self.demo_cancel_execution = "0.52"
         self.new_order_error = None
+        self.new_order_receipt = None
 
     def fapiprivate_get_order(self, query):
         try:
@@ -279,6 +280,8 @@ def _signed_venue(monkeypatch, *, demo):
                     error = {"code": venue.new_order_error, "msg": "fixture order response"}
                     client.handle_errors(400, "Bad Request", url, method, {}, json.dumps(error), error, headers, body)
                     raise AssertionError("The Binance error response should raise a CCXT exception")
+                if venue.new_order_receipt is not None:
+                    return venue.new_order_receipt(fields)
                 report(venue, fields, 569 + len(venue.responses), "NEW", "0")
                 raise ccxt.RequestTimeout("accepted before the response was lost")
             if method == "DELETE":
@@ -1041,6 +1044,52 @@ def test_leo_runtime_uses_closed_minute_then_repairs_and_advances_the_grid(
     assert runtime.tick(current + 2000, window) == "canceled_buy"
     assert runtime.tick(current + 3000, window) == "holding_grid"
     assert sum(method == "POST" for method, _, _ in requests) == 3
+
+
+@pytest.mark.parametrize("status", ["NEW", "PARTIALLY_FILLED", "FILLED"])
+def test_leo_first_reduction_wakes_from_fill_reconciled_during_submit(tmp_path, monkeypatch, demo, status):
+    research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
+    monkeypatch.syspath_prepend(str(research))
+    from leo_runtime import BookQuote, ClosedMinute, LeoVenueRuntime, QuoteWindow
+
+    ccxt, venue, config, requests = demo
+    journal = UsdMGridJournal(tmp_path / "runtime.sqlite3", config, SYMBOL)
+    boundary = 1796402700000
+    current = boundary + 600
+    fill_time = current + 1
+    filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
+               "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
+               "MIN_NOTIONAL": {"notional": "5"}}
+    runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current)
+    quotes = QuoteWindow()
+    quotes.add_minute(ClosedMinute(boundary, boundary + 1, boundary + 80, D("60.000")))
+    quotes.add(BookQuote(current - 1, 1, D("60.000"), D("60.001")))
+
+    def respond(fields):
+        nonlocal current
+        filled = {"NEW": "0", "PARTIALLY_FILLED": "0.08", "FILLED": fields["quantity"]}[status]
+        report(venue, fields, 569, status, filled, [(1, filled)] if D(filled) else [])
+        if D(filled):
+            venue.trades[569][0]["time"] = fill_time
+            venue.position, venue.entry_price = filled, fields["price"]
+        current = fill_time + 10
+        return {"orderId": 569}
+
+    venue.new_order_receipt = respond
+    assert runtime.tick(current, quotes) == "submitted_primary"
+    assert runtime.next_order_check_ms == (boundary + 300_600 if status == "NEW" else current)
+    assert [fields["side"] for method, _, fields in requests if method == "POST"] == ["BUY"]
+    if status != "NEW":
+        assert runtime.tick(current, quotes) == "awaiting_native_activation"
+        assert runtime.next_activation_ms == fill_time + 100
+        current = runtime.next_activation_ms
+        venue.new_order_receipt = None
+        with pytest.raises(ccxt.RequestTimeout):
+            runtime.tick(current, quotes)
+        _, reduction = [fields for method, _, fields in requests if method == "POST"]
+        assert (reduction["side"], reduction["reduceOnly"], reduction["quantity"]) == (
+            "SELL", "true", venue.position,
+        )
 
 
 def test_leo_runtime_retains_trade_close_proof_after_lost_acknowledgement(tmp_path, monkeypatch, demo):
