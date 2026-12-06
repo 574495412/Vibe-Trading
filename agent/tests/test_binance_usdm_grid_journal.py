@@ -960,13 +960,16 @@ def test_leo_accepts_the_exchange_candle_close_for_an_empty_minute(monkeypatch):
     assert minute.close == D("59.500") and minute.closing_trade_id is None
 
 
-@pytest.mark.parametrize(("cash_budget", "root_size", "add_size"), [
-    (None, "0.13", "0.18"),
-    (D("200"), "0.13", "0.18"),
-    (D("120"), None, None),
+@pytest.mark.parametrize(("cash_budget", "add_capacity", "root_size", "add_size"), [
+    (None, None, "0.13", "0.18"),
+    (D("200"), None, "0.13", "0.18"),
+    (D("120"), None, None, None),
+    (None, D("0.25"), "0.13", "0.18"),
+    (None, D("0.119"), "0.13", "0.11"),
+    (None, D("0.089"), "0.13", "0.11"),
 ])
 def test_leo_runtime_uses_closed_minute_then_repairs_and_advances_the_grid(
-    tmp_path, monkeypatch, demo, cash_budget, root_size, add_size,
+    tmp_path, monkeypatch, demo, cash_budget, add_capacity, root_size, add_size,
 ):
     research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
     monkeypatch.syspath_prepend(str(research))
@@ -986,8 +989,13 @@ def test_leo_runtime_uses_closed_minute_then_repairs_and_advances_the_grid(
             return SignalEngine()
         return BudgetedLeoSignalEngine(lambda: cash_budget, D("0.0005"), D("5"))
 
+    def affordable_add(price):
+        assert price == D("59.099")  # The original entry and take-profit bypass the add cap.
+        return add_capacity
+
+    sizing = affordable_add if add_capacity is not None else None
     runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current,
-                              new_signal_engine=signal_engine)
+                              new_signal_engine=signal_engine, affordable_add_quantity=sizing)
     window = QuoteWindow()
     assert runtime.tick(current, window) == "awaiting_causal_quote"
     assert not any(method == "POST" for method, _, _ in requests)
@@ -1024,19 +1032,27 @@ def test_leo_runtime_uses_closed_minute_then_repairs_and_advances_the_grid(
         runtime.tick(current, window)
     assert [fields["side"] for method, _, fields in requests if method == "POST"] == ["BUY", "SELL"]
 
-    runtime = LeoVenueRuntime(UsdMGridJournal(tmp_path / "runtime.sqlite3", config, SYMBOL),
-                              filters, lambda: D("200"), clock=lambda: current, new_signal_engine=signal_engine)
+    journal = UsdMGridJournal(tmp_path / "runtime.sqlite3", config, SYMBOL)
+    runtime = LeoVenueRuntime(journal, filters, lambda: D("200"), clock=lambda: current,
+                              new_signal_engine=signal_engine, affordable_add_quantity=sizing)
     current += 570
     assert runtime.tick(current, window) == "awaiting_native_activation"
     assert runtime.next_activation_ms == current + 2
     assert [fields["side"] for method, _, fields in requests if method == "POST"] == ["BUY", "SELL"]
     current += 2
+    if add_capacity == D("0.089"):
+        assert runtime.tick(current, window) == "grid_add_below_funded_minimum"
+        assert runtime.tick(current + 500, window) == "holding_grid"
+        assert sum(method == "POST" for method, _, _ in requests) == 2
+        add_capacity = D("0.119")
+        current = runtime.increases_after_ms
     with pytest.raises(ccxt.RequestTimeout):
         runtime.tick(current, window)
     posted = [fields for method, _, fields in requests if method == "POST"]
     assert [fields["side"] for fields in posted] == ["BUY", "SELL", "BUY"]
     assert posted[1]["reduceOnly"] == "true" and posted[1]["quantity"] == root["quantity"]
     assert posted[2]["price"] == "59.099" and posted[2]["quantity"] == add_size
+    assert journal.order(posted[2]["newClientOrderId"]).intent["quantity"] == add_size
     assert runtime.tick(current + 1000, window) == "holding_grid"
     assert sum(method == "POST" for method, _, _ in requests) == 3
     runtime.entries_paused = True
@@ -2001,6 +2017,7 @@ def test_simultaneous_margin_claims_only_admit_one_participant(tmp_path):
         assert int(leo.result()) + int(incumbent.result()) == 1
 
     reopened = UsdMSharedMarginReservations(wallet, "shared", "demo")
+    assert reopened.pending_margin() == D("60")
     with pytest.raises(UsdMObservationError, match="does not own"):
         reopened.reserve("wrong-hype-owner", "incumbent", SYMBOL, D("1"), lambda: D("100"))
     with pytest.raises(UsdMObservationError, match="different account"):

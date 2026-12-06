@@ -278,12 +278,13 @@ class LeoVenueRuntime:
     """Reconcile venue fills before applying one native order action."""
 
     def __init__(self, journal, filters, equity, *, clock=clock_ms, entries_paused=False,
-                 new_signal_engine=SignalEngine, working_buy_margin=None):
+                 new_signal_engine=SignalEngine, working_buy_margin=None, affordable_add_quantity=None):
         self.journal, self.filters, self.equity = journal, filters, equity
         self.clock = clock
         self.entries_paused = entries_paused
         self.new_signal_engine = new_signal_engine
         self.working_buy_margin = working_buy_margin
+        self.affordable_add_quantity = affordable_add_quantity
         self.last_buy_margin_review = None
         self.fill_watch = ()
         self.submitting_fill_watch = None
@@ -587,8 +588,22 @@ class LeoVenueRuntime:
             return "expired_native_intent"
         if role == "primary":
             quantity = Decimal(str(request["target_quantity"])) - position.quantity
-            if quantity * Decimal(str(request["limit_price"])) < Decimal(self.filters["MIN_NOTIONAL"]["notional"]):
+            price = Decimal(str(request["limit_price"]))
+            minimum_notional = Decimal(self.filters["MIN_NOTIONAL"]["notional"])
+            if quantity * price < minimum_notional:
                 return "below_venue_minimum"
+            if self.affordable_add_quantity is not None and position.quantity and not continues_root:
+                affordable = self.affordable_add_quantity(price)
+                step = Decimal(self.filters["LOT_SIZE"]["stepSize"])
+                resized = min(quantity, affordable // step * step)
+                if (resized < Decimal(self.filters["LOT_SIZE"]["minQty"])
+                        or resized * price < minimum_notional):
+                    # Leave the tier pending until wallet capacity changes.
+                    self.increases_after_ms = self.clock() + 30_000
+                    return "grid_add_below_funded_minimum"
+                if resized < quantity:
+                    LOG.info("Leo grid add reduced from %s to %s HYPE for available margin", quantity, resized)
+                    request = {**request, "target_quantity": position.quantity + resized}
         order = stage_demo_intent(self.journal, engine, request, position, self.filters, role=role,
                                   decision_ms=decision, order_sequence=0, namespace=namespace,
                                   runtime_expiry_ms=expiry,
@@ -884,10 +899,16 @@ def run_trading(credential_path, journal_path, ledger, poll_seconds, stopped=Non
         def read_signed_available():
             return sdk.read_usdm_shared_margin_balance(config, scope, allow_negative=True)
 
+        def affordable_add_quantity(price):
+            available = read_signed_available() - ledger.pending_margin() - admission.incumbent_reserve()
+            margin_per_unit = reserved_margin({"quantity": "1", "price": str(price)})
+            return max(ZERO, available) / margin_per_unit
+
         runtime = LeoVenueRuntime(
             journal, filters, equity, entries_paused=entries_paused,
             new_signal_engine=new_budgeted_engine if full_grid_budget else SignalEngine,
             working_buy_margin=(admission.incumbent_reserve, read_signed_available) if orderwise_budget else None,
+            affordable_add_quantity=affordable_add_quantity if orderwise_budget else None,
         )
         async def account_orders(observe, reconcile_on_connect):
             await stream_account_orders(config, observe, reconcile_on_connect)

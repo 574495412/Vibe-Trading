@@ -270,3 +270,10 @@ class UsdMSharedMarginReservations:
         if len(rows) > 1:
             raise UsdMObservationError("Multiple unresolved margin reservations require reconciliation")
         return rows[0][0] if rows else None
+
+    def pending_margin(self) -> Decimal:
+        """Read the outstanding local claims for an indicative sizing decision."""
+        with closing(self._connect()) as db:
+            return sum((Decimal(row[0]) for row in db.execute(
+                "SELECT margin FROM margin_reservations WHERE released = 0"
+            )), Decimal(0))
