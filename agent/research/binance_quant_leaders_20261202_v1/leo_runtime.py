@@ -9,7 +9,8 @@ import json
 import logging
 from pathlib import Path
 from threading import Event, Thread
-from time import time_ns
+from time import monotonic_ns, time_ns
+from traceback import walk_tb
 from urllib.parse import urlencode
 
 import pandas as pd
@@ -627,8 +628,15 @@ async def _read_market_stream(url, name, parse, apply, reset=None):
         except (OSError, TimeoutError, WebSocketException, ValueError, KeyError) as error:
             if reset is not None:
                 reset()
-            LOG.warning("HYPEUSDT %s disconnected (%s)", name, type(error).__name__)
+            LOG.warning("HYPEUSDT %s disconnected (%s at %s)", name, type(error).__name__,
+                        _error_location(error))
             await asyncio.sleep(1)
+
+
+def _error_location(error):
+    # Keep the failure site without logging a signed URL, an exchange payload, or locals.
+    *_, (frame, line) = walk_tb(error.__traceback__)
+    return f"{frame.f_code.co_name}:{line}"
 
 
 async def stream_quotes(window):
@@ -784,11 +792,14 @@ async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=Fals
         while stopped is None or not stopped.is_set():
             wait_seconds = poll_seconds
             allow_fill_hint = True
+            step = "tick"
+            step_started = monotonic_ns()
             try:
                 if prepare_mainnet_roots:
                     now = clock_ms()
                     decision = next_root_decision(now)
                     if decision != last_prepared_gate and decision - LEO_ROOT_PREPARATION_MS <= now:
+                        step = "prepare_root"
                         if await asyncio.to_thread(runtime.prepare_flat_entry, decision):
                             last_prepared_gate = decision
                             await pause(max(0, (decision - clock_ms()) / 1000))
@@ -800,6 +811,8 @@ async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=Fals
                 snapshot.rejected_minute_boundary_ms = window.rejected_minute_boundary_ms
                 tick_ms = clock_ms()
                 fill_hint.clear()
+                step = "tick"
+                step_started = monotonic_ns()
                 result = await asyncio.to_thread(runtime.tick, tick_ms, snapshot)
                 if not result.startswith(("awaiting_", "holding_")):
                     LOG.info("Leo %s", result)
@@ -825,7 +838,8 @@ async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=Fals
                 runtime.increases_after_ms = clock_ms() + 30_000
                 LOG.warning("Leo increases deferred (%s)", error)
             except (UsdMObservationError, transient, ValueError) as error:
-                LOG.warning("Leo step deferred (%s)", type(error).__name__)
+                LOG.warning("Leo step deferred (%s at %s) step=%s elapsed_ms=%d", type(error).__name__,
+                            _error_location(error), step, (monotonic_ns() - step_started) // 1_000_000)
             if runtime.next_order_check_ms is not None:
                 wait_seconds = min(wait_seconds, max(0, (runtime.next_order_check_ms - clock_ms()) / 1000))
             await pause(wait_seconds, allow_fill_hint=allow_fill_hint)

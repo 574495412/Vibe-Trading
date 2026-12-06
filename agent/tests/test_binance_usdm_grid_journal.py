@@ -393,10 +393,11 @@ def test_mainnet_checks_deadline_and_route_after_the_http_client_throttle(tmp_pa
 
 
 @pytest.mark.parametrize("change", [None, "working_order", "leverage", "wallet", "local_revision", "restart"])
-def test_leo_prepares_first_snapshot_before_the_gate_and_rechecks_before_sending(tmp_path, monkeypatch, change):
+def test_leo_prepares_first_snapshot_before_the_gate_and_rechecks_before_sending(tmp_path, monkeypatch, caplog, change):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
     from leo_runtime import BookQuote, ClosedMinute, LeoVenueRuntime, QuoteWindow
     from src.trading.connectors.binance import usdm_grid_journal
+    caplog.set_level("INFO", logger=usdm_grid_journal.__name__)
 
     ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
     monkeypatch.setattr(ccxt.binanceusdm, "throttle", lambda *_: None)
@@ -455,6 +456,11 @@ def test_leo_prepares_first_snapshot_before_the_gate_and_rechecks_before_sending
         assert position_reads == (4 if change in {"local_revision", "restart"} else 1)
         if change in {None, "wallet"}:
             assert sum(endpoint == "/fapi/v3/balance" for _, endpoint, _ in requests) == 1
+        transport_logs = [message for message in caplog.messages if message.startswith("Leo root POST")]
+        if change in {"working_order", "leverage", "wallet"}:
+            assert transport_logs == []
+        else:
+            assert transport_logs == ["Leo root POST tif=GTC decision_to_transport_ms=0 transport_elapsed_ms=0"]
 
 
 def test_mainnet_owns_only_hype_limit_orders_after_signed_handoff(tmp_path, monkeypatch, request):

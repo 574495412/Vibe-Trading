@@ -540,9 +540,26 @@ class UsdMGridJournal:
             # If delivery is uncertain, keep the same client ID reserved and recover by signed reads.
             try:
                 if self._mainnet_enabled:
-                    blocker = sdk._post_leo_limit(
-                        exchange, fields, lambda: self._mainnet_send_blocker(fields, expires, remaining_margin),
-                    )
+                    state = order.strategy_state or {}
+                    decision = state.get("runtime_decision_ms", "")
+                    trace_root = ("root_quote_minute_boundary_ms" in state and len(decision) == 13
+                                  and decision.isascii() and decision.isdecimal())
+                    transport_ms = None
+
+                    def check_before_send():
+                        nonlocal transport_ms
+                        reason = self._mainnet_send_blocker(fields, expires, remaining_margin)
+                        if reason is None and trace_root:
+                            transport_ms = time_ns() // 1_000_000
+                        return reason
+
+                    try:
+                        blocker = sdk._post_leo_limit(exchange, fields, check_before_send)
+                    finally:
+                        if transport_ms is not None:
+                            logger.info("Leo root POST tif=%s decision_to_transport_ms=%d transport_elapsed_ms=%d",
+                                        fields["timeInForce"], transport_ms - int(decision),
+                                        time_ns() // 1_000_000 - transport_ms)
                     if blocker is not None:
                         self._finish_unfilled_submission(client_id, "UNSENT_EXPIRED", {blocker: "true"})
                 else:
