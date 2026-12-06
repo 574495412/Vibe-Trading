@@ -86,6 +86,7 @@ class PublicTrade:
     received_ms: int
     price: Decimal
     market_trade: bool
+    buyer_maker: bool | None = None
 
     @classmethod
     def parse(cls, payload, received_ms):
@@ -97,7 +98,10 @@ class PublicTrade:
                 or trade_id < 0 or not 0 < transaction_ms <= event_ms
                 or abs(received_ms - event_ms) > QUOTE_FRESH_MS or price <= 0):
             raise ValueError("The HYPEUSDT individual trade has invalid clocks or price")
-        return cls(trade_id, transaction_ms, event_ms, received_ms, price, payload["X"] == "MARKET")
+        maker = payload.get("m")
+        if maker is not None and type(maker) is not bool:
+            raise ValueError("The HYPEUSDT individual trade has an invalid maker side")
+        return cls(trade_id, transaction_ms, event_ms, received_ms, price, payload["X"] == "MARKET", maker)
 
 
 @dataclass(frozen=True)
@@ -150,12 +154,13 @@ class ClosedMinute:
 
 
 class QuoteWindow:
-    def __init__(self):
+    def __init__(self, on_trade=None):
         self.quotes = deque()
         self.minute = None
         self.trade_minute = None
         self.last_trade = None
         self.rejected_minute_boundary_ms = None
+        self.on_trade = on_trade
 
     def add_minute(self, minute):
         if minute is None or minute.boundary_ms == self.rejected_minute_boundary_ms:
@@ -179,6 +184,8 @@ class QuoteWindow:
             self.reset_trade_continuity()
             return
         self.last_trade = trade
+        if self.on_trade is not None:
+            self.on_trade(trade)
         if previous is None:
             return
         minute = ClosedMinute.from_boundary_trades(previous, trade)
@@ -273,6 +280,7 @@ class LeoVenueRuntime:
         self.new_signal_engine = new_signal_engine
         self.working_buy_margin = working_buy_margin
         self.last_buy_margin_review = None
+        self.fill_watch = ()
         self.increases_after_ms = 0
         self.next_activation_ms = None
         self.next_order_check_ms = None
@@ -313,6 +321,7 @@ class LeoVenueRuntime:
         verified, history = prepared if prepared is not None else journal.startup_with_history()
         working = {order.intent["side"]: order for order in history if not order.released}
         buy, sell = working.get("BUY"), working.get("SELL")
+        self.fill_watch = tuple(self._working_fill_watch(order) for order in working.values())
         tail = max(((fill, order) for order in history for fill in order.fills), default=None,
                    key=lambda pair: (pair[0].timestamp_ms, pair[0].trade_id))
         if buy and (self.entries_paused or (not verified.quantity and buy.executed) or self._should_cancel_buy(buy, now)):
@@ -386,6 +395,9 @@ class LeoVenueRuntime:
 
     def _dispatch(self, order, success):
         submitted = self.journal.submit_limit(order.intent["newClientOrderId"])
+        if submitted.status in {"NEW", "PARTIALLY_FILLED"} and submitted.broker_order_id is not None:
+            watch = self._working_fill_watch(submitted)
+            self.fill_watch = (*[item for item in self.fill_watch if item[1] != watch[1]], watch)
         state = submitted.strategy_state or {}
         if submitted.status == "REJECTED":
             return "post_only_rejected" if state.get("binance_rejection_code") == "-5022" else "order_rejected"
@@ -394,6 +406,11 @@ class LeoVenueRuntime:
                 self.next_order_check_ms = self.clock()
             return "expired_unsent"
         return success
+
+    @staticmethod
+    def _working_fill_watch(order):
+        return (order.intent["newClientOrderId"], order.intent["side"], Decimal(order.intent["price"]),
+                order.executed, int((order.strategy_state or {}).get("runtime_decision_ms", 0)))
 
     def _should_cancel_buy(self, buy, now):
         state = buy.strategy_state or {}
@@ -596,11 +613,45 @@ def next_root_decision(now):
 
 
 async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=False):
-    window = QuoteWindow()
+    fill_hint = asyncio.Event()
+    noticed = set()
+
+    def observe_trade(trade):
+        if not trade.market_trade or trade.buyer_maker is None:
+            return
+        working = getattr(runtime, "fill_watch", ())
+        noticed.intersection_update(working)
+        side = "BUY" if trade.buyer_maker else "SELL"
+        for watch in working:
+            _, order_side, limit, _, decision_ms = watch
+            if watch in noticed or side != order_side or trade.transaction_ms < decision_ms:
+                continue
+            through_limit = trade.price <= limit if side == "BUY" else trade.price >= limit
+            if through_limit:
+                # Wake signed reconciliation once per working order and known fill quantity.
+                noticed.add(watch)
+                fill_hint.set()
+
+    window = QuoteWindow(on_trade=observe_trade if prepare_mainnet_roots else None)
     feed = asyncio.create_task(stream_quotes(window))
 
-    async def pause(seconds):
-        if stopped is None:
+    async def pause(seconds, *, allow_fill_hint=False):
+        if allow_fill_hint and prepare_mainnet_roots and getattr(runtime, "fill_watch", ()) and seconds > 0:
+            if stopped is None:
+                try:
+                    await asyncio.wait_for(fill_hint.wait(), timeout=seconds)
+                except TimeoutError:
+                    pass
+            else:
+                ready = asyncio.create_task(fill_hint.wait())
+                stopping = asyncio.create_task(asyncio.to_thread(stopped.wait, seconds))
+                try:
+                    await asyncio.wait((ready, stopping), return_when=asyncio.FIRST_COMPLETED)
+                finally:
+                    for task in (ready, stopping):
+                        task.cancel()
+                    await asyncio.gather(ready, stopping, return_exceptions=True)
+        elif stopped is None:
             await asyncio.sleep(seconds)
         else:
             await asyncio.to_thread(stopped.wait, seconds)
@@ -610,6 +661,7 @@ async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=Fals
         last_prepared_gate = None
         while stopped is None or not stopped.is_set():
             wait_seconds = poll_seconds
+            allow_fill_hint = True
             try:
                 if prepare_mainnet_roots:
                     now = clock_ms()
@@ -625,11 +677,13 @@ async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=Fals
                 snapshot.trade_minute = window.trade_minute
                 snapshot.rejected_minute_boundary_ms = window.rejected_minute_boundary_ms
                 tick_ms = clock_ms()
+                fill_hint.clear()
                 result = await asyncio.to_thread(runtime.tick, tick_ms, snapshot)
                 if not result.startswith(("awaiting_", "holding_")):
                     LOG.info("Leo %s", result)
                 if result == "awaiting_native_activation":
                     wait_seconds = max(0, (runtime.next_activation_ms - clock_ms()) / 1000)
+                    allow_fill_hint = False
                 if result == "awaiting_native_boundary":
                     next_boundary = (tick_ms // FIVE_MINUTES_MS + 1) * FIVE_MINUTES_MS
                     now = clock_ms()
@@ -652,7 +706,7 @@ async def run(runtime, poll_seconds, stopped=None, *, prepare_mainnet_roots=Fals
                 LOG.warning("Leo step deferred (%s)", type(error).__name__)
             if runtime.next_order_check_ms is not None:
                 wait_seconds = min(wait_seconds, max(0, (runtime.next_order_check_ms - clock_ms()) / 1000))
-            await pause(wait_seconds)
+            await pause(wait_seconds, allow_fill_hint=allow_fill_hint)
     finally:
         feed.cancel()
         await asyncio.gather(feed, return_exceptions=True)

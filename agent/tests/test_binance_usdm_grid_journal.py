@@ -1347,6 +1347,67 @@ def test_leo_run_checks_aggressive_root_on_native_deadline(monkeypatch, cross_du
     assert tick_times == [start, start + 500, start + 500, next_boundary + (50 if cross_during_reconciliation else 0)]
 
 
+def test_market_trade_wakes_signed_recovery_for_owned_order_once_per_fill_state(monkeypatch):
+    research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
+    monkeypatch.syspath_prepend(str(research))
+    import leo_runtime
+
+    now = 1796513350548
+    stopped = Event()
+    tick_started, first_recovery = Event(), Event()
+    ticks = []
+    first_watch = ("owned-buy", "BUY", D("58.337"), D(0), now - 20)
+
+    def tick(_now, _quotes):
+        ticks.append("signed_recovery")
+        if len(ticks) == 1:
+            tick_started.set()
+        elif len(ticks) == 2:
+            first_recovery.set()
+        elif len(ticks) == 3:
+            stopped.set()
+        return "holding_grid"
+
+    runtime = SimpleNamespace(
+        tick=tick, prepare_flat_entry=lambda _: False, fill_watch=(first_watch,), next_order_check_ms=None,
+    )
+
+    async def stream(window):
+        assert await asyncio.to_thread(tick_started.wait, 1)
+        def print_trade(index, price, buyer_maker, *, market=True, clock=None):
+            clock = now + index if clock is None else clock
+            fields = {"e": "trade", "s": SYMBOL, "t": index, "T": clock, "E": clock, "p": price,
+                      "X": "MARKET" if market else "OTHER"}
+            if buyer_maker is not None:
+                fields["m"] = buyer_maker
+            window.add_trade(leo_runtime.PublicTrade.parse(fields, now + index))
+
+        print_trade(1, "58.337", True, clock=now - 21)
+        print_trade(2, "58.338", True)
+        print_trade(3, "58.337", False)
+        print_trade(4, "58.337", None)
+        print_trade(5, "58.337", True, market=False)
+        assert not await asyncio.to_thread(first_recovery.wait, 0.03)
+        print_trade(6, "58.337", True)
+        assert await asyncio.to_thread(first_recovery.wait, 1)
+        print_trade(7, "58.336", True)
+        assert not await asyncio.to_thread(stopped.wait, 0.03)
+        runtime.fill_watch = ((first_watch[0], "BUY", D("58.337"), D("0.20"), now - 20),)
+        print_trade(8, "58.336", True)
+
+    monkeypatch.setattr(leo_runtime, "stream_quotes", stream)
+    monkeypatch.setattr(leo_runtime, "clock_ms", lambda: now)
+
+    async def verify():
+        await asyncio.wait_for(
+            leo_runtime.run(runtime, poll_seconds=10, stopped=stopped, prepare_mainnet_roots=True),
+            timeout=2,
+        )
+
+    asyncio.run(verify())
+    assert ticks == ["signed_recovery"] * 3
+
+
 @pytest.mark.parametrize("can_prepare", [True, False])
 def test_leo_idle_worker_schedules_preparation_and_the_decision(monkeypatch, can_prepare):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"))
