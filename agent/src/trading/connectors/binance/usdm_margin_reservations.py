@@ -49,6 +49,10 @@ class UsdMEntryBudgetExceeded(UsdMObservationError):
     """The order could not be admitted within the configured entry risk limits."""
 
 
+class UsdMInsufficientUnreservedMargin(UsdMObservationError):
+    """The signed balance and pending claims cannot cover the order."""
+
+
 def _amount(value: Decimal, *, positive: bool) -> Decimal:
     if not isinstance(value, Decimal) or not value.is_finite() or value < 0 or (positive and value == 0):
         raise UsdMObservationError("Invalid shared USD-M margin amount")
@@ -62,7 +66,8 @@ def margin_account_scope(environment: str, account_alias: str) -> str:
     return sha256(f"binance:usdm:USDT:{environment}:{account_alias}".encode()).hexdigest()
 
 
-def verified_available_usdt(config: object, balances: object, account_scope: str, environment: str) -> Decimal:
+def verified_available_usdt(config: object, balances: object, account_scope: str, environment: str,
+                            *, allow_negative: bool = False) -> Decimal:
     """Check account identity and mode before using the signed free-margin value."""
     if (not isinstance(config, dict) or config.get("dualSidePosition") is not False
             or config.get("multiAssetsMargin") is not False or config.get("canTrade") is not True):
@@ -77,6 +82,8 @@ def verified_available_usdt(config: object, balances: object, account_scope: str
         available = Decimal(str(row.get("availableBalance")))
     except InvalidOperation as error:
         raise UsdMObservationError("Invalid signed USD-M available balance") from error
+    if allow_negative and available.is_finite():
+        return available
     return _amount(available, positive=False)
 
 
@@ -192,13 +199,15 @@ class UsdMSharedMarginReservations:
             yield db
 
     def reserve(self, client_id: str, owner: str, symbol: str, margin: Decimal,
-                available_margin: Callable[[], Decimal], *, minimum_unreserved: Decimal = Decimal(0)) -> bool:
+                available_margin: Callable[[], Decimal], *,
+                minimum_unreserved: Decimal | Callable[[Decimal], Decimal] = Decimal(0)) -> bool:
         """Acquire a single submission claim using a fresh available balance read.
 
         Return false for a previously claimed identical intent. The caller
         must reconcile that client ID instead of sending the intent again.
         The account observer must read available balance from the same wallet.
         A positive floor must still be available after this claim and pending claims.
+        A callback reads the current floor under the lock and receives that remaining balance.
         """
         if (not client_id or not re.fullmatch(r"[A-Z0-9_]{1,30}", symbol)
                 or owner not in {"leo", "incumbent"}):
@@ -206,7 +215,8 @@ class UsdMSharedMarginReservations:
         if (symbol == "HYPEUSDT") != (owner == "leo"):
             raise UsdMObservationError("The wallet participant does not own new orders for this symbol")
         margin = _amount(margin, positive=True)
-        minimum_unreserved = _amount(minimum_unreserved, positive=False)
+        if not callable(minimum_unreserved):
+            _amount(minimum_unreserved, positive=False)
         with self._write() as db:
             existing = db.execute("SELECT owner, symbol, margin FROM margin_reservations WHERE client_id = ?", (client_id,)).fetchone()
             if existing is not None:
@@ -218,10 +228,13 @@ class UsdMSharedMarginReservations:
             available = _amount(available_margin(), positive=False)
             pending = sum((Decimal(row[0]) for row in db.execute("SELECT margin FROM margin_reservations WHERE released = 0")),
                           Decimal(0))
-            if minimum_unreserved and margin > available - pending - minimum_unreserved:
+            remaining = available - pending - margin
+            floor = minimum_unreserved(remaining) if callable(minimum_unreserved) else minimum_unreserved
+            floor = _amount(floor, positive=False)
+            if floor and remaining < floor:
                 raise UsdMEntryBudgetExceeded("Leo entry would consume reserved NFI margin")
-            if margin > available - pending:
-                raise UsdMObservationError("Shared USD-M wallet has insufficient unreserved margin")
+            if remaining < 0:
+                raise UsdMInsufficientUnreservedMargin("Shared USD-M wallet has insufficient unreserved margin")
             db.execute("INSERT INTO margin_reservations (client_id, owner, symbol, margin) VALUES (?, ?, ?, ?)",
                        (client_id, owner, symbol, str(margin)))
             return True

@@ -266,11 +266,13 @@ class LeoVenueRuntime:
     """Reconcile venue fills before applying one native order action."""
 
     def __init__(self, journal, filters, equity, *, clock=clock_ms, entries_paused=False,
-                 new_signal_engine=SignalEngine):
+                 new_signal_engine=SignalEngine, working_buy_margin=None):
         self.journal, self.filters, self.equity = journal, filters, equity
         self.clock = clock
         self.entries_paused = entries_paused
         self.new_signal_engine = new_signal_engine
+        self.working_buy_margin = working_buy_margin
+        self.last_buy_margin_review = None
         self.increases_after_ms = 0
         self.next_activation_ms = None
         self.next_order_check_ms = None
@@ -327,6 +329,9 @@ class LeoVenueRuntime:
             if tail[0].timestamp_ms >= int((buy.strategy_state or {}).get("runtime_decision_ms", 0)):
                 journal.cancel_limit(buy.intent["newClientOrderId"], requested_at_ms=now)
                 return "canceled_entry_after_reduction"
+        if buy and self.working_buy_margin is not None and self._nfi_reserve_needs_buy_margin(buy, now):
+            journal.cancel_limit(buy.intent["newClientOrderId"], requested_at_ms=now)
+            return "canceled_buy_for_nfi_reserve"
 
         engine.arrival_ask = pd.Series(dtype=float)
         if verified.quantity:
@@ -344,6 +349,21 @@ class LeoVenueRuntime:
             return "holding_entry_guard"
         last_fill_ms = tail[0].timestamp_ms if tail else None
         return self._place_root(verified, history, engine, now, quotes, last_fill_ms)
+
+    def _nfi_reserve_needs_buy_margin(self, buy, now):
+        read_reserve, read_wallet = self.working_buy_margin
+        try:
+            reserve = read_reserve()
+        except UsdMEntryBudgetExceeded:
+            return True
+        review = (buy.intent["newClientOrderId"], now // FIVE_MINUTES_MS, reserve)
+        if review == self.last_buy_margin_review:
+            return False
+        # A signed available balance is already net of venue-held order margin.
+        if read_wallet() < reserve:
+            return True
+        self.last_buy_margin_review = review
+        return False
 
     def prepare_flat_entry(self, decision_ms):
         if self.entries_paused or self.clock() < self.increases_after_ms:
@@ -661,10 +681,12 @@ def read_venue(credential_path):
 
 def run_trading(credential_path, journal_path, ledger, poll_seconds, stopped=None, *,
                 reserve_for_incumbent_usdt=ZERO, max_position_notional_usdt=None,
-                margin_type="CROSSED", entries_paused=False, full_grid_budget=False,
+                margin_type="CROSSED", entries_paused=False, full_grid_budget=False, orderwise_budget=False,
                 read_nfi_reserve=None):
-    if full_grid_budget and (not callable(read_nfi_reserve) or margin_type != "CROSSED"):
-        raise ValueError("Full-grid Leo requires the live NFI reserve reader and cross margin")
+    if full_grid_budget and orderwise_budget:
+        raise ValueError("Choose one Leo margin policy")
+    if (full_grid_budget or orderwise_budget) and (not callable(read_nfi_reserve) or margin_type != "CROSSED"):
+        raise ValueError("Budgeted Leo requires the live NFI reserve reader and cross margin")
     config, exchange, scope, filters = read_venue(credential_path)
     if scope != ledger.account_scope:
         raise UsdMObservationError("Leo credentials do not belong to the incumbent's wallet")
@@ -697,9 +719,13 @@ def run_trading(credential_path, journal_path, ledger, poll_seconds, stopped=Non
         def new_budgeted_engine():
             return BudgetedLeoSignalEngine(grid_cash_budget, fee, Decimal(filters["MIN_NOTIONAL"]["notional"]))
 
+        def read_signed_available():
+            return sdk.read_usdm_shared_margin_balance(config, scope, allow_negative=True)
+
         runtime = LeoVenueRuntime(
             journal, filters, equity, entries_paused=entries_paused,
             new_signal_engine=new_budgeted_engine if full_grid_budget else SignalEngine,
+            working_buy_margin=(admission.incumbent_reserve, read_signed_available) if orderwise_budget else None,
         )
         asyncio.run(run(runtime, poll_seconds, stopped, prepare_mainnet_roots=True))
 
@@ -720,14 +746,20 @@ class EmbeddedLeo:
         ) if name in settings}
         if "margin_type" in settings:
             self.risk_limits["margin_type"] = settings["margin_type"]
-        for name in ("entries_paused", "full_grid_budget"):
+        for name in ("entries_paused", "full_grid_budget", "orderwise_budget"):
             if name in settings:
                 if type(settings[name]) is not bool:
                     raise ValueError(f"Leo {name} must be an explicit boolean")
                 self.risk_limits[name] = settings[name]
-        if self.risk_limits.get("full_grid_budget"):
+        full_grid = self.risk_limits.get("full_grid_budget")
+        orderwise = self.risk_limits.get("orderwise_budget")
+        if full_grid and orderwise:
+            raise ValueError("Choose one Leo margin policy")
+        if full_grid or orderwise:
             if not callable(read_nfi_reserve):
-                raise ValueError("Full-grid Leo requires a live NFI reserve reader")
+                raise ValueError("Budgeted Leo requires a live NFI reserve reader")
+            if self.risk_limits.get("margin_type", "CROSSED") != "CROSSED":
+                raise ValueError("Budgeted Leo requires cross margin")
             self.risk_limits["read_nfi_reserve"] = read_nfi_reserve
         self._stopped = Event()
         self._thread = None

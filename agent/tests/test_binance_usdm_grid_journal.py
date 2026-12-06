@@ -316,6 +316,8 @@ def _signed_venue(monkeypatch, *, demo):
         raise AssertionError(f"Unexpected demo REST path {path}")
 
     monkeypatch.setattr(ccxt.binanceusdm, "fetch", fetch)
+    # Timing tests install their own deterministic throttle after binding this fake venue.
+    monkeypatch.setattr(ccxt.binanceusdm, "throttle", lambda *_: None)
     monkeypatch.setattr(sdk, "getproxies", lambda: {})
     config = sdk.BinanceConfig.from_mapping(
         {"market_type": "usdm", "profile": "paper" if demo else "live-readonly", "readonly": not demo,
@@ -330,7 +332,10 @@ def demo(monkeypatch):
     return _signed_venue(monkeypatch, demo=True)
 
 
-@pytest.mark.parametrize("state", ["sent", "expired", "route_revoked"])
+@pytest.mark.parametrize("state", [
+    "sent", "expired", "route_revoked", "nfi_reserve_increased", "nfi_reserve_unavailable",
+    "nfi_reserve_increased_with_room",
+])
 def test_mainnet_checks_deadline_and_route_after_the_http_client_throttle(tmp_path, monkeypatch, state):
     from src.trading.connectors.binance import usdm_grid_journal
 
@@ -340,26 +345,36 @@ def test_mainnet_checks_deadline_and_route_after_the_http_client_throttle(tmp_pa
     expiry = now + 500
     cost_before_post = ccxt.binanceusdm().describe()["api"]["fapiPrivate"]["post"]["order"]["cost"]
     route = ExitStack()
+    reserve = D("10")
 
     def advancing_throttle(_client, cost=None):
-        nonlocal now
+        nonlocal now, reserve
         if cost == cost_before_post:
             now = expiry if state == "expired" else expiry - 1
             if state == "route_revoked":
                 route.close()
+            if state == "nfi_reserve_increased":
+                reserve = D("99")
+            if state == "nfi_reserve_increased_with_room":
+                reserve = D("95")
+            if state == "nfi_reserve_unavailable":
+                reserve = None
 
     monkeypatch.setattr(ccxt.binanceusdm, "throttle", advancing_throttle)
     monkeypatch.setattr(usdm_grid_journal, "time_ns", lambda: now * 1_000_000)
     scope = margin_account_scope("mainnet", "mainnet-shared-venue-alias")
     ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3", scope, "mainnet")
     journal = UsdMGridJournal(tmp_path / "grid.sqlite3", config, SYMBOL, enable_leo_mainnet=True,
-                             margin_admission=GridMarginAdmission(ledger, lambda _: D("1")))
+                             margin_admission=GridMarginAdmission(
+                                 ledger, lambda _: D("1"), read_incumbent_reserve=lambda: reserve,
+                             ))
     client_id = "leo-" + "8" * 28
     journal.record_intent({**intent(client_id, "BUY", "0.55"), "timeInForce": "GTC"},
                           strategy_state={"runtime_expiry_ms": str(expiry)})
+    expects_post = state in {"sent", "nfi_reserve_increased_with_room"}
     with route:
         route.enter_context(ledger.hold_incumbent_hype_route())
-        if state != "sent":
+        if not expects_post:
             expired = journal.submit_limit(client_id)
             assert expired.status == "UNSENT_EXPIRED" and expired.released
             assert expired.strategy_state[f"runtime_{state}_unsent"] == "true"
@@ -370,7 +385,7 @@ def test_mainnet_checks_deadline_and_route_after_the_http_client_throttle(tmp_pa
             assert journal.order(client_id).status == "SUBMITTING"
             assert ledger.pending_client_id("leo", SYMBOL) == client_id
     posts = [row for method, _, row in requests if method == "POST"]
-    assert len(posts) == int(state == "sent")
+    assert len(posts) == int(expects_post)
     assert all("maxRetriesOnFailure" not in row for row in posts)
 
 
@@ -635,17 +650,18 @@ with UsdMSharedMarginReservations(Path(sys.argv[1]), 'wallet', 'mainnet').hold_i
         assert ledger.incumbent_hype_route_active()
 
 
-@pytest.mark.parametrize(("floor", "cap", "read_reserve", "message"), [
-    (D("95"), D("100"), None, "reserved NFI margin"),
-    (D("0"), D("10"), None, "HYPEUSDT notional budget"),
-    (D("0"), D("100"), lambda: D("95"), "reserved NFI margin"),
-    (D("0"), D("100"), lambda: None, "No verified current NFI"),
+@pytest.mark.parametrize(("available", "floor", "cap", "read_reserve", "message"), [
+    ("100", D("95"), D("100"), None, "reserved NFI margin"),
+    ("100", D("0"), D("10"), None, "HYPEUSDT notional budget"),
+    ("100", D("0"), D("100"), lambda: D("95"), "reserved NFI margin"),
+    ("100", D("0"), D("100"), lambda: None, "No verified current NFI"),
+    ("-1", D("0"), D("100"), None, "negative available margin"),
 ])
 def test_leo_budget_rejection_leaves_wallet_available_to_incumbent(
-    tmp_path, monkeypatch, floor, cap, read_reserve, message,
+    tmp_path, monkeypatch, available, floor, cap, read_reserve, message,
 ):
     _, venue, config, requests = _signed_venue(monkeypatch, demo=False)
-    venue.available = "100"
+    venue.available = available
     ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3",
                                          margin_account_scope("mainnet", "mainnet-shared-venue-alias"), "mainnet")
     ledger.reserve("existing-nfi", "incumbent", "ETHUSDT", D("5"), lambda: D("100"))
@@ -662,6 +678,49 @@ def test_leo_budget_rejection_leaves_wallet_available_to_incumbent(
     assert ledger.pending_client_id("leo", SYMBOL) is None
     assert not any(method in {"POST", "DELETE"} for method, _, _ in requests)
     assert ledger.reserve("new-nfi", "incumbent", "SOLUSDT", D("95"), lambda: D("100"))
+
+
+def test_working_leo_buy_returns_margin_only_after_signed_cancel_and_balance(tmp_path, monkeypatch):
+    research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
+    monkeypatch.syspath_prepend(str(research))
+    from leo_runtime import LeoVenueRuntime, QuoteWindow
+
+    ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
+    scope = margin_account_scope("mainnet", "mainnet-shared-venue-alias")
+    ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3", scope, "mainnet")
+    now, reserve = 1796507100600, D("40")
+    monkeypatch.setattr("src.trading.connectors.binance.usdm_grid_journal.time_ns", lambda: now * 1_000_000)
+    admission = GridMarginAdmission(ledger, lambda _: D("4"), read_incumbent_reserve=lambda: reserve)
+    journal = UsdMGridJournal(tmp_path / "grid.sqlite3", config, SYMBOL, margin_admission=admission, enable_leo_mainnet=True)
+    client_id = "leo-" + "9" * 28
+    journal.record_intent(
+        {**intent(client_id, "BUY", "0.55"), "timeInForce": "GTX"},
+        strategy_state={"runtime_expiry_ms": str(now + 600_000)},
+    )
+    runtime = LeoVenueRuntime(
+        journal, {}, lambda: D("100"), clock=lambda: now,
+        working_buy_margin=(
+            admission.incumbent_reserve,
+            lambda: sdk.read_usdm_shared_margin_balance(config, scope, allow_negative=True),
+        ),
+    )
+    with ledger.hold_incumbent_hype_route():
+        with pytest.raises(ccxt.RequestTimeout):
+            journal.submit_limit(client_id)
+        venue.available = "45"
+        assert runtime.tick(now, QuoteWindow()) == "holding_entry"
+        assert ledger.pending_client_id("leo", SYMBOL) == client_id
+        # No floor change inside the same review window. Check the next boundary.
+        venue.available = "-1"
+        now += 300_000
+        assert runtime.tick(now, QuoteWindow()) == "canceled_buy_for_nfi_reserve"
+        assert journal.order(client_id).status == "CANCELED"
+        assert ledger.pending_client_id("leo", SYMBOL) == client_id
+        assert len([row for method, _, row in requests if method == "DELETE"]) == 1
+        venue.available = "100"
+        journal.recover_pending_orders()
+        assert ledger.pending_client_id("leo", SYMBOL) is None
+        assert ledger.reserve("nfi-priority", "incumbent", "BTCUSDT", D("100"), lambda: D(venue.available))
 
 
 @pytest.mark.parametrize(("remaining", "legacy_stage"), [
@@ -738,7 +797,10 @@ def test_leo_restart_checks_staged_add_after_take_profit(
             assert [row["newClientOrderId"] for method, _, row in requests if method == "POST"][-1] == add_id
 
 
-def test_leo_requires_signed_isolation_and_keeps_reductions_available(tmp_path, monkeypatch):
+@pytest.mark.parametrize("available_after_entry", ["100", "-1"])
+def test_leo_requires_signed_isolation_and_keeps_reductions_available(
+    tmp_path, monkeypatch, available_after_entry,
+):
     ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
     venue.available = "100"
     ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3",
@@ -768,6 +830,7 @@ def test_leo_requires_signed_isolation_and_keeps_reductions_available(tmp_path, 
         venue.position = venue.wallet_position = "0.55"
         assert journal.reconcile(client_id).executed == D("0.55")
     venue.auto_add_margin = True
+    venue.available = available_after_entry
     reduce_id = "leo-" + "5" * 28
     journal.record_intent({**intent(reduce_id, "SELL", "0.55"), "timeInForce": "GTX"})
     with pytest.raises(ccxt.RequestTimeout):

@@ -996,12 +996,14 @@ def _usdm_order_exchange(config: BinanceConfig):
     return exchange
 
 
-def read_usdm_shared_margin_balance(config: BinanceConfig, account_scope: str) -> Decimal:
+def read_usdm_shared_margin_balance(config: BinanceConfig, account_scope: str,
+                                    *, allow_negative: bool = False) -> Decimal:
     """Read signed available USDT from the same wallet used by the reservations."""
     exchange = _usdm_order_exchange(config)
     environment = "demo" if config.is_testnet else "mainnet"
     return verified_available_usdt(
         exchange.fapiprivate_get_accountconfig(), exchange.fapiprivatev3_get_balance(), account_scope, environment,
+        allow_negative=allow_negative,
     )
 
 
@@ -1023,13 +1025,14 @@ def usdm_demo_order_exchange(config: BinanceConfig):
     return _usdm_order_exchange(config)
 
 
-def _leo_mainnet_transport(config: BinanceConfig, account_scope: str):
+def _leo_mainnet_transport(config: BinanceConfig, account_scope: str, *, allow_negative: bool = False):
     """Open the signed transport for the separately enrolled Leo journal."""
     if (config.market_type, config.profile, config.readonly) != ("usdm", "live-readonly", True):
         raise BinanceConfigError("Leo mainnet requires the explicit USD-M mainnet credentials profile")
     exchange = _usdm_order_exchange(config)
     verified_available_usdt(
         exchange.fapiprivate_get_accountconfig(), exchange.fapiprivatev3_get_balance(), account_scope, "mainnet",
+        allow_negative=allow_negative,
     )
     return exchange
 

@@ -362,7 +362,10 @@ class UsdMGridJournal:
             if not self._mainnet_enabled:
                 return self.submit_demo_limit(client_id)
             preparation = self._take_root_preparation(client_id)
-            exchange = preparation.transport if preparation is not None else self._mainnet_exchange()
+            exchange = (
+                preparation.transport if preparation is not None
+                else self._mainnet_exchange(allow_negative=True)
+            )
             return self._submit_limit(client_id, exchange, preparation=preparation)
         except (_PassiveContinuationChanged, _StagedEntryChanged):
             self.abandon_unsent(client_id)
@@ -372,8 +375,10 @@ class UsdMGridJournal:
                 self.abandon_unsent(client_id)
             raise
 
-    def _mainnet_exchange(self):
-        return sdk._leo_mainnet_transport(self._config, self._margin_admission.reservations.account_scope)
+    def _mainnet_exchange(self, *, allow_negative: bool = False):
+        return sdk._leo_mainnet_transport(
+            self._config, self._margin_admission.reservations.account_scope, allow_negative=allow_negative,
+        )
 
     def _take_root_preparation(self, client_id):
         prepared = self._prepared_root
@@ -464,22 +469,39 @@ class UsdMGridJournal:
         if self._submission_expired(expires):
             raise UsdMObservationError("The staged Leo intent expired before the mainnet submission")
 
-    def _mainnet_send_blocker(self, fields, expires):
+    def _mainnet_send_blocker(self, fields, expires, remaining_margin):
         if self._submission_expired(expires):
             return "runtime_expired_unsent"
         if fields["side"] == "BUY" and not self._margin_admission.reservations.incumbent_hype_route_active():
             return "runtime_route_revoked_unsent"
+        if remaining_margin is not None:
+            try:
+                if self._margin_admission.incumbent_reserve() > remaining_margin:
+                    return "runtime_nfi_reserve_increased_unsent"
+            except UsdMEntryBudgetExceeded:
+                return "runtime_nfi_reserve_unavailable_unsent"
         return None
 
     def _available_entry_margin(self, expires):
-        balance = sdk.read_usdm_shared_margin_balance(self._config, self._margin_admission.reservations.account_scope)
+        balance = sdk.read_usdm_shared_margin_balance(
+            self._config, self._margin_admission.reservations.account_scope, allow_negative=True,
+        )
         if self._mainnet_enabled:
             self._require_mainnet_entry_route()
         self._check_submission_deadline(expires)
+        if self._mainnet_enabled and balance < 0:
+            raise UsdMEntryBudgetExceeded("The signed wallet has negative available margin")
         return balance
 
     def _submit_limit(self, client_id: str, exchange, *, preparation: _PreparedLeoRoot | None = None) -> GridOrderRecord:
         admission = self._margin_admission
+        remaining_margin = None
+
+        def read_floor(remaining):
+            nonlocal remaining_margin
+            remaining_margin = remaining
+            return admission.incumbent_reserve()
+
         if admission is not None and self.order(client_id).intent["side"] == "BUY":
             previous = admission.reservations.pending_client_id("leo", self.symbol)
             if previous is not None and previous != client_id:
@@ -505,7 +527,7 @@ class UsdMGridJournal:
                     admission = self._margin_admission
                     admitted = admission.reservations.reserve(
                         client_id, "leo", self.symbol, max(minimum_margin, admission.margin_for_intent(fields)),
-                        lambda: self._available_entry_margin(expires), minimum_unreserved=admission.incumbent_reserve(),
+                        lambda: self._available_entry_margin(expires), minimum_unreserved=read_floor,
                     )
                 db.execute("UPDATE orders SET status = 'SUBMITTING' WHERE client_id = ?", (client_id,))
                 db.execute("UPDATE grid_state SET revision = revision + 1 WHERE singleton = 1")
@@ -518,7 +540,9 @@ class UsdMGridJournal:
             # If delivery is uncertain, keep the same client ID reserved and recover by signed reads.
             try:
                 if self._mainnet_enabled:
-                    blocker = sdk._post_leo_limit(exchange, fields, lambda: self._mainnet_send_blocker(fields, expires))
+                    blocker = sdk._post_leo_limit(
+                        exchange, fields, lambda: self._mainnet_send_blocker(fields, expires, remaining_margin),
+                    )
                     if blocker is not None:
                         self._finish_unfilled_submission(client_id, "UNSENT_EXPIRED", {blocker: "true"})
                 else:
@@ -560,7 +584,7 @@ class UsdMGridJournal:
         """Cancel an owned order through the journal's enrolled venue."""
         if not self._mainnet_enabled:
             return self.cancel_demo_limit(client_id, requested_at_ms=requested_at_ms)
-        return self._cancel_limit(client_id, self._mainnet_exchange(), requested_at_ms)
+        return self._cancel_limit(client_id, self._mainnet_exchange(allow_negative=True), requested_at_ms)
 
     def _cancel_limit(self, client_id, exchange, requested_at_ms):
         if requested_at_ms is not None and (type(requested_at_ms) is not int or requested_at_ms <= 0):
