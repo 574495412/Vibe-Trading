@@ -617,15 +617,28 @@ class LeoVenueRuntime:
         return self._dispatch(order, f"submitted_{role}")
 
 
-async def _read_market_stream(url, name, parse, apply, reset=None):
+async def _read_market_stream(url, name, parse, apply, reset=None, *, skip_invalid_frame=False):
     while True:
         try:
             async with connect(url, open_timeout=6, close_timeout=2) as socket:
                 while True:
                     raw = await asyncio.wait_for(socket.recv(), 8)
                     received = clock_ms()
-                    apply(parse(json.loads(raw), received))
-        except (OSError, TimeoutError, WebSocketException, ValueError, KeyError) as error:
+                    try:
+                        payload = json.loads(raw)
+                        if not isinstance(payload, dict):
+                            raise ValueError("Expected a Binance market event object")
+                        frame = parse(payload, received)
+                    except (ValueError, KeyError, UsdMObservationError):
+                        if not skip_invalid_frame:
+                            raise
+                        # A rejected trade must not bridge a minute close. The
+                        # next valid trade can resume on the existing socket.
+                        if reset is not None:
+                            reset()
+                        continue
+                    apply(frame)
+        except (OSError, TimeoutError, WebSocketException, ValueError, KeyError, UsdMObservationError) as error:
             if reset is not None:
                 reset()
             LOG.warning("HYPEUSDT %s disconnected (%s at %s)", name, type(error).__name__,
@@ -644,7 +657,7 @@ async def stream_quotes(window):
         _read_market_stream(URL, "book", BookQuote.parse, window.add, window.quotes.clear),
         _read_market_stream(KLINE_URL, "closed minute", ClosedMinute.parse, window.add_minute),
         _read_market_stream(TRADE_URL, "individual trades", PublicTrade.parse, window.add_trade,
-                            window.reset_trade_continuity),
+                            window.reset_trade_continuity, skip_invalid_frame=True),
     )
 
 
@@ -897,7 +910,7 @@ def run_trading(credential_path, journal_path, ledger, poll_seconds, stopped=Non
     with ledger.hold_leo_worker():
         admission = GridMarginAdmission(ledger, reserved_margin, reserve_for_incumbent_usdt=reserve_for_incumbent_usdt,
                                         max_position_notional_usdt=max_position_notional_usdt, margin_type=margin_type,
-                                        read_incumbent_reserve=read_nfi_reserve)
+                                        read_incumbent_reserve=read_nfi_reserve, taker_fee_rate=fee)
         journal = UsdMGridJournal(journal_path, config, SYMBOL,
                                   margin_admission=admission, enable_leo_mainnet=True)
 
@@ -927,6 +940,7 @@ def run_trading(credential_path, journal_path, ledger, poll_seconds, stopped=Non
         async def account_orders(observe, reconcile_on_connect):
             await stream_account_orders(config, observe, reconcile_on_connect)
 
+        LOG.info("Leo HYPEUSDT execution started")
         asyncio.run(run(runtime, poll_seconds, stopped, prepare_mainnet_roots=True, account_stream=account_orders))
 
 

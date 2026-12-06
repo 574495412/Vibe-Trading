@@ -401,13 +401,32 @@ def test_leo_prepares_first_snapshot_before_the_gate_and_rechecks_before_sending
 
     ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
     monkeypatch.setattr(ccxt.binanceusdm, "throttle", lambda *_: None)
+    transports = []
+    factory = sdk._usdm_order_exchange
+    mark_reads = []
+    real_fetch = ccxt.binanceusdm.fetch
+
+    def track_transport(config):
+        transport = factory(config)
+        transports.append(transport)
+        return transport
+
+    monkeypatch.setattr(sdk, "_usdm_order_exchange", track_transport)
+
+    def track_mark(client, url, *args, **kwargs):
+        if urlsplit(url).path == "/fapi/v1/premiumIndex":
+            mark_reads.append(url)
+        return real_fetch(client, url, *args, **kwargs)
+
+    monkeypatch.setattr(ccxt.binanceusdm, "fetch", track_mark)
     boundary = 1796507100000
     decision = boundary + 600
     now = decision - 800
     monkeypatch.setattr(usdm_grid_journal, "time_ns", lambda: now * 1_000_000)
     scope = margin_account_scope("mainnet", "mainnet-shared-venue-alias")
     ledger = UsdMSharedMarginReservations(tmp_path / "margin.sqlite3", scope, "mainnet")
-    admission = GridMarginAdmission(ledger, lambda _: D("1"), reserve_for_incumbent_usdt=D("2"))
+    admission = GridMarginAdmission(ledger, lambda _: pytest.fail("Unnecessary second mark read"),
+                                    reserve_for_incumbent_usdt=D("2"), taker_fee_rate=D("0.001"))
     path = tmp_path / "grid.sqlite3"
     journal = UsdMGridJournal(path, config, SYMBOL, enable_leo_mainnet=True, margin_admission=admission)
     filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
@@ -423,6 +442,7 @@ def test_leo_prepares_first_snapshot_before_the_gate_and_rechecks_before_sending
         assert before_gate.count("/fapi/v3/positionRisk") == 1
         assert before_gate.count("/fapi/v3/balance") == 1
         requests.clear()
+        transports.clear()
         if change == "working_order":
             report(venue, intent("other", "BUY", "0.55"), 102, "NEW", "0")
         elif change == "leverage":
@@ -452,10 +472,15 @@ def test_leo_prepares_first_snapshot_before_the_gate_and_rechecks_before_sending
             order, = [fields for method, _, fields in requests if method == "POST"]
             assert order["price"] == "60.141" and order["timeInForce"] == "GTC"
             assert ledger.pending_client_id("leo", SYMBOL) == order["newClientOrderId"]
+            price = D(order["price"])
+            assert ledger.pending_margin() == D(order["quantity"]) * (price / 16 + price - D(60) + price * D("0.001"))
         position_reads = sum(endpoint == "/fapi/v3/positionRisk" for _, endpoint, _ in requests)
         assert position_reads == (4 if change in {"local_revision", "restart"} else 1)
         if change in {None, "wallet"}:
             assert sum(endpoint == "/fapi/v3/balance" for _, endpoint, _ in requests) == 1
+            assert sum(endpoint == "/fapi/v1/accountConfig" for _, endpoint, _ in requests) == 1
+            assert transports == []
+            assert len(mark_reads) == 1
         transport_logs = [message for message in caplog.messages if message.startswith("Leo root POST")]
         if change in {"working_order", "leverage", "wallet"}:
             assert transport_logs == []
@@ -551,14 +576,18 @@ def test_leo_checks_submit_deadline_after_signed_balance(tmp_path, monkeypatch, 
     client_id = "leo-" + "6" * 28
     current = 1796402700600
     deadline = current + 500
-    real_balance = sdk.read_usdm_shared_margin_balance
+    real_fetch = ccxt.binanceusdm.fetch
     real_reserve = ledger.reserve
+    balance_reads = 0
 
-    def slow_balance(*args, **kwargs):
-        nonlocal current
-        balance = real_balance(*args, **kwargs)
-        current += balance_latency_ms
-        return balance
+    def slow_balance_fetch(client, url, *args, **kwargs):
+        nonlocal current, balance_reads
+        response = real_fetch(client, url, *args, **kwargs)
+        if urlsplit(url).path == "/fapi/v3/balance":
+            balance_reads += 1
+            if balance_reads == 2:  # The second balance read runs under reservation admission.
+                current += balance_latency_ms
+        return response
 
     def slow_claim(*args, **kwargs):
         nonlocal current
@@ -566,7 +595,7 @@ def test_leo_checks_submit_deadline_after_signed_balance(tmp_path, monkeypatch, 
         current += claim_latency_ms
         return result
 
-    monkeypatch.setattr(sdk, "read_usdm_shared_margin_balance", slow_balance)
+    monkeypatch.setattr(ccxt.binanceusdm, "fetch", slow_balance_fetch)
     monkeypatch.setattr(usdm_grid_journal, "time_ns", lambda: current * 1_000_000)
     monkeypatch.setattr(ledger, "reserve", slow_claim)
     journal.record_intent({**intent(client_id, "BUY", "0.55"), "timeInForce": "GTC"},
@@ -1547,6 +1576,49 @@ def test_market_touch_then_trade_through_each_wake_owned_order_recovery(
 
     asyncio.run(verify())
     assert ticks == ["signed_recovery"] * 4
+
+
+def test_leo_discards_invalid_trade_without_reconnecting_or_bridging_a_close(monkeypatch):
+    research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
+    monkeypatch.syspath_prepend(str(research))
+    import leo_runtime
+
+    boundary = 1796507100000
+    seen = []
+    window = leo_runtime.QuoteWindow(on_trade=lambda trade: seen.append(trade.trade_id))
+
+    def message(identifier, time):
+        return {"e": "trade", "s": SYMBOL, "t": identifier, "T": time, "E": time,
+                "p": "58.337", "X": "MARKET", "m": True}
+
+    frames = iter((message(1, boundary - 1), message(2, boundary - 4000),
+                   message(2, boundary + 1), message(3, boundary + 2)))
+    connections = []
+
+    class Socket:
+        async def __aenter__(self):
+            connections.append(True)
+            return self
+
+        async def __aexit__(self, *_):
+            pass
+
+        async def recv(self):
+            frame = next(frames, None)
+            if frame is None:
+                raise asyncio.CancelledError
+            return json.dumps(frame)
+
+    monkeypatch.setattr(leo_runtime, "connect", lambda *_args, **_kwargs: Socket())
+    monkeypatch.setattr(leo_runtime, "clock_ms", lambda: boundary + 3)
+    with pytest.raises(asyncio.CancelledError):
+        asyncio.run(leo_runtime._read_market_stream(
+            leo_runtime.TRADE_URL, "individual trades", leo_runtime.PublicTrade.parse,
+            window.add_trade, window.reset_trade_continuity, skip_invalid_frame=True,
+        ))
+    assert connections == [True]
+    assert seen == [1, 2, 3]
+    assert window.trade_minute is None
 
 
 @pytest.mark.parametrize("in_flight", [False, True])

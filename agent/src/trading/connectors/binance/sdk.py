@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import math
 import re
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -860,7 +860,9 @@ def read_usdm_limit_order_fill_evidence(
     reconcile_usdm_limit_order(recorded, quantity, None, known_order_id=known_order_id)
     exchange = _usdm_order_exchange(config)
     initial = _read_usdm_limit_order(exchange, recorded, quantity, known_order_id)
-    if initial.status == "UNKNOWN":
+    if initial.status in {"UNKNOWN", "NEW"}:
+        # A verified NEW response has exactly zero execution. There are no trade
+        # receipts to fetch, and the working order remains reserved.
         return UsdMLimitOrderFillEvidence(initial, ())
     trades = exchange.fapiprivate_get_usertrades({"symbol": recorded["symbol"], "orderId": known_order_id,
                                                 "limit": ORDER_FILL_QUERY_LIMIT})
@@ -876,6 +878,7 @@ class _UsdMGridSnapshot:
     position_clock: int
     order_clocks: tuple[tuple[str, int], ...]
     account_clock: int | None
+    account_config: Mapping[str, Any] | None = field(default=None, compare=False, repr=False)
 
 
 def _observe_usdm_grid_startup(
@@ -901,7 +904,7 @@ def _observe_usdm_grid_startup(
         symbol_config = exchange.fapiprivate_get_symbolconfig(query)
         maximum, account_clock = verify_usdm_grid_account(symbol, account_requirements, account, symbol_config)
         checked = replace(checked, max_notional_value=maximum)
-    return _UsdMGridSnapshot(checked, position_clock, order_clocks, account_clock)
+    return _UsdMGridSnapshot(checked, position_clock, order_clocks, account_clock, account)
 
 
 def read_usdm_grid_startup(
@@ -917,7 +920,16 @@ def read_usdm_grid_startup(
     """Compare two scoped signed snapshots with the strategy's existing state."""
     if not re.fullmatch(r"[A-Z0-9_]{1,30}", symbol):
         raise BinanceConfigError("USD-M startup requires an exact symbol")
-    exchange = _usdm_order_exchange(config)
+    return _confirm_usdm_grid_startup(
+        _usdm_order_exchange(config), symbol, expected_quantity, owned_orders,
+        account_requirements, use_account_config_for_mode, prepared_snapshot,
+    ).state
+
+
+def _confirm_usdm_grid_startup(
+    exchange, symbol, expected_quantity, owned_orders, account_requirements,
+    use_account_config_for_mode, prepared_snapshot,
+) -> _UsdMGridSnapshot:
     orders = tuple(UsdMOwnedLimitOrder(dict(order.intent), order.broker_order_id, order.reconciled_fill_quantity)
                    for order in owned_orders)
 
@@ -928,7 +940,7 @@ def read_usdm_grid_startup(
     initial, repeated = prepared_snapshot or observe(), observe()
     if initial != repeated:
         raise UsdMObservationError("USD-M account settings, position or open orders changed during the startup reads")
-    return repeated.state
+    return repeated
 
 
 def read_usdm_quantitative_rule_status(config: BinanceConfig, symbol: str) -> dict[str, Any]:

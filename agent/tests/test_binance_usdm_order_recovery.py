@@ -191,3 +191,18 @@ def test_fill_evidence_unknown_does_not_query_trades_or_release_capacity(order_r
     assert not evidence.recovery.can_release_order
     assert evidence.new_fills == ()
     assert len(client.calls) == 1
+
+
+def test_new_order_needs_only_one_signed_read_until_execution_changes(order_reader):
+    config, client, _ = order_reader
+    client.response = snapshot("NEW", "0")
+    evidence = sdk.read_usdm_limit_order_fill_evidence(config, INTENT, [], known_order_id=123)
+    assert evidence.recovery.status == "NEW" and not evidence.recovery.can_release_order
+    assert evidence.new_fills == ()
+    assert client.calls == [{"symbol": "HYPEUSDT", "origClientOrderId": "leo-next"}]
+
+    client.calls.clear()
+    client.response = snapshot("PARTIALLY_FILLED", "0.03")
+    client.trades = [trade(1, "0.03")]
+    evidence = sdk.read_usdm_limit_order_fill_evidence(config, INTENT, [], known_order_id=123)
+    assert len(client.calls) == 3 and [fill.trade_id for fill in evidence.new_fills] == [1]
