@@ -54,7 +54,7 @@ def _passive_root_expiry(engine: SignalEngine, fallback: tuple[D, D], armed: boo
 def record_leo_intent(journal: UsdMGridJournal, engine: SignalEngine, intent: dict[str, str], request: dict,
                       decision_ms: int, *, known_order_id: int | None = None,
                       replacement_minimum: D | None = None, runtime_expiry_ms: int | None = None,
-                      continues_root: bool = False) -> GridOrderRecord:
+                      continues_root: bool = False, entry_inventory: D | None = None) -> GridOrderRecord:
     """Persist the strategy's fallback before the associated aggressive root is sent."""
     phase = {"phase": "resting"}
     if request.get("execution") == "aggressive":
@@ -80,6 +80,10 @@ def record_leo_intent(journal: UsdMGridJournal, engine: SignalEngine, intent: di
         if type(runtime_expiry_ms) is not int or runtime_expiry_ms <= decision_ms:
             raise ValueError("Runtime expiry must be after the native decision")
         phase.update(runtime_decision_ms=str(decision_ms), runtime_expiry_ms=str(runtime_expiry_ms))
+        if entry_inventory is not None:
+            if intent["side"] != "BUY" or not entry_inventory.is_finite() or entry_inventory < ZERO:
+                raise ValueError("A staged Leo increase needs verified inventory")
+            phase["runtime_entry_inventory"] = str(entry_inventory)
     if continues_root:
         if phase["phase"] != "resting" or intent["side"] != "BUY":
             raise ValueError("Only a passive buy can continue the native root")

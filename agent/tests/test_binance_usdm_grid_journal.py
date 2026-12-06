@@ -664,6 +664,80 @@ def test_leo_budget_rejection_leaves_wallet_available_to_incumbent(
     assert ledger.reserve("new-nfi", "incumbent", "SOLUSDT", D("95"), lambda: D("100"))
 
 
+@pytest.mark.parametrize(("remaining", "legacy_stage"), [
+    ("0.55", False), ("0.20", False), ("0", False), ("0", True),
+])
+def test_leo_restart_checks_staged_add_after_take_profit(
+    tmp_path, monkeypatch, remaining, legacy_stage,
+):
+    import src.trading.connectors.binance.usdm_grid_journal as grid_module
+
+    research = Path(__file__).resolve().parents[1] / "research/binance_quant_leaders_20261202_v1"
+    monkeypatch.syspath_prepend(str(research))
+    from leo_binance_demo_grid import stage_demo_intent
+    from leo_partial_signal_engine import SignalEngine
+    from leo_runtime import LeoVenueRuntime, QuoteWindow
+
+    now = 1700000001000
+    monkeypatch.setattr(grid_module, "time_ns", lambda: now * 1_000_000)
+    ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
+    ledger = UsdMSharedMarginReservations(
+        tmp_path / "margin.sqlite3", margin_account_scope("mainnet", "mainnet-shared-venue-alias"), "mainnet",
+    )
+    admission = GridMarginAdmission(ledger, lambda _: D("5"))
+    path = tmp_path / "grid.sqlite3"
+    journal = UsdMGridJournal(path, config, SYMBOL, margin_admission=admission, enable_leo_mainnet=True)
+    root = {**intent("leo-" + "1" * 28, "BUY", "0.55"), "timeInForce": "GTX"}
+    take = {**intent("leo-" + "2" * 28, "SELL", "0.55"), "timeInForce": "GTX"}
+    filters = {"LOT_SIZE": {"stepSize": "0.01", "minQty": "0.01", "maxQty": "1000"},
+               "PRICE_FILTER": {"tickSize": "0.001", "minPrice": "0.001", "maxPrice": "1000"},
+               "MIN_NOTIONAL": {"notional": "5"}}
+    with ledger.hold_incumbent_hype_route():
+        for fields, order_id in ((root, 569), (take, 570)):
+            journal.record_intent(fields)
+            with pytest.raises(ccxt.RequestTimeout):
+                journal.submit_limit(fields["newClientOrderId"])
+            if fields is root:
+                report(venue, root, order_id, "FILLED", "0.55", [(11, "0.55")])
+                venue.position = venue.wallet_position = "0.55"
+            journal.reconcile(fields["newClientOrderId"])
+        portfolio = journal.startup()
+        if legacy_stage:
+            add = journal.record_intent(
+                {**intent("leo-" + "3" * 28, "BUY", "0.77"), "timeInForce": "GTX"},
+                strategy_state={"phase": "resting", "runtime_expiry_ms": str(now + 10000),
+                                "runtime_decision_ms": str(now)},
+            )
+        else:
+            add = stage_demo_intent(
+                journal, SignalEngine(), {"target_quantity": 1.32, "limit_price": 59.10}, portfolio, filters,
+                role="primary", decision_ms=now, order_sequence=0, namespace="staged-add-before-restart",
+                runtime_expiry_ms=now + 10000,
+            )
+            assert add.strategy_state["runtime_entry_inventory"] == "0.55"
+        add_id = add.intent["newClientOrderId"]
+        if remaining != "0.55":
+            filled = str(D("0.55") - D(remaining))
+            status = "FILLED" if remaining == "0" else "PARTIALLY_FILLED"
+            report(venue, take, 570, status, filled, [(12, filled)])
+            venue.trades[570][0]["time"] = now + 1
+            venue.position = venue.wallet_position = remaining
+        now += 2
+        restarted = UsdMGridJournal(path, config, SYMBOL, margin_admission=admission, enable_leo_mainnet=True)
+        runtime = LeoVenueRuntime(restarted, filters, lambda: D("100"), clock=lambda: now)
+        if remaining != "0.55":
+            assert runtime.tick(now, QuoteWindow()) == "expired_unsent"
+            assert restarted.order(add_id).released
+            assert ledger.pending_client_id("leo", SYMBOL) is None
+            assert [row["newClientOrderId"] for method, _, row in requests if method == "POST"] == [
+                root["newClientOrderId"], take["newClientOrderId"],
+            ]
+        else:
+            with pytest.raises(ccxt.RequestTimeout):
+                runtime.tick(now, QuoteWindow())
+            assert [row["newClientOrderId"] for method, _, row in requests if method == "POST"][-1] == add_id
+
+
 def test_leo_requires_signed_isolation_and_keeps_reductions_available(tmp_path, monkeypatch):
     ccxt, venue, config, requests = _signed_venue(monkeypatch, demo=False)
     venue.available = "100"

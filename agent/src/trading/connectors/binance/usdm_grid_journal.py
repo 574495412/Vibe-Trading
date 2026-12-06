@@ -113,7 +113,7 @@ class _PassiveContinuationChanged(UsdMObservationError):
     pass
 
 
-class _FlatRootChanged(UsdMObservationError):
+class _StagedEntryChanged(UsdMObservationError):
     pass
 
 
@@ -364,7 +364,7 @@ class UsdMGridJournal:
             preparation = self._take_root_preparation(client_id)
             exchange = preparation.transport if preparation is not None else self._mainnet_exchange()
             return self._submit_limit(client_id, exchange, preparation=preparation)
-        except (_PassiveContinuationChanged, _FlatRootChanged):
+        except (_PassiveContinuationChanged, _StagedEntryChanged):
             self.abandon_unsent(client_id)
             return self.order(client_id)
         except UsdMEntryBudgetExceeded:
@@ -413,7 +413,21 @@ class UsdMGridJournal:
         if not increasing:
             return _ZERO
         if fresh_root and (state.quantity or state.open_client_order_ids):
-            raise _FlatRootChanged("A fresh Leo root requires a flat position and no working orders")
+            raise _StagedEntryChanged("A fresh Leo root requires a flat position and no working orders")
+        expected_inventory = context.get("runtime_entry_inventory")
+        if expected_inventory is not None and state.quantity != nonnegative_decimal(expected_inventory):
+            raise _StagedEntryChanged("Reconciled inventory changed after the Leo increase was staged")
+        if expected_inventory is None and "runtime_decision_ms" in context:
+            # Read recovered SELL fills for staged intents written by older workers.
+            with self._transaction() as db:
+                newer_exit = db.execute(
+                    "SELECT 1 FROM fills JOIN orders USING (client_id) "
+                    "WHERE orders.side = 'SELL' AND json_extract(fills.receipt, '$.timestamp_ms') > ? "
+                    "LIMIT 1",
+                    (int(context["runtime_decision_ms"]),),
+                ).fetchone()
+            if newer_exit is not None:
+                raise _StagedEntryChanged("A reconciled exit superseded the staged Leo increase")
         self._verify_passive_continuation(order, state)
         market = sdk._public_exchange(self._config) if preparation is not None else exchange
         quote = market.fapipublic_get_premiumindex({"symbol": self.symbol})

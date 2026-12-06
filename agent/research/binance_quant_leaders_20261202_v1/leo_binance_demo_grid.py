@@ -60,7 +60,8 @@ def stage_demo_intent(
     fields["timeInForce"] = "GTC" if execution == "aggressive" else "GTX"
     minimum = Decimal(filters["MIN_NOTIONAL"]["notional"]) if execution == "aggressive" else None
     return record_leo_intent(journal, engine, fields, request, decision_ms, replacement_minimum=minimum,
-                             runtime_expiry_ms=runtime_expiry_ms, continues_root=continues_root)
+                             runtime_expiry_ms=runtime_expiry_ms, continues_root=continues_root,
+                             entry_inventory=position.quantity if side == "buy" else None)
 
 
 def finish_retained_demo_root(
